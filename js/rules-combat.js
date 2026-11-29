@@ -269,9 +269,9 @@ function resolveCombat(blocks) {
 }
 
 // One attacker against its blockers. Swift characters strike first; then everyone else at once.
-// A character knocked out in the first strike never strikes back. The attacker's blow is shared
-// out to knock out as many blockers as it can, the weakest first; Overwhelm sends what is left
-// over to what it was attacking.
+// A character knocked out in the first strike never strikes back. The attacker's blow goes to the
+// blockers in the order the defender lined them up (a Challenge pull first); Overwhelm sends what is
+// left over to what it was attacking. (The owner's rule, 29 Nov 2026: the defender picks the order.)
 function fight(a, blockers, at) {
   const p = ownerOf(a), defender = foeOf(p);
   const alive = c => ownerOf(c).field.chars.includes(c);
@@ -308,12 +308,13 @@ function fight(a, blockers, at) {
   else if (!alive(a) && blockers.some(alive)) champHook(defender, "fightWon");
 }
 
-// How an attacker's blow is shared among its blockers: each in turn (the one easiest to knock out
-// first) gets what it takes to knock it out, until the blow runs out. Returns { hits: [[b, n]], left }.
+// How an attacker's blow is shared among its blockers: each in the defender's order gets what it
+// takes to knock it out, until the blow runs out (so a blow that can't knock out the first blocker
+// never reaches the second). Returns { hits: [[b, n]], left }.
 function shareBlow(a, blockers, shieldOf) {
   let left = stats(a).a;
   const need = b => Math.max(0, rawStats(b).h) + shieldOf(b);
-  const order = blockers.slice().sort((x, y) => need(x) - need(y));
+  const order = blockers;
   const hits = [];
   for (const b of order) {
     if (left <= 0) break;

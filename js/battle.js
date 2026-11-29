@@ -171,7 +171,13 @@ function battleMarks(c) {
   if (cx) { cls.push("attacking"); tag = cx.at === "shard" ? T("tag_to_shard") : T("tag_attacking"); }
   if (S.combat) {
     const mine = blocksShown().filter(([b]) => b === c.uid);
-    if (mine.length) { cls.push("blocking"); tag = T("tag_blocks", { name: mine.map(([, a]) => name(a)).join(" + ") }); }
+    if (mine.length) {
+      cls.push("blocking");
+      // With several blockers on one attacker, each shows its place in line: the attacker's blow
+      // reaches them in that order (the order they were tapped; a Challenge pull is first).
+      const place = ([, a]) => { const line = blocksShown().filter(([, x]) => x === a); return line.length > 1 ? line.findIndex(([b]) => b === c.uid) + 1 : 0; };
+      tag = mine.map(pr => { const n = place(pr); return n ? T("tag_blocks_place", { name: name(pr[1]), place: T("place_" + Math.min(n, 5)) }) : T("tag_blocks", { name: name(pr[1]) }); }).join(" · ");
+    }
     if (humanBlocking() && c.owner === S.pending.owner && !canBlock(c) && !mine.length) { cls.push("tired"); tag = T("tag_tired"); }
   } else if (c.tired && c.owner !== S.active) { cls.push("tired"); tag = T("tag_tired"); }
   if (U.plan.some(y => y.pull === c.uid)) { cls.push("pulled"); tag = T("tag_pulled"); }

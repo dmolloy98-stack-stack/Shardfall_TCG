@@ -44,13 +44,18 @@ const hp = c => rawStats(c).h;
   move('end'); move('draw');
   ok('rested again at its owner next turn', !a.tired);
 }
-{ // several blockers on one attacker: the blow knocks out the weakest first
+{ // several blockers on one attacker: the blow follows the defender's order
   const [p, q] = game();
   const a = mk(p, 4, 4), x = mk(q, 1, 2), y = mk(q, 1, 3), z = mk(q, 2, 5);
   move('declare', [{ uid: a.uid }]);
-  move('block', [[z.uid, a.uid], [x.uid, a.uid], [y.uid, a.uid]]);
-  ok('gang block: 4 damage knocks out the 2 and puts 2 on the 3', !alive(x) && alive(y) && hp(y) === 1 && hp(z) === 5, [alive(x), hp(y), hp(z)].join(' '));
+  move('block', [[x.uid, a.uid], [y.uid, a.uid], [z.uid, a.uid]]);
+  ok('gang block in order 2,3,5: 4 damage knocks out the 2 and puts 2 on the 3', !alive(x) && alive(y) && hp(y) === 1 && hp(z) === 5, [alive(x), hp(y), hp(z)].join(' '));
   ok('gang block: the attacker takes all their blows (1+1+2)', !alive(a));
+  const [p2, q2] = game();
+  const a2 = mk(p2, 4, 9), x2 = mk(q2, 1, 2), z2 = mk(q2, 2, 5);
+  move('declare', [{ uid: a2.uid }]);
+  move('block', [[z2.uid, a2.uid], [x2.uid, a2.uid]]);
+  ok('gang block with the toughest first: the whole blow goes into it and the small one is safe', alive(x2) && hp(x2) === 2 && hp(z2) === 1, [hp(x2), hp(z2)].join(' '));
 }
 { // Tower: can't attack, blocks two
   const [p, q] = game();

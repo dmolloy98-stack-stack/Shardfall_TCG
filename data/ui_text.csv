@@ -126,8 +126,14 @@ tag_pulls,Pulls {name},Board
 tag_pulled,Pulled in,Board
 pull_full,{name} is already pulled in by another Challenge attacker,Board
 tag_blocks,Blocks {name},Board
+tag_blocks_place,"Blocks {name}, {place}",Board
+place_1,1st,Board
+place_2,2nd,Board
+place_3,3rd,Board
+place_4,4th,Board
+place_5,5th+,Board
 tag_tired,Tired,Board
-banner_attacked,{name} attacks: choose your blockers,Board
+banner_attacked,Block the attack!,Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
 target_strike,an enemy character to take {damage} damage,Board
 target_data_transfer,one of your characters to lose a Level (you gain {heal} HP),Board
