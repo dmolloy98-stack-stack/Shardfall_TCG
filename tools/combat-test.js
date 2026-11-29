@@ -137,6 +137,26 @@ const hp = c => rawStats(c).h;
   move('declare', [{ uid: a3.uid }]);
   ok('the computer blocks when its blocker wins the fight', aiChooseBlocks().length === 1);
 }
+{ // damage to everything (Fire Storm) that knocks out both players is a draw, whoever casts it
+  // (it used to end the match at the first player's fall: the second player always won, unhurt)
+  for (const caster of [0, 1]) {
+    const [p, q] = game();
+    S.active = caster; S.phase = PHASE.SETUP;
+    const me = S.players[caster]; me.hasDrawn = true; me.mana = 10;
+    p.health = 2; q.health = 2;
+    const storm = cardById('fire_storm'); me.hand.push(storm);
+    move('play', storm.uid);
+    ok('Fire Storm cast by player ' + (caster + 1) + ' that knocks out both players: a draw, and both take the damage',
+      S.over && S.winner === null && p.health === 0 && q.health === 0, 'winner ' + S.winner + ', health ' + p.health + '/' + q.health);
+  }
+  const [p, q] = game();
+  S.phase = PHASE.SETUP; p.hasDrawn = true; p.mana = 10; p.health = 9; q.health = 2;
+  const storm = cardById('fire_storm'); p.hand.push(storm);
+  move('play', storm.uid);
+  ok('Fire Storm that knocks out only the other player: its caster wins', S.over && S.winner === 0 && p.health === 6);
+  game();
+  ok('the computer sees a draw as better than losing and worse than playing on', (() => { S.over = true; S.winner = null; const d = evaluate(0); S.winner = 1; const l = evaluate(0); S.over = false; return d > l && d < evaluate(0); })());
+}
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);
 `);

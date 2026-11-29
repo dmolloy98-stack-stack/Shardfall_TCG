@@ -10,7 +10,9 @@
 function isProtected(p) {
   return (RULES.protectAt > 0 && p.field.chars.length >= RULES.protectAt) || p.field.chars.some(c => skillNow(c, "Protected"));
 }
-function dealDamageToPlayer(p, amount, source) {
+// together: this hit is part of damage to both players at once (damageEverything), which checks for
+// a winner itself once both have been hit, so both falling together is a draw.
+function dealDamageToPlayer(p, amount, source, together = false) {
   if (amount <= 0 || S.over) return;
   const ip = p.field.chars.find(x => cardRule(x, "redirect") && x.redirectRound !== S.round);
   if (ip) { redirectDamage(ip, amount); return; }
@@ -25,7 +27,7 @@ function dealDamageToPlayer(p, amount, source) {
   }
   p.health = Math.max(0, p.health - amount);
   emit("playerDamage", { player: p.idx, amount });
-  checkHealthWin();
+  if (!together) checkHealthWin();
   champHook(p, "hurt");   // e.g. Boss Phases
 }
 
@@ -116,6 +118,7 @@ function destroyCharacter(c) {   // Death's Grasp: ignores Reanimate
   if (p.field.chars.includes(c)) sendToGraveyard(p, c);
 }
 
+// A player at 0 health loses; both at 0 together (damageEverything) is a draw: winner null.
 function checkHealthWin() {
   if (S.over) return;
   const dead = S.players.filter(p => p.health <= 0);

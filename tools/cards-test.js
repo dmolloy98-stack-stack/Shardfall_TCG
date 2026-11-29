@@ -55,6 +55,13 @@ for (const tpl of cards) {
   for (const r of Object.keys(AI_CHOICES)) if (!CHOICES[r]) { console.log('FAIL AI_CHOICES has "' + r + '", which is not in CHOICES'); fails++; }
   if (used.size < 7) { console.log('FAIL found only ' + used.size + ' kinds of choose window in the code; the search is broken'); fails++; }
 }
+{ // Simple Messenger asks one of its two answers, as the card says: no Skip (a Skip used to discard the card too)
+  table();
+  const p = active(), m = cardById('simple_messenger'); p.hand.push(m);
+  move('play', m.uid);
+  const pd = S.pending;
+  if (!(pd && pd.resolve === 'messenger' && pd.required && !move('cancel'))) { console.log('FAIL Simple Messenger\\'s question can be skipped'); fails++; }
+}
 console.log(passes + ' of ' + cards.length + ' cards played without a problem');
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

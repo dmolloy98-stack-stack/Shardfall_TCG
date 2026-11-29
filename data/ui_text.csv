@@ -105,6 +105,12 @@ end_menu,Main menu,End screen
 curtain_pass,Pass the device to,Board
 curtain_start,Start turn,Board
 curtain_round,{deck} · Round {round},Board
+curtain_block,{name} is attacking. Choose your blockers.,Board
+curtain_block_go,Choose blockers,Board
+curtain_question,You have a choice to make on {name}'s turn.,Board
+curtain_question_go,See the choice,Board
+curtain_back,Back to your turn.,Board
+curtain_back_go,Carry on,Board
 blade_button,⚔ Strike {damage},Board
 blade_tip,"{card}: deal {damage} damage to an enemy character, once per Battle",Board
 attack_all,"⚔ All attack {name} ({n})",Board

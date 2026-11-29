@@ -35,10 +35,11 @@ const L = {
 const seatControl = p => (p.isAI ? "computer" : p.away ? "away" : "here");
 const isHere = p => !!p && seatControl(p) === "here";
 // The seat drawn at the bottom of the table: the one person here, or (two players on one device)
-// whoever's turn it is.
+// whoever is holding the device (U.seat; the pass-the-device screen hands it over, checkHandOver in
+// js/board.js).
 function viewIdx() {   // asked for every card on every redraw, so it builds no lists
   const [a, b] = S.players, ha = isHere(a), hb = isHere(b);
-  if (ha && hb && S.pending?.kind === "block") return S.pending.owner;   // two on one device: the defender blocks from their own side
+  if (ha && hb) return U.seat ?? S.active;
   return ha && !hb ? 0 : hb && !ha ? 1 : S.active;
 }
 
@@ -149,7 +150,9 @@ const U = {
   plan: [],              // the attackers picked this Battle, not sent yet (js/battle.js)
   blocks: [],            // the blocks picked, not sent yet (js/battle.js)
   armed: null,           // { uid, from: "hand" | "field" } equipment waiting for a character
-  curtain: false,
+  curtain: false,        // the pass-the-device screen is up (two players on one device)
+  seat: null,            // two players on one device: the player holding it now (null before the first hand-over)
+  turnTaken: 0,          // the round in which the player whose turn it is last took the device ("back to your turn")
   ended: false,
   aiTimer: null,
   undo: [],
@@ -242,7 +245,7 @@ function scheduleAI() {
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
   clearTimeout(U.aiTimer);
-  Object.assign(U, { selected: null, plan: [], blocks: [], armed: null, curtain: false, ended: false, undo: [], turnColor: null });
+  Object.assign(U, { selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
 }
 
