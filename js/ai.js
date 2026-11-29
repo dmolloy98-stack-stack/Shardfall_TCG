@@ -33,7 +33,8 @@ function aiStyle(idx) {
 // Setup planning: how many plays ahead it looks, and how many options it follows at each step.
 const PLAN_DEPTH = 2, PLAN_WIDTH = 3;
 const SHARD_CHIP = 1.2;   // what a point of damage on the big shard is worth to the computer
-const SHARD_CLAIM = 6;    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
+const SHARD_CLAIM = 6;
+const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
 function charValue(c) {
   if (!c) return 0;
@@ -58,7 +59,7 @@ function evaluate(me) {
   // that attacked this turn are tired and can't block, which is why holding some back matters.
   const threat = threatAgainst(me);
   if (threat >= mine.health) score -= 25;
-  else score -= threat * (st.danger ?? 0.15);
+  else score -= threat * (st.danger ?? DANGER);
   return score;
 }
 

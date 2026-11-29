@@ -7,6 +7,15 @@
 // The attack is played out on a copy of the game (simulate), so the preview always
 // matches the real rules, skills and abilities included.
 // ---------------------------------------------------------------------------
+// Run fn on a copy with the tutorial's guard set aside (it would nudge the player about a
+// make-believe move).
+function previewRun(fn) {
+  return simulate(() => {
+    const guard = actionGuard;
+    actionGuard = null;
+    try { return fn(); } finally { actionGuard = guard; }
+  });
+}
 // tUid: an enemy the attacker (a Challenge character) pulls in to block it; null for the player.
 function fightPreview(aUid, tUid) {
   const a = findChar(aUid)?.c;
@@ -17,7 +26,7 @@ function fightPreview(aUid, tUid) {
   const theirs = !!t && isSwift(t) && !isSwift(a);
   const hp0 = opponent().health;
   const th0 = t ? rawStats(t).h : 0;
-  return previewRun(() => {   // js/battle.js: on a copy, with the tutorial's guard set aside
+  return previewRun(() => {
     if (!declareAttack([t ? { uid: aUid, pull: tUid } : { uid: aUid }])) return null;
     if (S.pending?.kind === "block") chooseBlocks([]);
     const alive = uid => !!findChar(uid);

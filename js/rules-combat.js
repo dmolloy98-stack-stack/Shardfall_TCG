@@ -159,9 +159,6 @@ const canBlock = c => !c.tired;
 // How many attackers one blocker may block: a Tower blocks two.
 const blockLimit = c => (skillNow(c, "Tower") ? 2 : 1);
 
-// Kept for the tutorial and older messages: nothing forces where an attack goes any more.
-function guards() { return []; }
-
 // attackers: [{ uid, at: "shard" (optional), pull: uid of an enemy character (Challenge only) }]
 function declareAttack(attackers) {
   if (!allowed("declare", attackers)) return false;
@@ -196,7 +193,7 @@ function declareAttack(attackers) {
   // The defender is asked only when they have a choice to make.
   const free = defender.field.chars.filter(canBlock);
   if (free.length) S.pending = { kind: "block", owner: defender.idx };
-  else resolveCombat([]);
+  else resolveCombat(checkBlocks([]) || []);   // nobody free to block, but Challenge pulls still fight
   return true;
 }
 

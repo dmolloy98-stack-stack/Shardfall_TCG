@@ -91,6 +91,7 @@ added, split or renamed, or the flow between them changes.
 | Any data file read the way the game reads it; deck rules | `node tools/data-test.js .` |
 | Tribes, classes, fractures and the cards that use them | `node tools/kinds-test.js .` |
 | Random events (`data/events.csv`, `js/rules-events.js`) | `node tools/events-test.js .` |
+| Attacking and blocking: tiring, Challenge pulls, Tower, gang blocks, the computer's blocks | `node tools/combat-test.js .` |
 | The Protected rule, Pierce and Protected skills | `node tools/protected-test.js .` |
 | The big shard fall, champion shard bonuses | `node tools/shard-test.js .` |
 | Champion abilities and champion cards | `node tools/champions-test.js .` |

@@ -71,6 +71,12 @@ const hp = c => rawStats(c).h;
   move('block', [[guard.uid, other.uid]]);
   ok('the pulled enemy blocks its Challenger', !alive(victim) && hp(ch) === 3 && q.health === 25, [alive(victim), hp(ch), q.health].join(' '));
 }
+{ // a pull still happens when the defender has nobody free to block
+  const [p, q] = game();
+  const ch = mk(p, 3, 4, ['Challenge']), e = mk(q, 1, 2); e.tired = true;
+  ok('declaring with only tired enemies needs no blocks', move('declare', [{ uid: ch.uid, pull: e.uid }]) && !S.pending);
+  ok('the pulled tired enemy still blocks: it falls and the player takes nothing', !alive(e) && q.health === 25 && hp(ch) === 3, [alive(e), q.health, hp(ch)].join(' '));
+}
 { // two Challengers can't both pull in one enemy that can block only once
   const [p, q] = game();
   const c1 = mk(p, 1, 3, ['Challenge']), c2 = mk(p, 1, 3, ['Challenge']), e = mk(q, 1, 3);

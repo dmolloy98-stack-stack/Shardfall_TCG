@@ -123,15 +123,6 @@ const blocksShown = () => [...(S.combat?.attackers || []).filter(x => x.pull != 
 // ---------------------------------------------------------------------------
 // Previews, played out on a copy of the game (like the fight badges in js/previews.js)
 // ---------------------------------------------------------------------------
-// Run fn on a copy with the tutorial's guard set aside (it would nudge the player about a
-// make-believe move).
-function previewRun(fn) {
-  return simulate(() => {
-    const guard = actionGuard;
-    actionGuard = null;
-    try { return fn(); } finally { actionGuard = guard; }
-  });
-}
 // What happens if the selected blocker also blocks attacker aUid: { aDies, tDies, dmg, ... } as
 // previewBadge() reads it, seen from the blocker's side.
 function blockPreview(aUid) {

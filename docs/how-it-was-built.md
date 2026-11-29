@@ -186,7 +186,9 @@ in its `data/factions.csv` row, and its Name is what players read. Tokens are ro
 `S.combat` and asks the defender with `S.pending = { kind: "block" }`, so the game waits for the
 player who isn't taking their turn. The computer answers it at any time (`aiDecide`), the screen
 waits for a person, and the move list records it as the defender's move (`decider()`). Only one
-attack a turn (`S.attackRound`), so a turn never has two combats to keep apart. (Nov 2026)
+attack a turn (`S.attackRound`), so a turn never has two combats to keep apart. Matches recorded
+before this change hold the old "attack" move and can't be replayed ("Unknown move"); that is
+expected, not a bug, and the shipped recorded matches were made again. (Nov 2026)
 
 ## The screen
 
