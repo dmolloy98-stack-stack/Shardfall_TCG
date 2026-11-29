@@ -240,9 +240,13 @@ function aiChooseBlocks() {
       if (sc > best + 0.01) { best = sc; pick = [b]; }
     }
     if (pick) {
-      for (const b2 of free().filter(c => c !== pick[0])) {
-        const sc = scoreOf([...pairs, [pick[0].uid, a.uid], [b2.uid, a.uid]]);
-        if (sc > best + 0.5) { best = sc; pick = [pick[0], b2]; }
+      // A second blocker, in either order: the attacker's blow goes to the first in line first.
+      const one = pick[0];
+      for (const b2 of free().filter(c => c !== one)) {
+        for (const two of [[one, b2], [b2, one]]) {
+          const sc = scoreOf([...pairs, ...two.map(b => [b.uid, a.uid])]);
+          if (sc > best + 0.5) { best = sc; pick = two; }
+        }
       }
     }
     for (const b of pick || []) { pairs.push([b.uid, a.uid]); used.set(b.uid, (used.get(b.uid) || 0) + 1); }

@@ -11,7 +11,7 @@ function hintText() {
   const p = active();
   const pd = S.pending;
   if (humanBlocking()) return U.selected != null
-    ? "Now tap the attacker it should block (it glows red; the badge shows how the fight ends). A Tower can block two. Several of yours can gang up on one attacker."
+    ? "Now tap the attacker it should block (it glows red; the badge shows how the fight ends). A Tower can block two. Several of yours can gang up on one attacker: the attacker's damage goes to them in the order you tap them (1st, 2nd…), so put the toughest first."
     : "You're being attacked. Tap one of your characters (green outline), then the attacker it should stop. Attackers nobody blocks hit you. Characters that attacked on your last turn are tired and can't block. Press “Done blocking” when ready.";
   if (!isHere(p)) return `${thinkerName(p)} is taking its turn. You can tap any card to read it while you wait.`;
   if (pd?.kind === "choose") return null;
