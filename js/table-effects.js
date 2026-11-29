@@ -227,10 +227,15 @@ onGameEvent((type, d) => {
     // the attacker swoops most of the way to its target and springs back
     const from = charCenter(d.uid);
     const to = d.target === "shard" ? SHARD_AT : d.target != null ? charCenter(d.target) : plateCenter(d.player);
-    const wind = U.multiAttack ? 0 : windUp(d.uid);   // a strong or boosted attacker winds up first
+    const wind = now - U.rushAt < 50 ? 0 : windUp(d.uid);   // a lone strong or boosted attacker winds up first
     U.lunges.set(d.uid, now);
     U.lungeVec.set(d.uid, { dx: (to.x - from.x) * 0.72, dy: (to.y - from.y) * 0.72, wind });
     U.lungeAt = now; U.lungeWind = wind; U.lastAttacker = d.uid; U.lastTarget = typeof d.target === "number" ? d.target : null;
+  } else if (type === "blocksChosen") {
+    // several attackers swoop in one rush, without wind-ups
+    if (d.attackers > 1) U.rushAt = now;
+  } else if (type === "attackDeclared") {
+    if (isHere(S.players[1 - d.player]) && !isHere(S.players[d.player]) && S.players[1 - d.player].field.chars.some(canBlock)) banner(T("banner_attacked", { name: S.players[d.player].name }));
   } else if (type === "draw") {
     U.drawn.set(d.uid, now);
   } else if (type === "champLevel") {

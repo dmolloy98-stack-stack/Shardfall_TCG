@@ -9,19 +9,21 @@
 function hintText() {
   if (!S || S.over || U.curtain || matchRule("coached")) return null;
   const p = active();
-  if (!isHere(p)) return `${thinkerName(p)} is taking its turn. You can tap any card to read it while you wait.`;
   const pd = S.pending;
+  if (humanBlocking()) return U.selected != null
+    ? "Now tap the attacker it should block (it glows red; the badge shows how the fight ends). A Tower can block two. Several of yours can gang up on one attacker."
+    : "You're being attacked. Tap one of your characters (green outline), then the attacker it should stop. Attackers nobody blocks hit you. Characters that attacked on your last turn are tired and can't block. Press “Done blocking” when ready.";
+  if (!isHere(p)) return `${thinkerName(p)} is taking its turn. You can tap any card to read it while you wait.`;
   if (pd?.kind === "choose") return null;
   if (pd?.kind === "target") {
     const where = pd.targetType === "charOrPlayer" ? "a glowing card or a life crystal" : pd.targetType === "area" ? "a glowing area" : "a glowing card";
     return `${pd.source.name} needs a target: tap ${where}.${pd.required ? "" : " Press Cancel to choose nothing."}`;
   }
   if (U.armed) return "Tap one of your characters to give it this equipment. Its numbers are added to the character's stats.";
-  if (U.selected) {
-    const g = guards(opponent());
-    if (g.length === 1) return `${g[0].name} has ${guardSkill(g[0])} (${DATA.skills[guardSkill(g[0])].icon}), so your attack has to go to it first.`;
-    if (g.length) return "The other side has several Challenge or Tower characters. Your attack has to go to one of them first.";
-    return "Tap an enemy glowing red to fight it (or drag onto it), or attack the player directly. Both characters hit at the same time, unless one has Swift (»). The badge above each enemy shows how the fight ends.";
+  if (U.plan.length && humanPlanning()) {
+    const a = aimedPlan() && findChar(aimedPlan().uid)?.c;
+    if (a && skillNow(a, "Challenge")) return `${a.name} has Challenge: tap an enemy to pull it in. It has to block ${a.name}. Then press Attack.`;
+    return `Tap more characters to add them, or tap one again to take it out.${S.shard ? " Tap the big shard to send the chosen attacker there instead." : ""} Press Attack when ready. The other player then chooses blockers. Attacking tires a character: it can't block on their next turn.`;
   }
   if (S.phase === PHASE.DRAW) return "Your turn starts with the Draw step. Press “Draw card” to take the top card of your deck.";
   if (S.phase === PHASE.SETUP) {
@@ -31,7 +33,8 @@ function hintText() {
     return "Nothing else in your hand fits your mana this turn. Press “To battle →” to attack. Mana you leave unspent can pay for a counter spell on the other player's turn, then it is gone.";
   }
   if (S.phase === PHASE.BATTLE) {
-    if (p.field.chars.some(c => canAttack(c))) return "Battle: characters with a green outline can attack. Tap one, then tap an enemy or attack the player directly. Or press All attack to send every ready character at the player. Each character attacks once per turn.";
+    if (attackedThisRound()) return "Your attack is done for this turn. Press “To end →”.";
+    if (p.field.chars.some(c => canAttack(c))) return "Battle: characters with a green outline can attack. Tap the ones you want, then press Attack, or press All attack to send them all. They all go for the other player, who then chooses blockers. Keep some back if you need blockers on their turn.";
     if (p.field.chars.length) return "None of your characters can attack right now. New characters wait a turn unless they have Rush, and Tower characters never attack. Press “To end →”.";
     return "You have no characters to attack with. Press “To end →”.";
   }

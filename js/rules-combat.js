@@ -247,7 +247,7 @@ function resolveCombat(blocks) {
   if (!cb) return;
   const p = active(), defender = opponent();
   const alive = c => !!c && ownerOf(c).field.chars.includes(c);
-  emit("blocksChosen", { player: defender.idx, blocks: blocks.map(b => b.slice()) });
+  emit("blocksChosen", { player: defender.idx, attackers: cb.attackers.length, blocks: blocks.map(b => b.slice()) });
   for (const x of cb.attackers) {
     if (S.over) break;
     const a = p.field.chars.find(c => c.uid === x.uid);

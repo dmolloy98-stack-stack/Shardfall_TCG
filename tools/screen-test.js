@@ -133,9 +133,27 @@ const TESTS = [
     });
     const before = await pg.evaluate(() => S.players[1].health);
     await pg.click(`.field-card[data-uid="${uid}"]`, { force: true });   // cards on the table gently move, as a player would click them
-    await pg.click('[data-act="face"]', { force: true });
+    await pg.click('[data-act="attackgo"]', { force: true });
     await pg.waitForTimeout(900);
     expect(await pg.evaluate(() => S.players[1].health) < before, 'the other player took no damage');
+  }],
+  ['match: the computer attacks and you block by tapping', async ({ pg }) => {
+    await quickMatch(pg);
+    const ids = await pg.evaluate(() => {
+      const [me, ai] = S.players;
+      me.field.chars.length = 0; ai.field.chars.length = 0;
+      const put = (p, id) => { const c = newCard(DATA.cardsById[id]); c.owner = p.idx; putOnField(c, p); c.hasAttacked = false; return c; };
+      const mine = put(me, 'simple_swordsman'), theirs = put(ai, 'simple_farmer');
+      S.active = 1; S.phase = PHASE.BATTLE;
+      move('declare', [{ uid: theirs.uid }]); render();
+      return [mine.uid, theirs.uid];
+    });
+    expect(await pg.evaluate(() => S.pending?.kind === 'block' && S.pending.owner === 0), 'you were not asked to block');
+    await pg.click(`.field-card[data-uid="${ids[0]}"]`, { force: true });
+    await pg.click(`.field-card[data-uid="${ids[1]}"]`, { force: true });
+    await pg.click('#prompt [data-act="blockdone"]');
+    await pg.waitForTimeout(500);
+    expect(await pg.evaluate(u => !S.pending && S.players[0].health === 25 && !findChar(u), ids[1]), 'the block did not stop the attacker');
   }],
   ['match: end the turn, the computer plays, and it comes back to you', async ({ pg }) => {
     await quickMatch(pg);
@@ -155,13 +173,13 @@ const TESTS = [
   }],
   ['match: winning shows the end screen', async ({ pg }) => {
     await quickMatch(pg);
-    await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('attack', c.uid, null)); });
+    await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('declare', [{ uid: c.uid }])); });
     await pg.waitForSelector('.endscreen', { timeout: 8000 });
     expect(await pg.isVisible('.endscreen [data-act="tomenu"], .endscreen [data-act="again"]'), 'no buttons on the end screen');
   }],
   ['match: a win against the computer counts toward the deck mastery', async ({ pg }) => {
     await quickMatch(pg);
-    await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('attack', c.uid, null)); });
+    await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('declare', [{ uid: c.uid }])); });
     await pg.waitForSelector('.endscreen', { timeout: 8000 });
     expect(await pg.evaluate(() => (PREFS.get('mastery', {}) || {}).simple_starter > 0), 'no mastery points were saved');
     expect(await pg.isVisible('.endscreen .mastery-end'), 'the end screen shows no mastery line');

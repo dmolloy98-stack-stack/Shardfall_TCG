@@ -7,6 +7,7 @@
 // The attack is played out on a copy of the game (simulate), so the preview always
 // matches the real rules, skills and abilities included.
 // ---------------------------------------------------------------------------
+// tUid: an enemy the attacker (a Challenge character) pulls in to block it; null for the player.
 function fightPreview(aUid, tUid) {
   const a = findChar(aUid)?.c;
   if (!a) return null;
@@ -14,22 +15,17 @@ function fightPreview(aUid, tUid) {
   // Swift strikes first; otherwise both characters hit at the same time.
   const first = !t || (isSwift(a) && !isSwift(t));
   const theirs = !!t && isSwift(t) && !isSwift(a);
-  return simulate(() => {
-    const foe = S.players[1 - S.active];
-    const hp0 = foe.health;
-    const th0 = t ? rawStats(findChar(tUid).c).h : 0;
-    // the tutorial's guard would nudge the player about this make-believe attack
-    const guard = actionGuard;
-    actionGuard = null;
-    let ok;
-    try { ok = attack(aUid, tUid ?? null); } finally { actionGuard = guard; }
-    if (!ok) return null;
+  const hp0 = opponent().health;
+  const th0 = t ? rawStats(t).h : 0;
+  return previewRun(() => {   // js/battle.js: on a copy, with the tutorial's guard set aside
+    if (!declareAttack([t ? { uid: aUid, pull: tUid } : { uid: aUid }])) return null;
+    if (S.pending?.kind === "block") chooseBlocks([]);
     const alive = uid => !!findChar(uid);
     const tAlive = t && alive(tUid);
     return {
       first, theirs, aDies: !alive(aUid), tDies: !!t && !tAlive,
       lethal: S.over && S.winner === S.active,   // this blow wins the match
-      dmg: t ? th0 - (tAlive ? Math.max(0, rawStats(findChar(tUid).c).h) : 0) : hp0 - foe.health,
+      dmg: t ? th0 - (tAlive ? Math.max(0, rawStats(findChar(tUid).c).h) : 0) : hp0 - opponent().health,
     };
   });
 }

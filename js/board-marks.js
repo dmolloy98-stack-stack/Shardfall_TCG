@@ -59,7 +59,7 @@ function showShard() {
   if (!sh) return;
   openModal(`<h2 id="modal-title">The big shard</h2>
     <p class="sub">${sh.health} of ${sh.max} health</p>
-    <p>It fell into the middle of the table in round ${RULES.shardRound}. In your Battle phase, any of your characters can attack it. It never hits back, and Challenge and Tower don't protect it. Spells can't touch it.</p>
+    <p>It fell into the middle of the table in round ${RULES.shardRound}. When you pick attackers, tap the shard to send one there instead of at the other player. The other player can block it, like any attack. The shard never hits back. Spells can't touch it.</p>
     <p>Its health is shared. <b>Whoever deals the blow that breaks it claims it</b>: you draw ${RULES.shardDraw === 1 ? "a card" : RULES.shardDraw + " cards"} and get your champion's shard bonus. A deck with no champion draws ${RULES.shardDrawNoChamp} cards instead.</p>
     <ul>${Object.keys(CHAMPION_RULES).filter(id => DATA.cardsById[id] && CHAMPION_RULES[id].shardText).map(id => `<li><b>${esc(DATA.cardsById[id].name)}</b>: ${esc(CHAMPION_RULES[id].shardText)}</li>`).join("")}</ul>
     <div class="detail-actions" style="margin-top:16px"><button type="button" class="btn btn-small" data-close>Close</button></div>`);

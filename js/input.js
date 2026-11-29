@@ -121,23 +121,22 @@ $("#board").addEventListener("click", e => {
   if (a === "hist") { showHist(Number(el.dataset.i)); return; }
   if (a === "log") { showLog(); return; }
   if (a === "pass") { if (human && !S.pending && !U.armed) { U.selected = null; passTurn(); } return; }
-  if (a === "faceall") { if (human && S.phase === PHASE.BATTLE) { U.selected = null; act(attackAllFaceMove); } return; }
-  if (a === "face") { if (U.selected) { const s = U.selected; U.selected = null; act(() => move("attack", s, null)); } return; }
+  if (a === "faceall") { if (humanPlanning()) sendAttack(true); return; }   // attacking and blocking: js/battle.js
+  if (a === "attackgo") { if (humanPlanning()) sendAttack(false); return; }
+  if (a === "attackclear") { resetBattlePicks(); render(); return; }
   if (a === "blade") { if (human) { U.selected = null; act(() => move("blade", uid)); } return; }
   if (a === "char") return clickChar(uid);
   if (a === "token") { if (human) act(() => move("token")); return; }
   if (a === "grave") return showGrave(S.players[Number(el.dataset.player)]);
   if (a === "champ") return showChampion(S.players[Number(el.dataset.player)]);
   if (a === "shard") {
-    if (human && U.selected != null && S.phase === PHASE.BATTLE && S.shard) { const s = U.selected; U.selected = null; act(() => move("attack", s, "shard")); }
-    else showShard();
+    if (!(humanPlanning() && planShard())) showShard();
     return;
   }
   if (a === "deck") { if (human && Number(el.dataset.player) === S.active && S.phase === PHASE.DRAW) onPhaseButton(); return; }
   if (a === "plate") {
     const idx = Number(el.dataset.player);
     if (humanTarget() && isValidTarget({ isPlayer: true, idx })) act(() => move("target", { isPlayer: true, idx }));
-    else if (human && U.selected && idx !== S.active && !mustPickGuard(null)) { const s = U.selected; U.selected = null; act(() => move("attack", s, null)); }
     return;
   }
   if (a === "area") {
@@ -162,7 +161,10 @@ $("#board").addEventListener("contextmenu", e => {
   const c = el && findCard(Number(el.dataset.uid));
   if (c) showDetail(c, { field: !!findChar(c.uid) });
 });
-$("#prompt").addEventListener("click", e => { if (e.target.closest('[data-act="cancel"]')) cancelSomething(); });
+$("#prompt").addEventListener("click", e => {
+  if (e.target.closest('[data-act="cancel"]')) cancelSomething();
+  else if (e.target.closest('[data-act="blockdone"]')) sendBlocks();   // js/battle.js
+});
 
 const handLayer = $("#hand-layer");
 handLayer.addEventListener("pointerdown", handDown);
@@ -178,7 +180,8 @@ handLayer.addEventListener("contextmenu", e => {
 
 function cancelSomething() {
   if (U.armed) { U.armed = null; render(); return true; }
-  if (U.selected) { U.selected = null; render(); return true; }
+  if (U.selected != null) { U.selected = null; render(); return true; }
+  if (U.plan.length || U.blocks.length) { U.plan = []; U.blocks = []; render(); return true; }
   if (S?.pending?.kind === "target" && isHere(S.players[S.pending.owner])) { if (move("cancel")) { render(); return true; } }
   return false;
 }
@@ -207,12 +210,13 @@ document.addEventListener("keydown", e => {
 // ---------------------------------------------------------------------------
 // Drag to attack (moved here from js/fx.js)
 // ---------------------------------------------------------------------------
-// Drag to attack: press one of your ready characters, drag onto an enemy, let go.
-// Tapping the attacker and then the target still works.
+// Drag to attack: press one of your ready characters, drag onto the enemy player (or the big shard,
+// or for a Challenge character an enemy to pull in), let go. It joins the attack being picked
+// (js/battle.js); the Attack button sends it. Tapping still works.
 let dragAtk = null;
 document.getElementById("board").addEventListener("pointerdown", e => {
   const el = e.target.closest('.field-card[data-side="bottom"]');
-  if (!el || e.button === 2 || !humanTurn() || S.phase !== PHASE.BATTLE || S.pending) return;
+  if (!el || e.button === 2 || !humanPlanning()) return;
   const c = active().field.chars.find(x => x.uid === Number(el.dataset.uid));
   if (!c || !canAttack(c)) return;
   dragAtk = { uid: c.uid, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
@@ -221,6 +225,7 @@ addEventListener("pointermove", e => {
   if (!dragAtk || e.pointerId !== dragAtk.id) return;
   if (!dragAtk.moved && Math.hypot(e.clientX - dragAtk.x, e.clientY - dragAtk.y) > 12) {
     dragAtk.moved = true;
+    if (!planOf(dragAtk.uid)) U.plan.push({ uid: dragAtk.uid });
     if (U.selected !== dragAtk.uid) { U.selected = dragAtk.uid; render(); }
   }
   if (dragAtk.moved) trackAim(e);
@@ -231,9 +236,10 @@ addEventListener("pointerup", e => {
   const d = dragAtk; dragAtk = null;
   if (!d.moved) return;
   U.dragAttackAt = performance.now();   // the click that follows this release is ignored
-  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.field-card.attackable, .plate.attackable, .face-btn, .shard-rock.attackable');
-  if (!over || U.selected !== d.uid) return;
-  U.selected = null;
-  act(() => move("attack", d.uid, over.classList.contains("shard-rock") ? "shard" : over.classList.contains("field-card") ? Number(over.dataset.uid) : null));
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.field-card.attackable, .plate, .face-btn, .shard-rock');
+  if (!over) { render(); return; }
+  const top = over.classList.contains("plate") ? Number(over.dataset.player) !== S.active : true;
+  if (!top) { render(); return; }
+  planDrop(d.uid, over.classList.contains("shard-rock") ? "shard" : over.classList.contains("field-card") ? "char" : "player", Number(over.dataset.uid));
 });
 addEventListener("pointercancel", () => { dragAtk = null; });
