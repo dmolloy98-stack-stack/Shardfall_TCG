@@ -11,34 +11,34 @@ function hintText() {
   const p = active();
   const pd = S.pending;
   if (humanBlocking()) return U.selected != null
-    ? "Now tap the attacker it should block (it glows red; the badge shows how the fight ends). A Tower can block two. Several of yours can gang up on one attacker: the attacker's damage goes to them in the order you tap them (1st, 2nd…), so put the toughest first."
-    : "You're being attacked. Tap one of your characters (green outline), then the attacker it should stop. Attackers nobody blocks hit you. Characters that attacked on your last turn are tired and can't block. Press “Done blocking” when ready.";
-  if (!isHere(p)) return `${thinkerName(p)} is taking its turn. You can tap any card to read it while you wait.`;
+    ? T("hint_block_pick")
+    : T("hint_block_choose");
+  if (!isHere(p)) return T("hint_wait", { name: thinkerName(p) });
   if (pd?.kind === "choose") return null;
   if (pd?.kind === "target") {
-    const where = pd.targetType === "charOrPlayer" ? "a glowing card or a life crystal" : pd.targetType === "area" ? "a glowing area" : "a glowing card";
-    return `${pd.source.name} needs a target: tap ${where}.${pd.required ? "" : " Press Cancel to choose nothing."}`;
+    const where = T(pd.targetType === "charOrPlayer" ? "hint_target_card_or_crystal" : pd.targetType === "area" ? "hint_target_area" : "hint_target_card");
+    return T("hint_target", { source: pd.source.name, where, cancel: pd.required ? "" : " " + T("hint_target_cancel") });
   }
-  if (U.armed) return "Tap one of your characters to give it this equipment. Its numbers are added to the character's stats.";
+  if (U.armed) return T("hint_equip");
   if (U.plan.length && humanPlanning()) {
     const a = aimedPlan() && findChar(aimedPlan().uid)?.c;
-    if (a && skillNow(a, "Challenge")) return `${a.name} has Challenge: tap an enemy to pull it in. It has to block ${a.name}. Then press Attack.`;
-    return `Tap more characters to add them, or tap one again to take it out.${S.shard ? " Tap the big shard to send the chosen attacker there instead." : ""} Press Attack when ready. The other player then chooses blockers. Attacking tires a character: it can't block on their next turn.`;
+    if (a && skillNow(a, "Challenge")) return T("hint_challenge", { name: a.name });
+    return T("hint_plan", { shard: S.shard ? " " + T("hint_plan_shard") : "" });
   }
-  if (S.phase === PHASE.DRAW) return "Your turn starts with the Draw step. Press “Draw card” to take the top card of your deck.";
+  if (S.phase === PHASE.DRAW) return T("hint_draw");
   if (S.phase === PHASE.SETUP) {
-    if (p.hand.some(c => canPlay(c, p))) return `Setup: cards glowing green in your hand fit your ${p.mana} mana. Drag one onto the table, or tap it to read it first.`;
-    if (p.manaToken && p.hand.some(c => playCost(c, p) === p.mana + 1 && !counterKinds(c))) return "Tap the +1 beside your mana to use your one-time bonus mana and afford one more card.";
-    if (p.field.equips.some(e => canAttachFromField(e, p))) return `You can attach equipment saved on your ${BACKLINE()}: tap it, then tap a character. Or press “To battle →”.`;
-    return "Nothing else in your hand fits your mana this turn. Press “To battle →” to attack. Mana you leave unspent can pay for a counter spell on the other player's turn, then it is gone.";
+    if (p.hand.some(c => canPlay(c, p))) return T("hint_setup_play", { mana: p.mana });
+    if (p.manaToken && p.hand.some(c => playCost(c, p) === p.mana + 1 && !counterKinds(c))) return T("hint_setup_bonus");
+    if (p.field.equips.some(e => canAttachFromField(e, p))) return T("hint_setup_attach", { backline: BACKLINE() });
+    return T("hint_setup_none");
   }
   if (S.phase === PHASE.BATTLE) {
-    if (attackedThisRound()) return "Your attack is done for this turn. Press “To end →”.";
-    if (p.field.chars.some(c => canAttack(c))) return "Battle: characters with a green outline can attack. Tap the ones you want, then press Attack, or press All attack to send them all. They all go for the other player, who then chooses blockers. Keep some back if you need blockers on their turn.";
-    if (p.field.chars.length) return "None of your characters can attack right now. New characters wait a turn unless they have Rush, and Tower characters never attack. Press “To end →”.";
-    return "You have no characters to attack with. Press “To end →”.";
+    if (attackedThisRound()) return T("hint_battle_done");
+    if (p.field.chars.some(c => canAttack(c))) return T("hint_battle_attack");
+    if (p.field.chars.length) return T("hint_battle_cannot");
+    return T("hint_battle_empty");
   }
-  return "End step: press “Pass turn →”. Some cards do something at the end of your turn.";
+  return T("hint_end");
 }
 
 function setHints(on) {
@@ -56,10 +56,10 @@ function renderHint() {
   const text = U.hints && U.screen === "game" ? hintText() : null;
   if (!text && !note) { box.hidden = true; return; }
   box.hidden = false;
-  if (note) box.innerHTML = `<p>Hints are off. You can turn them back on in Settings (☰ Menu).</p>`;
-  else if (!U.hintOpen) box.innerHTML = `<button type="button" class="hint-chip" data-hint="show" aria-label="Show hint">💡 Hint</button>`;
-  else box.innerHTML = `<div class="hint-head"><b>💡 Hint</b><button type="button" class="hint-x" data-hint="hide" aria-label="Hide this hint">✕</button></div>
-    <p>${esc(text)}</p><button type="button" class="hint-off" data-hint="off">Turn off hints</button>`;
+  if (note) box.innerHTML = `<p>${esc(T("hint_off_note"))}</p>`;
+  else if (!U.hintOpen) box.innerHTML = `<button type="button" class="hint-chip" data-hint="show" aria-label="${esc(T("hint_show_label"))}">${esc(T("hint_title"))}</button>`;
+  else box.innerHTML = `<div class="hint-head"><b>${esc(T("hint_title"))}</b><button type="button" class="hint-x" data-hint="hide" aria-label="${esc(T("hint_hide_label"))}">✕</button></div>
+    <p>${esc(text)}</p><button type="button" class="hint-off" data-hint="off">${esc(T("hint_turn_off"))}</button>`;
   box.classList.toggle("collapsed", !note && !U.hintOpen);
 
   // Beside the board when there is room, otherwise over its bottom-left corner.
