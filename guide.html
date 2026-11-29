@@ -112,7 +112,7 @@
   <ul>
     <li>Shards keep falling during a match. A round is one player's turn, shown as "Round" in the middle of the table.</li>
     <li><b>The big shard fall</b> comes in round <b><span data-rule="shard_round">8</span></b>, once a match. A big shard with <b><span data-rule="shard_health">10</span></b> health crashes into the middle of the table, and the table cracks open and glows for the rest of the match.</li>
-    <li>In your Battle phase your characters can attack the shard. It never hits back, Challenge and Tower don't protect it, and spells can't touch it.</li>
+    <li>When you pick attackers, tap the shard to send the chosen attacker there instead of at the player. The other player can block it as usual. The shard never hits back, and spells can't touch it.</li>
     <li>Its health is shared. <b>Whoever deals the blow that breaks it claims it</b>: you draw <b><span data-rule="shard_draw">1</span></b> card and get your champion's shard bonus. A deck with no champion draws <b><span data-rule="shard_draw_no_champion">2</span></b> cards instead.</li>
     <li>The shard bonuses: The Simplistic fully heals all your characters; The Man Ape gives you a free 2/2 Monkey; IP Man gives your strongest character Swift for the rest of the match; Boss Level jumps to its next phase; Soul Shepard returns your last fallen character to your hand.</li>
   </ul>
@@ -142,27 +142,36 @@
 
   <h2 id="battle">6. Battle</h2>
   <figure>
-    <img src="guide/battle.jpg" width="1440" height="534" alt="Attacking: tap your character, then tap an enemy or attack the player directly">
+    <img src="guide/battle.jpg" width="1440" height="534" alt="Attacking: tap the characters you want to attack with, then press Attack">
   </figure>
   <ol>
     <li>Press <b>To battle →</b>. Characters that can attack have a <b>green outline</b>.</li>
-    <li><b>Tap one of your characters</b> to choose it.</li>
-    <li><b>Tap an enemy character</b> to fight it, or press <b>Attack directly</b> to hit the other player. You choose: enemy characters don't block you automatically.</li>
+    <li><b>Tap the characters you want to attack with.</b> Tap one again to take it back. Or press <b>All attack</b> to send them all.</li>
+    <li>Press <b>Attack</b>. Every attacker goes for the <b>other player</b>, all at once.</li>
+    <li>The other player then chooses <b>blockers</b>. An attacker nobody blocks hits the player. A blocked attacker fights its blocker instead.</li>
   </ol>
+  <h3>Blocking</h3>
+  <p>When the other player attacks you, you choose who blocks:</p>
+  <ol>
+    <li><b>Tap one of your characters</b> (green outline), then <b>tap the attacker</b> it should stop. The badge shows how that fight will end.</li>
+    <li>Several of your characters can gang up on one attacker. A character with <b>Tower</b> can block two attackers.</li>
+    <li>Press <b>Done blocking</b> (or <b>No blocks</b> to take every hit).</li>
+  </ol>
+  <p><b>Attacking tires a character.</b> A character that attacked can't block on the other player's next turn. So each turn you choose: attack now, or keep some characters home to block.</p>
   <h3>How a fight works</h3>
   <figure class="fit">
     <img src="guide/fight.png" width="657" height="386" alt="Simple Bowman, which has Swift, attacks Simple Farmer and strikes first">
   </figure>
   <ol>
-    <li>Both characters strike <b>at the same time</b>: each deals its <b>⚔ Attack</b> as damage to the other's <b>♥ Health</b>.</li>
+    <li>The attacker and its blocker strike <b>at the same time</b>: each deals its <b>⚔ Attack</b> as damage to the other's <b>♥ Health</b>.</li>
+    <li>With several blockers, the attacker's damage goes to the one easiest to knock out first, then the next. Every blocker hits the attacker.</li>
     <li>A character with the <b>Swift</b> skill (») strikes <b>first</b>. If that blow knocks the other out, it takes no damage back. If both have Swift, they strike at the same time.</li>
     <li>A character at 0 Health is <b>knocked out</b> and goes to the graveyard.</li>
   </ol>
   <ul>
     <li>Damage <b>stays</b>. A hurt character doesn't heal at the end of the turn.</li>
-    <li>Attacking the player directly is safe: the player doesn't strike back.</li>
-    <li>Each character attacks once per turn. Characters with <b>Tower</b> never attack. They only block.</li>
-    <li>If the other side has a character with <b>Challenge</b> or <b>Tower</b>, every attack must go to it until it's gone, so you can't hit the player directly. If there are several, you pick which one.</li>
+    <li>You attack once per turn, with as many characters as you like. Characters with <b>Tower</b> never attack. They only block.</li>
+    <li>A character with <b>Challenge</b> picks its fight: when it attacks, tap an enemy character to pull it in. That enemy has to block it, even if it is tired.</li>
   </ul>
 
   <h2 id="together">7. How cards work together</h2>
@@ -179,8 +188,8 @@
   <p>Skills are keywords printed on a card, each with its own rule. They show on the card with their symbol.</p>
   <div class="g-skills" data-fill="skills">
     <div class="g-skill"><span class="icon">➜</span><b>Rush</b><p>Can attack on the turn it is played</p></div>
-    <div class="g-skill"><span class="icon">!</span><b>Challenge</b><p>Enemies must attack this character</p></div>
-    <div class="g-skill"><span class="icon">▰</span><b>Tower</b><p>Cannot attack. Enemies must attack it first</p></div>
+    <div class="g-skill"><span class="icon">!</span><b>Challenge</b><p>When it attacks, you pick an enemy character that must block it</p></div>
+    <div class="g-skill"><span class="icon">▰</span><b>Tower</b><p>Cannot attack. Can block two attackers at once</p></div>
     <div class="g-skill"><span class="icon">⌁</span><b>Signal</b><p>Triggers an ability when entering the field</p></div>
   </div>
 
@@ -195,8 +204,9 @@
   <h2 id="tips">10. Tips for your first games</h2>
   <ul>
     <li><b>Spend your mana every turn.</b> Cheap characters early on add up.</li>
-    <li><b>Check the enemy's Attack before you attack.</b> Both characters hit at once, so if its Attack is at least your Health, your character is knocked out too. The badge above each enemy shows how the fight will end.</li>
-    <li><b>Hit the player when it's safe.</b> If you can't win a fight, attacking directly still gets you closer to winning.</li>
+    <li><b>Look at their blockers before you attack.</b> If their characters would win the fight against yours, they will likely block, and yours is knocked out.</li>
+    <li><b>Keep a blocker home.</b> Characters that attack are tired on the other player's turn. If their attack could finish you, hold some back.</li>
+    <li><b>Block when it wins the fight</b>, and chump-block (block with a small character you'll lose) only when the hit would hurt too much.</li>
     <li><b>Tap cards to read them.</b> Especially the computer's: you can read its characters too.</li>
     <li><b>Use the +1 token</b> if you're the second player and one more mana lets you play a card.</li>
   </ul>

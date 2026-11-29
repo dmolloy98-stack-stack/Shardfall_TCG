@@ -3,8 +3,8 @@
 
 // Once a match, at the start of round RULES.shardRound (8), a big shard crashes into the middle of
 // the table with RULES.shardHealth health (10 today): S.shard = { health, max }. In Battle, characters
-// can attack it like a target (attack(uid, "shard")): it never hits back, Challenge and Tower don't
-// guard it, and spells can't touch it. Its health is shared, so whoever deals the blow that breaks
+// can attack it instead of the player (an attacker declared with at: "shard", js/rules-combat.js): the
+// defender may block such an attacker as usual, the shard never hits back, and spells can't touch it. Its health is shared, so whoever deals the blow that breaks
 // it claims it: they draw RULES.shardDraw card and get their champion's shard bonus below, or draw
 // RULES.shardDrawNoChamp cards with a deck that has no champion. An empty deck is never drawn
 // from here (it would lose the match), and a full hand burns the card as usual. The table

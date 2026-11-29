@@ -61,6 +61,10 @@ if("${mode}"==="ai"){
         if(pd.kind==="target"){ const ts=validTargets(pendingEffect(pd),{card:pd.source,owner:S.players[pd.owner],spell:pd.spell});
           if(ts.length&&rnd()<0.85){ const t=pick(ts); did="target "+pd.source.name; if(!move("target",t.isPlayer?t:{uid:t.uid})) note("valid target refused: "+pd.source.name,"seed "+seed); }
           else { did="cancel "+pd.source.name; if(!move("cancel")){ if(!ts.length){ note("STUCK: required target with no valid targets: "+pd.source.name,"seed "+seed); break; } } } }
+        else if(pd.kind==="block"){ const pairs=[]; const foes=S.combat.attackers.map(x=>x.uid);
+          for(const b of S.players[pd.owner].field.chars) if(canBlock(b)&&rnd()<0.6) pairs.push([b.uid,pick(foes)]);
+          if(rnd()<0.1) pairs.push([pick(S.players[pd.owner].field.chars).uid,pick(foes)]);   // sometimes a broken block, which must be refused
+          did="block "+pairs.length; if(!move("block",pairs)){ did+=" refused"; if(!move("block",[])) { note("STUCK: empty block refused","seed "+seed); break; } } }
         else { const k=Math.floor(rnd()*((pd.pick||1)+1)); const picks=pd.cards.slice().sort(()=>rnd()-0.5).slice(0,pd.required?Math.max(1,k):k).map(c=>c.uid);
           const opt=pd.options?pick(pd.options).id:"ok"; did="choice "+pd.resolve; move("choose",picks,opt); }
       } else if(S.phase===PHASE.DRAW){ did="draw"; move("draw"); }
@@ -71,7 +75,9 @@ if("${mode}"==="ai"){
           for(const e of p.field.equips) if(canAttachFromField(e,p)) for(const t of p.field.chars) opts.push(["attach "+e.name,()=>move("attach",e.uid,t.uid)]);
           for(const ar of p.field.areas) if(canActivateArea(ar,p)) opts.push(["activate "+ar.name,()=>move("area",ar.uid)]);
           if(p.manaToken) opts.push(["token",()=>move("token")]);
-          if(S.phase===PHASE.BATTLE){ for(const c of p.field.chars){ if(canAttack(c)){ for(const t of [null,...opponent().field.chars]) opts.push(["attack "+c.name+" -> "+(t?t.name:"face"),()=>move("attack",c.uid,t?t.uid:null)]); if(S.shard) opts.push(["attack "+c.name+" -> shard",()=>move("attack",c.uid,"shard")]); } if(canUseBlade(c)) opts.push(["blade",()=>move("blade",c.uid)]); } }
+          if(S.phase===PHASE.BATTLE){ const ready=p.field.chars.filter(canAttack);
+            if(ready.length) opts.push(["declare",()=>{ const list=ready.filter(()=>rnd()<0.7).map(c=>{ const x={uid:c.uid}; if(S.shard&&rnd()<0.4) x.at="shard"; if(skillNow(c,"Challenge")&&opponent().field.chars.length&&rnd()<0.6) x.pull=pick(opponent().field.chars).uid; return x; }); return list.length?move("declare",list):false; }]);
+            for(const c of p.field.chars) if(canUseBlade(c)) opts.push(["blade",()=>move("blade",c.uid)]); }
           if(opts.length&&r<0.8){ const o=pick(opts); did=o[0]; o[1](); }
           else if(r<0.93){ did="advance"; move("next"); } else { did="endTurn"; move("end"); }
         } else { did="endTurn"; move("end"); }

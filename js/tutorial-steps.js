@@ -122,15 +122,22 @@ const TUT_STEPS = [
     title: "Attack!",
     text: "Characters with a <b>green outline</b> can attack. Tap your equipped <b>Farmer</b> to choose it.",
     target: () => [fieldEl("farmerA")],
-    done: () => U.selected === tid("farmerA"),
+    done: () => U.plan.some(x => x.uid === tid("farmerA")),
+  },
+  {
+    title: "Attackers go for the player",
+    text: () => `Every attacker goes for the other player. Then the other player chooses <b>blockers</b>: their characters can step in to stop attackers.<br><br>Press <b>Attack with 1</b>.`,
+    target: () => [actEl("attackgo"), fieldEl("farmerA")],
+    allow: (name, list) => name === "declare" && list.length === 1 && list[0].uid === tid("farmerA"),
+    done: () => S.attackRound === S.round,
+    back: () => !U.plan.some(x => x.uid === tid("farmerA")) && S.attackRound !== S.round && "pick-attacker",
   },
   {
     title: "How a fight works",
-    text: "Now tap the Trainer's <b>Patched Husk</b> to attack it.<br><br>In a fight, both characters hit <b>at the same time</b>. Your Farmer deals 2 damage and the Husk has 1 Health, so it is knocked out. The Husk has 0 Attack, so your Farmer takes no damage.",
-    target: () => [fieldEl("husk"), fieldEl("farmerA")],
-    allow: (name, a, t) => name === "attack" && a === tid("farmerA") && t === tid("husk"),
+    text: "The Trainer blocks with its <b>Patched Husk</b>. A blocked attacker fights its blocker instead of hitting the player.<br><br>Both hit <b>at the same time</b>. Your Farmer deals 2 damage and the Husk has 1 Health, so it is knocked out. The Husk has 0 Attack, so your Farmer takes no damage.",
+    target: () => [fieldEl("husk"), fieldEl("farmerA")].filter(Boolean),
+    trainerBlock: () => [[tid("husk"), tid("farmerA")]],
     done: () => !onField("husk"),
-    back: () => U.selected !== tid("farmerA") && "pick-attacker",
   },
   {
     title: "The graveyard",
@@ -138,24 +145,29 @@ const TUT_STEPS = [
     target: () => [graveEl(1)], next: true,
   },
   {
-    text: "Your second Farmer is new, so it waits. Press <b>To end →</b>, then <b>Pass turn →</b>.",
+    title: "Attacking tires you",
+    text: "Your Farmer attacked, so it is now <b>tired</b>: it can't block on the Trainer's turn. Your second Farmer is new, so it can't attack yet, but it <b>can</b> block.<br><br>Press <b>To end →</b>, then <b>Pass turn →</b>.",
     target: () => [actEl("phase")],
     allow: name => name === "advancePhase" || name === "endTurn",
     done: () => S.active === 1,
   },
   {
-    text: "The Trainer's turn.",
+    text: () => (humanBlocking()
+      ? "The Trainer played <b>Simple Bowman</b>. It has <b>Rush</b> (➜), so it can attack on the turn it is played, and it is attacking you.<br><br>Block it: tap your <b>new Farmer</b>, then the <b>Bowman</b>, then press <b>Done blocking</b>."
+      : "The Trainer's turn."),
+    target: () => (humanBlocking() ? (U.blocks.length ? [actEl("blockdone")] : U.selected === tid("farmerB") ? [fieldEl("bowman")] : [fieldEl("farmerB")]) : []).filter(Boolean),
+    allow: (name, pairs) => name === "block" && pairs.length === 1 && pairs[0][0] === tid("farmerB") && pairs[0][1] === tid("bowman"),
     opp: [
       () => move("draw"),
       () => move("play", tid("bowman")),
       () => move("next"),
-      () => move("attack", tid("bowman"), tcard("farmerB") ? tid("farmerB") : null),
+      () => move("declare", [{ uid: tid("bowman") }]),
       () => move("next"), () => move("end"),
     ],
   },
   {
     title: "Swift strikes first",
-    text: "The Trainer played <b>Simple Bowman</b>. It has the <b>Rush</b> skill (➜), so it could attack on the turn it was played.<br><br>It also has <b>Swift</b> (»): a Swift character strikes <b>first</b>. Its hit knocked your Farmer out before your Farmer could hit back.",
+    text: "The Bowman also has <b>Swift</b> (»): a Swift character strikes <b>first</b>. Its hit knocked your Farmer out before your Farmer could hit back.<br><br>But the block kept the Bowman's hit off <b>you</b>. Blocking trades your characters for your health.",
     target: () => [fieldEl("bowman"), graveEl(0)], next: true,
   },
   {
@@ -186,9 +198,9 @@ const TUT_STEPS = [
   },
   {
     title: "Attack the player",
-    text: () => `The Trainer has no characters left to protect it. Tap your <b>Farmer</b>, then press <b>Attack ${S.players[1].name} directly</b>.`,
-    target: () => (U.selected === tid("farmerA") ? [actEl("face"), fieldEl("farmerA")] : [fieldEl("farmerA")]),
-    allow: (name, a, t) => name === "attack" && a === tid("farmerA") && t == null,
+    text: () => `The Trainer has no characters left to block. Tap your <b>Farmer</b>, then press <b>Attack with 1</b>.`,
+    target: () => (U.plan.some(x => x.uid === tid("farmerA")) ? [actEl("attackgo"), fieldEl("farmerA")] : [fieldEl("farmerA")]).filter(Boolean),
+    allow: (name, list) => name === "declare" && list.length === 1 && list[0].uid === tid("farmerA"),
     done: () => S.players[1].health < TUT_TRAINER_HEALTH,
   },
   {
@@ -206,8 +218,8 @@ const TUT_STEPS = [
     ],
   },
   {
-    title: "Challenge and Tower",
-    text: "The Trainer played <b>Breathing Wall</b>, which has two skills:<ul><li><b>! Challenge</b>: while it is on the table, your attacks must go to it first.</li><li><b>▰ Tower</b>: it never attacks. It only blocks, and it also has to be attacked first.</li></ul>With 5 Health, your characters can't break through it… on their own.",
+    title: "Tower and Challenge",
+    text: "The Trainer played <b>Breathing Wall</b>. Two of its skills:<ul><li><b>▰ Tower</b>: it never attacks, but it can <b>block two</b> attackers at once.</li><li><b>! Challenge</b>: when a Challenge character attacks, it picks one of your characters that must block it. (The Wall never attacks, so not this one.)</li></ul>With 5 Health, the Wall can stop both your characters.",
     target: () => [fieldEl("wall")], next: true,
   },
   {
@@ -243,16 +255,11 @@ const TUT_STEPS = [
     done: () => S.phase === PHASE.BATTLE,
   },
   {
-    text: "The Wall has just 1 Health now. Tap one of your characters, then tap the <b>Wall</b>. Because of Challenge, it has to be attacked first anyway.",
-    target: () => (U.selected ? [fieldEl("wall"), selectedEl()] : [fieldEl("farmerA"), fieldEl("barkeep")]),
-    allow: (name, a, t) => name === "attack" && (t === tid("wall") || t == null),
-    done: () => !onField("wall"),
-  },
-  {
     title: "Finish it",
-    text: () => `The way is clear. Tap your other character, then press <b>Attack ${S.players[1].name} directly</b> to win.`,
-    target: () => (U.selected ? [actEl("face"), selectedEl()] : S.players[0].field.chars.filter(c => canAttack(c)).map(c => $(`.field-card[data-uid="${c.uid}"]`))),
-    allow: (name, a, t) => name === "attack" && t == null,
+    text: "The Wall has just 1 Health now. Attack with everything: tap <b>both</b> your characters, then press <b>Attack with 2</b>. The Wall can block, but it can't stop the game ending.",
+    target: () => (U.plan.length >= 2 ? [actEl("attackgo")] : S.players[0].field.chars.filter(c => canAttack(c) && !U.plan.some(x => x.uid === c.uid)).map(c => $(`.field-card[data-uid="${c.uid}"]`))).filter(Boolean),
+    allow: (name, list) => name === "declare" && list.length === 2,
+    trainerBlock: () => [[tid("wall"), tid("farmerA")]],
     done: () => S.over,
   },
   {
@@ -260,9 +267,10 @@ const TUT_STEPS = [
     final: true,
     text: `<p>You now know the basics:</p><ul>
       <li>Play cards in <b>Setup</b>, paying their <b>mana</b> cost.</li>
-      <li>Characters fight in <b>Battle</b>. Both hit at once, unless one has <b>Swift</b>.</li>
+      <li>In <b>Battle</b> you choose who attacks the other player, and they choose who blocks. A blocked attacker fights its blocker: both hit at once, unless one has <b>Swift</b>.</li>
+      <li>Attacking <b>tires</b> a character: it can't block on the other player's next turn.</li>
       <li><b>Equipment</b> and <b>spells</b> change the fight.</li>
-      <li><b>Skills</b> like Rush, Signal and Challenge add special rules.</li>
+      <li><b>Skills</b> like Rush, Signal, Tower and Challenge add special rules.</li>
       <li>Your deck's <b>champion</b> gives it an <b>ability</b> from turn one, and some abilities <b>level up</b> once in a match.</li>
       <li>In round 8 a <b>big shard</b> falls into the middle of the table. Break it to claim it.</li>
       <li>Bring the other player to <b>0 health</b> to win.</li></ul>

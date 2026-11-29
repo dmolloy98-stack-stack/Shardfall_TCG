@@ -34,21 +34,21 @@ DATA.decks[NOCHAMP] = { ...DATA.decks.simple_starter, cards: DATA.decks.simple_s
   const a = hitter(p, 4); const startHp = rawStats(a).h;
   const guard = put(q, find(c => (c.skills || []).includes('Challenge') && c.rarity !== 'Unknown').id);
   ok('it has 10 health', S.shard.health === 10);
-  attack(a.uid, 'shard');
+  testAttack(a.uid, 'shard');
   ok('an attack takes its Attack off the shard', S.shard.health === 6);
   ok('it never hits back', rawStats(a).h === startHp);
   ok('Challenge does not protect it', rawStats(guard).h === DATA.cardsById[guard.id].health);
-  ok('the attacker has used its attack', a.hasAttacked && !attack(a.uid, 'shard'));
+  ok('the attacker has used its attack', a.hasAttacked && !testAttack(a.uid, 'shard'));
   ok('a spell cannot pick it', !validTargets({ target: 'any', intent: 'harm' }, { card: a, owner: p, spell: true }).some(t => t === 'shard' || t?.shard));
   S.phase = PHASE.SETUP; const b = hitter(p, 5);
-  ok('no attacks on it outside Battle', !attack(b.uid, 'shard') && S.shard.health === 6);
+  ok('no attacks on it outside Battle', !testAttack(b.uid, 'shard') && S.shard.health === 6);
 }
 { // shared health: whoever breaks it claims it
   const p = game('simple_starter', 'zombie_starter'); const q = S.players[1];
-  attack(hitter(p, 5).uid, 'shard');
+  testAttack(hitter(p, 5).uid, 'shard');
   ok('5 damage leaves 5', S.shard.health === 5 && S.shardChip[0] === 5);
   S.active = 1; S.phase = PHASE.BATTLE; const z = hitter(q, 7); const h0 = q.health, c0 = q.hand.length, d0 = q.deck.length;
-  attack(z.uid, 'shard');
+  testAttack(z.uid, 'shard');
   ok('the other player breaks it and claims it', !S.shard && S.shardBy === 1);
   ok('the claimer draws 1 card (it has a champion)', q.hand.length === c0 + 1 && q.deck.length === d0 - 1);
   ok('no health is gained', q.health === h0);
@@ -56,33 +56,33 @@ DATA.decks[NOCHAMP] = { ...DATA.decks.simple_starter, cards: DATA.decks.simple_s
 }
 { // a deck with no champion
   const p = game(NOCHAMP); const c0 = p.hand.length;
-  attack(hitter(p, 15).uid, 'shard');
+  testAttack(hitter(p, 15).uid, 'shard');
   ok('no champion: draws 2 cards', p.hand.length === c0 + 2);
 }
 { // an empty deck is not drawn from, so breaking the shard never loses the match
   const p = game('simple_starter'); p.deck.length = 0;
-  attack(hitter(p, 15).uid, 'shard');
+  testAttack(hitter(p, 15).uid, 'shard');
   ok('an empty deck: the shard is claimed and the match goes on', S.shardBy === 0 && !S.over);
 }
 { // each champion's bonus
   let p = game('simple_starter'); const hurt = hitter(p, 1); hurt.currentHealth = 1; const hh = hitter(p, 15);
-  attack(hh.uid, 'shard');
+  testAttack(hh.uid, 'shard');
   ok('The Simplistic: its characters are fully healed', rawStats(hurt).h === DATA.cardsById[hurt.id].health);
 
-  p = game('monkey_starter'); attack(hitter(p, 15).uid, 'shard');
+  p = game('monkey_starter'); testAttack(hitter(p, 15).uid, 'shard');
   const chimp = p.field.chars.find(c => c.id === 'chimp');
   ok('The Man Ape: a free 2/2 Monkey (before Chest Thump)', !!chimp && rawStats(chimp).a - (chestThump(p) ? 1 : 0) === 2 && rawStats(chimp).h === 2, chimp ? rawStats(chimp).a + '/' + rawStats(chimp).h : 'none');
 
   p = game('fighter_starter'); const weak = hitter(p, 1), strong = hitter(p, 6); const breaker = hitter(p, 15);
-  strong.hasAttacked = true; attack(breaker.uid, 'shard');
+  strong.hasAttacked = true; testAttack(breaker.uid, 'shard');
   ok('IP Man: its strongest character gets Swift', isSwift(breaker) && !isSwift(weak));
 
-  p = game('digital_starter'); attack(hitter(p, 15).uid, 'shard');
+  p = game('digital_starter'); testAttack(hitter(p, 15).uid, 'shard');
   ok('Boss Level: jumps to the next phase', p.champ.level === 2);
 
   p = game('zombie_starter'); const dead = hitter(p, 2); const deadId = dead.id; destroyCharacter(dead);
   const inHand = () => p.hand.filter(c => c.id === deadId).length, before = inHand();
-  attack(hitter(p, 15).uid, 'shard');
+  testAttack(hitter(p, 15).uid, 'shard');
   ok('Soul Shepard: its last fallen character returns to the hand', inHand() === before + 1 && !p.grave.some(c => c.id === deadId && c.type === 'Character'));
 }
 { // the computer goes for it when it can break it

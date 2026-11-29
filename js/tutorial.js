@@ -44,6 +44,7 @@ function startTutorial() {
 
 function endTutorial() {
   clearTimeout(TUT.oppTimer);
+  clearTimeout(TUT.blockTimer); TUT.blockTimer = null;
   if (!TUT.on) return;
   TUT.on = false;
   U.tutorial = null;
@@ -81,7 +82,10 @@ const tutStep = () => TUT_STEPS[TUT.i];
 
 function tutGuard(name, ...args) {
   if (!TUT.on || !S) return true;
-  if (S.active === 1) return true;          // the Trainer's scripted moves
+  // The Trainer's scripted moves: on its turn (unless you are the one being asked to block), and
+  // its blocks when you attack.
+  if (S.active === 1 && S.pending?.owner !== 0) return true;
+  if (S.pending?.kind === "block" && S.pending.owner === 1) return true;
   const st = tutStep();
   if (st.allow && st.allow(name, ...args)) return true;
   TUT.nudgeAt = performance.now();
@@ -106,6 +110,19 @@ function tutUpdate() {
     if (!finished) break;
     tutGoto(TUT.i + 1);
   }
+  trainerBlocks();
+}
+
+// When you attack, the Trainer answers with the blocks the current step names (trainerBlock), or none.
+function trainerBlocks() {
+  if (S.pending?.kind !== "block" || S.pending.owner !== 1 || TUT.blockTimer) return;
+  const st = tutStep();
+  TUT.blockTimer = setTimeout(() => {
+    TUT.blockTimer = null;
+    if (!TUT.on || S.pending?.kind !== "block" || S.pending.owner !== 1) return;
+    move("block", st.trainerBlock ? st.trainerBlock() : []);
+    render();
+  }, 1100);
 }
 
 function runTrainer(k) {
@@ -116,6 +133,7 @@ function runTrainer(k) {
     if (!TUT.on || tutStep() !== st) return;
     // Pause while the player is reading a card or looking at another screen.
     if (U.screen !== "game" || !$("#modal").hidden) { runTrainer(k); return; }
+    if (S.pending?.owner === 0) { runTrainer(k); return; }   // wait while you choose blockers
     st.opp[k]();
     render();
     if (k + 1 < st.opp.length) runTrainer(k + 1);

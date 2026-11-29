@@ -22,7 +22,7 @@ them; nothing is lost while they wait.
 - **Player words into the word table** (round two, step 2): done for the start menu, Settings, the
   save code window, the game menu, What's new, the "Something went wrong" window, the "pass the
   device" screen and the end of a match. Still in the code, one screen at a time: the deck
-  builder, the Almanac and card details, the battle log and hints, the board's buttons and
+  builder, the Almanac and card details, the battle log and hints (including the new blocking hints), the big shard window, the board's buttons and
   prompts, the campaign and trophies, the champions' lines, the tutorial, and the intro.
 - **Simple Messenger and Digital Drainage** keep their own code (round two, step 4): truly
   one-of-a-kind. Nothing to do unless a future card shares their pattern.

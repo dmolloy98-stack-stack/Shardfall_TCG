@@ -7,8 +7,8 @@
 //   - In Setup it plans the turn: it tries its best few plays, then the best few follow-ups
 //     to each, and takes the first step of the line that ends in the best position. This is
 //     how it finds two cheap cards that beat one expensive one, or a buff before an attack.
-//   - In Battle it first checks whether attacking the player with everything wins the game.
-//     Otherwise it looks a few attacks ahead and takes the first step of the best line.
+//   - In Battle it picks which characters attack (all at once), trying each idea against the way
+//     it would block it itself. When attacked, it picks blockers the same way (aiChooseBlocks).
 //   - Each faction has a style (AI_STYLES) that changes what it values.
 
 // How each fracture's computer player likes to play is data/ai_styles.csv (DATA.aiStyles):
@@ -32,10 +32,9 @@ function aiStyle(idx) {
 }
 // Setup planning: how many plays ahead it looks, and how many options it follows at each step.
 const PLAN_DEPTH = 2, PLAN_WIDTH = 3;
-// Battle planning: the same, for attacks.
-const BATTLE_DEPTH = 3, BATTLE_WIDTH = 3;
 const SHARD_CHIP = 1.2;   // what a point of damage on the big shard is worth to the computer
-const SHARD_CLAIM = 6;    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
+const SHARD_CLAIM = 6;
+const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
 function charValue(c) {
   if (!c) return 0;
@@ -56,12 +55,21 @@ function evaluate(me) {
   // The big shard: damage dealt to it is a small step toward claiming it (see js/rules-shard.js), and claiming it is worth SHARD_CLAIM on top of what it changes on the board.
   if (S.shardFell) score += (S.shardChip[me] - S.shardChip[1 - me]) * SHARD_CHIP;   // kept after the break, so breaking it never looks like a loss
   if (S.shardBy != null) score += S.shardBy === me ? SHARD_CLAIM : -SHARD_CLAIM;
-  // Danger: the other side's attackers could finish me next turn and nothing guards me.
-  if (!guards(mine).length) {
-    const threat = theirs.field.chars.reduce((n, c) => n + (skillNow(c, "Tower") ? 0 : stats(c).a), 0);
-    if (threat >= mine.health) score -= 25;
-  }
+  // Danger: what the other side could push past my blockers on their next attack. Characters
+  // that attacked this turn are tired and can't block, which is why holding some back matters.
+  const threat = threatAgainst(me);
+  if (threat >= mine.health) score -= 25;
+  else score -= threat * (st.danger ?? DANGER);
   return score;
+}
+
+// How much damage the other player's characters could deal to player me on their next attack,
+// if me blocks their biggest attackers with every character free to block (a Tower blocks two).
+function threatAgainst(me) {
+  const mine = S.players[me], theirs = S.players[1 - me];
+  const hits = theirs.field.chars.filter(c => !skillNow(c, "Tower")).map(c => stats(c).a).sort((x, y) => y - x);
+  const walls = mine.field.chars.filter(canBlock).reduce((n, c) => n + blockLimit(c), 0);
+  return hits.slice(walls).reduce((n, x) => n + x, 0);
 }
 
 // A target in the form chooseTarget() takes: a player as it is, a card by its uid.
@@ -207,74 +215,110 @@ function aiPlanSetup() {
   return options[0];
 }
 
-// If attacking the enemy player with every ready character wins the game right now, returns
-// the first attacker to send. Otherwise null.
-function aiLethal() {
-  const first = active().field.chars.find(canAttack);
-  return first && allAttackWins() ? first.uid : null;
+// ---------------------------------------------------------------------------
+// Attacking and blocking
+// ---------------------------------------------------------------------------
+// Blocking: the computer goes through the attackers, biggest first, and for each tries no
+// block, each single blocker it still has free, and (when one blocker alone doesn't knock the
+// attacker out) a second blocker alongside it. Each idea is tried on a copy of the game with the
+// blocks chosen so far, and it keeps the one that leaves it best off. Leaving attackers
+// unblocked when they would finish it scores as a loss, so it chump-blocks to stay alive.
+function aiChooseBlocks() {
+  const me = S.pending.owner, cb = S.combat;
+  if (!cb) return [];
+  const mine = S.players[me];
+  const used = new Map();
+  for (const x of cb.attackers) if (x.pull != null) used.set(x.pull, (used.get(x.pull) || 0) + 1);
+  const free = () => mine.field.chars.filter(c => canBlock(c) && (used.get(c.uid) || 0) < blockLimit(c));
+  const scoreOf = pairs => simulate(() => (chooseBlocks(pairs) ? evaluate(me) : -Infinity));
+  const order = cb.attackers.map(x => findChar(x.uid)?.c).filter(Boolean).sort((x, y) => stats(y).a - stats(x).a);
+  let pairs = [], best = scoreOf(pairs);
+  for (const a of order) {
+    let pick = null;
+    for (const b of free()) {
+      const sc = scoreOf([...pairs, [b.uid, a.uid]]);
+      if (sc > best + 0.01) { best = sc; pick = [b]; }
+    }
+    if (pick) {
+      for (const b2 of free().filter(c => c !== pick[0])) {
+        const sc = scoreOf([...pairs, [pick[0].uid, a.uid], [b2.uid, a.uid]]);
+        if (sc > best + 0.5) { best = sc; pick = [pick[0], b2]; }
+      }
+    }
+    for (const b of pick || []) { pairs.push([b.uid, a.uid]); used.set(b.uid, (used.get(b.uid) || 0) + 1); }
+  }
+  return pairs;
 }
 
-function aiAttackActions() {
+// How good an attack is for the attacker: declared on a copy of the game, blocked the way the
+// computer would block it, every fight played out.
+function aiAttackScore(me, attackers) {
+  return simulate(() => {
+    if (!declareAttack(attackers)) return -Infinity;
+    if (S.pending?.kind === "block") chooseBlocks(aiChooseBlocks());
+    for (let k = 0; k < 6 && S.pending && !S.over; k++) {   // choices the fights raised (IP Man, Soul Shepard)
+      if (S.pending.kind === "target") { const t = aiPickTarget(); if (t) chooseTarget(targetRef(t)); else cancelPending(); }
+      else if (S.pending.kind === "choose") { const pd = S.pending; const [picks, opt] = (AI_CHOICES[pd.resolve] || aiPickByCost)(pd, pd.owner); resolveChoice(picks, opt); }
+      else break;
+    }
+    return evaluate(me);
+  });
+}
+
+// The attack to make this turn: a list for move("declare"), or null to hold everyone back.
+// It starts from nobody and keeps adding the attacker (and where it goes) that helps most, and
+// also tries sending everyone at once, so an all-in attack that only works together is found.
+function aiPlanAttack() {
+  const me = S.active;
+  const st = aiStyle(me);
+  const p = active(), foe = opponent();
+  const ready = p.field.chars.filter(canAttack);
+  if (!ready.length) return null;
+  const champ = championOf(p) ? p.field.chars.find(c => c.id === p.champion) : null;
+  const need = list => (champ && list.some(x => x.uid === champ.uid) ? st.champMargin || 0 : 0);
+  const score = list => (list.length ? aiAttackScore(me, list) - need(list) : evaluate(me));
+  const base = evaluate(me);
+  const ways = c => {
+    const w = [{ uid: c.uid }];
+    if (S.shard) w.push({ uid: c.uid, at: "shard" });
+    if (skillNow(c, "Challenge")) for (const e of foe.field.chars) w.push({ uid: c.uid, pull: e.uid });
+    return w;
+  };
+  let list = [], cur = base;
+  for (;;) {
+    let step = null, stepScore = cur;
+    for (const c of ready) {
+      if (list.some(x => x.uid === c.uid)) continue;
+      for (const w of ways(c)) {
+        const sc = score([...list, w]);
+        if (sc > stepScore + 0.01) { stepScore = sc; step = w; }
+      }
+    }
+    if (!step) break;
+    list.push(step); cur = stepScore;
+  }
+  const all = ready.map(c => ({ uid: c.uid }));
+  const allScore = score(all);
+  if (allScore > cur) { list = all; cur = allScore; }
+  if (S.shard) {
+    const allShard = ready.map(c => ({ uid: c.uid, at: "shard" }));
+    const sc = score(allShard);
+    if (sc > cur) { list = allShard; cur = sc; }
+  }
+  return list.length && cur > base + (st.patience || 0) ? list : null;
+}
+
+// Kenshi's Blade: a free 3 damage once per Battle Phase. The best use of it, if it helps.
+function aiBladeAction() {
   const me = S.active;
   const base = evaluate(me);
-  const out = [];
-  const defender = opponent();
-  for (const a of active().field.chars) {
-    if (!canAttack(a)) continue;
-    const g = guards(defender);
-    const targets = g.length ? g : [null, ...defender.field.chars];
-    if (S.shard) targets.push("shard");   // guards don't protect the big shard
-    for (const t of targets) {
-      const tid = t === "shard" ? "shard" : t ? t.uid : null;
-      const score = simulate(() => { attack(a.uid, tid); return evaluate(me); });
-      out.push({ attacker: a.uid, target: tid, gain: score - base });
-    }
-  }
-  // Kenshi's Blade: a free 3 damage once per Battle Phase.
+  let best = null, bestGain = 0.5;
   for (const a of active().field.chars) {
     if (!canUseBlade(a)) continue;
     for (const t of validTargets(EFFECTS[bladeOf(a).id], { card: bladeOf(a), owner: active(), spell: false })) {
-      const score = simulate(() => { useBlade(a.uid); chooseTarget({ uid: t.uid }); return evaluate(me); });
-      out.push({ blade: a.uid, target: t.uid, gain: score - base });
+      const gain = simulate(() => { useBlade(a.uid); chooseTarget({ uid: t.uid }); return evaluate(me); }) - base;
+      if (gain > bestGain) { bestGain = gain; best = { blade: a.uid, target: t.uid }; }
     }
-  }
-  return out.sort((x, y) => y.gain - x.gain);
-}
-
-// Do one battle action from aiAttackActions().
-function aiStrike(a) {
-  if (a.blade) { move("blade", a.blade); move("target", { uid: a.target }); }
-  else move("attack", a.attacker, a.target);
-  if (S.pending?.kind === "target") { const t = aiPickTarget(); if (t) move("target", targetRef(t)); }
-  if (S.pending?.kind === "choose") aiResolveChoice();
-}
-
-// The best position reachable from here with up to depth more attacks. Looking a few attacks
-// ahead finds lines where the first attack looks poor alone, like breaking a guard so the
-// others can reach the player.
-function aiBattleScore(me, depth) {
-  let best = evaluate(me);
-  if (depth <= 0 || S.over || S.pending) return best;
-  for (const a of aiAttackActions().slice(0, BATTLE_WIDTH)) {
-    const score = simulate(() => { aiStrike(a); return aiBattleScore(me, depth - 1); });
-    if (score > best) best = score;
-  }
-  return best;
-}
-
-// The attack to make now: the first step of the best line of attacks, or null to stop.
-function aiPlanBattle() {
-  const me = S.active;
-  const base = evaluate(me);
-  const st = aiStyle(me);
-  // A patient champion only attacks when it clearly gains, and keeps its champion card at home
-  // unless the gain is bigger still.
-  const champ = championOf(active()) ? active().field.chars.find(c => c.id === active().champion) : null;
-  let best = null, bestScore = base + (st.patience || 0);
-  for (const a of aiAttackActions().slice(0, BATTLE_WIDTH + 1)) {
-    const score = simulate(() => { aiStrike(a); return aiBattleScore(me, BATTLE_DEPTH - 1); });
-    const need = champ && a.attacker === champ.uid ? st.champMargin || 0 : 0;
-    if (score - need > bestScore) { bestScore = score - need; best = a; }
   }
   return best;
 }
@@ -299,6 +343,7 @@ function aiDecide() {
       run: () => { if (t) move("target", targetRef(t)); else move("cancel"); return true; } };
   }
   if (S.pending?.kind === "choose") return { aim: null, run: () => { aiResolveChoice(); return true; } };
+  if (S.pending?.kind === "block") return { aim: null, run: () => { move("block", aiChooseBlocks()); return true; } };
 
   if (S.phase === PHASE.DRAW) {
     if (!active().deck.length) return { aim: null, run: () => { move("deckOut"); return false; } };
@@ -313,11 +358,13 @@ function aiDecide() {
   }
   if (S.phase === PHASE.BATTLE) {
     const foe = { isPlayer: true, idx: 1 - S.active };
-    const lethal = aiLethal();
-    if (lethal != null) return { aim: { from: lethal, to: foe }, run: () => { move("attack", lethal, null); return true; } };
-    const best = aiPlanBattle();
-    if (best?.blade) return { aim: { from: best.blade, to: best.target }, run: () => { move("blade", best.blade); move("target", { uid: best.target }); return true; } };
-    if (best) return { aim: { from: best.attacker, to: best.target ?? foe }, run: () => { move("attack", best.attacker, best.target); return true; } };
+    const blade = aiBladeAction();
+    if (blade) return { aim: { from: blade.blade, to: blade.target }, run: () => { move("blade", blade.blade); move("target", { uid: blade.target }); return true; } };
+    const plan = attackedThisRound() ? null : aiPlanAttack();
+    if (plan) {
+      const x = plan[0];
+      return { aim: { from: x.uid, to: x.at === "shard" ? "shard" : foe }, run: () => { move("declare", plan); return true; } };
+    }
     return { aim: null, run: () => { move("next"); return true; } };
   }
   return { aim: null, run: () => { move("end"); return false; } };

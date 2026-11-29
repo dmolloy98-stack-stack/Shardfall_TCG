@@ -97,7 +97,7 @@ function showChampion(p) {
 // Protected: shown on the player's plate while they take half damage.
 function protLine(p) {
   if (!isProtected(p)) return "";
-  const why = p.field.chars.length >= RULES.protectAt ? `${RULES.protectAt} or more characters` : "a Protected character";
+  const why = RULES.protectAt > 0 && p.field.chars.length >= RULES.protectAt ? `${RULES.protectAt} or more characters` : "a Protected character";
   return `<span class="prot-line" title="${esc(p.name)} has ${why}: damage to them is halved, rounded up. Pierce ignores it.">${esc(DATA.skills.Protected?.icon || "▣")} Protected · half damage</span>`;
 }
 
@@ -125,13 +125,13 @@ function plateHTML(p, side) {
   const cracks = Math.min(4, (tier !== "low" ? 0 : ratio >= 0.15 ? 2 : 4) + (crackFlash(p.idx) ? 2 : 0));
   const pd = S.pending;
   const targetable = humanTarget() && pd.targetType === "charOrPlayer" && isValidTarget({ isPlayer: true, idx: p.idx });
-  const attackable = side === "top" && U.selected && !forcedTarget(p);
+  const attackable = side === "top" && humanPlanning() && U.plan.some(x => x.at !== "shard");
   const y = side === "top" ? 3 : 937;
   const thinking = !isHere(p) && S.active === p.idx && !S.over && !U.ended;   // the computer (or a friend far away) is taking its turn
   return `<div class="plate${crackFlash(p.idx) ? " crack-flash" : ""}${thinking ? " thinking" : ""}${targetable ? " targetable" : ""}${attackable ? " attackable" : ""}${tier === "low" ? " danger" : ""}${tier === "low" && ratio < 0.15 ? " critical" : ""}" data-act="plate" data-player="${p.idx}" style="left:530px;top:${y}px;width:380px;--pc:${PLAYER_COLORS[p.idx]}" aria-label="${esc(p.name)}: ${p.health} of ${p.maxHealth} health">
     <div class="life">${crystalSVG("life-crystal " + tier, cracks)}${wardHTML(p)}<b>${Math.max(0, p.health)}</b></div>
     <div class="who"><span class="name">${esc(p.name)}${hpBarHTML(p)}${thinking ? `<i class="thinking-dots" role="img" aria-label="thinking"><b></b><b></b><b></b></i>` : ""}</span><em>${esc(p.deckLabel ?? p.faction + " deck")} · ${Math.max(0, p.health)} / ${p.maxHealth} health</em>${champLine(p)}${protLine(p)}</div>
-    ${attackable ? previewBadge(fightPreview(U.selected, null), true) : targetable ? targetBadge(targetPreview({ isPlayer: true, idx: p.idx })) : ""}
+    ${attackable ? previewBadge(planPreview(), true) : targetable ? targetBadge(targetPreview({ isPlayer: true, idx: p.idx })) : ""}
   </div>`;
 }
 
@@ -167,16 +167,19 @@ function fieldHTML(p, side) {
   h += `<div class="zone-label front-label" style="left:${L.deckX}px;top:${y.chars + FIELD_H / 2 - 8}px">${esc(DATA.text("zone_frontline", "Frontline"))} ›</div>`;
 
   // characters
-  const guarded = side === "top" && guards(p).length > 0;
+  const blocking = humanBlocking();
   p.field.chars.forEach((c, i) => {
     const cls = ["field-card"];
     if (side === "bottom" && human && canAttack(c)) cls.push("ready");
+    if (side === "bottom" && blocking && canBlock(c) && c.owner === pd.owner) cls.push("ready");
+    const marks = battleMarks(c);
+    cls.push(...marks.cls);
     if (c.hasAttacked && c.owner === S.active && S.phase === PHASE.BATTLE) cls.push("spent");
     if (U.selected === c.uid) cls.push("selected");
     if (U.finalHero === c.uid) cls.push("final-hero");
     if (humanPending && pd.kind === "target" && pd.targetType !== "area" && isValidTarget({ uid: c.uid })) cls.push("targetable");
     if (U.armed && side === "bottom" && human) cls.push("targetable");
-    const attackable = U.selected && side === "top" && (!guarded || isGuard(c));
+    const attackable = side === "top" && battleTargetable(c);
     if (attackable) cls.push("attackable");
     if (recent(U.hits, c.uid, 450)) cls.push("hit");
     let vars = `--d:${((c.uid * 0.37) % 3).toFixed(2)}s`;
@@ -193,9 +196,10 @@ function fieldHTML(p, side) {
     if (sp && age >= 0 && age < 1000) cls.push(spawnClass(sp));
     if ((U.arriving.get(c.uid) ?? 0) > performance.now()) cls.push("arriving");
     const tgt = humanPending && pd.kind === "target" && pd.targetType !== "area" && isValidTarget({ uid: c.uid });
-    const preview = attackable && human ? previewBadge(fightPreview(U.selected, c.uid)) : tgt ? targetBadge(targetPreview({ uid: c.uid })) : "";
+    const preview = attackable ? battleBadge(c) : tgt ? targetBadge(targetPreview({ uid: c.uid })) : "";
+    const tag = marks.tag && !preview ? `<div class="battle-tag">${esc(marks.tag)}</div>` : "";
     const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
-    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${eotBadge(c, p.idx)}${preview}${blade}</div>`;
+    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
 }
@@ -242,6 +246,7 @@ function skinButtons(attr) {
 
 function render() {
   if (!S) return;
+  tidyBattlePicks();   // js/battle.js
   for (const k of SKINS) $("#stage").classList.toggle("skin-" + k.id, k.id === U.skin);
   $("#stage").classList.toggle("tense", isTense());
   const me = S.players[viewIdx()], them = S.players[1 - viewIdx()];
@@ -272,21 +277,14 @@ function render() {
   h += `<div class="phases">${DATA.phases.map((ph, i) => `<div class="phase-step${i === S.phase ? " on" : ""}">${esc(ph.name)}</div>`).join("")}</div>`;
   h += eventPill();
   h += shardHTML(human);
-  const forced = guards(them);
-  // "All attack": every character that can still attack goes for the player (see attackAllFace).
-  const readyN = human && S.phase === PHASE.BATTLE && !S.pending ? me.field.chars.filter(canAttack).length : 0;
-  const allLethal = readyN > 1 && lethalNow();
-  const allBtn = (style = "") => `<button type="button" class="face-btn all${allLethal ? " lethal" : ""}" data-act="faceall" style="${style}">${allLethal ? "☠ LETHAL: all attack" : "⚔ All attack"} ${esc(them.name)} (${readyN})</button>`;
-  if (U.selected && human) {
-    h += forced.length
-      ? `<div class="instruction">${forced.length === 1 ? `${esc(forced[0].name)} has ${guardSkill(forced[0])} and must be attacked first` : "Attack one of the Challenge or Tower characters first"}</div>`
-      : readyN > 1
-        ? `<button type="button" class="face-btn" data-act="face" style="width:${L.splitW}px">⚔ Attack directly</button>${allBtn(`left:${L.splitAllX}px;width:${L.splitW}px`)}`
-        : `<button type="button" class="face-btn" data-act="face">⚔ Attack ${esc(them.name)} directly</button>`;
-  } else if (readyN > 0 && !forced.length && !S.over) {
-    h += allBtn();
-  } else if (!S.over) {
-    const instr = !isHere(active()) ? `${thinkerName(active())} is taking its turn…` : DATA.phases[S.phase]?.instruction || "";
+  // Battle: the attack buttons, or what the blockers will let through (js/battle.js).
+  const band = !S.over ? battleBandHTML(me, them) : null;
+  if (band != null) h += band;
+  else if (!S.over) {
+    const instr = S.pending?.kind === "block" ? T("block_waiting", { name: thinkerName(S.players[S.pending.owner]) })
+      : !isHere(active()) ? `${thinkerName(active())} is taking its turn…`
+      : human && S.phase === PHASE.BATTLE && attackedThisRound() ? T("attack_done")
+      : DATA.phases[S.phase]?.instruction || "";
     h += `<div class="instruction">${esc(instr)}</div>`;
   }
 
@@ -436,12 +434,17 @@ function renderPrompt() {
       : pd.targetType === "area" ? "an area" : pd.targetType === "charOrPlayer" ? "a character or player" : "a character";
     msg = `${pd.source.name}${redirect ? ` (${S.players[pd.owner].name})` : ""}: choose ${what}`;
     cancel = !pd.required;
+  } else if (humanBlocking()) {
+    const n = incomingDamage();   // js/battle.js
+    msg = `${T("block_prompt")} · ${T(n > 0 ? "block_incoming" : "block_safe", { n })}`;
+    cancel = false;
   } else if (U.armed) {
     const c = findCard(U.armed.uid);
     msg = `Choose one of your characters to equip ${c ? c.name : "it"}`;
   }
   el.hidden = !msg;
-  if (msg) el.innerHTML = `<span>${esc(msg)}</span>${cancel ? `<button type="button" class="btn" data-act="cancel">Cancel</button>` : ""}`;
+  const done = humanBlocking() ? `<button type="button" class="btn btn-primary" data-act="blockdone">${esc(T(U.blocks.length ? "block_done" : "block_none"))}</button>` : "";
+  if (msg) el.innerHTML = `<span>${esc(msg)}</span>${done}${cancel ? `<button type="button" class="btn" data-act="cancel">Cancel</button>` : ""}`;
 
   if (pd?.kind === "choose" && isHere(S.players[pd.owner]) && !U.curtain && !openModal.choose) showChoose();
 }

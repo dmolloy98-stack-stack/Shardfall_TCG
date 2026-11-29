@@ -19,7 +19,7 @@ flowchart LR
   data -->|DATA| engine
   fx_text -->|abilities, auras, special rules, counters| engine
 
-  you["You<br/>js/ui.js · act()"] -->|play a card, attack| engine
+  you["You<br/>js/ui.js · act()"] -->|play a card, attack, block| engine
   ai["The computer<br/>js/ai.js · aiStep()"] -->|plans ahead, picks a move| engine
   tut["The tutorial<br/>js/tutorial.js"] -->|blocks wrong moves| engine
 
@@ -35,7 +35,7 @@ flowchart LR
 
 The rules are split by job: `js/engine.js` (the core: the state `S`, the front door for moves,
 stats, skills, entering the field, the counter window), `js/rules-combat.js` (damage, death,
-attacks), `js/rules-turns.js` (players, decks, starting a match, turns and phases),
+attacking and blocking), `js/rules-turns.js` (players, decks, starting a match, turns and phases),
 `js/rules-play.js` (costs, playing a card, targets and choices), `js/rules-champions.js` (one entry
 per champion), `js/rules-events.js` (the mini shard falls) and `js/rules-shard.js` (the big shard).
 Tests and tools load them all through `tools/rules-code.js`, which reads the list from
@@ -68,7 +68,7 @@ flowchart LR
   ai["The computer<br/>ai.js"] --> door
   tut["Tutorial Trainer<br/>tutorial.js"] --> door
   friend["A friend (later)"] -.-> door
-  door{{"move(name, …)<br/>engine.js"}} --> rules[["The rules<br/>playCard, attack, …"]]
+  door{{"move(name, …)<br/>engine.js"}} --> rules[["The rules<br/>playCard, declareAttack, chooseBlocks, …"]]
   door -->|accepted| notes[("S.moves<br/>+ S.setup")]
   notes --> replay["replayMatch()<br/>tests, bug reports"]
 ```
@@ -166,10 +166,10 @@ their own story or coaching, then hand over to the same engine.
 | A champion that bends a core rule | its `rule:` clause in the Effect column; the rule itself is in the rules files (`js/rules-combat.js`, `js/rules-play.js` and others; list: `RULE_WORDS` in `js/effects.js`) |
 | An area's bonus, or a skill an area grants | the area's `aura:` clause in the Effect column |
 | A counter spell | its `counter:` clause in the Effect column; the window is `offerCounter()` in `js/engine.js` |
-| How the game plays: turns, phases, combat, winning | turns and phases `js/rules-turns.js`; attacks, damage and winning `js/rules-combat.js`; playing cards and choices `js/rules-play.js`; the core `js/engine.js` |
-| How smart the computer is, or how each world's deck plays | `js/ai.js` (`PLAN_DEPTH`, `BATTLE_DEPTH`); each world's style is `data/ai_styles.csv` |
+| How the game plays: turns, phases, combat, winning | turns and phases `js/rules-turns.js`; attacking (`declareAttack`), blocking (`chooseBlocks`), fights (`fight`, `shareBlow`), damage and winning `js/rules-combat.js`; playing cards and choices `js/rules-play.js`; the core `js/engine.js` |
+| How smart the computer is, or how each world's deck plays | `js/ai.js` (`PLAN_DEPTH`; attacks `aiPlanAttack()`, blocks `aiChooseBlocks()`, danger of a counter-attack `threatAgainst()`); each world's style is `data/ai_styles.csv` |
 | What a champion says, or how the computer plays it | `js/champions.js` (`CHAMPIONS`, keyed by the champion card's CardID); the speech bubbles are in `js/campaign.js` |
-| Layout, phone layout | `js/ui.js` (the screen state `U`, screens, phone layout); what is drawn on the table is `js/board.js` (special pieces: `js/board-marks.js`), taps and drags `js/input.js` |
+| Layout, phone layout | `js/ui.js` (the screen state `U`, screens, phone layout); what is drawn on the table is `js/board.js` (special pieces: `js/board-marks.js`), taps and drags `js/input.js`; picking attackers and blockers before they are sent, and their badges, `js/battle.js` |
 | How a card looks (frames, art, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
 | Pop-up windows: card details, game menu, choices, full log, Settings | `js/panels.js` (`openModal()`, `showDetail()`, `showSettings()`) |
 | Deaths, hits and other table reactions to game events | `js/table-effects.js` (`DEATHS`; which one a world uses is its Death column in `data/factions.csv`) |
@@ -208,11 +208,11 @@ their own story or coaching, then hand over to the same engine.
 | Campaign order and story | the `stage` and words of each champion's `campaign` entry in `js/champions.js`; the campaign screens are `js/campaign.js` |
 | Deck-building rules | `js/decks.js` and `data/game_rules.csv` |
 | Hint wording and settings | `js/help.js` |
-| The Protected rule (half damage to a player with 3+ characters) or the Pierce and Protected skills | `protected_min_characters` in `data/game_rules.csv`; `isProtected()` and `dealDamageToPlayer()` in `js/rules-combat.js`; the plate line `protLine()` in `js/board.js`; the shard shell on the health gem (`WARD`, `wardHTML()`, `wardHit()`, `wardBreak()`) and the rune ring on Protected cards (`RUNES`, `runeRingHTML()`, `.rune-ring`) in `js/board-marks.js`; their look in `css/style.css`; the Almanac box `protectedRuleHTML()` in `js/menu.js` |
+| The Protected skill (half damage to its player; the old 3+ characters rule is off, 0) or Pierce | `protected_min_characters` in `data/game_rules.csv`; `isProtected()` and `dealDamageToPlayer()` in `js/rules-combat.js`; the plate line `protLine()` in `js/board.js`; the shard shell on the health gem (`WARD`, `wardHTML()`, `wardHit()`, `wardBreak()`) and the rune ring on Protected cards (`RUNES`, `runeRingHTML()`, `.rune-ring`) in `js/board-marks.js`; their look in `css/style.css`; the Almanac box `protectedRuleHTML()` in `js/menu.js` |
 | A "choose a card" window (pick from the graveyard, discard and draw, Soul Shepard, The Man Ape, a counter spell…) | what each kind does is its entry in `CHOICES` in `js/rules-play.js`; the computer's answer is `AI_CHOICES` in `js/ai.js` (kinds without one take the most expensive cards); the window is `showChoose()` in `js/panels.js`; `tools/cards-test.js` checks every kind has an entry |
 | A champion's ability or when it levels up | the words and the goal number in `data/champion_abilities.csv`; what each does is its entry in `CHAMPION_RULES` in `js/rules-champions.js` (one entry per champion; the top of that file lists the moments an entry can use, and the engine asks for them with `champHook()`); the line under the player's name is `champLine()` in `js/board.js`, with the text from each entry's `status` or `count` |
 | The Almanac's Champions tab (the full explanation and pictures of each ability) | each champion's `guide` entry in `js/champions.js`, drawn by `championsHTML()` in `js/menu.js`; keep its notes and numbers in step with the rules in `js/rules-champions.js` |
-| The big shard fall (round 8, once a match) | the numbers in `data/game_rules.csv` (`shard_round`, `shard_health`, `shard_draw`, `shard_draw_no_champion`); the rules are `js/rules-shard.js` (`shardFall`, `hitShard`, `claimShard`; each champion's bonus is the `shard` and `shardText` of its entry in `js/rules-champions.js`; an attack on it is `attack(uid, "shard")`); the computer's interest in it is `SHARD_CHIP` in `js/ai.js`; the crystal, the cracked table and the info window are `shardHTML()`, `scarHTML()` and `showShard()` in `js/board-marks.js`, styled at the end of `css/style.css`; test: `tools/shard-test.js` |
+| The big shard fall (round 8, once a match) | the numbers in `data/game_rules.csv` (`shard_round`, `shard_health`, `shard_draw`, `shard_draw_no_champion`); the rules are `js/rules-shard.js` (`shardFall`, `hitShard`, `claimShard`; each champion's bonus is the `shard` and `shardText` of its entry in `js/rules-champions.js`; an attacker sent at it is declared with `at: "shard"`, and can be blocked); the computer's interest in it is `SHARD_CHIP` in `js/ai.js`; the crystal, the cracked table and the info window are `shardHTML()`, `scarHTML()` and `showShard()` in `js/board-marks.js`, styled at the end of `css/style.css`; test: `tools/shard-test.js` |
 | A random event (a mini shard fall in rounds 4 and 12, two rounds long; off in normal play, only `newGame({ events: true })` has them, for a later shake-up mode) | names and descriptions in `data/events.csv`; what each does is `EVENT_ON_START` and `eventNow()` in `js/rules-events.js` (the top of the file says how to add one), with the cost and area-bonus effects in `costFromEffect` and `auraBonus` in `js/effects.js`; the warning card is `eventPill()` in `js/table-effects.js` |
 | The board's look (Shattered Crystal and the other skins) | the `.skin-*` rules in `css/skins.css`; the list of skins is `SKINS` in `js/board.js`; the long cracks are redrawn by `tools/make-crystal.js` |
 | The playable single-file copy | `tools/build-single.js` |

@@ -11,7 +11,17 @@ const plain = all.filter(c => c.type === 'Character' && !c.rules && c.rarity !==
 const filler = plain.find(c => c.group === 'Simple').id;
 const hit = (p, n) => { const h = p.health; dealDamageToPlayer(p, n); return h - p.health; };
 
-ok('the rule is on at 3 characters', RULES.protectAt === 3, 'protectAt=' + RULES.protectAt);
+// The automatic rule is off since blocking came in (Nov 2026); its workings are still checked at 3,
+// so it can be turned back on in data/game_rules.csv.
+ok('the rule is off (protected_min_characters 0)', RULES.protectAt === 0, 'protectAt=' + RULES.protectAt);
+{
+  const [p0] = game(); put(p0, filler); put(p0, filler); put(p0, filler);
+  ok('with the rule off, 3 characters are not Protected', !isProtected(p0));
+  const guard0 = all.find(c => (c.skills || []).includes('Protected') && c.rarity !== 'Unknown');
+  put(p0, guard0.id);
+  ok('with the rule off, the Protected skill still halves damage', isProtected(p0) && hit(p0, 6) === 3, guard0.name);
+}
+RULES.protectAt = 3;
 {
   const [p] = game();
   put(p, filler); put(p, filler);
@@ -35,14 +45,15 @@ ok('the rule is on at 3 characters', RULES.protectAt === 3, 'protectAt=' + RULES
   for (let k = 0; k < 3; k++) put(p, filler);
   const a = put(q, normal.id), b = put(q, pierce.id);
   S.active = 1; S.phase = PHASE.BATTLE; S.pending = null; S.queue.length = 0;
-  let h = p.health; attack(a.uid, null);
+  let h = p.health; testAttack(a.uid, null);
   ok('an attack on a Protected player deals half', h - p.health === Math.ceil(stats(a).a / 2), normal.name + ' ' + stats(a).a + ' -> ' + (h - p.health));
-  h = p.health; attack(b.uid, null);
+  h = p.health; testAttack(b.uid, null);
   ok('a Pierce attack deals full damage to a Protected player', h - p.health === stats(b).a, pierce.name + ' ' + stats(b).a + ' -> ' + (h - p.health));
 }
 ok('every Challenge character has the Protected skill', all.filter(c => (c.skills || []).includes('Challenge')).every(c => c.skills.includes('Protected')));
 const pierceCards = all.filter(c => (c.skills || []).includes('Pierce'));
 ok('Pierce is rare: only Cyber and Mortal cards have it', pierceCards.length > 0 && pierceCards.length <= 6 && pierceCards.every(c => ['Cyber', 'Mortal'].includes(c.group)), pierceCards.map(c => c.name).join(', '));
+RULES.protectAt = 0;
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);
 `);

@@ -107,6 +107,27 @@ curtain_start,Start turn,Board
 curtain_round,{deck} · Round {round},Board
 blade_button,⚔ Strike {damage},Board
 blade_tip,"{card}: deal {damage} damage to an enemy character, once per Battle",Board
+attack_all,"⚔ All attack {name} ({n})",Board
+attack_all_lethal,"☠ LETHAL: all attack ({n})",Board
+attack_go,⚔ Attack with {n},Board
+attack_clear,Clear,Board
+attack_done,Your attack is done this turn. Press To end →,Board
+block_prompt,"Block: tap one of your characters, then the attacker it should stop",Board
+block_done,Done blocking,Button
+block_none,No blocks,Button
+block_incoming,"Unblocked, you take {n} damage",Board
+block_safe,Every hit is blocked,Board
+block_tired,"{name} is tired: it attacked on your last turn, so it can't block",Board
+block_pulled,{name} was pulled in by Challenge and must block that attacker,Board
+block_waiting,{name} is choosing blockers…,Board
+tag_attacking,Attacking,Board
+tag_to_shard,→ Shard,Board
+tag_pulls,Pulls {name},Board
+tag_pulled,Pulled in,Board
+pull_full,{name} is already pulled in by another Challenge attacker,Board
+tag_blocks,Blocks {name},Board
+tag_tired,Tired,Board
+banner_attacked,{name} attacks: choose your blockers,Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
 target_strike,an enemy character to take {damage} damage,Board
 target_data_transfer,one of your characters to lose a Level (you gain {heal} HP),Board

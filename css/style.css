@@ -449,6 +449,25 @@ button, .btn { touch-action: manipulation; }
 .field-card.attackable .card { --glow: drop-shadow(0 0 1.5px var(--danger)) drop-shadow(0 0 1.5px var(--danger)) drop-shadow(0 0 12px var(--danger)); animation: pulse 1.1s ease-in-out infinite; }
 .field-card.ready .card { --glow: drop-shadow(0 0 1.5px rgba(99, 224, 138, 0.9)) drop-shadow(0 0 1.5px rgba(99, 224, 138, 0.9)); }
 @keyframes pulse { 50% { filter: brightness(1.15); } }
+/* attacking and blocking (js/battle.js): attackers step forward with a red edge, blockers get a
+   steel-blue edge, tired characters dim; a small tag under the card says which */
+.field-card.attacking .card { transform: translateY(var(--step, -14px)); --glow: drop-shadow(0 0 1.5px var(--danger)) drop-shadow(0 0 1.5px var(--danger)) drop-shadow(0 0 9px var(--danger)); }
+.field-card[data-side="top"].attacking .card { --step: 14px; }
+.field-card.blocking .card { --glow: drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 10px #8fc7ff); }
+.field-card.pulled .card { --glow: drop-shadow(0 0 1.5px #ffd27a) drop-shadow(0 0 1.5px #ffd27a) drop-shadow(0 0 10px #ffd27a); }
+.field-card.tired .card { filter: brightness(0.6) saturate(0.6); }
+.battle-tag {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  padding: 2px 9px; border-radius: 9px; font: 800 13px/1.25 var(--font-body); letter-spacing: 0.04em;
+  background: rgba(10, 8, 20, 0.88); color: #ffd9cc; border: 1px solid var(--danger); z-index: 3;
+}
+#prompt .btn { white-space: nowrap; }
+.field-card[data-side="top"] .battle-tag { bottom: auto; top: -14px; }
+.field-card.blocking .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
+.field-card.pulled .battle-tag { color: #ffe7b3; border-color: #ffd27a; }
+.field-card.tired .battle-tag { color: rgba(242, 231, 207, 0.75); border-color: rgba(242, 231, 207, 0.35); }
+.face-btn.clear { border-style: solid; border-color: rgba(242, 231, 207, 0.4); background: rgba(20, 16, 34, 0.75); color: #f2e7cf; }
+.face-btn.go { border-style: solid; background: rgba(150, 30, 12, 0.8); }
 .field-card.hit .card { animation: hit 0.45s; }
 @keyframes hit {
   0% { filter: none; } 15% { filter: sepia(1) saturate(6) hue-rotate(-30deg); translate: -5px 2px; }

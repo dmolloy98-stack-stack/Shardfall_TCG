@@ -23,6 +23,16 @@ module.exports.kit = `
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 const putCard = (p, idOrName) => { const c = cardById(idOrName) || cardByName(idOrName); c.owner = p.idx; putOnField(c, p); return c; };
+// One attack in a test: the character attacks the player, the big shard ('shard'), or is blocked by
+// the enemy character with uid t. The one-attack-a-turn limit is lifted so a test can attack again.
+const testAttack = (aUid, t) => {
+  S.attackRound = 0;
+  const b = t != null && t !== 'shard' ? findChar(t)?.c : null;
+  if (b) b.tired = false;
+  if (!move('declare', [{ uid: aUid, at: t === 'shard' ? 'shard' : undefined }])) return false;
+  if (S.pending?.kind === 'block') move('block', b ? [[b.uid, aUid]] : []);
+  return true;
+};
 `;
 
 // The prepared table that tools/cards-test.js and tools/card-equivalence.js play every card on, added

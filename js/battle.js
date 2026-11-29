@@ -1,0 +1,208 @@
+// Shardfall battle on screen: picking attackers on your turn, and blockers when you are attacked.
+// The rules are in js/rules-combat.js ("Combat: attack and block"). This file only holds the picks
+// being made until they go to the rules as one move ("declare" or "block"), so the whole attack
+// is one step for Undo, for recorded matches and (one day) for a friend's screen.
+//   U.plan    [{ uid, at, pull }]        the attackers picked so far, in the order tapped
+//   U.blocks  [[blockerUid, attackerUid]] the blocks picked so far (Challenge pulls are the rules')
+//   U.selected  the character the next tap applies to: the attacker being aimed, or the blocker
+//               being placed
+
+// Is the person here being asked to block right now?
+const humanBlocking = () => S && !S.over && !U.curtain && S.pending?.kind === "block" && isHere(S.players[S.pending.owner]);
+// Is the person here picking attackers right now?
+const humanPlanning = () => humanTurn() && S.phase === PHASE.BATTLE && !S.pending && !attackedThisRound();
+const planOf = uid => U.plan.find(x => x.uid === uid);
+const pulledBy = uid => (S.combat?.attackers || []).filter(x => x.pull === uid);
+
+function resetBattlePicks() { U.plan = []; U.blocks = []; U.selected = null; }
+
+// Called before each redraw: picks that no longer fit (the turn moved on, a character died) go.
+function tidyBattlePicks() {
+  if (!S) return;
+  if (!humanPlanning()) U.plan = [];
+  else U.plan = U.plan.filter(x => { const f = findChar(x.uid); return f && canAttack(f.c) && (x.at !== "shard" || S.shard); });
+  if (!humanBlocking()) U.blocks = [];
+  if (U.selected != null && !findChar(U.selected)) U.selected = null;
+  if (U.selected != null && !U.armed && !humanPlanning() && !humanBlocking()) U.selected = null;
+}
+
+// ---------------------------------------------------------------------------
+// Attacking
+// ---------------------------------------------------------------------------
+// A tap on one of your ready characters: in, then aimed (the next tap on the shard or, for a
+// Challenge character, on an enemy applies to it), then out again.
+function planTap(c) {
+  const x = planOf(c.uid);
+  if (!x) { U.plan.push({ uid: c.uid }); U.selected = c.uid; }
+  else if (U.selected !== c.uid) U.selected = c.uid;
+  else { U.plan = U.plan.filter(y => y !== x); U.selected = null; }
+  render();
+}
+// The attacker being aimed, if it is in the plan.
+const aimedPlan = () => (U.selected != null ? planOf(U.selected) : null);
+// A tap on an enemy character while planning: a Challenge attacker pulls it in to block.
+// Returns false when the tap means nothing here (it then shows the card).
+function planPull(enemy) {
+  const x = aimedPlan(), a = x && findChar(x.uid)?.c;
+  if (!a || !skillNow(a, "Challenge")) return false;
+  if (x.pull === enemy.uid) x.pull = null;
+  else if (U.plan.filter(y => y.pull === enemy.uid).length >= blockLimit(enemy)) { banner(T("pull_full", { name: enemy.name })); return true; }
+  else x.pull = enemy.uid;
+  render();
+  return true;
+}
+// A tap on the big shard while planning: the aimed attacker goes for the shard (tap again: the player).
+function planShard() {
+  const x = aimedPlan();
+  if (!x || !S.shard) return false;
+  x.at = x.at === "shard" ? null : "shard";
+  render();
+  return true;
+}
+// A drag from one of your ready characters, let go over the player, the shard or an enemy.
+function planDrop(uid, where, enemyUid) {
+  const f = findChar(uid);
+  if (!f || !canAttack(f.c)) return;
+  let x = planOf(uid);
+  if (!x) { x = { uid }; U.plan.push(x); }
+  U.selected = uid;
+  if (where === "shard" && S.shard) x.at = "shard";
+  else if (where === "char" && skillNow(f.c, "Challenge")) x.pull = enemyUid;
+  else x.at = null;
+  render();
+}
+const cleanPlan = list => list.map(x => ({ uid: x.uid, ...(x.at === "shard" ? { at: "shard" } : {}), ...(x.pull != null ? { pull: x.pull } : {}) }));
+// Send the attack: the picked attackers, or everyone ready at the player ("All attack").
+function sendAttack(all) {
+  const list = cleanPlan(all ? allReadyAttack() : U.plan);
+  if (!list.length) return;
+  resetBattlePicks();
+  act(() => move("declare", list));
+}
+
+// ---------------------------------------------------------------------------
+// Blocking
+// ---------------------------------------------------------------------------
+// Tap one of your characters, then the attacker it should block. A Tower can take two attackers.
+// Tapping a placed blocker again takes it back.
+function blockTap(c) {
+  const me = S.pending.owner;
+  if (c.owner === me) {
+    if (pulledBy(c.uid).length && !(skillNow(c, "Tower") && pulledBy(c.uid).length < blockLimit(c))) { banner(T("block_pulled", { name: c.name })); return; }
+    if (!canBlock(c) && !pulledBy(c.uid).length) { banner(T("block_tired", { name: c.name })); return; }
+    if (U.selected === c.uid && U.blocks.some(([b]) => b === c.uid)) { U.blocks = U.blocks.filter(([b]) => b !== c.uid); U.selected = null; }
+    else U.selected = U.selected === c.uid ? null : c.uid;
+    render();
+    return;
+  }
+  const isAttacker = S.combat?.attackers.some(x => x.uid === c.uid);
+  if (!isAttacker || U.selected == null) { showDetail(c, { field: true }); return; }
+  const b = findChar(U.selected)?.c;
+  if (!b) return;
+  const mine = U.blocks.filter(([x]) => x === b.uid);
+  if (mine.some(([, a]) => a === c.uid)) U.blocks = U.blocks.filter(([x, a]) => !(x === b.uid && a === c.uid));
+  else {
+    // A blocker already at its limit moves to the new attacker (a Tower drops its oldest).
+    const room = blockLimit(b) - pulledBy(b.uid).length;
+    if (mine.length >= room) { const drop = mine[0]; U.blocks = U.blocks.filter(p => p !== drop); }
+    U.blocks.push([b.uid, c.uid]);
+  }
+  const left = blockLimit(b) - pulledBy(b.uid).length - U.blocks.filter(([x]) => x === b.uid).length;
+  if (left <= 0) U.selected = null;
+  render();
+}
+function sendBlocks() {
+  if (!humanBlocking()) return;
+  const pairs = U.blocks.map(p => p.slice());
+  resetBattlePicks();
+  act(() => move("block", pairs));
+}
+// Every block on the table right now: the ones picked and the Challenge pulls.
+const blocksShown = () => [...(S.combat?.attackers || []).filter(x => x.pull != null).map(x => [x.pull, x.uid]), ...U.blocks];
+
+// ---------------------------------------------------------------------------
+// Previews, played out on a copy of the game (like the fight badges in js/previews.js)
+// ---------------------------------------------------------------------------
+// What happens if the selected blocker also blocks attacker aUid: { aDies, tDies, dmg, ... } as
+// previewBadge() reads it, seen from the blocker's side.
+function blockPreview(aUid) {
+  const bUid = U.selected;
+  if (bUid == null) return null;
+  const hpOf = uid => { const f = findChar(uid); return f ? Math.max(0, rawStats(f.c).h) : 0; };
+  const h0 = hpOf(aUid);
+  return previewRun(() => {
+    if (!chooseBlocks([...U.blocks.filter(([b, a]) => !(b === bUid && a === aUid)), [bUid, aUid]])) return null;
+    const me = S.players[1 - S.active];
+    return { aDies: !findChar(bUid), tDies: !findChar(aUid), dmg: h0 - hpOf(aUid), first: false, theirs: false, lethal: S.over && S.winner === me.idx };
+  });
+}
+// How much the person blocking will take with the blocks picked so far.
+function incomingDamage() {
+  const idx = S.pending.owner;
+  return previewRun(() => { const h = S.players[idx].health; return chooseBlocks(U.blocks) ? h - S.players[idx].health : 0; }) || 0;
+}
+// The planned attack with nobody blocking, for the badge on the enemy's life crystal.
+function planPreview() {
+  const list = cleanPlan(U.plan);
+  const h0 = opponent().health;
+  return previewRun(() => {
+    if (!declareAttack(list)) return null;
+    if (S.pending?.kind === "block") chooseBlocks([]);
+    return { dmg: h0 - opponent().health, aDies: false, lethal: S.over && S.winner === S.active };
+  });
+}
+// The most the planned attack can deal to the player if nobody blocks.
+const plannedFace = () => U.plan.filter(x => x.at !== "shard").reduce((n, x) => n + stats(findChar(x.uid).c).a, 0);
+
+// ---------------------------------------------------------------------------
+// What the board shows (js/board.js asks these while drawing)
+// ---------------------------------------------------------------------------
+// Extra classes and a small tag for a character on the table, during an attack or a block.
+function battleMarks(c) {
+  const cls = [];
+  let tag = "";
+  const name = uid => findChar(uid)?.c.name || "";
+  const x = planOf(c.uid);
+  if (x) {
+    cls.push("attacking");
+    tag = x.at === "shard" ? T("tag_to_shard") : x.pull != null ? T("tag_pulls", { name: name(x.pull) }) : T("tag_attacking");
+  }
+  const cx = S.combat?.attackers.find(y => y.uid === c.uid);
+  if (cx) { cls.push("attacking"); tag = cx.at === "shard" ? T("tag_to_shard") : T("tag_attacking"); }
+  if (S.combat) {
+    const mine = blocksShown().filter(([b]) => b === c.uid);
+    if (mine.length) { cls.push("blocking"); tag = T("tag_blocks", { name: mine.map(([, a]) => name(a)).join(" + ") }); }
+    if (humanBlocking() && c.owner === S.pending.owner && !canBlock(c) && !mine.length) { cls.push("tired"); tag = T("tag_tired"); }
+  } else if (c.tired && c.owner !== S.active) { cls.push("tired"); tag = T("tag_tired"); }
+  if (U.plan.some(y => y.pull === c.uid)) { cls.push("pulled"); tag = T("tag_pulled"); }
+  return { cls, tag };
+}
+// May this enemy character be tapped as the target of the current pick? (It glows red.)
+function battleTargetable(c) {
+  if (humanBlocking()) return U.selected != null && !!S.combat?.attackers.some(x => x.uid === c.uid);
+  if (humanPlanning() && c.owner !== S.active) {
+    const x = aimedPlan(), a = x && findChar(x.uid)?.c;
+    return !!a && skillNow(a, "Challenge");
+  }
+  return false;
+}
+// The badge above a glowing enemy: how the block or the pull ends.
+function battleBadge(c) {
+  if (humanBlocking()) return previewBadge(blockPreview(c.uid));
+  const x = aimedPlan();
+  return x ? previewBadge(fightPreview(x.uid, c.uid)) : "";
+}
+// The middle band during Battle: the buttons for attacking, or what is going on.
+function battleBandHTML(me, them) {
+  if (humanBlocking()) return "";   // the prompt bar says it all (js/board.js renderPrompt)
+  if (!humanPlanning()) return null;
+  const readyN = me.field.chars.filter(canAttack).length;
+  if (!readyN) return null;
+  if (U.plan.length) {
+    const n = U.plan.length, dmg = plannedFace();
+    return `<button type="button" class="face-btn go" data-act="attackgo" style="width:${L.splitW}px">${esc(T("attack_go", { n }))}${dmg ? ` · ${dmg}` : ""}</button>`
+      + `<button type="button" class="face-btn clear" data-act="attackclear" style="left:${L.splitAllX}px;width:${L.splitW}px">${esc(T("attack_clear"))}</button>`;
+  }
+  const lethal = lethalNow();
+  return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall">${esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN }))}</button>`;
+}

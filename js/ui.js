@@ -38,6 +38,7 @@ const isHere = p => !!p && seatControl(p) === "here";
 // whoever's turn it is.
 function viewIdx() {   // asked for every card on every redraw, so it builds no lists
   const [a, b] = S.players, ha = isHere(a), hb = isHere(b);
+  if (ha && hb && S.pending?.kind === "block") return S.pending.owner;   // two on one device: the defender blocks from their own side
   return ha && !hb ? 0 : hb && !ha ? 1 : S.active;
 }
 
@@ -144,7 +145,9 @@ const U = {
   screen: "menu",
   deckId: DATA.decks[PREFS.get("deck")] ? PREFS.get("deck") : DATA.deckOrder[0],   // a starter or a saved custom deck
   mode: "ai",
-  selected: null,        // uid of the attacker picked in Battle
+  selected: null,        // uid of the attacker being aimed, or the blocker being placed (js/battle.js)
+  plan: [],              // the attackers picked this Battle, not sent yet (js/battle.js)
+  blocks: [],            // the blocks picked, not sent yet (js/battle.js)
   armed: null,           // { uid, from: "hand" | "field" } equipment waiting for a character
   curtain: false,
   ended: false,
@@ -190,7 +193,7 @@ const U = {
   hist: [], recentLog: [],   // the turn history, and log lines just written (for it)
   clash: null,           // the fight going on now: { at, swift, n, uids }
   lastAttacker: null, lastTarget: null, lungeWind: 0,   // the last attack: who, at whom, its wind-up
-  multiAttack: false,    // "All attack" is running (no wind-ups between attackers)
+  rushAt: -1e9,          // when several attackers last swooped in one rush (no wind-ups)
   finalHero: null,       // uid of the character that dealt the winning blow
   shardFellAt: 0, shardHitAt: 0,   // when the big shard landed, and was last hit
   scar: null,            // the cracked table under the big shard, drawn once a match: { game, paths }
@@ -239,7 +242,7 @@ function scheduleAI() {
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
   clearTimeout(U.aiTimer);
-  Object.assign(U, { selected: null, armed: null, curtain: false, ended: false, undo: [], turnColor: null });
+  Object.assign(U, { selected: null, plan: [], blocks: [], armed: null, curtain: false, ended: false, undo: [], turnColor: null });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
 }
 
@@ -274,7 +277,7 @@ function onPhaseButton() {
 function passTurn() {
   const p = active();
   const playable = S.phase === PHASE.SETUP ? p.hand.filter(c => canPlay(c, p)).length : 0;
-  const ready = S.phase <= PHASE.BATTLE ? p.field.chars.filter(c => !c.hasAttacked && !skillNow(c, "Tower")).length : 0;
+  const ready = S.phase <= PHASE.BATTLE && !attackedThisRound() ? p.field.chars.filter(c => !c.hasAttacked && !skillNow(c, "Tower")).length : 0;
   if (!U.passCheck || matchRule("coached") || (!playable && !ready)) { act(() => move("end")); return; }
   const left = [playable && `${p.mana} mana and ${playable} card${playable > 1 ? "s" : ""} you can play`, ready && `${ready} character${ready > 1 ? "s" : ""} that can still attack`].filter(Boolean).join(", and ");
   openModal(`<h2 id="modal-title">Pass your turn?</h2><p>You still have ${esc(left)}.</p>
@@ -299,23 +302,6 @@ function autoFlow() {
   }
 }
 
-// "All attack": the rules are in js/engine.js. The blows come in one rush, without wind-ups,
-// and one Undo takes the whole attack back.
-function attackAllFaceMove() {
-  U.multiAttack = true;
-  try { return move("allFace"); } finally { U.multiAttack = false; }
-}
-
-// With two or more guards (Challenge or Tower) the attacker's player picks which one to hit.
-// The rules send an attack aimed anywhere else to the first guard, which is right when there
-// is only one. With several, that took the choice away, so such a tap now asks for a guard.
-function mustPickGuard(target) {
-  const g = guards(opponent());
-  if (g.length < 2 || g.includes(target)) return false;
-  banner("Choose a guard to attack");
-  return true;
-}
-
 function clickChar(uid) {
   const human = humanTurn();
   const found = findChar(uid);
@@ -332,14 +318,10 @@ function clickChar(uid) {
     }
     return;
   }
-  if (human && S.phase === PHASE.BATTLE) {
-    if (found.p === active() && canAttack(found.c)) { U.selected = U.selected === uid ? null : uid; render(); return; }
-    if (found.p !== active() && U.selected) {
-      if (mustPickGuard(found.c)) return;
-      const a = U.selected; U.selected = null;
-      act(() => move("attack", a, uid));
-      return;
-    }
+  if (humanBlocking()) { blockTap(found.c); return; }   // js/battle.js
+  if (humanPlanning()) {
+    if (found.p === active() && canAttack(found.c)) { planTap(found.c); return; }
+    if (found.p !== active() && planPull(found.c)) return;
   }
   showDetail(found.c, { field: true });
 }
