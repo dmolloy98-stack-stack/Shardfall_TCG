@@ -97,7 +97,7 @@ function showChampion(p) {
 // Protected: shown on the player's plate while they take half damage.
 function protLine(p) {
   if (!isProtected(p)) return "";
-  const why = p.field.chars.length >= RULES.protectAt ? `${RULES.protectAt} or more characters` : "a Protected character";
+  const why = RULES.protectAt > 0 && p.field.chars.length >= RULES.protectAt ? `${RULES.protectAt} or more characters` : "a Protected character";
   return `<span class="prot-line" title="${esc(p.name)} has ${why}: damage to them is halved, rounded up. Pierce ignores it.">${esc(DATA.skills.Protected?.icon || "▣")} Protected · half damage</span>`;
 }
 

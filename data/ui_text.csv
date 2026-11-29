@@ -124,6 +124,7 @@ tag_attacking,Attacking,Board
 tag_to_shard,→ Shard,Board
 tag_pulls,Pulls {name},Board
 tag_pulled,Pulled in,Board
+pull_full,{name} is already pulled in by another Challenge attacker,Board
 tag_blocks,Blocks {name},Board
 tag_tired,Tired,Board
 banner_attacked,{name} attacks: choose your blockers,Board

@@ -4,10 +4,11 @@
 // ---------------------------------------------------------------------------
 // Damage and death
 // ---------------------------------------------------------------------------
-// Protected: a player with RULES.protectAt or more characters, or with a character that has the
-// Protected skill, takes half damage, rounded up. An attacker with Pierce ignores it.
+// Protected: a player with a character that has the Protected skill takes half damage, rounded up.
+// An attacker with Pierce ignores it. (A player with RULES.protectAt or more characters used to be
+// Protected too; that rule is off, 0, since blocking came in, Nov 2026.)
 function isProtected(p) {
-  return !!RULES.protectAt && (p.field.chars.length >= RULES.protectAt || p.field.chars.some(c => skillNow(c, "Protected")));
+  return (RULES.protectAt > 0 && p.field.chars.length >= RULES.protectAt) || p.field.chars.some(c => skillNow(c, "Protected"));
 }
 function dealDamageToPlayer(p, amount, source) {
   if (amount <= 0 || S.over) return;
@@ -177,7 +178,9 @@ function declareAttack(attackers) {
     let pull = null;
     if (x.pull != null) {
       if (!skillNow(a, "Challenge")) return false;
-      if (!defender.field.chars.some(c => c.uid === x.pull)) return false;
+      const e = defender.field.chars.find(c => c.uid === x.pull);
+      // An enemy can be pulled in only as many times as it can block (a Tower: twice).
+      if (!e || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
       pull = x.pull;
     }
     list.push({ uid, at, pull });

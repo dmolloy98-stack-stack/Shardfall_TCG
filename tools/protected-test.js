@@ -17,6 +17,9 @@ ok('the rule is off (protected_min_characters 0)', RULES.protectAt === 0, 'prote
 {
   const [p0] = game(); put(p0, filler); put(p0, filler); put(p0, filler);
   ok('with the rule off, 3 characters are not Protected', !isProtected(p0));
+  const guard0 = all.find(c => (c.skills || []).includes('Protected') && c.rarity !== 'Unknown');
+  put(p0, guard0.id);
+  ok('with the rule off, the Protected skill still halves damage', isProtected(p0) && hit(p0, 6) === 3, guard0.name);
 }
 RULES.protectAt = 3;
 {

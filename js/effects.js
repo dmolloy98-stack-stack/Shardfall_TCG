@@ -40,7 +40,7 @@ const RULE_WORDS = {
   lord: "<Fracture> <n>: while on the field, that faction's cards get +n, its spells +n, and curses can't target its cards",
   redirect: ": once per turn, the first damage to it or its player goes to an enemy of its player's choice",
   shepherd: "<Kind>: when another card of that faction dies, absorb its stats or return it to hand",
-  defend: "<n>: +n to all stats while defending",
+  defend: "<n>: +n to all stats while blocking",
   sacrifice: "<Kind>: after its owner's Battle phase, may sacrifice one of that faction for +1 to all stats and a full heal",
   freeEquip: ": its owner's equipment costs nothing",
   equipCostMax: "<n>: equipping this character costs at most n",

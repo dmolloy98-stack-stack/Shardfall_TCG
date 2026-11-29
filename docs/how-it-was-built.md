@@ -182,6 +182,12 @@ notes; the campaign's list is built from them. A world's look (medallion, entran
 in its `data/factions.csv` row, and its Name is what players read. Tokens are rows of
 `data/tokens.csv`. Each ability clause and "who" word is described once, in `js/effects.js`.
 
+**Blocking is a question to the other player, like a counter spell.** A declared attack sets
+`S.combat` and asks the defender with `S.pending = { kind: "block" }`, so the game waits for the
+player who isn't taking their turn. The computer answers it at any time (`aiDecide`), the screen
+waits for a person, and the move list records it as the defender's move (`decider()`). Only one
+attack a turn (`S.attackRound`), so a turn never has two combats to keep apart. (Nov 2026)
+
 ## The screen
 
 **Fast redraws.** `render()` describes the whole table, split into regions; regions whose HTML
@@ -213,6 +219,13 @@ the limit, are left out with a note, never an error. (27 Nov 2026)
 **One click handler per area.** Each area of the screen has one handler that reads a `data-…`
 attribute and picks a branch. A second handler, or a second branch for the same action, causes
 double actions.
+
+**Battle picks stay on the screen until they are sent as one move.** Choosing attackers, or
+blockers, takes many taps. Those taps only change `U.plan` and `U.blocks` (`js/battle.js`); the
+rules see one `declare` move and one `block` move. So Undo takes back a whole attack, a recorded
+match has two short notes per combat, and Play a Friend will send each player's whole choice at
+once. The badges (how a block ends, the damage still coming) are worked out on a copy of the game,
+like the other previews. (Nov 2026)
 
 ## Saving and loading
 
@@ -325,8 +338,17 @@ button stops working (`backup` skill) (27 Nov 2026).
   players have none. They wait for a later "shake-up" mode. The big shard fall stays (27 Nov 2026).
 - Champion leveling means the champions' passive abilities (`CHAMPION_RULES`) level up; a champion
   card never transforms into another version, so no "levelled card" state is needed (27 Nov 2026).
+- Combat is attack-and-block, like Magic and Legends of Runeterra (29 Nov 2026): attackers all go
+  for the player (or the big shard), the defender picks blockers, several may share one attacker,
+  a Tower blocks two, attacking tires a character until its next turn, Challenge pulls in a
+  blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays.
 
 ## Traps already fallen into
+
+- **Turning a rule's number to 0 can switch off more than the rule.** `isProtected()` checked the
+  "3 characters" number first, so setting it to 0 silently switched off the Protected skill too
+  (caught Nov 2026 before release). When a number turns a rule off, test the things that should
+  still work without it (`tools/protected-test.js` does now).
 
 - **A duplicate click branch** stopped played cards from being counted. One branch per action.
 - **Stale cached files froze the menu** after an update (pull request #9). The stylesheet and
@@ -370,4 +392,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-11-29, pull request #49 (two Zombie card numbers put back; nothing new to record).
+Last checked: 2026-11-29, the attack-and-block pull request (new owner decision, two patterns and a trap).

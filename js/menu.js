@@ -164,18 +164,18 @@ function championsHTML() {
 
 // The Protected rule ("Protected" in js/engine.js), explained at the top of the Skills tab.
 function protectedRuleHTML() {
-  if (!RULES.protectAt) return "";
   const icon = k => esc(DATA.skills[k]?.icon || "");
   const names = k => DATA.cardList.filter(c => c.skills.includes(k)).map(c => esc(c.name)).join(", ");
+  const byCount = RULES.protectAt > 0;   // the old "enough characters" rule, off since blocking came in
   return `<section class="rule-box">
     <h2>${icon("Protected")} Rule: Protected</h2>
-    <p>A player with <b>${RULES.protectAt} or more characters</b> on their side of the table is <b>Protected</b>. A Protected player takes <b>half</b> of any damage, rounded up.</p>
+    <p>${byCount ? `A player with <b>${RULES.protectAt} or more characters</b> on their side of the table, or with a character that has the <b>${icon("Protected")} Protected</b> skill, is <b>Protected</b>.` : `A player with a character that has the <b>${icon("Protected")} Protected</b> skill on their side is <b>Protected</b>.`} A Protected player takes <b>half</b> of any damage, rounded up.</p>
     <table class="rule-table"><tr><th>Damage</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
       <tr><th>Protected takes</th><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td></tr></table>
     <ul>
-      <li>It counts every character on that side, Towers included. Drop below ${RULES.protectAt} and the protection is gone at once.</li>
-      <li>A character with the <b>${icon("Protected")} Protected</b> skill makes its player Protected on its own, however many characters there are. These cards have it: ${names("Protected")}.</li>
-      <li>It halves all damage to the player: attacks, Overwhelm and spells.</li>
+      ${byCount ? `<li>It counts every character on that side, Towers included. Drop below ${RULES.protectAt} and the protection is gone at once.</li>` : ""}
+      <li>These cards have the Protected skill: ${names("Protected")}. The protection goes as soon as the last of them leaves the table.</li>
+      <li>It halves all damage to the player: unblocked attackers, Overwhelm and spells.</li>
       <li>A character with <b>${icon("Pierce")} Pierce</b> ignores it: its attacks hit the player for full damage. These cards have it: ${names("Pierce")}.</li>
       <li>The player's name plate shows <b>${icon("Protected")} Protected · half damage</b> while it is on.</li>
     </ul>

@@ -71,6 +71,13 @@ const hp = c => rawStats(c).h;
   move('block', [[guard.uid, other.uid]]);
   ok('the pulled enemy blocks its Challenger', !alive(victim) && hp(ch) === 3 && q.health === 25, [alive(victim), hp(ch), q.health].join(' '));
 }
+{ // two Challengers can't both pull in one enemy that can block only once
+  const [p, q] = game();
+  const c1 = mk(p, 1, 3, ['Challenge']), c2 = mk(p, 1, 3, ['Challenge']), e = mk(q, 1, 3);
+  ok('two pulls on one ordinary enemy are refused', !move('declare', [{ uid: c1.uid, pull: e.uid }, { uid: c2.uid, pull: e.uid }]));
+  const t = mk(q, 1, 9, ['Tower']);
+  ok('a Tower can be pulled in twice', move('declare', [{ uid: c1.uid, pull: t.uid }, { uid: c2.uid, pull: t.uid }]) && move('block', []));
+}
 { // Swift, Parry, Overwhelm, Pierce
   const [p, q] = game();
   const s = mk(p, 3, 1, ['Swift']), b = mk(q, 5, 3);

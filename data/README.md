@@ -78,7 +78,7 @@ If a value has a comma in it (any effect with two actions), the whole Effect cel
 | `lord <Faction> <n>` | While it's on the field (either side), that faction's cards get +n to each stat, its spells deal or give n more, and curse spells can't target its cards | The Simplistic |
 | `redirect` | Once per turn, the first damage to it or its player goes to an enemy of its player's choice | IP Man |
 | `shepherd <Faction>` | When another of your cards of that faction dies: absorb its stats, or return it to your hand | Soul Shepard |
-| `defend <n>` | +n to all stats while defending | The Man Ape |
+| `defend <n>` | +n to all stats while blocking (the extra health is a shield that soaks damage first) | The Man Ape |
 | `sacrifice <Faction>` | After your Battle phase you may sacrifice one of that faction for +1 to all stats and a full heal | The Man Ape |
 | `freeEquip` | Your equipment costs nothing | Sensei |
 | `equipCostMax <n>` | Equipping this character costs at most n | Weapons Enthusiast |

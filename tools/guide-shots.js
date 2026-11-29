@@ -73,7 +73,7 @@ function setupBoard({ phase = "setup", select = false } = {}) {
   const put = (p, name) => { const c = cardByName(name); putOnField(c, p); c.hasAttacked = false; return c; };
   S.round = 9; me.manaMax = 5; me.mana = 3; ai.manaMax = 4; ai.mana = 0; ai.manaToken = false;
   me.health = 16; ai.health = 11;
-  const sw = put(me, "Simple Swordsman"); put(me, "Simple Farmer"); put(me, "Simple Bowman");
+  const sw = put(me, "Simple Swordsman"); const fa = put(me, "Simple Farmer"); put(me, "Simple Bowman");
   attach(cardByName("Sword"), sw);
   put(ai, "Fat Monkey"); put(ai, "Chimp"); put(ai, "Orangutan");
   me.field.equips.push(cardByName("Helm"));
@@ -88,7 +88,7 @@ function setupBoard({ phase = "setup", select = false } = {}) {
   me.hasDrawn = true;
   U.curtain = false; U.ended = false;
   showScreen("game");
-  if (select) U.selected = sw.uid;
+  if (select) { U.plan = [{ uid: sw.uid }, { uid: fa.uid }]; U.selected = fa.uid; }   // two attackers picked (js/battle.js)
   render();
   document.getElementById("banner").hidden = true;
   document.getElementById("hint").hidden = true;
@@ -112,7 +112,8 @@ function showDiagram(html) {
   await serve(ctx);
   let page = await ctx.newPage();
   await page.addInitScript(() => { try { localStorage.setItem("shardfall.welcomed", "true"); } catch {} });
-  const fresh = async () => { await page.goto(url); await page.waitForFunction(() => typeof startGame === "function"); await page.evaluate(() => document.fonts.ready); };
+  // about:blank first makes it a real reload: going to the same #menu address again would keep the last picture's labels
+  const fresh = async () => { await page.goto("about:blank"); await page.goto(url); await page.waitForFunction(() => typeof startGame === "function"); await page.evaluate(() => document.fonts.ready); };
   const jpg = (name, clip) => page.screenshot({ path: path.join(OUT, name), type: "jpeg", quality: 84, clip });
 
   // 1. The whole table, numbered.
@@ -155,15 +156,14 @@ function showDiagram(html) {
   await page.evaluate(setupBoard, { phase: "battle", select: true });
   await page.waitForTimeout(1200);
   await page.evaluate(annotate, [
-    { box: ".field-card.selected", pad: 8 },
+    { box: '.field-card.attacking[data-side="bottom"]', pad: 8 },
+    { box: '[data-act="attackgo"]', pad: 4 },
     { box: '.field-card[data-side="top"]', pad: 10 },
-    { box: ".face-btn", pad: 4 },
     { arrow: { from: [372, 486], to: [545, 505], bend: 0.05 } },
-    { arrow: { from: [352, 250], to: [543, 268], bend: 0.05 } },
-    { arrow: { from: [382, 330], to: [510, 410], bend: -0.1 } },
-    { label: "1  Tap one of your characters", at: [40, 490] },
-    { label: "2  Tap an enemy to fight it", at: [40, 250] },
-    { label: "3  …or hit the player directly", at: [40, 330] },
+    { arrow: { from: [400, 352], to: [515, 405], bend: -0.1 } },
+    { label: "1  Tap the characters that attack", at: [40, 490] },
+    { label: "2  Press Attack: they all go for the player", at: [40, 330] },
+    { label: "3  The other side chooses blockers", at: [40, 250] },
   ]);
   await jpg("battle.jpg", { x: 0, y: 66, width: 1440, height: 534 });
 
@@ -190,7 +190,7 @@ function showDiagram(html) {
     return `<div style="display:flex;align-items:center;gap:26px">
       <div style="display:grid;gap:10px;justify-items:center">${lab("Attacker", "Simple Bowman")}${card("Simple Bowman")}</div>
       <div style="font-size:54px;color:#ffd27a;line-height:1">⚔</div>
-      <div style="display:grid;gap:10px;justify-items:center">${lab("Defender", "Simple Farmer")}${card("Simple Farmer")}</div></div>
+      <div style="display:grid;gap:10px;justify-items:center">${lab("Blocker", "Simple Farmer")}${card("Simple Farmer")}</div></div>
       <ol style="margin:0;padding-left:1.3em;font-size:19px;line-height:1.5;max-width:560px">
         <li><b style="color:#ffe3a8">The Bowman has Swift (»),</b> so it strikes first. Without Swift, both would strike at the same time.</li>
         <li><b style="color:#ffe3a8">The Bowman deals its ⚔ Attack</b> (1) to the Farmer's ♥ Health (1).</li>

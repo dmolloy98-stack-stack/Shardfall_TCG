@@ -94,3 +94,10 @@ Left to tune when Play a Friend is built (Claude's guesses, the owner can overru
 
 - The Testing tools' moves (`testMana`, `testDraw` in `MOVES`, `js/engine.js`) are real moves, so a
   friend's browser could send them. Refuse them in online matches (found by the code review, Nov 2026).
+
+## Blocking (added Nov 2026)
+
+Since attack-and-block came in, the defending player answers during the other player's turn:
+the attacker's `declare` move asks them, and their `block` move comes back. It works like the
+counter window: the game waits on `S.pending.owner`, and each browser sends only its own moves.
+The attacker's screen should show "choosing blockers…" while it waits, which it already does.

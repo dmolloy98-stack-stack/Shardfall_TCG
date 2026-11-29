@@ -45,7 +45,9 @@ const aimedPlan = () => (U.selected != null ? planOf(U.selected) : null);
 function planPull(enemy) {
   const x = aimedPlan(), a = x && findChar(x.uid)?.c;
   if (!a || !skillNow(a, "Challenge")) return false;
-  x.pull = x.pull === enemy.uid ? null : enemy.uid;
+  if (x.pull === enemy.uid) x.pull = null;
+  else if (U.plan.filter(y => y.pull === enemy.uid).length >= blockLimit(enemy)) { banner(T("pull_full", { name: enemy.name })); return true; }
+  else x.pull = enemy.uid;
   render();
   return true;
 }
