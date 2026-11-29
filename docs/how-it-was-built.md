@@ -343,7 +343,8 @@ button stops working (`backup` skill) (27 Nov 2026).
 - Combat is attack-and-block, like Magic and Legends of Runeterra (29 Nov 2026): attackers all go
   for the player (or the big shard), the defender picks blockers, several may share one attacker,
   a Tower blocks two, attacking tires a character until its next turn, Challenge pulls in a
-  blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays.
+  blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays. With
+  several blockers, the defender chooses their order and the attacker's blow follows it (29 Nov).
 
 ## Traps already fallen into
 
