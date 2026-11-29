@@ -5,6 +5,12 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Zombie changes undone — the owner's call (29 Nov), built
+
+After the champion level-ups (#48) Zombie read 57.5% (60.6% in GitHub's quick run), so the owner had
+the 27 Nov Zombie changes undone: Sneaky Skinbag costs 4 again, Hungry Corpse is 2/1 again. In 2,000
+games: Digital 55.8, Monkey 54.3, Fighter 48.3, Simple 47.8, Zombie 44.0; first player 57.3%.
+
 ## Champion level-ups — the owner's design (28 Nov), built
 
 - **The Man Ape:** Chest Thump levels up (named Troop Tribute by Claude; the owner may rename it)

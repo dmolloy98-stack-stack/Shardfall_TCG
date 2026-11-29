@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 48: **Update 48** (2026-11-28): The Man Ape's Chest Thump levels up (Troop Tribute) once 4 of your Monkeys have died: the +1 Attack then works on both players' turns. Soul Shepard now grows from every character that dies, from any world. After 10, each one gives it +1 Attack instead of +1 Health.
+Update 49: **Update 49** (2026-11-29): Zombie's Sneaky Skinbag costs 4 again and Hungry Corpse is 2/1 again: Soul Shepard's new level-up made the deck strong enough without them.
+
+**Update 48** (2026-11-28): The Man Ape's Chest Thump levels up (Troop Tribute) once 4 of your Monkeys have died: the +1 Attack then works on both players' turns. Soul Shepard now grows from every character that dies, from any world. After 10, each one gives it +1 Attack instead of +1 Health.
 
 **Update 45** (2026-11-27): The Zombie deck is stronger: Sneaky Skinbag costs 3 instead of 4, and Hungry Corpse is 2/2 instead of 2/1.
-
-**Update 43** (2026-11-27): Random events (mini shard falls) are switched off for now; they will come back in a later shake-up mode, lasting a turn for each player. The big shard fall stays. Deck codes: share a deck you built as one line of text from the deck builder, and paste a friend's code to get their deck.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -27,22 +27,22 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-11-28 with `node tools/winrates.js 50` (50 games per pairing), after the champion level-ups:
+Measured 2026-11-29 with `node tools/winrates.js 50` (50 games per pairing), after undoing the 27 Nov Zombie changes:
 
 ```
-zombie_starter        57.5%  (230/400)
-digital_starter       51.8%  (207/400)
-monkey_starter        50.8%  (203/400)
-simple_starter        45.5%  (182/400)
-fighter_starter       44.5%  (178/400)
+digital_starter       55.8%  (223/400)
+monkey_starter        54.3%  (217/400)
+fighter_starter       48.3%  (193/400)
+simple_starter        47.8%  (191/400)
+zombie_starter        44.0%  (176/400)
 First player wins: 57.3%
-Average game: 13.7 turns (both players' turns counted)
+Average game: 13.5 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **-281258127**, random games (rand 300) **-1738197499**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **1875124279**, random games (rand 300) **698235703**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
