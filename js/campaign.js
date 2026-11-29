@@ -179,6 +179,6 @@ onGameEvent((type, d) => {
   } else if (type === "playerDamage" && d.player === 0 && d.amount >= 4) {
     championSay("hit");
   } else if (type === "gameOver") {
-    championSay(d.winner === 1 ? "win" : "lose", { force: true });
+    if (d.winner != null) championSay(d.winner === 1 ? "win" : "lose", { force: true });   // a draw: no line written for it
   }
 });

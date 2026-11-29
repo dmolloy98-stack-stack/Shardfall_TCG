@@ -192,6 +192,15 @@ expected, not a bug, and the shipped recorded matches were made again. (Nov 2026
 
 ## The screen
 
+**Two players on one device: whoever must act holds the device.** The screen remembers who is
+holding the device (`U.seat`). Before each redraw, `checkHandOver()` (`js/board.js`) compares it
+with the player who must act now (`decider()`: the one answering a question, else the one whose
+turn it is), and puts up the pass-the-device screen when they differ; the table then shows the
+holder's side. One rule covers the start of a turn, blocking, the way back, and a question on the
+other player's turn, so a new kind of question gets its hand-over for free. Before this, the table
+flipped to the defender while the attacker held the device, showing each player the other's hand
+(29 Nov 2026).
+
 **Fast redraws.** `render()` describes the whole table, split into regions; regions whose HTML
 didn't change are skipped, and unchanged pieces are kept. So a value that changes all the time (a
 timer, a random number) must never go into the HTML, or that region redraws on every frame and
@@ -345,6 +354,10 @@ button stops working (`backup` skill) (27 Nov 2026).
   a Tower blocks two, attacking tires a character until its next turn, Challenge pulls in a
   blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays. With
   several blockers, the defender chooses their order and the attacker's blow follows it (29 Nov).
+- Both players falling at once (damage to everything: Fire Storm, Flame Surge, Zombombadier) is a
+  draw. A draw counts as neither a win nor a loss on a deck's record (29 Nov 2026).
+- Two players on one device pass the device before and after blocking, not only between turns, so
+  neither sees the other's hand (29 Nov 2026).
 
 ## Traps already fallen into
 
@@ -392,7 +405,11 @@ button stops working (`backup` skill) (27 Nov 2026).
   redrawn on every render, which would make a reader repeat it (27 Nov 2026 run, #47).
 - **An old saved match** can lack a newer field and crash (fixed Nov 2026). Every field in `S`
   needs a default in `baseState()`.
+- **Checking for a winner after each player is hit** made damage to everyone unfair: the first
+  player's fall ended the match at once, so the second player always won and was never hurt, and
+  the draw end screen could never show (found in the 29 Nov 2026 review). Damage that hits both
+  players at once is dealt with `together` and checked once, after both (`damageEverything()`).
 
 ---
 
-Last checked: 2026-11-29, pull request #51 (the owner's blocker-order decision recorded).
+Last checked: 2026-11-29, pull request #52 (the hand-over rule for two players on one device, the draw when both fall, and its trap).

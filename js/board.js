@@ -244,8 +244,47 @@ function skinButtons(attr) {
   return SKINS.map(k => `<button type="button" class="skin-tile" ${attr}="${k.id}" aria-pressed="${k.id === U.skin}"><span class="skin-preview skin-${k.id}"></span><strong>${esc(k.name)}</strong><span>${esc(k.desc)}</span></button>`).join("");
 }
 
+// ---------------------------------------------------------------------------
+// Two players on one device (matchRule "curtain"): the device is passed whenever the player who must
+// act now (the one answering a question, such as choosing blockers, else the one whose turn it is)
+// isn't the one holding it (U.seat). The pass-the-device screen hides both hands until they tap
+// (the owner's choice, 29 Nov 2026: before and after blocking, as well as between turns).
+// ---------------------------------------------------------------------------
+function checkHandOver() {
+  if (!S || !matchRule("curtain")) return;
+  if (S.over) U.curtain = false;   // the end screen shows instead
+  else if (decider() !== U.seat) U.curtain = true;
+}
+// Why the device is being passed: "block" (you are attacked), "question" (a choice to make on the
+// other player's turn), "back" (back to your own turn) or "turn" (your turn starts).
+function curtainKind() {
+  if (S.pending?.kind === "block") return "block";
+  if (decider() !== S.active) return "question";
+  return U.turnTaken === S.round ? "back" : "turn";
+}
+// The person tapped "ready" on the pass-the-device screen: they hold the device now.
+function takeDevice() {
+  const kind = curtainKind();
+  U.curtain = false;
+  U.seat = decider();
+  if (U.seat === S.active) U.turnTaken = S.round;
+  if (kind === "turn") yourTurnMoment();
+  return kind;
+}
+function curtainHTML() {
+  const who = S.players[decider()], kind = curtainKind();
+  const line = kind === "block" ? T("curtain_block", { name: active().name })
+    : kind === "question" ? T("curtain_question", { name: active().name })
+    : kind === "back" ? T("curtain_back")
+    : T("curtain_round", { deck: who.deckLabel ?? who.faction + " deck", round: S.round });
+  const ev = kind === "turn" ? eventLine() : null;
+  const go = kind === "block" ? T("curtain_block_go") : kind === "question" ? T("curtain_question_go") : kind === "back" ? T("curtain_back_go") : T("curtain_start");
+  return `<div class="curtain"><p>${esc(T("curtain_pass"))}</p><h2>${esc(who.name)}</h2><p>${esc(line)}</p>${ev ? `<p>${esc(ev.when)}: ${esc(ev.name)}. ${esc(ev.desc)}</p>` : ""}<button type="button" class="btn btn-primary" data-act="curtain">${esc(go)}</button></div>`;
+}
+
 function render() {
   if (!S) return;
+  checkHandOver();
   tidyBattlePicks();   // js/battle.js
   for (const k of SKINS) $("#stage").classList.toggle("skin-" + k.id, k.id === U.skin);
   $("#stage").classList.toggle("tense", isTense());
@@ -298,7 +337,7 @@ function render() {
   h += RG("over");
 
   if (U.curtain) {
-    h += `<div class="curtain"><p>${esc(T("curtain_pass"))}</p><h2>${esc(active().name)}</h2><p>${esc(T("curtain_round", { deck: active().deckLabel ?? active().faction + " deck", round: S.round }))}</p>${eventLine() ? `<p>${esc(eventLine().when)}: ${esc(eventLine().name)}. ${esc(eventLine().desc)}</p>` : ""}<button type="button" class="btn btn-primary" data-act="curtain">${esc(T("curtain_start"))}</button></div>`;
+    h += curtainHTML();
   } else if (U.ended && !matchRule("coached")) {
     const title = S.winner == null ? T("end_draw") : S.players.filter(isHere).length === 1 ? T(isHere(S.players[S.winner]) ? "end_victory" : "end_defeat") : T("end_wins", { name: S.players[S.winner].name });
     const sub = S.winner == null ? T("end_both_fell") : T("end_wins_round", { name: S.players[S.winner].name, round: S.round });

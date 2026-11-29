@@ -194,6 +194,36 @@ const TESTS = [
     await pg.evaluate(() => { S.players[1].health = 0; checkHealthWin(); });
     expect(await pg.evaluate(() => !Object.keys(PREFS.get('mastery', {}) || {}).length), 'a two-player match counted toward mastery');
   }],
+  ['two players: blocking passes the device to the defender and back, and no hand shows meanwhile', async ({ pg }) => {
+    await pg.click('#door-two');
+    await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    await pg.click('#board [data-act="curtain"]');
+    const ids = await pg.evaluate(() => {
+      const [p1, p2] = S.players;
+      const put = (p, id) => { const c = newCard(DATA.cardsById[id]); c.owner = p.idx; putOnField(c, p); c.hasAttacked = false; return c; };
+      const a = put(p1, 'simple_swordsman'), b = put(p2, 'simple_farmer');
+      S.phase = PHASE.BATTLE; render();
+      return { a: a.uid, b: b.uid, hand1: p1.hand.map(c => c.uid).sort(), hand2: p2.hand.map(c => c.uid).sort() };
+    });
+    const handShown = () => pg.evaluate(() => [...document.querySelectorAll('#hand-layer .hand-card')].map(el => +el.dataset.uid).sort());
+    await pg.click(`.field-card[data-uid="${ids.a}"]`, { force: true });
+    await pg.click('[data-act="attackgo"]', { force: true });
+    expect(await pg.isVisible('.curtain'), 'no pass-the-device screen before blocking');
+    expect((await handShown()).length === 0, 'a hand shows behind the pass-the-device screen');
+    expect(/Player 2/.test(await pg.textContent('.curtain')), 'the screen does not name the defender');
+    await pg.click('#board [data-act="curtain"]');
+    expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand2), 'the defender does not see their own hand');
+    await pg.click(`.field-card[data-uid="${ids.b}"]`, { force: true });
+    await pg.click(`.field-card[data-uid="${ids.a}"]`, { force: true });
+    await pg.click('#prompt [data-act="blockdone"]');
+    expect(await pg.isVisible('.curtain'), 'no pass-the-device screen after blocking');
+    expect((await handShown()).length === 0, 'a hand shows behind the pass-the-device screen after blocking');
+    expect(/Player 1/.test(await pg.textContent('.curtain')), 'the screen does not name the attacker');
+    await pg.click('#board [data-act="curtain"]');
+    expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand1), 'the attacker does not get their own hand back');
+    expect(await pg.evaluate(() => S.active === 0 && !S.pending && S.players[1].health === 25), 'the block did not stop the attack');
+  }],
   ['campaign: the first champion\'s match starts', async ({ pg }) => {
     await pg.click('#btn-campaign');
     await pg.click('[data-camp="0"]');

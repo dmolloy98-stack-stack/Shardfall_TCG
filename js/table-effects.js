@@ -272,7 +272,7 @@ onGameEvent((type, d) => {
   } else if (type === "turn") {
     U.selected = null; U.armed = null;
     turnHandover(d.player);
-    if (matchRule("curtain")) U.curtain = true;
+    if (matchRule("curtain")) checkHandOver();   // the pass-the-device screen (js/board.js)
     else if (S.shard && now - (U.shardFellAt || 0) < 100) banner("The big shard falls");
     else if (S.event && S.event.round === S.round) banner(`Mini shard fall: ${DATA.events[S.event.id].name}`);
     else banner(isHere(active()) ? "Your turn" : `${active().name}'s turn`);

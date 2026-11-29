@@ -45,8 +45,9 @@ function charValue(c) {
 const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0);
 
 // Score a position from the point of view of player index me.
+const DRAW_SCORE = -1e5;   // a draw (both players fall at once): better than losing, worse than playing on
 function evaluate(me) {
-  if (S.over) return S.winner === me ? 1e6 : -1e6;
+  if (S.over) return S.winner == null ? DRAW_SCORE : S.winner === me ? 1e6 : -1e6;
   const mine = S.players[me], theirs = S.players[1 - me];
   const st = aiStyle(me);
   let score = fieldValue(mine) * st.board + mine.health * 1.2
