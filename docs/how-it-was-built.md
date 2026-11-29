@@ -395,4 +395,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-11-29, the attack-and-block pull request (new owner decision, two patterns and a trap).
+Last checked: 2026-11-29, pull request #51 (the owner's blocker-order decision recorded).
