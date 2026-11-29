@@ -412,4 +412,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-11-29, pull request #53 (the beginner hints' words moved into the word table; no new pattern, nothing to add).
+Last checked: 2026-11-29, pull request #54 (a to-do note about Data Transfer on a Black Belt Student; nothing to add).
