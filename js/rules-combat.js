@@ -133,85 +133,197 @@ function deckOut(p) {
 }
 
 // ---------------------------------------------------------------------------
-// Combat (port of resolveCharacterAttack)
+// Combat: attack and block (the owner's rules, Nov 2026, in the style of Magic and Runeterra)
 // ---------------------------------------------------------------------------
+// Once a turn, in Battle, the active player picks which ready characters attack, all at once
+// (move "declare"). Every attacker goes for the opposing player, or for the big shard when it is
+// on the table. Then the defending player picks blockers (move "block"): any of their characters
+// that is not tired can block one attacker, a Tower can block two, and several blockers may gang
+// up on one attacker. A blocked attacker fights its blockers; an attacker nobody blocks hits
+// what it went for. Attacking tires a character: it can't block until its own next turn.
+// Challenge: when a Challenge character attacks, its player picks an enemy character that has to
+// block it. Damage on characters stays until healed, as before.
+//
+// While the blocks are awaited the game holds S.combat = { attackers: [{ uid, at, pull }] } and
+// S.pending = { kind: "block", owner: defender }. at is "player" or "shard"; pull is the uid of the
+// enemy a Challenge attacker pulled in, or null.
 function canAttack(c) {
-  return S.phase === PHASE.BATTLE && !S.over && !S.pending && c.owner === S.active && !c.hasAttacked && !skillNow(c, "Tower");
+  return S.phase === PHASE.BATTLE && !S.over && !S.pending && c.owner === S.active && !c.hasAttacked
+    && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
+}
+// Has this turn's attack already been made? (One attack a turn.)
+const attackedThisRound = () => S.attackRound === S.round;
+// Can this character block right now (or on the coming enemy attack)? Tired attackers can't.
+const canBlock = c => !c.tired;
+// How many attackers one blocker may block: a Tower blocks two.
+const blockLimit = c => (skillNow(c, "Tower") ? 2 : 1);
+
+// Kept for the tutorial and older messages: nothing forces where an attack goes any more.
+function guards() { return []; }
+
+// attackers: [{ uid, at: "shard" (optional), pull: uid of an enemy character (Challenge only) }]
+function declareAttack(attackers) {
+  if (!allowed("declare", attackers)) return false;
+  if (!Array.isArray(attackers) || !attackers.length) return false;
+  const p = active(), defender = opponent();
+  const seen = new Set(), list = [];
+  for (const x of attackers) {
+    const uid = x && typeof x === "object" ? x.uid : x;
+    const a = p.field.chars.find(c => c.uid === uid);
+    if (!a || seen.has(uid) || !canAttack(a)) return false;
+    seen.add(uid);
+    const at = x.at === "shard" ? "shard" : "player";
+    if (at === "shard" && !S.shard) return false;
+    let pull = null;
+    if (x.pull != null) {
+      if (!skillNow(a, "Challenge")) return false;
+      if (!defender.field.chars.some(c => c.uid === x.pull)) return false;
+      pull = x.pull;
+    }
+    list.push({ uid, at, pull });
+  }
+  S.attackRound = S.round;
+  for (const x of list) {
+    const a = p.field.chars.find(c => c.uid === x.uid);
+    a.hasAttacked = true; a.attackedThisTurn = true; a.tired = true;
+  }
+  S.combat = { attackers: list };
+  log(`${p.name} attacks with ${list.map(x => findChar(x.uid).c.name).join(", ")}.`);
+  emit("attackDeclared", { player: p.idx, attackers: list.map(x => ({ ...x })) });
+  // The defender is asked only when they have a choice to make.
+  const free = defender.field.chars.filter(canBlock);
+  if (free.length) S.pending = { kind: "block", owner: defender.idx };
+  else resolveCombat([]);
+  return true;
 }
 
-// Guards: characters with Challenge or Tower must be attacked before anything else on
-// their side, including the player. With more than one, the attacker picks which.
-const isGuard = c => skillNow(c, "Challenge") || skillNow(c, "Tower");
-function guards(defender) { return defender.field.chars.filter(isGuard); }
-function forcedTarget(defender) { return guards(defender)[0] || null; }
-// The skill that makes a character a guard, for messages.
-const guardSkill = c => (skillNow(c, "Challenge") ? "Challenge" : "Tower");
-
-function attack(attackerUid, targetUid) {
-  if (!allowed("attack", attackerUid, targetUid)) return false;
-  const p = active();
-  const a = p.field.chars.find(c => c.uid === attackerUid);
-  if (!a || !canAttack(a)) return false;
-  const defender = opponent();
-  if (targetUid === "shard") {   // the big shard: it doesn't hit back, and guards don't protect it
-    if (!S.shard) return false;
-    a.hasAttacked = true;
-    a.attackedThisTurn = true;
-    emit("lunge", { uid: a.uid, target: "shard", player: defender.idx });
-    runHook(a, "attack", { owner: p });
-    hitShard(a, stats(a).a);
+// Which pairs [blockerUid, attackerUid] are allowed, Challenge pulls included. Returns the full
+// list of blocks to resolve (the pulls added), or null when the blocks break a rule.
+function checkBlocks(pairs) {
+  const defender = opponent(), cb = S.combat;
+  if (!cb) return null;
+  const out = [];
+  const count = new Map();
+  const add = (b, a) => {
+    if (out.some(([x, y]) => x === b.uid && y === a)) return true;
+    const n = (count.get(b.uid) || 0) + 1;
+    if (n > blockLimit(b)) return false;
+    count.set(b.uid, n);
+    out.push([b.uid, a]);
     return true;
-  }
-  let target = targetUid != null ? defender.field.chars.find(c => c.uid === targetUid) : null;
-  const g = guards(defender);
-  if (g.length && !g.includes(target)) target = g[0];
-
-  a.hasAttacked = true;
-  a.attackedThisTurn = true;
-  emit("lunge", { uid: a.uid, target: target ? target.uid : null, player: defender.idx });
-  runHook(a, "attack", { owner: p });
-  const as = stats(a);
-  champHook(p, "attacking", a);   // e.g. Chest Thump shows its +1
-  if (!target) {
-    log(`${a.name} attacks ${defender.name} for ${as.a}.`);
-    dealDamageToPlayer(defender, as.a, a);
-    return true;
-  }
-  log(`${a.name} attacks ${target.name}.`);
-  const ts = stats(target);
-  let ta = ts.a, shield = 0;
-  const defend = cardRule(target, "defend");   // "rule: defend <n>" (The Man Ape): +n to all stats while defending
-  if (defend) { ta += Number(defend[0]); shield = Number(defend[0]); }
-  if (ts.parry) ta *= 2;                                                      // Parry: double damage when defending
-
-  const hitTarget = () => {
-    const hpBefore = rawStats(target).h + shield;
-    dealDamageToCharacter(target, Math.max(0, as.a - shield));
-    if (skillNow(a, "Overwhelm") && as.a > hpBefore) dealDamageToPlayer(defender, as.a - hpBefore, a);
   };
-  const alive = c => ownerOf(c).field.chars.includes(c);
-
-  // Both strike at the same time, unless exactly one of them has Swift: that one strikes
-  // first, and takes no damage back if its blow knocks the other out.
-  const aSwift = isSwift(a), tSwift = isSwift(target);
-  const first = aSwift && !tSwift ? a : tSwift && !aSwift ? target : null;
-  emit("clash", { attacker: a.uid, target: target.uid, swift: first ? first.uid : null });
-  if (aSwift && !tSwift) {
-    hitTarget();
-    if (alive(target) && alive(a)) dealDamageToCharacter(a, ta);
-  } else if (tSwift && !aSwift) {
-    dealDamageToCharacter(a, ta);
-    if (alive(a)) hitTarget();
-  } else {
-    hitTarget();
-    if (alive(a)) dealDamageToCharacter(a, ta);
+  // The pulls first: a pulled character always blocks its Challenger, tired or not.
+  for (const x of cb.attackers) {
+    if (x.pull == null) continue;
+    const b = defender.field.chars.find(c => c.uid === x.pull);
+    if (b && !add(b, x.uid)) return null;
   }
-  if (first && alive(first) && !alive(first === a ? target : a)) emit("text", { uid: first.uid, say: "noReply" });
-  recordCombatSurvival(a); recordCombatSurvival(target);
-  // A fight won: its character lives and the enemy character is knocked out (IP Man counts these).
-  if (alive(a) && !alive(target)) champHook(p, "fightWon");
-  else if (alive(target) && !alive(a)) champHook(defender, "fightWon");
+  for (const pr of pairs || []) {
+    if (!Array.isArray(pr)) return null;
+    const [bu, au] = pr;
+    const b = defender.field.chars.find(c => c.uid === bu);
+    if (!b || !canBlock(b) || !cb.attackers.some(x => x.uid === au)) return null;
+    if (!add(b, au)) return null;
+  }
+  return out;
+}
+
+// The defender's answer: pairs [[blockerUid, attackerUid], ...]; an empty list blocks nothing.
+function chooseBlocks(pairs) {
+  if (!allowed("block", pairs)) return false;
+  if (S.over || S.pending?.kind !== "block") return false;
+  const blocks = checkBlocks(pairs || []);
+  if (!blocks) return false;
+  S.pending = null;
+  resolveCombat(blocks);
+  settle();
   return true;
+}
+
+// Every fight and every unblocked hit, attacker by attacker in the order they were declared.
+function resolveCombat(blocks) {
+  const cb = S.combat;
+  S.combat = null;
+  if (!cb) return;
+  const p = active(), defender = opponent();
+  const alive = c => !!c && ownerOf(c).field.chars.includes(c);
+  emit("blocksChosen", { player: defender.idx, blocks: blocks.map(b => b.slice()) });
+  for (const x of cb.attackers) {
+    if (S.over) break;
+    const a = p.field.chars.find(c => c.uid === x.uid);
+    if (!alive(a)) continue;
+    const blockers = blocks.filter(([, au]) => au === x.uid).map(([bu]) => defender.field.chars.find(c => c.uid === bu)).filter(alive);
+    const target = blockers.length ? blockers[0].uid : x.at === "shard" && S.shard ? "shard" : null;
+    emit("lunge", { uid: a.uid, target, player: defender.idx, blockers: blockers.map(b => b.uid) });
+    runHook(a, "attack", { owner: p });
+    champHook(p, "attacking", a);   // e.g. Chest Thump shows its +1
+    if (!alive(a)) continue;
+    if (!blockers.length) {
+      const as = stats(a);
+      if (x.at === "shard") { if (target === "shard") hitShard(a, as.a); else log(`${a.name} finds the big shard already broken.`); }
+      else { log(`${a.name} hits ${defender.name} for ${as.a}.`); dealDamageToPlayer(defender, as.a, a); }
+      continue;
+    }
+    fight(a, blockers, x.at === "shard" ? "shard" : "player");
+  }
+}
+
+// One attacker against its blockers. Swift characters strike first; then everyone else at once.
+// A character knocked out in the first strike never strikes back. The attacker's blow is shared
+// out to knock out as many blockers as it can, the weakest first; Overwhelm sends what is left
+// over to what it was attacking.
+function fight(a, blockers, at) {
+  const p = ownerOf(a), defender = foeOf(p);
+  const alive = c => ownerOf(c).field.chars.includes(c);
+  log(`${blockers.map(b => b.name).join(" and ")} block${blockers.length > 1 ? "" : "s"} ${a.name}.`);
+  // "rule: defend <n>" (The Man Ape): +n to all stats while blocking. The extra health is a shield
+  // that soaks damage first.
+  const shieldOf = b => { const d = cardRule(b, "defend"); return d ? Number(d[0]) : 0; };
+  const blowOf = b => { const s = stats(b); return (s.a + shieldOf(b)) * (s.parry ? 2 : 1); };   // Parry: double damage when blocking
+  const swiftA = isSwift(a);
+  const anySwift = swiftA || blockers.some(isSwift);
+  emit("clash", { attacker: a.uid, target: blockers[0].uid, blockers: blockers.map(b => b.uid), swift: anySwift ? (swiftA ? a.uid : blockers.find(isSwift).uid) : null });
+  const strike = swift => {
+    const aStrikes = alive(a) && swiftA === swift;
+    const hitters = blockers.filter(b => alive(b) && isSwift(b) === swift);
+    const toA = hitters.reduce((n, b) => n + blowOf(b), 0);
+    const shares = aStrikes ? shareBlow(a, blockers.filter(alive), shieldOf) : null;
+    if (shares) {
+      for (const [b, n] of shares.hits) dealDamageToCharacter(b, Math.max(0, n - shieldOf(b)));
+      if (shares.left > 0 && skillNow(a, "Overwhelm")) {
+        if (at === "shard" && S.shard) hitShard(a, shares.left);
+        else dealDamageToPlayer(defender, shares.left, a);
+      }
+    }
+    if (toA > 0 && alive(a)) dealDamageToCharacter(a, toA);
+  };
+  if (anySwift) strike(true);
+  if (!S.over) strike(false);
+  const first = anySwift ? (swiftA ? a : blockers.find(isSwift)) : null;
+  if (first && alive(first) && (first === a ? blockers.every(b => !alive(b)) : !alive(a))) emit("text", { uid: first.uid, say: "noReply" });
+  recordCombatSurvival(a);
+  for (const b of blockers) recordCombatSurvival(b);
+  // A fight won: its character lives and the enemy character is knocked out (IP Man counts these).
+  if (alive(a) && blockers.every(b => !alive(b))) champHook(p, "fightWon");
+  else if (!alive(a) && blockers.some(alive)) champHook(defender, "fightWon");
+}
+
+// How an attacker's blow is shared among its blockers: each in turn (the one easiest to knock out
+// first) gets what it takes to knock it out, until the blow runs out. Returns { hits: [[b, n]], left }.
+function shareBlow(a, blockers, shieldOf) {
+  let left = stats(a).a;
+  const need = b => Math.max(0, rawStats(b).h) + shieldOf(b);
+  const order = blockers.slice().sort((x, y) => need(x) - need(y));
+  const hits = [];
+  for (const b of order) {
+    if (left <= 0) break;
+    const n = Math.min(left, need(b));
+    hits.push([b, n]);
+    left -= n;
+  }
+  // Nothing knocked out and nothing left to share: the whole blow still lands on the first.
+  if (!hits.length && order.length) hits.push([order[0], 0]);
+  return { hits, left: Math.max(0, left) };
 }
 
 // Swift: the skill, or wearing equipment that grants it (Zippy Shoes, Bow).

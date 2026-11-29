@@ -82,14 +82,14 @@ const base = c => { const r = rawStats(c); return { a: r.a, h: r.h }; };
   for (let k = 0; k < 5; k++) {
     const foe = put(S.players[1], find(c => c.type === 'Character' && c.rarity === 'Basic' && c.health <= 2 && c.attack <= 1 && c.group !== 'Mortal').id);
     foe.currentHealth = 1; big.hasAttacked = false; big.sick = false; S.phase = PHASE.BATTLE; S.active = 0; S.pending = null;
-    attack(big.uid, foe.uid);
+    testAttack(big.uid, foe.uid);
     if (k === 3) ok('IP Man: 4 fights won is not enough yet', p2.champ.level === 1 && p2.champ.n === 4, 'n=' + p2.champ.n);
   }
   ok('IP Man: 5 fights won levels it up', p2.champ.level === 2);
   const a = put(p2, fighters[0].id), b = put(p2, fighters[1].id), c = put(p2, fighters[fighters.length - 1].id);
   for (const x of [a, b, c]) { x.hasAttacked = false; x.sick = false; }
   big.hasAttacked = true;
-  S.phase = PHASE.SETUP; S.active = 0; advancePhase();
+  S.phase = PHASE.SETUP; S.active = 0; S.attackRound = 0; advancePhase();
   ok('IP Man: at level 2 two attackers get the bow', p2.field.chars.filter(x => x.bow === 2).length === 2);
 }
 { // Boss Level: Boss Phases

@@ -96,8 +96,8 @@ const MOVES = {
   play: (uid, opts) => playCard(uid, opts || {}),
   attach: (equipUid, charUid) => attachFieldEquipment(equipUid, charUid),
   area: uid => activateArea(uid),
-  attack: (uid, target) => attack(uid, target ?? null),
-  allFace: () => attackAllFace(),
+  declare: attackers => declareAttack(attackers),   // [{ uid, at, pull }], see js/rules-combat.js
+  block: pairs => chooseBlocks(pairs || []),          // [[blockerUid, attackerUid], ...]
   blade: uid => useBlade(uid),
   target: t => chooseTarget(t),
   cancel: () => cancelPending(),
@@ -131,19 +131,17 @@ function move(name, ...details) {
   return ok;
 }
 
-// "All attack": every character that can attack hits the opposing player. Does nothing while a
-// guard (Challenge or Tower) stands, since the rules send those blows to the guard.
-function attackAllFace() {
-  if (guards(opponent()).length) return false;
-  const ids = active().field.chars.filter(canAttack).map(c => c.uid);
-  let any = false;
-  for (const uid of ids) { if (S.over) break; if (attack(uid, null)) any = true; }
-  return any;
-}
+// "All attack": every character that can attack goes for the opposing player.
+const allReadyAttack = () => active().field.chars.filter(canAttack).map(c => ({ uid: c.uid }));
 
-// Would "All attack" win the game right now? Tried on a copy, so nothing changes. The computer
-// (aiLethal) and the board's LETHAL button both ask this.
-const allAttackWins = () => !guards(opponent()).length && simulate(() => { attackAllFace(); return S.over && S.winner === S.active; });
+// Would sending every ready character at the player surely win right now? Only when the other side
+// has nobody who can block. Tried on a copy, so nothing changes. The computer and the board's
+// LETHAL button both ask this.
+const allAttackWins = () => {
+  if (opponent().field.chars.some(canBlock)) return false;
+  const all = allReadyAttack();
+  return all.length > 0 && simulate(() => { declareAttack(all); return S.over && S.winner === S.active; });
+};
 
 // A whole match as text-friendly data: how it was set up, and every move since.
 const matchRecord = () => ({ setup: S.setup, moves: S.moves });

@@ -54,6 +54,7 @@ function startTurn(p) {
   for (const c of p.field.chars) {
     c.hasAttacked = false;
     c.attackedThisTurn = false;
+    c.tired = false;   // attackers rest until their own next turn (they can't block before then)
     for (const sk of c.tempSkills || []) removeSkill(c, sk);   // e.g. Secure the Data lasts until your next turn
     c.tempSkills = [];
   }
@@ -93,7 +94,7 @@ function activateArea(uid) {
 // missing from a match saved by an older version of the game (the hosted page keeps a match
 // going across updates), so a newer rule never meets a match that lacks its part.
 const baseState = () => ({ players: [], active: 0, phase: PHASE.DRAW, round: 1, over: false, winner: null, pending: null, queue: [], nextUid: 1, log: [],
-  moves: [], setup: null, event: null, upcoming: null, lastEvent: null, noEvents: true, noAbilities: false, noShard: false, shard: null, shardFell: false, shardChip: [0, 0], shardBy: null, passAfterChoice: false, died: {} });
+  moves: [], setup: null, event: null, upcoming: null, lastEvent: null, noEvents: true, noAbilities: false, noShard: false, shard: null, shardFell: false, shardChip: [0, 0], shardBy: null, passAfterChoice: false, died: {}, combat: null, attackRound: 0 });
 
 // A recorded match's setup, ready for newGame(). Matches recorded before 27 Nov 2026 had random
 // events unless the setup said events: false; newer ones always say which.
