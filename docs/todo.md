@@ -42,6 +42,15 @@ them; nothing is lost while they wait.
   owner could design a card for it.
 - The big shard could carry the hint about what caused the Shardfall (see the Protected item below).
 
+### Data Transfer on a Black Belt Student (found in the 29 Nov review; left for later by the owner)
+- A White Belt Student that reaches its last level turns into a Black Belt Student. The Black Belt
+  keeps the White Belt's count of levels, but not the Attack those levels gave. Data Transfer can
+  then "take back" a level from it: it drops below its printed Attack (2 to 1) and gets the Level
+  Up skill. Only possible in a home-made deck with both Cyber and Mortal cards, so it is rare.
+- When picked up, the owner chooses: a transformed character starts with no levels (Data Transfer
+  can't touch it), or it keeps the levels' stats too. The code is `transformCharacter()` in
+  `js/engine.js`; check with `tools/cards-test.js`.
+
 ## Growth review (27 Nov): what is left
 
 The owner picked 1, 2, 5, 6 and 7 of the review (built 27 Nov: seats, kinds of match, a world's
