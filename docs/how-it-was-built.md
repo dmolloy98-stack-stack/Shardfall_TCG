@@ -345,6 +345,8 @@ button stops working (`backup` skill) (27 Nov 2026).
   a Tower blocks two, attacking tires a character until its next turn, Challenge pulls in a
   blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays. With
   several blockers, the defender chooses their order and the attacker's blow follows it (29 Nov).
+  Challenge may pull in a tired enemy (the owner confirmed it, 29 Nov). After attack-and-block,
+  Fighter read 45.4% and the owner chose no Fighter card change.
 
 ## Traps already fallen into
 
