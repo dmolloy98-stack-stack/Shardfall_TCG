@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 52: **Update 52** (2026-11-29): When Fire Storm, Flame Surge or Zombombadier's blast knocks out both players at once, the match is now a draw. Before, the second player always won and took no damage. Two players on one device: the pass-the-device screen now also shows before and after blocking, so neither player sees the other's hand. Simple Messenger: its choice has no Skip button any more. You put the card on your deck or discard it, as the card says.
+Update 55: **Update 55** (2026-11-30): Screen readers now hear which characters are tired (they attacked, so they can't block yet), which are ready to attack, and which can block. Before, this was only shown by dimming and glowing.
+
+**Update 52** (2026-11-29): When Fire Storm, Flame Surge or Zombombadier's blast knocks out both players at once, the match is now a draw. Before, the second player always won and took no damage. Two players on one device: the pass-the-device screen now also shows before and after blocking, so neither player sees the other's hand. Simple Messenger: its choice has no Skip button any more. You put the card on your deck or discard it, as the card says.
 
 **Update 51** (2026-11-29): Blocking with several characters: you now choose their order. The attacker's damage must knock out your 1st blocker before any reaches the 2nd, so put the toughest first. Tags on your blockers show 1st, 2nd and so on. The 'you're being attacked' banner is shorter: Block the attack!
-
-**Update 50** (2026-11-29): New way to fight: in Battle you pick which characters attack, and they all go for the other player. The other player then chooses blockers. A blocked attacker fights its blocker; the rest hit the player. Attacking tires a character: it can't block on the other player's next turn. Keep some home if you need defenders. Several characters can block one attacker together. A Tower can block two attackers. Challenge now lets its attacker pull in an enemy that must block it. You no longer get half damage just for having 3 characters out. The Protected skill still halves damage. The tutorial and the How to play guide teach the new way. Glitch and Speedrunner are 2/2 instead of 2/1, so the Digital deck holds up against blockers.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

@@ -198,8 +198,11 @@ function fieldHTML(p, side) {
     const tgt = humanPending && pd.kind === "target" && pd.targetType !== "area" && isValidTarget({ uid: c.uid });
     const preview = attackable ? battleBadge(c) : tgt ? targetBadge(targetPreview({ uid: c.uid })) : "";
     const tag = marks.tag && !preview ? `<div class="battle-tag">${esc(marks.tag)}</div>` : "";
+    // Screen readers: the state the table shows by glow and dimming, said in words (hidden on screen).
+    const said = c.tired ? "sr_tired" : cls.includes("ready") ? (blocking ? "sr_can_block" : "sr_ready") : "";
+    const state = said ? `<span class="sr-only">${esc(T(said))}</span>` : "";
     const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
-    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
+    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
 }

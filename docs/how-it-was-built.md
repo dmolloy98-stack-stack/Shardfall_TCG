@@ -412,4 +412,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-11-29, pull request #54 (a to-do note about Data Transfer on a Black Belt Student; nothing to add).
+Last checked: 2026-11-30, pull request #55 (screen-reader words for tired / ready / can-block characters; uses the existing hidden `sr-only` pattern, nothing new to add).
