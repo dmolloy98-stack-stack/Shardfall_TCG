@@ -139,6 +139,9 @@ place_3,3rd,Board
 place_4,4th,Board
 place_5,5th+,Board
 tag_tired,Tired,Board
+sr_tired,"Tired: it attacked, so it can't block until its next turn",Board
+sr_ready,Ready to attack,Board
+sr_can_block,Can block,Board
 banner_attacked,Block the attack!,Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
 target_strike,an enemy character to take {damage} damage,Board
