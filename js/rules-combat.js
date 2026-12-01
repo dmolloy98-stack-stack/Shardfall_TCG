@@ -152,7 +152,7 @@ function deckOut(p) {
 // S.pending = { kind: "block", owner: defender }. at is "player" or "shard"; pull is the uid of the
 // enemy a Challenge attacker pulled in, or null.
 function canAttack(c) {
-  return S.phase === PHASE.BATTLE && !S.over && !S.pending && c.owner === S.active && !c.hasAttacked
+  return S.phase === PHASE.BATTLE && !S.over && !S.pending && !S.combat && c.owner === S.active && !c.hasAttacked
     && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
 }
 // Has this turn's attack already been made? (One attack a turn.)
@@ -244,28 +244,49 @@ function chooseBlocks(pairs) {
 }
 
 // Every fight and every unblocked hit, attacker by attacker in the order they were declared.
+// On a screen (S.stepFights, set by newGame for matches people watch) they happen one at a time:
+// S.combat stays with { blocks, next }, and each "fight" move plays the next attacker, so the
+// screen can show each blow before the next one. Headless games and the computer's look-ahead
+// (muted) play them all at once; the result is the same.
 function resolveCombat(blocks) {
   const cb = S.combat;
-  S.combat = null;
   if (!cb) return;
+  const defender = opponent();
+  emit("blocksChosen", { player: defender.idx, attackers: cb.attackers.length, blocks: blocks.map(b => b.slice()) });
+  if (S.stepFights && !muted) { S.combat = { attackers: cb.attackers, blocks, next: 0 }; return; }
+  S.combat = null;
+  for (const x of cb.attackers) { if (S.over) break; resolveAttacker(x, blocks); }
+}
+// Is a declared attack being played out one fight at a time? (Then only "fight", and answers to
+// questions the fights raise, may be made.)
+const fighting = () => !!S.combat?.blocks;
+// The "fight" move: the next attacker's fight or hit. Returns false when there is none to play.
+function fightStep() {
+  const cb = S.combat;
+  if (!cb?.blocks || S.pending || S.over) return false;
+  const x = cb.attackers[cb.next++];
+  if (x) resolveAttacker(x, cb.blocks);
+  if (S.combat === cb && (cb.next >= cb.attackers.length || S.over)) { S.combat = null; emit("combatDone", {}); }
+  settle();
+  return true;
+}
+function resolveAttacker(x, blocks) {
   const p = active(), defender = opponent();
   const alive = c => !!c && ownerOf(c).field.chars.includes(c);
-  emit("blocksChosen", { player: defender.idx, attackers: cb.attackers.length, blocks: blocks.map(b => b.slice()) });
-  for (const x of cb.attackers) {
-    if (S.over) break;
+  {
     const a = p.field.chars.find(c => c.uid === x.uid);
-    if (!alive(a)) continue;
+    if (!alive(a)) return;
     const blockers = blocks.filter(([, au]) => au === x.uid).map(([bu]) => defender.field.chars.find(c => c.uid === bu)).filter(alive);
     const target = blockers.length ? blockers[0].uid : x.at === "shard" && S.shard ? "shard" : null;
     emit("lunge", { uid: a.uid, target, player: defender.idx, blockers: blockers.map(b => b.uid) });
     runHook(a, "attack", { owner: p });
     champHook(p, "attacking", a);   // e.g. Chest Thump shows its +1
-    if (!alive(a)) continue;
+    if (!alive(a)) return;
     if (!blockers.length) {
       const as = stats(a);
       if (x.at === "shard") { if (target === "shard") hitShard(a, as.a); else log(`${a.name} finds the big shard already broken.`); }
       else { log(`${a.name} hits ${defender.name} for ${as.a}.`); dealDamageToPlayer(defender, as.a, a); }
-      continue;
+      return;
     }
     fight(a, blockers, x.at === "shard" ? "shard" : "player");
   }

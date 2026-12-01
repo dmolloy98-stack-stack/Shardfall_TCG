@@ -355,6 +355,7 @@ function render() {
   drawAim();
   motionAfterRender();   // cards glide to their new places (js/motion.js)
   autoFlow();
+  paceFights();   // js/battle.js
 }
 
 // Turn history: every card played and every attack becomes a small icon in a row along the top
@@ -476,17 +477,12 @@ function renderPrompt() {
       : pd.targetType === "area" ? "an area" : pd.targetType === "charOrPlayer" ? "a character or player" : "a character";
     msg = `${pd.source.name}${redirect ? ` (${S.players[pd.owner].name})` : ""}: choose ${what}`;
     cancel = !pd.required;
-  } else if (humanBlocking()) {
-    const n = incomingDamage();   // js/battle.js
-    msg = `${T("block_prompt")} · ${T(n > 0 ? "block_incoming" : "block_safe", { n })}`;
-    cancel = false;
   } else if (U.armed) {
     const c = findCard(U.armed.uid);
     msg = `Choose one of your characters to equip ${c ? c.name : "it"}`;
   }
   el.hidden = !msg;
-  const done = humanBlocking() ? `<button type="button" class="btn btn-primary" data-act="blockdone">${esc(T(U.blocks.length ? "block_done" : "block_none"))}</button>` : "";
-  if (msg) el.innerHTML = `<span>${esc(msg)}</span>${done}${cancel ? `<button type="button" class="btn" data-act="cancel">Cancel</button>` : ""}`;
+  if (msg) el.innerHTML = `<span>${esc(msg)}</span>${cancel ? `<button type="button" class="btn" data-act="cancel">Cancel</button>` : ""}`;
 
   if (pd?.kind === "choose" && isHere(S.players[pd.owner]) && !U.curtain && !openModal.choose) showChoose();
 }

@@ -121,6 +121,30 @@ const hp = c => rawStats(c).h;
 { // Protected skill still halves; the automatic rule is off
   ok('the 3-character Protected rule is off', RULES.protectAt === 0);
 }
+{ // on a screen, an attack plays out one fight at a time ("fight" moves), and replays the same
+  newGame({ deckId: 'simple_starter', opponentDeckId: 'fighter_starter', mode: 'hotseat', seed: 9, events: false, shard: false, stepFights: true });
+  const [p, q] = S.players; p.field.chars.length = 0; q.field.chars.length = 0;
+  S.phase = PHASE.BATTLE;
+  const a = mk(p, 2, 3), b = mk(p, 3, 3), wall = mk(q, 1, 4);
+  move('declare', [{ uid: a.uid }, { uid: b.uid }]);
+  move('block', [[wall.uid, b.uid]]);
+  ok('after the blocks nothing has happened yet', q.health === 25 && hp(wall) === 4 && fighting());
+  ok('nothing else may be done while the attack plays out', !move('next') && !move('end'));
+  ok('the first fight move: the unblocked attacker hits the player', move('fight') && q.health === 23 && hp(wall) === 4);
+  ok('the second: the blocked one fights its blocker, and the attack is over', move('fight') && hp(wall) === 1 && !S.combat && !fighting());
+  ok('no more fight moves', !move('fight'));
+  ok('the game carries on', move('next'));
+}
+{ // a whole computer-vs-computer match played fight by fight replays to the same end
+  newGame({ deckId: 'monkey_starter', opponentDeckId: 'zombie_starter', mode: 'ai', seed: 77, stepFights: true }); S.players[0].isAI = true;
+  let steps = 0; while (!S.over && steps < 6000) { aiStep(); steps++; }
+  const fights = S.moves.filter(m => m[1] === 'fight').length;
+  const key = () => JSON.stringify(S, (k, v) => (k === 'isAI' ? undefined : v));
+  const want = key(), rec = JSON.parse(JSON.stringify(matchRecord()));
+  let same = false; try { replayMatch(rec); same = key() === want; } catch (e) { same = e.message; }
+  ok('a fight-by-fight match ends and has fight moves', S.over && fights > 0, fights + ' fights');
+  ok('and replays exactly', same === true, String(same));
+}
 { // the computer: blocks to stay alive, and does not throw blockers away
   const [p, q] = game();
   q.health = 4;

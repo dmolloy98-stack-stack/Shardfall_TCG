@@ -462,6 +462,11 @@ button, .btn { touch-action: manipulation; }
   background: rgba(10, 8, 20, 0.88); color: #ffd9cc; border: 1px solid var(--danger); z-index: 3;
 }
 #prompt .btn { white-space: nowrap; }
+/* the label over the big shard while attackers are picked (js/board-marks.js shardCta) */
+.shard-cta { position: absolute; width: 220px; text-align: center; pointer-events: none; z-index: 4;
+  padding: 3px 8px; border-radius: 8px; font: 700 14px/1.25 var(--font-body); color: #e9dcff;
+  background: rgba(14, 9, 28, 0.85); border: 1px solid rgba(197, 140, 255, 0.55); }
+.shard-cta.on { color: #fff; border-color: #c58cff; box-shadow: 0 0 12px rgba(197, 140, 255, 0.6); }
 .field-card[data-side="top"] .battle-tag { bottom: auto; top: -14px; }
 .field-card.blocking .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
 .field-card.pulled .battle-tag { color: #ffe7b3; border-color: #ffd27a; }

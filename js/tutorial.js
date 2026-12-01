@@ -17,7 +17,7 @@ const TUT_TRAINER_HEALTH = 3;
 function startTutorial() {
   endTutorial();
   resetMatchScreen();   // js/ui.js
-  newGame({ deckId: "simple_starter", opponentDeckId: "simple_starter", mode: "ai", events: false, abilities: false, shard: false });   // lessons are scripted, so no random events, champion abilities or big shard
+  newGame({ deckId: "simple_starter", opponentDeckId: "simple_starter", mode: "ai", events: false, abilities: false, shard: false, stepFights: true });   // lessons are scripted, so no random events, champion abilities or big shard
   S.setup.scripted = true;   // fixed hands and decks, so a lesson can't be replayed from its moves
   const [me, tr] = S.players;
   tr.name = "Trainer"; tr.faction = "Training"; tr.deckLabel = "Training deck";

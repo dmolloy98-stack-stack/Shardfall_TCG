@@ -130,6 +130,7 @@ $("#board").addEventListener("click", e => {
   if (a === "faceall") { if (humanPlanning()) sendAttack(true); return; }   // attacking and blocking: js/battle.js
   if (a === "attackgo") { if (humanPlanning()) sendAttack(false); return; }
   if (a === "attackclear") { resetBattlePicks(); render(); return; }
+  if (a === "blockdone") { sendBlocks(); return; }
   if (a === "blade") { if (human) { U.selected = null; act(() => move("blade", uid)); } return; }
   if (a === "char") return clickChar(uid);
   if (a === "token") { if (human) act(() => move("token")); return; }
@@ -169,7 +170,6 @@ $("#board").addEventListener("contextmenu", e => {
 });
 $("#prompt").addEventListener("click", e => {
   if (e.target.closest('[data-act="cancel"]')) cancelSomething();
-  else if (e.target.closest('[data-act="blockdone"]')) sendBlocks();   // js/battle.js
 });
 
 const handLayer = $("#hand-layer");

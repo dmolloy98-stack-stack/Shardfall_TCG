@@ -349,6 +349,7 @@ function aiDecide() {
   }
   if (S.pending?.kind === "choose") return { aim: null, run: () => { aiResolveChoice(); return true; } };
   if (S.pending?.kind === "block") return { aim: null, run: () => { move("block", aiChooseBlocks()); return true; } };
+  if (S.combat?.blocks && !S.pending) return { aim: null, run: () => { move("fight"); return true; } };   // the next fight of an attack
 
   if (S.phase === PHASE.DRAW) {
     if (!active().deck.length) return { aim: null, run: () => { move("deckOut"); return false; } };

@@ -229,6 +229,7 @@ function scheduleAI() {
   clearTimeout(U.aiTimer);
   const aiChoice = S?.pending && S.players[S.pending.owner].isAI;
   if (!S || S.over || !(active().isAI || aiChoice) || U.screen !== "game" || matchRule("coached")) return;
+  if (S.combat?.blocks && !S.pending) return;   // an attack is being played out: paceFights() (js/battle.js) drives it
   const wait = Math.max(0, U.busyUntil - performance.now());
   U.aiTimer = setTimeout(() => {
     if (U.busyUntil > performance.now()) { scheduleAI(); return; }
@@ -244,8 +245,8 @@ function scheduleAI() {
 // The screen's state for one match, cleared before a new one (a match, the campaign or the tutorial).
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
-  clearTimeout(U.aiTimer);
-  Object.assign(U, { selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
+  clearTimeout(U.aiTimer); clearTimeout(U.fightTimer);
+  Object.assign(U, { fightTimer: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
 }
 
@@ -258,7 +259,7 @@ function startGame(opts = {}) {
   endTutorial();
   resetMatchScreen();
   U.campaign = opts.campaign ?? null;
-  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion });
+  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, stepFights: true });
   showScreen("game");
   if (matchRule("curtain")) U.curtain = true; else banner("Your turn");
   if (matchType() === "ai" && matchRule("speech")) championMatchStarts();   // the computer's champion speaks (js/campaign.js; the campaign starts it itself)

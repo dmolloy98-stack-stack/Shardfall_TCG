@@ -117,8 +117,9 @@ function sendBlocks() {
   resetBattlePicks();
   act(() => move("block", pairs));
 }
-// Every block on the table right now: the ones picked and the Challenge pulls.
-const blocksShown = () => [...(S.combat?.attackers || []).filter(x => x.pull != null).map(x => [x.pull, x.uid]), ...U.blocks];
+// Every block on the table right now: the ones picked and the Challenge pulls, or, while the
+// attack is played out, the blocks that were sent.
+const blocksShown = () => S.combat?.blocks ? S.combat.blocks : [...(S.combat?.attackers || []).filter(x => x.pull != null).map(x => [x.pull, x.uid]), ...U.blocks];
 
 // ---------------------------------------------------------------------------
 // Previews, played out on a copy of the game (like the fight badges in js/previews.js)
@@ -200,7 +201,10 @@ function battleBadge(c) {
 }
 // The middle band during Battle: the buttons for attacking, or what is going on.
 function battleBandHTML(me, them) {
-  if (humanBlocking()) return "";   // the prompt bar says it all (js/board.js renderPrompt)
+  if (humanBlocking()) {   // one button in the middle band; the hint box explains how
+    const n = incomingDamage();
+    return `<button type="button" class="face-btn go" data-act="blockdone">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
+  }
   if (!humanPlanning()) return null;
   const readyN = me.field.chars.filter(canAttack).length;
   if (!readyN) return null;
@@ -211,4 +215,24 @@ function battleBandHTML(me, them) {
   }
   const lethal = lethalNow();
   return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall">${esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN }))}</button>`;
+}
+
+// ---------------------------------------------------------------------------
+// Playing an attack out, one fight at a time
+// ---------------------------------------------------------------------------
+// Once blocks are chosen, each attacker's fight (or hit) is its own "fight" move, a beat apart, so
+// each blow and its damage number can be seen before the next. Rechecked after every redraw, for
+// both players and the tutorial; the computer waits (scheduleAI) until the attack is over.
+const FIGHT_GAP = 950;   // ms between one fight and the next (a little more after a wind-up)
+function paceFights() {
+  if (!S?.combat?.blocks || S.pending || S.over || U.fightTimer || U.screen !== "game" || U.curtain) return;   // two on one device: the fights wait until the attacker is back
+  const first = S.combat.next === 0;
+  const wait = Math.max(first ? 450 : FIGHT_GAP, (U.busyUntil || 0) - performance.now());
+  const game = S;
+  U.fightTimer = setTimeout(() => {
+    U.fightTimer = null;
+    if (S !== game || !S.combat?.blocks || S.pending || S.over || U.curtain) return;
+    move("fight");
+    afterAction();
+  }, wait);
 }
