@@ -212,3 +212,7 @@ hint_show_label,Show hint,Hints
 hint_title,💡 Hint,Hints
 hint_hide_label,Hide this hint,Hints
 hint_turn_off,Turn off hints,Hints
+log_title,Battle log,Battle log
+log_panel_label,Battle log: tap to read the whole match,Battle log
+log_empty,Nothing has happened yet.,Battle log
+log_back,Back to the game,Battle log

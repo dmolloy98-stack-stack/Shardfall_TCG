@@ -412,4 +412,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-11-30, pull request #55 (screen-reader words for tired / ready / can-block characters; uses the existing hidden `sr-only` pattern, nothing new to add).
+Last checked: 2026-12-01, pull request #56 (battle log words moved into the word table; follows the existing move-words pattern, nothing new to add).
