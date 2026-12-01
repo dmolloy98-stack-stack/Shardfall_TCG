@@ -21,8 +21,8 @@ them; nothing is lost while they wait.
 
 - **Player words into the word table** (round two, step 2): done for the start menu, Settings, the
   save code window, the game menu, What's new, the "Something went wrong" window, the "pass the
-  device" screen and the end of a match. Still in the code, one screen at a time: the deck
-  builder, the Almanac and card details, the battle log and hints (including the new blocking hints), the big shard window, the board's buttons and
+  device" screen, the end of a match, the beginner hints and the battle log. Still in the code, one screen at a time: the deck
+  builder, the Almanac and card details, the big shard window, the board's buttons and
   prompts, the campaign and trophies, the champions' lines, the tutorial, and the intro.
 - **Simple Messenger and Digital Drainage** keep their own code (round two, step 4): truly
   one-of-a-kind. Nothing to do unless a future card shares their pattern.
@@ -41,6 +41,15 @@ them; nothing is lost while they wait.
 - The Man Ape's free 2/2 Monkey is a Chimp with +1 Attack, because no 2/2 Monkey card exists. The
   owner could design a card for it.
 - The big shard could carry the hint about what caused the Shardfall (see the Protected item below).
+
+### Data Transfer on a Black Belt Student (found in the 29 Nov review; left for later by the owner)
+- A White Belt Student that reaches its last level turns into a Black Belt Student. The Black Belt
+  keeps the White Belt's count of levels, but not the Attack those levels gave. Data Transfer can
+  then "take back" a level from it: it drops below its printed Attack (2 to 1) and gets the Level
+  Up skill. Only possible in a home-made deck with both Cyber and Mortal cards, so it is rare.
+- When picked up, the owner chooses: a transformed character starts with no levels (Data Transfer
+  can't touch it), or it keeps the levels' stats too. The code is `transformCharacter()` in
+  `js/engine.js`; check with `tools/cards-test.js`.
 
 ## Growth review (27 Nov): what is left
 

@@ -379,7 +379,7 @@ const SCRIPTS = {
       kind: "choose", source: ctx.card, owner: ctx.owner.idx, title: `Top of ${foe.name}'s deck`,
       prompt: "Put this card on top of your deck, or discard it.",
       cards: [top], options: [{ id: "take", label: "Put on my deck" }, { id: "discard", label: "Discard it" }],
-      resolve: "messenger",
+      resolve: "messenger", required: true,   // one of the two, as the card says: no Skip (a Skip used to discard it too)
     });
   },
   digitalDrainage(ctx) {

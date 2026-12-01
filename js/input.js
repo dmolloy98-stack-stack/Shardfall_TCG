@@ -110,7 +110,13 @@ $("#board").addEventListener("click", e => {
   const uid = Number(el.dataset.uid);
   const human = humanTurn();
   if (a === "menu") return showGameMenu();
-  if (a === "curtain") { U.curtain = false; yourTurnMoment(); render(); const b = $("#board"); b.classList.remove("rotate-in"); void b.offsetWidth; b.classList.add("rotate-in"); banner(`${active().name}'s turn`); return; }
+  if (a === "curtain") {   // the pass-the-device screen: whoever must act now has the device (js/board.js)
+    const kind = takeDevice();
+    render(); const b = $("#board"); b.classList.remove("rotate-in"); void b.offsetWidth; b.classList.add("rotate-in");
+    if (kind === "block") banner(T("banner_attacked", { name: active().name }));
+    else if (kind !== "question") banner(`${active().name}'s turn`);
+    return;
+  }
   if (a === "again") return U.campaign ? playCampaignMatch(U.campaign.stage) : startGame({ opponentDeckId: U.lastOpp });   // the same opponent as last time
   if (a === "camp-next") return campaignNext();
   if (a === "camp-map") return showCampaign();

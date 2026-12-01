@@ -41,7 +41,7 @@ onGameEvent((type, d) => {
   // the deck's record against the computer (shown on the menu and in the deck builder)
   const rec = PREFS.get("record", {}) || {};
   const r = rec[id] || (rec[id] = { w: 0, l: 0 });
-  if (d.winner === 0) r.w++; else r.l++;
+  if (d.winner === 0) r.w++; else if (d.winner === 1) r.l++;   // a draw is neither
   PREFS.set("record", rec);
   U.masteryGain = { id, before, after: before + gain, gain };
 });

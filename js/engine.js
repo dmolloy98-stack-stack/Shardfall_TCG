@@ -469,11 +469,16 @@ function equipmentEntered(p) {
 //   now(ctx)                                  (run immediately, no target)
 // ctx = { card, owner, spell }
 // ---------------------------------------------------------------------------
+// Damage to everything on the table at once (Fire Storm, Flame Surge, Zombombadier). Both players are
+// hit before anyone is checked for 0 health, so when both fall it is a draw (the owner's rule, 29 Nov
+// 2026). Before, the first player's fall ended the match at once: the second player always won and
+// never took the damage.
 function damageEverything(n, spare = null) {   // spare: a character left out (Zombombadier itself)
   for (const q of S.players) {
     for (const x of q.field.chars.filter(x => x !== spare)) dealDamageToCharacter(x, n);
-    dealDamageToPlayer(q, n);
+    dealDamageToPlayer(q, n, null, true);
   }
+  checkHealthWin();
 }
 
 function effectFor(c) { return c.disabled ? null : EFFECTS[c.id] || null; }
