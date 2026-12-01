@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 57: **Update 57** (2026-12-01): Attacks are easier to follow: each attacker now fights one at a time, a beat apart, so you can see every blow and its damage. Before, they all swooped at once and looked like faded cards. Blocking is tidier: one Done blocking button in the middle of the table, showing the damage you will take. The long instruction bar that covered the cards is gone (the hint box explains how). The big shard says what to do: once you pick an attacker, a label over it reads Tap the shard: send it here.
+Update 58: **Update 58** (2026-12-01): The Battle step is easy to spot: the row of steps turns into a red strip that says what to do (Choose your attackers), and the edge of the table glows red. When you are choosing blockers, both turn blue (Choose your blockers). Nothing covers your cards.
+
+**Update 57** (2026-12-01): Attacks are easier to follow: each attacker now fights one at a time, a beat apart, so you can see every blow and its damage. Before, they all swooped at once and looked like faded cards. Blocking is tidier: one Done blocking button in the middle of the table, showing the damage you will take. The long instruction bar that covered the cards is gone (the hint box explains how). The big shard says what to do: once you pick an attacker, a label over it reads Tap the shard: send it here. Abilities never look like attacks: when Kenshi's Blade (or any card ability) hits a character, a banner says it is an ability, not an attack, and the computer aims it with a gold dotted line instead of the red attack arrow.
 
 **Update 55** (2026-11-30): Screen readers now hear which characters are tired (they attacked, so they can't block yet), which are ready to attack, and which can block. Before, this was only shown by dimming and glowing.
-
-**Update 52** (2026-11-29): When Fire Storm, Flame Surge or Zombombadier's blast knocks out both players at once, the match is now a draw. Before, the second player always won and took no damage. Two players on one device: the pass-the-device screen now also shows before and after blocking, so neither player sees the other's hand. Simple Messenger: its choice has no Skip button any more. You put the card on your deck or discard it, as the card says.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

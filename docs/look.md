@@ -57,6 +57,7 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- **Battle step: a strip and a glowing edge** (owner, 1 Dec 2026; options B and C of three mock-ups). In Battle the row of steps becomes one strip that says what to do ("⚔ BATTLE · Choose your attackers"), and the table's edge glows: red while attacking, blue while choosing blockers ("🛡 BLOCK"). The owner's rule: the words must never cover attackers or blockers, so the strip sits where the steps were.
 - 24 Nov 2026: **Protected is the "loading ring"** (owner's pick of three, option B). A band of
   light fills the ring around a Protected card and stops at 99%; tick marks replace the runes; the
   shell's shards light one by one and one never lights. Owner's reason: it cuts visual clutter.

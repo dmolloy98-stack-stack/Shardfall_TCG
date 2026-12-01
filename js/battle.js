@@ -203,7 +203,7 @@ function battleBadge(c) {
 function battleBandHTML(me, them) {
   if (humanBlocking()) {   // one button in the middle band; the hint box explains how
     const n = incomingDamage();
-    return `<button type="button" class="face-btn go" data-act="blockdone">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
+    return `<button type="button" class="face-btn go block" data-act="blockdone">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
   }
   if (!humanPlanning()) return null;
   const readyN = me.field.chars.filter(canAttack).length;
@@ -235,4 +235,23 @@ function paceFights() {
     move("fight");
     afterAction();
   }, wait);
+}
+
+// ---------------------------------------------------------------------------
+// The Battle strip and the glowing edge
+// ---------------------------------------------------------------------------
+// During the Battle step the row of steps (Draw · Setup · Battle · End) turns into one strip that
+// says what is happening: red while attacking, blue while you choose blockers. It sits where the
+// steps were, so it never covers a card. Returns null outside Battle.
+function battleStrip() {
+  if (!S || S.over || U.curtain || S.phase !== PHASE.BATTLE) return null;
+  const them = S.players[1 - S.active];
+  let color = "red", head = T("strip_battle"), line;
+  if (humanBlocking()) { color = "blue"; head = T("strip_block"); line = T("strip_choose_blockers"); }
+  else if (S.combat) line = T("strip_fighting");
+  else if (humanPlanning()) line = T("strip_choose_attackers");
+  else if (humanTurn()) line = T("strip_attack_done");
+  else line = T("strip_their_attack", { name: active().name });
+  if (S.pending?.kind === "block" && !humanBlocking()) line = T("block_waiting", { name: thinkerName(them) });
+  return { color, html: `<div class="battle-strip ${color}" role="status"><b>${esc(head)}</b><span>${esc(line)}</span></div>` };
 }
