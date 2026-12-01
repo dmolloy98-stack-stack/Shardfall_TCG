@@ -316,7 +316,11 @@ function render() {
   const turnColor = PLAYER_COLORS[U.turnColor ?? S.active];
   h += `<div class="turn-crystal${performance.now() - U.turnLandedAt < 700 ? " landed" : ""}" style="--pc:${turnColor}" title="Glows in the color of the player whose turn it is">${crystalSVG("big-crystal")}</div>`;
   h += `<div class="turn-info" style="top:${L.turnInfoY}px"><b>Round ${S.round}</b><span style="color:${turnColor}">${esc(active().name)}'s turn</span></div>`;
-  h += `<div class="phases">${DATA.phases.map((ph, i) => `<div class="phase-step${i === S.phase ? " on" : ""}">${esc(ph.name)}</div>`).join("")}</div>`;
+  // In Battle the row of steps becomes a strip that says what to do, and the table's edge glows:
+  // red for attacking, blue while you choose blockers (the owner's pick, Dec 2026; js/battle.js).
+  const strip = battleStrip();
+  h += strip ? strip.html : `<div class="phases">${DATA.phases.map((ph, i) => `<div class="phase-step${i === S.phase ? " on" : ""}">${esc(ph.name)}</div>`).join("")}</div>`;
+  if (strip) h += `<div class="battle-edge ${strip.color}" aria-hidden="true"></div>`;
   h += eventPill();
   h += shardHTML(human);
   // Battle: the attack buttons, or what the blockers will let through (js/battle.js).
