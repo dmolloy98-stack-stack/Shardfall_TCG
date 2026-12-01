@@ -112,6 +112,8 @@ curtain_question_go,See the choice,Board
 curtain_back,Back to your turn.,Board
 curtain_back_go,Carry on,Board
 blade_button,⚔ Strike {damage},Board
+ability_label,✦ {name} (ability),Floating word
+ability_banner,"{name}: an ability, not an attack",Board
 blade_tip,"{card}: deal {damage} damage to an enemy character, once per Battle",Board
 attack_all,"⚔ All attack {name} ({n})",Board
 attack_all_lethal,"☠ LETHAL: all attack ({n})",Board
@@ -146,7 +148,7 @@ sr_ready,Ready to attack,Board
 sr_can_block,Can block,Board
 banner_attacked,Block the attack!,Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
-target_strike,an enemy character to take {damage} damage,Board
+target_strike,an enemy character to take {damage} damage (an ability: not an attack),Board
 target_data_transfer,one of your characters to lose a Level (you gain {heal} HP),Board
 float_disabled,DISABLED,Floating word
 float_drain,-{n} ATK,Floating word
