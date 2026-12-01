@@ -45,8 +45,9 @@ Every card has three kinds of label, so cards can work together in more than one
   Today's five are **Simple** (the quiet village world), **Wild** (beasts and jungles), **Undead**
   (anything that should be dead but is living), **Mortal** (people who train past human limits)
   and **Cyber** (hackers, gamers and living software). Card art will be what sets Mortal apart from
-  Simple. A card from none is **Unbound**. A few cards are from two fractures (Master Rat is Mortal
-  and Wild; Weapons Enthusiast is Mortal and Simple): a shard where two worlds fused. In the data
+  Simple. A card from none is **Unbound**. A card can be from two fractures (Master Rat is Mortal
+  and Wild, the only one now; Weapons Enthusiast became Mortal only in Dec 2026): a shard where
+  two worlds fused. The first fracture listed is the card's main one (its frame colour and big badge). In the data
   this column was once called Faction. (Renamed Nov 2026: Monkey became Wild, Zombie became
   Undead, Fighter became Mortal, Digital became Cyber.)
 - **Tribe** is what a character is: Villager, Human, Monkey, Zombie, Martial Artist, Program,

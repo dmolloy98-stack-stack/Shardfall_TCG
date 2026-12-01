@@ -423,4 +423,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-01, the Battle strip pull request (nothing new to record; the look decision is in docs/look.md).
+Last checked: 2026-12-01, the Weapons Enthusiast single-fracture pull request (nothing new to record).

@@ -38,10 +38,18 @@ const put = (p, name) => putCard(p, name);
   ok('Jungle reaches the Monkey tribe only', stats(mr).a === base && stats(ch).a === cbase + 1, 'rat ' + base + '->' + stats(mr).a + ', chimp ' + cbase + '->' + stats(ch).a);
   ok('Master Rat is both fractures, and a Rat', inGroup(mr, 'Mortal') && inGroup(mr, 'Wild') && !inGroup(mr, 'Undead') && hasTribe(mr, 'Rat'));
 }
-{ // Weapons Enthusiast: Fighter and Simple, gets Simpledom
+{ // A hybrid gets a boost aimed at its second fracture: Master Rat (Mortal, Wild) and a Wild-only area.
+  // No real card boosts the Wild fracture yet, so the test lends Simpledom a Wild version of its aura.
+  const p = fresh(); const mr = put(p, 'Master Rat'); const base = stats(mr).a;
+  const saved = CARD_FX.simpledom; CARD_FX.simpledom = compileEffect('aura: buff allies.Wild 2 2', 'kinds-test');
+  const d = cardByName('Simpledom'); d.owner = 0; p.field.areas.push(d);
+  ok('A hybrid gets a boost aimed at its second fracture', stats(mr).a === base + 2, 'base ' + base + ' now ' + stats(mr).a);
+  CARD_FX.simpledom = saved;
+}
+{ // Weapons Enthusiast is Mortal only (Nov 2026), so Simpledom skips it
   const p = fresh(); const we = put(p, 'Weapons Enthusiast'); const base = stats(we).a;
   const d = cardByName('Simpledom'); d.owner = 0; p.field.areas.push(d);
-  ok('Weapons Enthusiast gets Simpledom', stats(we).a === base + 2, 'base ' + base + ' now ' + stats(we).a);
+  ok('Weapons Enthusiast is Mortal only and Simpledom skips it', stats(we).a === base && we.group === 'Mortal' && groupsOf(we).length === 1, 'base ' + base + ' now ' + stats(we).a);
 }
 { // Infection adds the Zombie tribe and keeps the character's own fracture, tribes and class
   const p = fresh(); const c = put(p, 'Simple Swordsman');

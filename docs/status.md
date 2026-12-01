@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 58: **Update 58** (2026-12-01): The Battle step is easy to spot: the row of steps turns into a red strip that says what to do (Choose your attackers), and the edge of the table glows red. When you are choosing blockers, both turn blue (Choose your blockers). Nothing covers your cards.
+Update 59: **Update 59** (2026-12-01): Weapons Enthusiast is now from the Mortal world only (it was Mortal and Simple). Simple boosts such as Simpledom and The Simplistic no longer reach it, and it shows under Mortal only in the deck builder. Master Rat is now the only card from two worlds.
+
+**Update 58** (2026-12-01): The Battle step is easy to spot: the row of steps turns into a red strip that says what to do (Choose your attackers), and the edge of the table glows red. When you are choosing blockers, both turn blue (Choose your blockers). Nothing covers your cards.
 
 **Update 57** (2026-12-01): Attacks are easier to follow: each attacker now fights one at a time, a beat apart, so you can see every blow and its damage. Before, they all swooped at once and looked like faded cards. Blocking is tidier: one Done blocking button in the middle of the table, showing the damage you will take. The long instruction bar that covered the cards is gone (the hint box explains how). The big shard says what to do: once you pick an attacker, a label over it reads Tap the shard: send it here. Abilities never look like attacks: when Kenshi's Blade (or any card ability) hits a character, a banner says it is an ability, not an attack, and the computer aims it with a gold dotted line instead of the red attack arrow.
-
-**Update 55** (2026-11-30): Screen readers now hear which characters are tired (they attacked, so they can't block yet), which are ready to attack, and which can block. Before, this was only shown by dimming and glowing.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -19,7 +19,7 @@ Nothing: no round is open in docs/todo.md.
 
 ## The game in numbers
 - **Cards:** 113 (Spell 34, Area 7, Character 57, Equipment 15).
-- **By fracture:** N/A 12, Simple 21, Wild 21, Undead 20, Mortal 20, Cyber 21.
+- **By fracture:** N/A 12, Simple 20, Wild 21, Undead 20, Mortal 20, Cyber 21.
 - **Champions:** The Simplistic, The Man Ape, Soul Shepard, IP Man, Boss Level.
 - **Starter decks:** Simple Starter (Simple), Monkey Starter (Wild), Zombie Starter (Undead), Fighter Starter (Mortal), Digital Starter (Cyber).
 - **Ability words:** 85 cards have an Effect; only 2 use one-off code (messenger, digitalDrainage).
@@ -27,22 +27,22 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-11-29 with `node tools/winrates.js 30` (30 games per pairing), after the defender's blocker order came in:
+Measured 2026-12-01 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-digital_starter       54.2%  (130/240)
-monkey_starter        51.7%  (124/240)
-zombie_starter        50.8%  (122/240)
-simple_starter        47.9%  (115/240)
-fighter_starter       45.4%  (109/240)
-First player wins: 58.2%
+zombie_starter        55.6%  (89/160)
+digital_starter       52.5%  (84/160)
+monkey_starter        50.6%  (81/160)
+simple_starter        48.1%  (77/160)
+fighter_starter       43.1%  (69/160)
+First player wins: 59.5%
 Average game: 13.7 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **486604431**, random games (rand 300) **470636469**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **-1939212822**, random games (rand 300) **1598594001**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
