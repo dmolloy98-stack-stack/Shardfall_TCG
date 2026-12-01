@@ -411,12 +411,12 @@ function logPanelHTML() {
     return `<div${age < 1600 ? ` class="fresh" style="animation-delay:${-age.toFixed(0)}ms"` : ""}>${esc(m)}</div>`;
   }).join("");
   const hist = histHTML();
-  return `<div class="log" data-act="log" role="button" tabindex="0" aria-label="Battle log: tap to read the whole match">${hist ? `<span class="hist">${hist}</span>` : `<span class="log-title">Battle log</span>`}<span class="log-lines">${lines}</span></div>`;
+  return `<div class="log" data-act="log" role="button" tabindex="0" aria-label="${esc(T("log_panel_label"))}">${hist ? `<span class="hist">${hist}</span>` : `<span class="log-title">${esc(T("log_title"))}</span>`}<span class="log-lines">${lines}</span></div>`;
 }
 function showLog() {
-  openModal(`<h2 id="modal-title">Battle log</h2>
-    <div class="full-log" tabindex="0" aria-label="Battle log">${S.log.map((m, i) => `<p${i === S.log.length - 1 ? ' class="last"' : ""}>${esc(m)}</p>`).join("") || "<p>Nothing has happened yet.</p>"}</div>
-    <div class="detail-actions"><button type="button" class="btn btn-primary" data-close>Back to the game</button></div>`);
+  openModal(`<h2 id="modal-title">${esc(T("log_title"))}</h2>
+    <div class="full-log" tabindex="0" aria-label="${esc(T("log_title"))}">${S.log.map((m, i) => `<p${i === S.log.length - 1 ? ' class="last"' : ""}>${esc(m)}</p>`).join("") || `<p>${esc(T("log_empty"))}</p>`}</div>
+    <div class="detail-actions"><button type="button" class="btn btn-primary" data-close>${esc(T("log_back"))}</button></div>`);
   const box = document.querySelector("#modal .full-log");
   if (box) box.scrollTop = box.scrollHeight;
 }
