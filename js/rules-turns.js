@@ -94,7 +94,7 @@ function activateArea(uid) {
 // missing from a match saved by an older version of the game (the hosted page keeps a match
 // going across updates), so a newer rule never meets a match that lacks its part.
 const baseState = () => ({ players: [], active: 0, phase: PHASE.DRAW, round: 1, over: false, winner: null, pending: null, queue: [], nextUid: 1, log: [],
-  moves: [], setup: null, event: null, upcoming: null, lastEvent: null, noEvents: true, noAbilities: false, noShard: false, shard: null, shardFell: false, shardChip: [0, 0], shardBy: null, passAfterChoice: false, died: {}, combat: null, attackRound: 0 });
+  moves: [], setup: null, event: null, upcoming: null, lastEvent: null, noEvents: true, noAbilities: false, noShard: false, shard: null, shardFell: false, shardChip: [0, 0], shardBy: null, passAfterChoice: false, died: {}, combat: null, attackRound: 0, stepFights: false });
 
 // A recorded match's setup, ready for newGame(). Matches recorded before 27 Nov 2026 had random
 // events unless the setup said events: false; newer ones always say which.
@@ -106,9 +106,10 @@ const replaySetup = setup => ({ ...setup, events: setup.events ?? true });
 //   lists        [deck list, deck list] to use instead of the saved decks (replays)
 //   randPick     a replay of a match whose opponent deck was picked at random
 //   events       true turns the random events on (off unless asked: kept for a later shake-up mode)
-function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick }) {
+//   stepFights   true on a screen: an attack plays out one fight at a time ("fight" moves), so each blow can be seen
+function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, stepFights }) {
   seed = (seed ?? newSeed()) >>> 0;
-  S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false };
+  S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false, stepFights: !!stepFights };
   let opp = opponentDeckId;
   if (!opp || randPick) {
     randPick = true;
@@ -117,7 +118,7 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
     if (!opp) opp = others.length ? others[Math.floor(pick * others.length)] : deckId;
   }
   lists = lists || [deckId, opp].map(id => DATA.decks[id].cards.map(e => ({ cardId: e.cardId, quantity: e.quantity })));
-  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists };
+  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, stepFights: !!stepFights };
   S.players = [makePlayer(0, deckId, false), makePlayer(1, opp, mode === "ai")];
   for (const p of S.players) {
     p.deck = buildDeck(lists[p.idx]);

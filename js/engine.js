@@ -98,6 +98,7 @@ const MOVES = {
   area: uid => activateArea(uid),
   declare: attackers => declareAttack(attackers),   // [{ uid, at, pull }], see js/rules-combat.js
   block: pairs => chooseBlocks(pairs || []),          // [[blockerUid, attackerUid], ...]
+  fight: () => fightStep(),                           // the next fight of an attack played one at a time
   blade: uid => useBlade(uid),
   target: t => chooseTarget(t),
   cancel: () => cancelPending(),
@@ -125,6 +126,9 @@ function move(name, ...details) {
   if (!fn) throw new Error(`Unknown move "${name}"`);
   while (details.length && details[details.length - 1] === undefined) details.pop();
   details = details.map(noteOf);
+  // While an attack is played out fight by fight, nothing else happens but the fights and the
+  // questions they raise (IP Man's redirect, Soul Shepard's choice).
+  if (S.combat?.blocks && !["fight", "target", "choose", "cancel"].includes(name)) return false;
   const by = decider();
   const ok = fn(...details);
   if (ok !== false && !muted) S.moves.push([by, name, ...details]);

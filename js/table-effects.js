@@ -35,6 +35,8 @@ function eventPill() {
 function banner(text) {
   const b = $("#banner");
   b.hidden = false; b.textContent = text;
+  // Long words shrink to stay on one line inside the box (it holds about 26 letters at full size).
+  b.style.fontSize = text.length > 26 ? `${Math.max(22, Math.floor(40 * 26 / text.length))}px` : "";
   // The banner flashes and hides, which a screen reader can miss, so say it in a hidden live region too.
   const live = $("#sr-live"); if (live) live.textContent = text;
   b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
@@ -231,6 +233,11 @@ onGameEvent((type, d) => {
     U.lunges.set(d.uid, now);
     U.lungeVec.set(d.uid, { dx: (to.x - from.x) * 0.72, dy: (to.y - from.y) * 0.72, wind });
     U.lungeAt = now; U.lungeWind = wind; U.lastAttacker = d.uid; U.lastTarget = typeof d.target === "number" ? d.target : null;
+  } else if (type === "ability") {
+    // an ability aimed at a card says so: a gold label on its target, and a banner when it hurts an
+    // enemy character (Kenshi's Blade), so it never looks like an attack
+    if (d.target != null) { const p = charCenter(d.target); floatText(p.x, p.y - 70, T("ability_label", { name: d.name }), "#ffd27a", true); }
+    if (d.harm) banner(T("ability_banner", { name: d.name }));
   } else if (type === "blocksChosen") {
     // several attackers swoop in one rush, without wind-ups
     if (d.attackers > 1) U.rushAt = now;

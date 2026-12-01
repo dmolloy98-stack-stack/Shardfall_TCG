@@ -172,6 +172,9 @@ function chooseTarget(target) {
     if (offerCounter(held)) return true;
   }
   log(`${pd.source.name} targets ${t.isPlayer ? S.players[t.idx].name : t.name}.`);
+  // A card's ability aimed at something (not a spell): the screen labels it as an ability, so it
+  // is never mistaken for an attack (the owner's wish, Dec 2026: only attacks go at players).
+  if (!pd.spell) emit("ability", { name: pd.source.name, player: owner.idx, target: t.isPlayer ? null : t.uid, harm: pd.intent === "harm" && !t.isPlayer && t.owner !== owner.idx });
   fx.apply({ card: pd.source, owner, spell: pd.spell, amount: pd.amount }, t);
   settle();
   return true;

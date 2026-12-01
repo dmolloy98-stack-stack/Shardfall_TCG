@@ -231,6 +231,15 @@ the limit, are left out with a note, never an error. (27 Nov 2026)
 attribute and picks a branch. A second handler, or a second branch for the same action, causes
 double actions.
 
+**On a screen, an attack plays out one fight at a time.** The first version resolved every fight in
+one instant, so all the attackers swooped at once, piled on top of each other and looked like
+faint ghost cards, and nobody could see who hit for how much (the owner's playtest, 1 Dec 2026). Now a match
+started by the screen sets `stepFights`: after the blocks, each attacker's fight is its own
+`fight` move, and `paceFights()` (`js/battle.js`) plays the next one about a second later. Nothing
+else may be done meanwhile (`move()` refuses it). Headless games and the computer's look-ahead
+still play them all at once, with the same result; `tools/combat-test.js` checks a stepped match
+replays exactly. (Dec 2026)
+
 **Battle picks stay on the screen until they are sent as one move.** Choosing attackers, or
 blockers, takes many taps. Those taps only change `U.plan` and `U.blocks` (`js/battle.js`); the
 rules see one `declare` move and one `block` move. So Undo takes back a whole attack, a recorded
@@ -354,6 +363,8 @@ button stops working (`backup` skill) (27 Nov 2026).
   a Tower blocks two, attacking tires a character until its next turn, Challenge pulls in a
   blocker, damage stays. The automatic 3-character Protected rule is off; the skill stays. With
   several blockers, the defender chooses their order and the attacker's blow follows it (29 Nov).
+  Challenge may pull in a tired enemy (the owner confirmed it, 29 Nov). After attack-and-block,
+  Fighter read 45.4% and the owner chose no Fighter card change.
 - Both players falling at once (damage to everything: Fire Storm, Flame Surge, Zombombadier) is a
   draw. A draw counts as neither a win nor a loss on a deck's record (29 Nov 2026).
 - Two players on one device pass the device before and after blocking, not only between turns, so
@@ -412,4 +423,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-01, pull request #56 (battle log words moved into the word table; follows the existing move-words pattern, nothing new to add).
+Last checked: 2026-12-01, the battle clarity pull request (fights one at a time recorded).

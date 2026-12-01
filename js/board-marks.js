@@ -22,7 +22,14 @@ function shardHTML(human) {
     style="left:${SHARD_AT.x - 40}px;top:${SHARD_AT.y - 66}px;--age:-${landing ? (now - U.shardFellAt).toFixed(0) : 0}ms" aria-label="The big shard: ${sh.health} of ${sh.max} health. Break it to claim it.">
     <svg viewBox="0 0 80 120" aria-hidden="true"><defs><linearGradient id="shard-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58cff"/><stop offset="0.5" stop-color="#5fb8ff"/><stop offset="1" stop-color="#5dffb5"/></linearGradient></defs>
       <path class="sr-body" d="${SHARD_BODY}"/><path class="sr-facet" d="${SHARD_FACETS}"/>${SHARD_CRACKS.slice(0, cracks).map(d => `<path class="sr-crack" d="${d}"/>`).join("")}</svg>
-    <b class="sr-hp">${sh.health}</b></button>`;
+    <b class="sr-hp">${sh.health}</b></button>${shardCta()}`;
+}
+// While you pick attackers, a label over the shard says how to send one there (js/battle.js).
+function shardCta() {
+  if (!humanPlanning() || !active().field.chars.some(canAttack)) return "";
+  const x = aimedPlan(), a = x && findChar(x.uid)?.c;
+  const text = !a ? T("shard_cta_pick") : x.at === "shard" ? T("shard_cta_undo", { name: a.name }) : T("shard_cta_send", { name: a.name });
+  return `<div class="shard-cta${a ? " on" : ""}" style="left:${SHARD_AT.x - 110}px;top:${SHARD_AT.y - 104}px" aria-hidden="true">${esc(text)}</div>`;
 }
 // The cracks in the table: drawn once per match from the match seed, so they don't jump around.
 function scarPaths() {

@@ -151,8 +151,8 @@ const TESTS = [
     expect(await pg.evaluate(() => S.pending?.kind === 'block' && S.pending.owner === 0), 'you were not asked to block');
     await pg.click(`.field-card[data-uid="${ids[0]}"]`, { force: true });
     await pg.click(`.field-card[data-uid="${ids[1]}"]`, { force: true });
-    await pg.click('#prompt [data-act="blockdone"]');
-    await pg.waitForTimeout(500);
+    await pg.click('#board [data-act="blockdone"]', { force: true });
+    await pg.waitForFunction(() => !S.combat, null, { timeout: 6000 });   // the fights play out one at a time
     expect(await pg.evaluate(u => !S.pending && S.players[0].health === 25 && !findChar(u), ids[1]), 'the block did not stop the attacker');
   }],
   ['match: end the turn, the computer plays, and it comes back to you', async ({ pg }) => {
@@ -216,7 +216,7 @@ const TESTS = [
     expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand2), 'the defender does not see their own hand');
     await pg.click(`.field-card[data-uid="${ids.b}"]`, { force: true });
     await pg.click(`.field-card[data-uid="${ids.a}"]`, { force: true });
-    await pg.click('#prompt [data-act="blockdone"]');
+    await pg.click('#board [data-act="blockdone"]', { force: true });
     expect(await pg.isVisible('.curtain'), 'no pass-the-device screen after blocking');
     expect((await handShown()).length === 0, 'a hand shows behind the pass-the-device screen after blocking');
     expect(/Player 1/.test(await pg.textContent('.curtain')), 'the screen does not name the attacker');

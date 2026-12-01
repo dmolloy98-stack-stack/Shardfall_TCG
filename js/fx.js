@@ -346,7 +346,7 @@ function aiAim(aim) {
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><marker id="ai-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5b4a"/></marker></defs>
     <path d="M${from.x} ${from.y} Q${(from.x + to.x) / 2 + (to.y - from.y) * 0.12} ${(from.y + to.y) / 2 - 40} ${to.x} ${to.y}" marker-end="url(#ai-head)"/></svg>`;
   const ms = Math.round(AIM_MS * AI_SPEEDS[U.aiSpeed].k);
-  fxDiv("ai-aim", "", ms + 60).innerHTML = svg;
+  fxDiv(aim.ability ? "ai-aim ability" : "ai-aim", "", ms + 60).innerHTML = svg;   // an ability aims in gold, an attack in red
   return ms;
 }
 function clearAiAim() {

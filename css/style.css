@@ -462,6 +462,11 @@ button, .btn { touch-action: manipulation; }
   background: rgba(10, 8, 20, 0.88); color: #ffd9cc; border: 1px solid var(--danger); z-index: 3;
 }
 #prompt .btn { white-space: nowrap; }
+/* the label over the big shard while attackers are picked (js/board-marks.js shardCta) */
+.shard-cta { position: absolute; width: 220px; text-align: center; pointer-events: none; z-index: 4;
+  padding: 3px 8px; border-radius: 8px; font: 700 14px/1.25 var(--font-body); color: #e9dcff;
+  background: rgba(14, 9, 28, 0.85); border: 1px solid rgba(197, 140, 255, 0.55); }
+.shard-cta.on { color: #fff; border-color: #c58cff; box-shadow: 0 0 12px rgba(197, 140, 255, 0.6); }
 .field-card[data-side="top"] .battle-tag { bottom: auto; top: -14px; }
 .field-card.blocking .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
 .field-card.pulled .battle-tag { color: #ffe7b3; border-color: #ffd27a; }
@@ -1835,6 +1840,8 @@ html.intro-on .menu-inner { visibility: hidden; }
 .ai-aim { position: absolute; inset: 0; z-index: 45; pointer-events: none; animation: fade-in 0.15s; }
 .ai-aim svg { position: absolute; inset: 0; overflow: visible; }
 .ai-aim path:not([fill]) { fill: none; stroke: #ff5b4a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 14 10; filter: drop-shadow(0 0 6px rgba(255, 60, 40, 0.9)); animation: aim-march 0.6s linear infinite; }
+.ai-aim.ability path:not([fill]) { stroke: #ffd27a; stroke-dasharray: 4 10; filter: drop-shadow(0 0 6px rgba(255, 210, 122, 0.9)); }
+.ai-aim.ability marker path { fill: #ffd27a; }
 .field-card.ai-aiming .card, .small-card.ai-aiming .card { transform: translateY(14px) scale(1.08); transition: transform 0.18s; --glow: drop-shadow(0 0 2px #ff5b4a) drop-shadow(0 0 10px rgba(255, 70, 50, 0.8)); }
 .field-card.ai-aimed .card { --glow: drop-shadow(0 0 2px #ff5b4a) drop-shadow(0 0 12px rgba(255, 70, 50, 0.9)); }
 .plate.ai-aimed .life { filter: drop-shadow(0 0 8px #ff4b3a); }

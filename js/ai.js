@@ -349,6 +349,7 @@ function aiDecide() {
   }
   if (S.pending?.kind === "choose") return { aim: null, run: () => { aiResolveChoice(); return true; } };
   if (S.pending?.kind === "block") return { aim: null, run: () => { move("block", aiChooseBlocks()); return true; } };
+  if (S.combat?.blocks && !S.pending) return { aim: null, run: () => { move("fight"); return true; } };   // the next fight of an attack
 
   if (S.phase === PHASE.DRAW) {
     if (!active().deck.length) return { aim: null, run: () => { move("deckOut"); return false; } };
@@ -364,7 +365,7 @@ function aiDecide() {
   if (S.phase === PHASE.BATTLE) {
     const foe = { isPlayer: true, idx: 1 - S.active };
     const blade = aiBladeAction();
-    if (blade) return { aim: { from: blade.blade, to: blade.target }, run: () => { move("blade", blade.blade); move("target", { uid: blade.target }); return true; } };
+    if (blade) return { aim: { from: blade.blade, to: blade.target, ability: true }, run: () => { move("blade", blade.blade); move("target", { uid: blade.target }); return true; } };
     const plan = attackedThisRound() ? null : aiPlanAttack();
     if (plan) {
       const x = plan[0];
