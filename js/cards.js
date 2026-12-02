@@ -188,7 +188,7 @@ function cardHTML(c, opts = {}) {
   const edge = DATA.rarities[c.rarity]?.color || "#8f97a3";
   const fc = DATA.factions[c.group]?.color || "#7a6d5c";
   const art = artFor(c.artKey);
-  const skills = (c.skills || []).map(s => `<span>${DATA.skills[s]?.icon || "•"}${esc(s)}</span>`).join("");
+  const skills = (c.skills || []).map(s => `<span>${skillIconHTML(DATA.skills[s]?.icon || "•")}${esc(s)}</span>`).join("");
   const skillLen = (c.skills || []).reduce((n, s) => n + s.length + 2, 0);   // letters: a long list takes two smaller lines on the phone
   let statsHTML = "";
   if (c.type === "Character" || c.type === "Equipment") {

@@ -164,7 +164,7 @@ function championsHTML() {
 
 // The Protected rule ("Protected" in js/engine.js), explained at the top of the Skills tab.
 function protectedRuleHTML() {
-  const icon = k => esc(DATA.skills[k]?.icon || "");
+  const icon = k => skillIconHTML(DATA.skills[k]?.icon || "");
   const names = k => DATA.cardList.filter(c => c.skills.includes(k)).map(c => esc(c.name)).join(", ");
   const byCount = RULES.protectAt > 0;   // the old "enough characters" rule, off since blocking came in
   return `<section class="rule-box">
@@ -195,7 +195,7 @@ function renderAlmanac() {
     $("#alm-content").innerHTML = protectedRuleHTML() + `<div class="skill-list">${DATA.skillOrder.map(name => {
       const sk = DATA.skills[name];
       const users = DATA.cardList.filter(c => c.skills.includes(name)).length;
-      return `<div class="skill-item"><span class="icon">${esc(sk.icon)}</span><strong>${esc(name)}</strong><p>${esc(sk.desc)}</p><small>${users} card${users === 1 ? "" : "s"}</small></div>`;
+      return `<div class="skill-item"><span class="icon">${skillIconHTML(sk.icon)}</span><strong>${esc(name)}</strong><p>${esc(sk.desc)}</p><small>${users} card${users === 1 ? "" : "s"}</small></div>`;
     }).join("")}</div>`;
     return;
   }

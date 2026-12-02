@@ -93,6 +93,19 @@ function readChampionAbilities(text) {
   }
   return out;
 }
+// A skill's symbol as HTML. Most are a text character from IconKey in data/skills.csv; an IconKey
+// of "svg:<name>" draws a small picture from SKILL_SVGS instead, for a shape no character has
+// (Peek's eye, the owner's design, 2 Dec 2026). The picture is 1em high and takes the text colour,
+// so it sits wherever a character symbol would. Used by every place a skill symbol is shown.
+const SKILL_SVGS = {
+  // an eye: a circle between two curved lines, one above and one below
+  eye: '<path d="M1.5 8Q12-2.5 22.5 8M1.5 8Q12 18.5 22.5 8"/><circle cx="12" cy="8" r="3.4"/>',
+};
+function skillIconHTML(icon) {
+  const k = String(icon ?? "");
+  if (k.startsWith("svg:") && SKILL_SVGS[k.slice(4)]) return `<svg class="skill-svg" viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${SKILL_SVGS[k.slice(4)]}</svg>`;
+  return k.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
 function readSkills(text) {
   const skills = {}, skillOrder = [];
   for (const r of csvTable(text, "skills", ["SkillID", "Name", "IconKey", "Description", "DisplayOrder"])) {

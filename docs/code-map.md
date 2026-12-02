@@ -164,6 +164,7 @@ their own story or coaching, then hand over to the same engine.
 | A tribe family (none in use; Undead is now a fracture) | a `tribe_family_<Name>` row in `data/game_rules.csv`; `TRIBE_FAMILIES`, `hasTribe` and `tribesOf` in `js/engine.js`. Rules that name a kind of card (`rule: shepherd Undead`, `rule: sacrifice Monkey`) check it with `isKind` (fracture, then tribe, then class) |
 | The symbols for tribes and classes | `TAG_GLYPHS` in `js/cards.js` (placeholders, to be replaced by art) |
 | A champion that bends a core rule | its `rule:` clause in the Effect column; the rule itself is in the rules files (`js/rules-combat.js`, `js/rules-play.js` and others; list: `RULE_WORDS` in `js/effects.js`) |
+| A skill symbol drawn as a picture (Peek's eye: IconKey `svg:eye`) | `SKILL_SVGS` and `skillIconHTML()` in `js/data.js`; every place a skill symbol shows calls it |
 | The Peek skill (look at the top of your deck as it enters: keep it on top or put it on the bottom) | `triggerPeek()` in `js/engine.js`; `CHOICES.peek` in `js/rules-play.js`; the computer's answer `AI_CHOICES.peek` in `js/ai.js` |
 | An area's bonus, or a skill an area grants | the area's `aura:` clause in the Effect column |
 | A counter spell | its `counter:` clause in the Effect column; the window is `offerCounter()` in `js/engine.js` |

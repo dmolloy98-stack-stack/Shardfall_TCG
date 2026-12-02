@@ -11,7 +11,7 @@ function fillGuide(root, data) {
   if (skills) {
     skills.innerHTML = data.skillOrder.map(name => {
       const sk = data.skills[name];
-      return `<div class="g-skill"><span class="icon">${h(sk.icon)}</span><b>${h(name)}</b><p>${h(sk.desc)}</p></div>`;
+      return `<div class="g-skill"><span class="icon">${skillIconHTML(sk.icon)}</span><b>${h(name)}</b><p>${h(sk.desc)}</p></div>`;
     }).join("");
   }
   const rarities = root.querySelector("[data-fill=rarities]");

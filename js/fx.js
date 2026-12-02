@@ -222,7 +222,7 @@ function shockwave(x, y) {
 function skillSpotlight(uid, skill) {
   if (!skill || REDUCED_MOTION) return;
   const p = charCenter(uid);
-  fxDiv("skill-pop", `left:${p.x}px;top:${p.y - 30}px`, 1400).innerHTML = `<span>${esc(DATA.skills[skill]?.icon || "✦")}</span><b>${esc(skill)}</b>`;
+  fxDiv("skill-pop", `left:${p.x}px;top:${p.y - 30}px`, 1400).innerHTML = `<span>${skillIconHTML(DATA.skills[skill]?.icon || "✦")}</span><b>${esc(skill)}</b>`;
   setTimeout(() => flashCard(uid, "skill-glow"), 0);
 }
 

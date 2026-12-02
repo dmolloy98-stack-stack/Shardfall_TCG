@@ -24,7 +24,7 @@ function closeModal() {
 function skillRows(c) {
   return (c.skills || []).map(s => {
     const sk = DATA.skills[s];
-    return `<div class="detail-skill"><span class="icon">${esc(sk?.icon || "•")}</span><span><b>${esc(s)}</b> · ${esc(sk?.desc || "")}</span></div>`;
+    return `<div class="detail-skill"><span class="icon">${skillIconHTML(sk?.icon || "•")}</span><span><b>${esc(s)}</b> · ${esc(sk?.desc || "")}</span></div>`;
   }).join("");
 }
 

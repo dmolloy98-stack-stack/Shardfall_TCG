@@ -98,7 +98,7 @@ function showChampion(p) {
 function protLine(p) {
   if (!isProtected(p)) return "";
   const why = RULES.protectAt > 0 && p.field.chars.length >= RULES.protectAt ? `${RULES.protectAt} or more characters` : "a Protected character";
-  return `<span class="prot-line" title="${esc(p.name)} has ${why}: damage to them is halved, rounded up. Pierce ignores it.">${esc(DATA.skills.Protected?.icon || "▣")} Protected · half damage</span>`;
+  return `<span class="prot-line" title="${esc(p.name)} has ${why}: damage to them is halved, rounded up. Pierce ignores it.">${skillIconHTML(DATA.skills.Protected?.icon || "▣")} Protected · half damage</span>`;
 }
 
 // The health bar beside a player's name. js/motion.js shows the part just lost as a white
