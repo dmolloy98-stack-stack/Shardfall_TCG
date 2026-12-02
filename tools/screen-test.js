@@ -210,7 +210,11 @@ const TESTS = [
     await pg.click('#door-two');
     await pg.click('#btn-start');
     await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    // After a hand-over the table spins in (0.75 s). The Battle buttons sit at its edge, so a click
+    // during the spin can miss them on a slow machine: wait for it to finish, as a person would.
+    const settled = () => pg.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'rotate-in' && a.playState === 'running'));
     await pg.click('#board [data-act="curtain"]');
+    await settled();
     const ids = await pg.evaluate(() => {
       const [p1, p2] = S.players;
       const put = (p, id) => { const c = newCard(DATA.cardsById[id]); c.owner = p.idx; putOnField(c, p); c.hasAttacked = false; return c; };
@@ -225,6 +229,7 @@ const TESTS = [
     expect((await handShown()).length === 0, 'a hand shows behind the pass-the-device screen');
     expect(/Player 2/.test(await pg.textContent('.curtain')), 'the screen does not name the defender');
     await pg.click('#board [data-act="curtain"]');
+    await settled();
     expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand2), 'the defender does not see their own hand');
     await pg.click(`.field-card[data-uid="${ids.b}"]`, { force: true });
     await pg.click(`.field-card[data-uid="${ids.a}"]`, { force: true });
@@ -233,6 +238,7 @@ const TESTS = [
     expect((await handShown()).length === 0, 'a hand shows behind the pass-the-device screen after blocking');
     expect(/Player 1/.test(await pg.textContent('.curtain')), 'the screen does not name the attacker');
     await pg.click('#board [data-act="curtain"]');
+    await settled();
     expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand1), 'the attacker does not get their own hand back');
     expect(await pg.evaluate(() => S.active === 0 && !S.pending && S.players[1].health === 25), 'the block did not stop the attack');
   }],

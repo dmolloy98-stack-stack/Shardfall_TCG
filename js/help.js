@@ -113,8 +113,8 @@ function renderControls() {
   if (U.curtain) h += btn("curtain", "btn-primary");
   else if (U.ended) h += btn("camp-next", "btn-primary") + btn("again", U.campaign ? "" : "btn-primary") + btn("camp-map") + btn("tomenu");
   else {
-    h += btn("faceall", "danger");
-    h += btn("face", "danger");
+    // the Battle buttons, beside the step buttons (the table's own copies are hidden)
+    h += btn("faceall", "danger") + btn("attackgo", "danger") + btn("attackclear") + btn("blockdone", "btn-primary");
     if (U.armed || U.selected || (S.pending?.kind === "target" && !S.pending.required && isHere(S.players[S.pending.owner]))) h += `<button type="button" class="btn" data-press="cancel">Cancel</button>`;
     h += btn("phase", S.phase === PHASE.DRAW ? "btn-primary" : "");
     if (S.phase !== PHASE.END) h += btn("pass");

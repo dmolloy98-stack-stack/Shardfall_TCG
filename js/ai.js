@@ -120,6 +120,11 @@ const AI_CHOICES = {
     const top = pd.cards[0];
     return [[], top && top.manaCost >= 3 ? "take" : "discard"];
   },
+  // Peek: keep a card it can play soon on top; send one that costs far more than its mana down.
+  peek(pd, me) {
+    const p = S.players[me], top = pd.cards[0];
+    return [[], top && top.manaCost <= p.manaMax + 2 ? "top" : "bottom"];
+  },
   discardDraw: (pd, me) => aiPickByCost(pd, me, true),   // throw away the cheapest
 };
 
