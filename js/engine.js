@@ -500,7 +500,8 @@ function triggerSignal(c, owner) {
 }
 
 // Peek (the owner's skill, 2 Dec 2026): as the character enters, its owner looks at the top card of
-// their own deck and either draws it or puts it on the bottom. Any character with the Peek skill
+// their own deck and either keeps it on top or puts it on the bottom (it only looks: no draw, the
+// owner's choice, 2 Dec 2026). Any character with the Peek skill
 // does this; no Effect is needed. The answer is CHOICES.peek (js/rules-play.js), the computer's
 // AI_CHOICES.peek (js/ai.js).
 function triggerPeek(c, owner) {
@@ -509,8 +510,8 @@ function triggerPeek(c, owner) {
   if (!top) return;
   ask({
     kind: "choose", source: c, owner: owner.idx, title: "Peek: the top of your deck",
-    prompt: "Draw this card, or put it on the bottom of your deck.",
-    cards: [top], options: [{ id: "draw", label: "Draw it" }, { id: "bottom", label: "Put on the bottom" }],
+    prompt: "Keep this card on top of your deck, or put it on the bottom.",
+    cards: [top], options: [{ id: "top", label: "Keep it on top" }, { id: "bottom", label: "Put on the bottom" }],
     resolve: "peek", required: true,   // one of the two, as the skill says
   });
 }

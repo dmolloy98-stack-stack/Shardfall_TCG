@@ -214,7 +214,7 @@ const CHOICES = {
   peek: { needsPick: false, run(pd, owner, picked, option) {
     const top = owner.deck[owner.deck.length - 1];
     if (!top || top.uid !== pd.cards[0]?.uid) return;   // the deck changed meanwhile: nothing to do
-    if (option === "draw") { drawCard(owner); log(`${owner.name} peeks and draws a card.`); }
+    if (option === "top") log(`${owner.name} peeks and keeps the top card where it is.`);
     else { owner.deck.unshift(owner.deck.pop()); log(`${owner.name} peeks and puts the top card on the bottom of their deck.`); }
   } },
   toHand: { run(pd, owner, picked) {

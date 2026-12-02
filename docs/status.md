@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 61: **Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then draw it or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
+Update 61: **Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
 
 **Update 60** (2026-12-02): A quick double tap on the step button (To battle, End step) now moves on one step, so it can't skip your Battle by accident.
 
@@ -30,19 +30,19 @@ Nothing: no round is open in docs/todo.md.
 Measured 2026-12-02 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-monkey_starter        61.3%  (98/160)
-zombie_starter        51.9%  (83/160)
-simple_starter        48.8%  (78/160)
-digital_starter       44.4%  (71/160)
-fighter_starter       43.8%  (70/160)
-First player wins: 58.3%
-Average game: 13.7 turns (both players' turns counted)
+zombie_starter        55.0%  (88/160)
+monkey_starter        51.9%  (83/160)
+simple_starter        51.3%  (82/160)
+fighter_starter       46.9%  (75/160)
+digital_starter       45.0%  (72/160)
+First player wins: 59.0%
+Average game: 14.0 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **2020335780**, random games (rand 300) **-432646890**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **-1855667693**, random games (rand 300) **309202726**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code

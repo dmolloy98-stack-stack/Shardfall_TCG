@@ -384,6 +384,7 @@ button stops working (`backup` skill) (27 Nov 2026).
 - Both players falling at once (damage to everything: Fire Storm, Flame Surge, Zombombadier) is a
   draw. A draw counts as neither a win nor a loss on a deck's record (29 Nov 2026).
 - Peek is a skill that does its own thing, like Signal: any character with it peeks as it enters
+  (it only looks: keep the card on top or put it on the bottom, no draw)
   (`triggerPeek()` in `js/engine.js`), so a new Peek card needs only the word in its Skills column,
   no Effect (2 Dec 2026).
 - Two players on one device pass the device before and after blocking, not only between turns, so
