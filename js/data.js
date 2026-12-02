@@ -98,8 +98,9 @@ function readChampionAbilities(text) {
 // (Peek's eye, the owner's design, 2 Dec 2026). The picture is 1em high and takes the text colour,
 // so it sits wherever a character symbol would. Used by every place a skill symbol is shown.
 const SKILL_SVGS = {
-  // an eye: a circle between two curved lines, one above and one below
-  eye: '<path d="M1.5 8Q12-2.5 22.5 8M1.5 8Q12 18.5 22.5 8"/><circle cx="12" cy="8" r="3.4"/>',
+  // a half-closed eye: the upper lid a gentle line across the middle, the lower lid a deep curve,
+  // and only the bottom half of the circle showing under the lid (the owner's pick, 2 Dec 2026)
+  eye: '<path d="M1.5 8Q12 4 22.5 8M1.5 8Q12 18.5 22.5 8M8.4 6.6A3.6 3.6 0 0 0 15.6 6.6"/>',
 };
 function skillIconHTML(icon) {
   const k = String(icon ?? "");

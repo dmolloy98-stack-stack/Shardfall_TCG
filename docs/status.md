@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 62: **Update 62** (2026-12-02): The Peek symbol is now a small eye.
+Update 62: **Update 62** (2026-12-02): The Peek symbol is now a small half-closed eye, so it differs from the Scout eye.
 
 **Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
 
