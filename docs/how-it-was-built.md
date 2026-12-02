@@ -231,6 +231,8 @@ the limit, are left out with a note, never an error. (27 Nov 2026)
 attribute and picks a branch. A second handler, or a second branch for the same action, causes
 double actions.
 
+**The step button ignores a second press for a third of a second.** A quick double tap on "To battle" used to go straight on to "End step" and silently skip the Battle (found by playing, 2 Dec 2026). The guard is in the one `phase` branch of the board click handler (`js/input.js`, `U.phaseAt`); the auto-flow and keyboard Space go through the same click, so they are covered too.
+
 **On a screen, an attack plays out one fight at a time.** The first version resolved every fight in
 one instant, so all the attackers swooped at once, piled on top of each other and looked like
 faint ghost cards, and nobody could see who hit for how much (the owner's playtest, 1 Dec 2026). Now a match
@@ -423,4 +425,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-01, the Weapons Enthusiast single-fracture pull request (nothing new to record).
+Last checked: 2026-12-02, the step-button double tap pull request (one entry added).
