@@ -121,7 +121,11 @@ $("#board").addEventListener("click", e => {
   if (a === "camp-next") return campaignNext();
   if (a === "camp-map") return showCampaign();
   if (a === "tomenu") { endTutorial(); U.menuView = "home"; return showScreen("menu"); }
-  if (a === "phase") return onPhaseButton();
+  if (a === "phase") {   // a quick double tap must not skip a step (To battle, then straight on to End)
+    if (performance.now() - (U.phaseAt || -1e9) < 350) return;
+    U.phaseAt = performance.now();
+    return onPhaseButton();
+  }
   if (a === "lore-new") { showNewLore(); return; }
   if (a === "trophies") { showTrophies(); return; }
   if (a === "hist") { showHist(Number(el.dataset.i)); return; }

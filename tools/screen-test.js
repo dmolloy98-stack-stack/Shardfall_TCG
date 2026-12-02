@@ -158,10 +158,22 @@ const TESTS = [
   ['match: end the turn, the computer plays, and it comes back to you', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.aiSpeed = 'fast'; U.passCheck = false; });
-    for (let k = 0; k < 4 && await pg.evaluate(() => S.active === 0); k++) { await pg.click('[data-act="phase"]'); await pg.waitForTimeout(250); }
+    for (let k = 0; k < 4 && await pg.evaluate(() => S.active === 0); k++) { await pg.click('[data-act="phase"]'); await pg.waitForTimeout(450); }
     await pg.waitForFunction(() => S.active === 1, null, { timeout: 5000 });
     await pg.waitForFunction(() => S.active === 0 || S.over, null, { timeout: 60000 });
     expect(await pg.evaluate(() => S.moves.some(m => m[0] === 1)), 'the computer made no moves');
+  }],
+  ['match: a quick double tap on the step button moves on one step, not two', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.autoFlow = false; U.passCheck = false; if (S.phase === PHASE.DRAW) act(() => move('draw')); });
+    const before = await pg.evaluate(() => S.phase);
+    expect(before === 1, 'not in the Setup step to start with');
+    await pg.dblclick('[data-act="phase"]');
+    await pg.waitForTimeout(200);
+    expect(await pg.evaluate(() => S.phase) === 2 && await pg.evaluate(() => S.active) === 0, 'the double tap skipped the Battle step');
+    await pg.waitForTimeout(450);
+    await pg.click('[data-act="phase"]');   // a deliberate second press still works
+    expect(await pg.evaluate(() => S.phase) === 3, 'a later press did not move on');
   }],
   ['match: the game menu opens and Undo takes a move back', async ({ pg }) => {
     await quickMatch(pg);

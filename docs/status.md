@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 59: **Update 59** (2026-12-01): Weapons Enthusiast is now from the Mortal world only (it was Mortal and Simple). Simple boosts such as Simpledom and The Simplistic no longer reach it, and it shows under Mortal only in the deck builder. Master Rat is now the only card from two worlds.
+Update 60: **Update 60** (2026-12-02): A quick double tap on the step button (To battle, End step) now moves on one step, so it can't skip your Battle by accident.
+
+**Update 59** (2026-12-01): Weapons Enthusiast is now from the Mortal world only (it was Mortal and Simple). Simple boosts such as Simpledom and The Simplistic no longer reach it, and it shows under Mortal only in the deck builder. Master Rat is now the only card from two worlds.
 
 **Update 58** (2026-12-01): The Battle step is easy to spot: the row of steps turns into a red strip that says what to do (Choose your attackers), and the edge of the table glows red. When you are choosing blockers, both turn blue (Choose your blockers). Nothing covers your cards.
-
-**Update 57** (2026-12-01): Attacks are easier to follow: each attacker now fights one at a time, a beat apart, so you can see every blow and its damage. Before, they all swooped at once and looked like faded cards. Blocking is tidier: one Done blocking button in the middle of the table, showing the damage you will take. The long instruction bar that covered the cards is gone (the hint box explains how). The big shard says what to do: once you pick an attacker, a label over it reads Tap the shard: send it here. Abilities never look like attacks: when Kenshi's Blade (or any card ability) hits a character, a banner says it is an ability, not an attack, and the computer aims it with a gold dotted line instead of the red attack arrow.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
