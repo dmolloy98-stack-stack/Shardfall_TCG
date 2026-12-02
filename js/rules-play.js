@@ -211,6 +211,12 @@ const CHOICES = {
       else { foe.grave.push(top); log(`${top.name} is discarded from ${foe.name}'s deck.`); }
     }
   } },
+  peek: { needsPick: false, run(pd, owner, picked, option) {
+    const top = owner.deck[owner.deck.length - 1];
+    if (!top || top.uid !== pd.cards[0]?.uid) return;   // the deck changed meanwhile: nothing to do
+    if (option === "draw") { drawCard(owner); log(`${owner.name} peeks and draws a card.`); }
+    else { owner.deck.unshift(owner.deck.pop()); log(`${owner.name} peeks and puts the top card on the bottom of their deck.`); }
+  } },
   toHand: { run(pd, owner, picked) {
     for (const c of picked) { takeFromGrave(c); if (addToHand(owner, freshCopy(c))) log(`${c.name} returns to ${owner.name}'s hand.`); }
   } },

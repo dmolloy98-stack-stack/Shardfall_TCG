@@ -242,12 +242,26 @@ else may be done meanwhile (`move()` refuses it). Headless games and the compute
 still play them all at once, with the same result; `tools/combat-test.js` checks a stepped match
 replays exactly. (Dec 2026)
 
+**A character on the table is updated in place, never rebuilt.** `patchChildren()` (`js/ui.js`) keeps
+pieces whose HTML didn't change and replaced the rest. During blocking, every tap changes every
+character's look (badges, glows), so every card was thrown away and rebuilt: the attackers flickered
+as if they vanished and came back, and on a phone a tap that landed while its card was being
+rebuilt was lost, because the card under the finger no longer existed. Now a table character whose
+HTML changed is patched in place (`morphInto()`): same element, new attributes, unchanged parts kept.
+Don't go back to replacing them (the owner's playtest, 2 Dec 2026).
+
 **Battle picks stay on the screen until they are sent as one move.** Choosing attackers, or
 blockers, takes many taps. Those taps only change `U.plan` and `U.blocks` (`js/battle.js`); the
 rules see one `declare` move and one `block` move. So Undo takes back a whole attack, a recorded
 match has two short notes per combat, and Play a Friend will send each player's whole choice at
 once. The badges (how a block ends, the damage still coming) are worked out on a copy of the game,
 like the other previews. (Nov 2026)
+
+**The Battle buttons sit beside Pass turn.** All attack, Attack with n and Clear, and Done blocking are
+drawn in the bottom bar, left of Pass turn (`L.battleBtns` in `js/ui.js`), not in the middle of the
+table, where they were too small to hit (the owner, 2 Dec 2026). On a phone with room beside the
+board they are repeated full size in the side column (`renderControls()` in `js/help.js`) and the
+table's copies are hidden, like the step and Pass buttons. A new Battle button needs both.
 
 ## Saving and loading
 
@@ -369,6 +383,9 @@ button stops working (`backup` skill) (27 Nov 2026).
   Fighter read 45.4% and the owner chose no Fighter card change.
 - Both players falling at once (damage to everything: Fire Storm, Flame Surge, Zombombadier) is a
   draw. A draw counts as neither a win nor a loss on a deck's record (29 Nov 2026).
+- Peek is a skill that does its own thing, like Signal: any character with it peeks as it enters
+  (`triggerPeek()` in `js/engine.js`), so a new Peek card needs only the word in its Skills column,
+  no Effect (2 Dec 2026).
 - Two players on one device pass the device before and after blocking, not only between turns, so
   neither sees the other's hand (29 Nov 2026).
 
@@ -425,4 +442,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-02, the step-button double tap pull request (one entry added).
+Last checked: 2026-12-02, the blocking, Battle buttons and Peek pull request (three entries added).

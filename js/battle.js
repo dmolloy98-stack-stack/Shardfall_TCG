@@ -169,7 +169,13 @@ function battleMarks(c) {
     tag = x.at === "shard" ? T("tag_to_shard") : x.pull != null ? T("tag_pulls", { name: name(x.pull) }) : T("tag_attacking");
   }
   const cx = S.combat?.attackers.find(y => y.uid === c.uid);
-  if (cx) { cls.push("attacking"); tag = cx.at === "shard" ? T("tag_to_shard") : T("tag_attacking"); }
+  if (cx) {
+    cls.push("attacking");
+    tag = cx.at === "shard" ? T("tag_to_shard") : T("tag_attacking");
+    // An attacker that is being blocked says by whom, so both ends of a block are marked.
+    const by = blocksShown().filter(([, a]) => a === c.uid).map(([b]) => name(b)).filter(Boolean);
+    if (by.length) { cls.push("blocked"); tag = T("tag_blocked_by", { name: by.join(" + ") }); }
+  }
   if (S.combat) {
     const mine = blocksShown().filter(([b]) => b === c.uid);
     if (mine.length) {
@@ -199,22 +205,24 @@ function battleBadge(c) {
   const x = aimedPlan();
   return x ? previewBadge(fightPreview(x.uid, c.uid)) : "";
 }
-// The middle band during Battle: the buttons for attacking, or what is going on.
+// The Battle buttons, in the bottom bar beside Pass turn (L.battleBtns): attacking, or blocking.
+// Returns null when there is nothing to press; the middle band then says what is going on.
 function battleBandHTML(me, them) {
-  if (humanBlocking()) {   // one button in the middle band; the hint box explains how
+  const B = L.battleBtns, at = (x, w) => `left:${x}px;top:${B.y}px;width:${w}px;height:${B.h}px`;
+  if (humanBlocking()) {
     const n = incomingDamage();
-    return `<button type="button" class="face-btn go block" data-act="blockdone">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
+    return `<button type="button" class="face-btn go block" data-act="blockdone" style="${at(B.x, B.w)}">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
   }
   if (!humanPlanning()) return null;
   const readyN = me.field.chars.filter(canAttack).length;
   if (!readyN) return null;
   if (U.plan.length) {
     const n = U.plan.length, dmg = plannedFace();
-    return `<button type="button" class="face-btn go" data-act="attackgo" style="width:${L.splitW}px">${esc(T("attack_go", { n }))}${dmg ? ` · ${dmg}` : ""}</button>`
-      + `<button type="button" class="face-btn clear" data-act="attackclear" style="left:${L.splitAllX}px;width:${L.splitW}px">${esc(T("attack_clear"))}</button>`;
+    return `<button type="button" class="face-btn go" data-act="attackgo" style="${at(B.x, B.goW)}">${esc(T("attack_go", { n }))}${dmg ? ` · ${dmg}` : ""}</button>`
+      + `<button type="button" class="face-btn clear" data-act="attackclear" style="${at(B.x + B.goW + 8, B.w - B.goW - 8)}">${esc(T("attack_clear"))}</button>`;
   }
   const lethal = lethalNow();
-  return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall">${esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN }))}</button>`;
+  return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall" style="${at(B.x, B.w)}">${esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN }))}</button>`;
 }
 
 // ---------------------------------------------------------------------------

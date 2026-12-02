@@ -456,6 +456,7 @@ function initBattlefieldCharacter(c, p) {
   runHook(c, "enter", { owner: p });
   updateRally(p);
   triggerSignal(c, p);
+  triggerPeek(c, p);
 }
 
 // Equipment entering the field levels up White Belt Students.
@@ -496,6 +497,22 @@ function triggerSignal(c, owner) {
   if (fx.target) {
     if (validTargets(fx, ctx).length) ask({ kind: "target", source: c, owner: owner.idx, spell: false, targetType: fx.target, intent: fx.intent });
   } else if (fx.now) fx.now(ctx);
+}
+
+// Peek (the owner's skill, 2 Dec 2026): as the character enters, its owner looks at the top card of
+// their own deck and either draws it or puts it on the bottom. Any character with the Peek skill
+// does this; no Effect is needed. The answer is CHOICES.peek (js/rules-play.js), the computer's
+// AI_CHOICES.peek (js/ai.js).
+function triggerPeek(c, owner) {
+  if (!hasSkill(c, "Peek")) return;
+  const top = owner.deck[owner.deck.length - 1];
+  if (!top) return;
+  ask({
+    kind: "choose", source: c, owner: owner.idx, title: "Peek: the top of your deck",
+    prompt: "Draw this card, or put it on the bottom of your deck.",
+    cards: [top], options: [{ id: "draw", label: "Draw it" }, { id: "bottom", label: "Put on the bottom" }],
+    resolve: "peek", required: true,   // one of the two, as the skill says
+  });
 }
 
 // Valid targets for a targeted effect. Spells cannot target Cloak characters.

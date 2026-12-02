@@ -62,6 +62,20 @@ for (const tpl of cards) {
   const pd = S.pending;
   if (!(pd && pd.resolve === 'messenger' && pd.required && !move('cancel'))) { console.log('FAIL Simple Messenger\\'s question can be skipped'); fails++; }
 }
+{ // Peek (Smart Monkey): look at the top of your deck, then draw it or put it on the bottom; no Skip
+  for (const option of ['draw', 'bottom']) {
+    table();
+    const p = active(), m = cardById('smart_monkey'); p.hand.push(m); p.mana = 10;
+    const top = p.deck[p.deck.length - 1], hand0 = p.hand.length;
+    move('play', m.uid);
+    const pd = S.pending;
+    if (!(pd && pd.resolve === 'peek' && pd.required && pd.cards[0].uid === top.uid && !move('cancel'))) { console.log('FAIL Smart Monkey does not Peek at the top card'); fails++; continue; }
+    resolveChoice([], option);
+    const ok = option === 'draw' ? p.hand.some(c => c.uid === top.uid) && p.hand.length === hand0
+      : p.deck[0].uid === top.uid && !p.hand.some(c => c.uid === top.uid);
+    if (!ok) { console.log('FAIL Peek "' + option + '" did not ' + (option === 'draw' ? 'draw the card' : 'put it on the bottom')); fails++; }
+  }
+}
 console.log(passes + ' of ' + cards.length + ' cards played without a problem');
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

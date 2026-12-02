@@ -144,6 +144,7 @@ block_take,you take {n},Board
 pull_full,{name} is already pulled in by another Challenge attacker,Board
 tag_blocks,Blocks {name},Board
 tag_blocks_place,"Blocks {name}, {place}",Board
+tag_blocked_by,Blocked by {name},Board
 place_1,1st,Board
 place_2,2nd,Board
 place_3,3rd,Board

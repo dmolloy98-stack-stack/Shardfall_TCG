@@ -120,6 +120,13 @@ const AI_CHOICES = {
     const top = pd.cards[0];
     return [[], top && top.manaCost >= 3 ? "take" : "discard"];
   },
+  // Peek: drawing is a card more, so draw it, unless the hand is full (it would burn) or the card
+  // costs far more than the mana there is.
+  peek(pd, me) {
+    const p = S.players[me], top = pd.cards[0];
+    const keep = top && p.hand.length < RULES.maxHand && top.manaCost <= p.manaMax + 3;
+    return [[], keep ? "draw" : "bottom"];
+  },
   discardDraw: (pd, me) => aiPickByCost(pd, me, true),   // throw away the cheapest
 };
 

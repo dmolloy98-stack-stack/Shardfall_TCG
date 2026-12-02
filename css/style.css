@@ -480,6 +480,8 @@ button, .btn { touch-action: manipulation; }
 .shard-cta.on { color: #fff; border-color: #c58cff; box-shadow: 0 0 12px rgba(197, 140, 255, 0.6); }
 .field-card[data-side="top"] .battle-tag { bottom: auto; top: -14px; }
 .field-card.blocking .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
+.field-card.attacking.blocked .card { --glow: drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 10px #8fc7ff); }
+.field-card.blocked .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
 .field-card.pulled .battle-tag { color: #ffe7b3; border-color: #ffd27a; }
 .field-card.tired .battle-tag { color: rgba(242, 231, 207, 0.75); border-color: rgba(242, 231, 207, 0.35); }
 .face-btn.clear { border-style: solid; border-color: rgba(242, 231, 207, 0.4); background: rgba(20, 16, 34, 0.75); color: #f2e7cf; }
@@ -540,7 +542,8 @@ button, .btn { touch-action: manipulation; }
 .face-btn {
   position: absolute; left: 520px; top: 400px; width: 400px; height: 32px;
   border-radius: 8px; border: 2px dashed var(--danger);
-  background: rgba(120, 25, 10, 0.55); color: #ffd9cc; font-weight: 800; font-size: 16px; letter-spacing: 0.06em;
+  background: rgba(120, 25, 10, 0.55); color: #ffd9cc; font-weight: 800; font-size: 18px; letter-spacing: 0.04em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; z-index: 5;
   cursor: pointer;
 }
 /* the battle log: a panel at the bottom right of the table; tap it for the whole match */
@@ -1803,7 +1806,8 @@ html.intro-on .menu-inner { visibility: hidden; }
 .hand-card.wave .card { animation: hand-wave 0.6s ease-out both; animation-delay: var(--wave, 0ms); }
 @keyframes hand-wave { 0% { translate: 0 0; } 35% { translate: 0 -22px; } 70% { translate: 0 3px; } 100% { translate: 0 0; } }
 /* a phone with the big side buttons: the table's small copies are hidden */
-#stage.side-controls [data-act="phase"], #stage.side-controls [data-act="pass"], #stage.side-controls [data-act="menu"] { visibility: hidden; }
+#stage.side-controls [data-act="phase"], #stage.side-controls [data-act="pass"], #stage.side-controls [data-act="menu"],
+#stage.side-controls .face-btn { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .thinking-dots b, .log-lines div.fresh { animation: none; } }
 
 /* Placing a card: the spots it can go light up (setPlacing in js/ui.js) */

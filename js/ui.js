@@ -24,7 +24,10 @@ const L = {
   passBtn:  { x: 1240, y: 942, w: 180, h: 48 },  // Pass turn
   oppHand:  { x: 960, y: 7 },                    // the other player's cards, face down
   turnInfoY: 372,                                // "Round n · whose turn"
-  splitW: 196, splitAllX: 728,                   // "Attack directly" and "All attack" side by side
+  // The Battle buttons (All attack / Attack + Clear / Done blocking) sit in the bottom bar, just
+  // left of Pass turn, outside the table (the owner's playtest, 2 Dec 2026: in the middle they were
+  // too small). Attack and Clear share the space: Attack is goW wide, Clear takes the rest.
+  battleBtns: { x: 860, y: 942, w: 370, h: 48, goW: 250 },
 };
 // ---------------------------------------------------------------------------
 // Seats: who controls each player. Ask these, never "is it not the computer?": in Play a Friend
@@ -132,11 +135,31 @@ function patchChildren(box, html) {
   const want = [...tpl.content.children].map(el => {
     const html = el.outerHTML, o = old.get(keyOf(el, seen));
     if (o && o.__html === html && !keep.has(o)) { keep.add(o); return o; }
+    // A character on the table whose look changed is updated in place, not rebuilt: a rebuilt card
+    // flickered (attackers seemed to vanish and come back while blocking), and a tap that landed
+    // while its card was being rebuilt was lost (the owner's playtest, 2 Dec 2026).
+    if (o && !keep.has(o) && o.tagName === el.tagName && el.classList.contains("field-card") && o.classList.contains("field-card")) {
+      morphInto(o, el);
+      o.__html = html;
+      keep.add(o);
+      return o;
+    }
     el.__html = html;
     return el;
   });
   for (const el of [...box.children]) if (!keep.has(el)) el.remove();
   want.forEach((el, i) => { if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null); });
+}
+
+// Makes element o look like el, keeping o itself: its attributes are copied over and its
+// children are patched the same way (unchanged pieces kept). Used for table characters.
+function morphInto(o, el) {
+  for (const a of [...o.attributes]) if (!el.hasAttribute(a.name)) o.removeAttribute(a.name);
+  for (const a of [...el.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+  for (const c of o.children) if (c.__html == null) c.__html = c.outerHTML;   // so an unchanged card face is kept
+  const onlyElements = [...el.childNodes].every(n => n.nodeType === 1);
+  if (onlyElements) patchChildren(o, el.innerHTML);
+  else if (o.innerHTML !== el.innerHTML) o.innerHTML = el.innerHTML;
 }
 
 // The screen state: everything the screen remembers that isn't the game itself (that is S). EVERY

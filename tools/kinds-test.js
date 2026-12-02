@@ -8,7 +8,7 @@ const put = (p, name) => putCard(p, name);
 
 { // Speedrunner: +1 attack per other Swift character
   const p = fresh(); const sr = put(p, 'Speedrunner'); const base = stats(sr).a;
-  put(p, 'Smart Monkey'); put(p, 'Seasoned Monk'); put(p, 'Chimp');
+  put(p, 'Simple Bowman'); put(p, 'Seasoned Monk'); put(p, 'Chimp');
   ok('Speedrunner +1 attack per other Swift', stats(sr).a === base + 2, 'base ' + base + ' now ' + stats(sr).a);
 }
 { // Sensei: +1/+1 to every Student, any fracture; not to others
