@@ -1962,3 +1962,6 @@ html.light-fx .rune-ring > i { animation-play-state: paused !important; }
 
 /* Words only for screen readers (the live announcer on the table). */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* A skill symbol drawn as a picture (skillIconHTML in js/data.js): text-sized, text-coloured */
+.skill-svg { display: inline-block; width: 1.5em; height: 1em; vertical-align: -0.12em; margin-right: 0.08em; overflow: visible; }

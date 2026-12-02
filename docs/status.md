@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 61: **Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
+Update 62: **Update 62** (2026-12-02): The Peek symbol is now a small half-closed eye, so it differs from the Scout eye.
+
+**Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
 
 **Update 60** (2026-12-02): A quick double tap on the step button (To battle, End step) now moves on one step, so it can't skip your Battle by accident.
-
-**Update 59** (2026-12-01): Weapons Enthusiast is now from the Mortal world only (it was Mortal and Simple). Simple boosts such as Simpledom and The Simplistic no longer reach it, and it shows under Mortal only in the deck builder. Master Rat is now the only card from two worlds.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

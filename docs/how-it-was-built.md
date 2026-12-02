@@ -387,6 +387,7 @@ button stops working (`backup` skill) (27 Nov 2026).
   (it only looks: keep the card on top or put it on the bottom, no draw)
   (`triggerPeek()` in `js/engine.js`), so a new Peek card needs only the word in its Skills column,
   no Effect (2 Dec 2026).
+- A skill symbol can be a small picture (`svg:<name>` in IconKey) when no text character has the shape, like Peek's half-closed eye (the owner's design, 2 Dec 2026). All symbols go through `skillIconHTML()` (`js/data.js`), so a new place that shows a skill symbol must use it, or it prints the words "svg:eye".
 - Two players on one device pass the device before and after blocking, not only between turns, so
   neither sees the other's hand (29 Nov 2026).
 
@@ -443,4 +444,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-02, the blocking, Battle buttons and Peek pull request (three entries added).
+Last checked: 2026-12-02, the Peek eye symbol pull request (one entry added).

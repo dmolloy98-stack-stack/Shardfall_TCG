@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+62,2026-12-02,"The Peek symbol is now a small half-closed eye, so it differs from the Scout eye."
 61,2026-12-02,"The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column.|Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it.|New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift.|Glitch no longer has Swift."
 60,2026-12-02,"A quick double tap on the step button (To battle, End step) now moves on one step, so it can't skip your Battle by accident."
 59,2026-12-01,"Weapons Enthusiast is now from the Mortal world only (it was Mortal and Simple). Simple boosts such as Simpledom and The Simplistic no longer reach it, and it shows under Mortal only in the deck builder. Master Rat is now the only card from two worlds."
