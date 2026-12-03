@@ -180,7 +180,8 @@ const handLayer = $("#hand-layer");
 handLayer.addEventListener("pointerdown", handDown);
 handLayer.addEventListener("pointermove", handMove);
 handLayer.addEventListener("pointerup", handUp);
-handLayer.addEventListener("pointercancel", e => { if (drag) { drag.ghost?.remove(); drag.hint?.remove(); setPlacing(null); drag.el.classList.remove("dragging", "held"); drag = null; } });
+function cancelHandDrag() { if (drag) { drag.ghost?.remove(); drag.hint?.remove(); setPlacing(null); drag.el.classList.remove("dragging", "held"); drag = null; } }
+handLayer.addEventListener("pointercancel", cancelHandDrag);
 handLayer.addEventListener("contextmenu", e => {
   e.preventDefault();
   const el = e.target.closest(".hand-card");
@@ -213,6 +214,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key !== "Escape") return;
+  if (drag) { cancelHandDrag(); return; }   // Escape while dragging a card puts it back; letting go then does nothing
   if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); return; }
   if (U.screen === "game") cancelSomething();
 });

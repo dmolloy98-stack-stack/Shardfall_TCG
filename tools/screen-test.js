@@ -125,6 +125,21 @@ const TESTS = [
     expect(await pg.evaluate(u => S.players[0].field.chars.some(c => c.uid === u), uid), 'the card did not reach the table');
     expect(await pg.evaluate(() => S.moves.some(m => m[1] === 'play')), 'the move was not written down');
   }],
+  ['match: Escape while dragging a card puts it back, and letting go plays nothing', async ({ pg }) => {
+    await quickMatch(pg);
+    const uid = await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 10; render(); return p.hand.find(c => c.type === 'Character' && canPlay(c, p))?.uid; });
+    expect(uid, 'no character to play');
+    const from = await centre(pg, `.hand-card[data-uid="${uid}"]`);
+    const to = await centre(pg, '#board');
+    await pg.mouse.move(from.x, from.y); await pg.mouse.down();
+    for (let k = 1; k <= 12; k++) await pg.mouse.move(from.x + (to.x - from.x) * k / 12, from.y + (to.y - from.y) * k / 12);
+    expect(await pg.evaluate(() => document.querySelectorAll('.ghost').length) === 1, 'the card was not being dragged');
+    await pg.keyboard.press('Escape');
+    expect(await pg.evaluate(() => document.querySelectorAll('.ghost, .dragging, .held').length) === 0, 'Escape did not put the dragged card back');
+    await pg.mouse.up();
+    await pg.waitForTimeout(400);
+    expect(await pg.evaluate(u => S.players[0].hand.some(c => c.uid === u) && !S.moves.some(m => m[1] === 'play'), uid), 'letting go after Escape still played the card');
+  }],
   ['match: attack the other player directly', async ({ pg }) => {
     await quickMatch(pg);
     const uid = await pg.evaluate(() => {

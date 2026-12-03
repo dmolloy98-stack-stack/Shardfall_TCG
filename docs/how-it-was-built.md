@@ -444,4 +444,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-02, the Peek eye symbol pull request (one entry added).
+Last checked: 2026-12-03, the Escape-while-dragging fix (nothing new to record).
