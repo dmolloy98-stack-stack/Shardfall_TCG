@@ -140,6 +140,25 @@ const TESTS = [
     await pg.waitForTimeout(400);
     expect(await pg.evaluate(u => S.players[0].hand.some(c => c.uid === u) && !S.moves.some(m => m[1] === 'play'), uid), 'letting go after Escape still played the card');
   }],
+  ['match: a card held while the table redraws still drops cleanly, and Space waits until you let go', async ({ pg }) => {
+    await quickMatch(pg);
+    const uid = await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 10; render(); return p.hand.find(c => c.type === 'Character' && canPlay(c, p))?.uid; });
+    expect(uid, 'no character to play');
+    const from = await centre(pg, `.hand-card[data-uid="${uid}"]`);
+    const to = await centre(pg, '#board');
+    await pg.mouse.move(from.x, from.y); await pg.mouse.down();
+    for (let k = 1; k <= 12; k++) await pg.mouse.move(from.x + (to.x - from.x) * k / 12, from.y + (to.y - from.y) * k / 12);
+    const phase = await pg.evaluate(() => S.phase);
+    await pg.keyboard.press(' ');
+    expect(await pg.evaluate(() => S.phase) === phase, 'Space moved the step while a card was held');
+    // the held card's element is replaced by a redraw
+    await pg.evaluate(() => { drag.el.replaceWith(drag.el.cloneNode(true)); });
+    await pg.mouse.move(to.x + 4, to.y + 4);
+    await pg.mouse.up();
+    await pg.waitForTimeout(400);
+    expect(await pg.evaluate(() => document.querySelectorAll('.ghost, .dragging, .held').length) === 0, 'a ghost card was left on the screen');
+    expect(await pg.evaluate(u => S.players[0].field.chars.some(c => c.uid === u), uid), 'letting go did not play the card');
+  }],
   ['match: attack the other player directly', async ({ pg }) => {
     await quickMatch(pg);
     const uid = await pg.evaluate(() => {
