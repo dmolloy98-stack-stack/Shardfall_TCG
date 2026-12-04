@@ -441,7 +441,11 @@ button stops working (`backup` skill) (27 Nov 2026).
   player's fall ended the match at once, so the second player always won and was never hurt, and
   the draw end screen could never show (found in the 29 Nov 2026 review). Damage that hits both
   players at once is dealt with `together` and checked once, after both (`damageEverything()`).
+- **A redraw can replace the card you are holding** (fixed 4 Dec 2026). The hand is redrawn by
+  patching, and a card whose element is replaced stops hearing the finger, so a dragged card's
+  ghost stayed stuck on the screen. `js/input.js` now also listens on the whole page while a card
+  is held, and Space and E wait until you let go. Any new "hold and drag" input should do the same.
 
 ---
 
-Last checked: 2026-12-03, the Escape-while-dragging fix (nothing new to record).
+Last checked: 2026-12-04, the held-card fix (one trap added).
