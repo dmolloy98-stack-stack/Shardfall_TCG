@@ -171,6 +171,24 @@ const TESTS = [
     await pg.waitForTimeout(900);
     expect(await pg.evaluate(() => S.players[1].health) < before, 'the other player took no damage');
   }],
+  ['match: Escape while dragging an attacker cancels it, and letting go picks nothing', async ({ pg }) => {
+    await quickMatch(pg);
+    const uid = await pg.evaluate(() => {
+      const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false;
+      S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; render(); return c.uid;
+    });
+    const from = await centre(pg, `.field-card[data-uid="${uid}"]`);
+    const to = await centre(pg, '.plate[data-player="1"]');
+    await pg.mouse.move(from.x, from.y); await pg.mouse.down();
+    for (let k = 1; k <= 12; k++) await pg.mouse.move(from.x + (to.x - from.x) * k / 12, from.y + (to.y - from.y) * k / 12);
+    expect(await pg.evaluate(() => U.plan.length === 1), 'the attacker was not being dragged');
+    await pg.keyboard.press('Escape');
+    await pg.mouse.move(to.x + 2, to.y + 2);
+    await pg.mouse.up();
+    await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.plan.length === 0 && U.selected == null), 'Escape did not cancel the dragged attacker');
+    expect(await pg.evaluate(() => !document.getElementById('aim').classList.contains('on')), 'the aiming line was left on the screen');
+  }],
   ['match: the computer attacks and you block by tapping', async ({ pg }) => {
     await quickMatch(pg);
     const ids = await pg.evaluate(() => {

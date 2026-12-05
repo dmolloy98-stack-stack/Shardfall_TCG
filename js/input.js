@@ -222,6 +222,7 @@ document.addEventListener("keydown", e => {
   }
   if (e.key !== "Escape") return;
   if (drag) { cancelHandDrag(); return; }   // Escape while dragging a card puts it back; letting go then does nothing
+  if (cancelAttackDrag()) return;   // the same for an attacker being dragged toward a target
   if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); return; }
   if (U.screen === "game") cancelSomething();
 });
@@ -244,7 +245,7 @@ addEventListener("pointermove", e => {
   if (!dragAtk || e.pointerId !== dragAtk.id) return;
   if (!dragAtk.moved && Math.hypot(e.clientX - dragAtk.x, e.clientY - dragAtk.y) > 12) {
     dragAtk.moved = true;
-    if (!planOf(dragAtk.uid)) U.plan.push({ uid: dragAtk.uid });
+    if (!planOf(dragAtk.uid)) { U.plan.push({ uid: dragAtk.uid }); dragAtk.added = true; }
     if (U.selected !== dragAtk.uid) { U.selected = dragAtk.uid; render(); }
   }
   if (dragAtk.moved) trackAim(e);
@@ -261,4 +262,14 @@ addEventListener("pointerup", e => {
   if (!top) { render(); return; }
   planDrop(d.uid, over.classList.contains("shard-rock") ? "shard" : over.classList.contains("field-card") ? "char" : "player", Number(over.dataset.uid));
 });
-addEventListener("pointercancel", () => { dragAtk = null; });
+// Escape (or a cancelled touch) while dragging an attacker: let go of it and put things back as they were.
+function cancelAttackDrag() {
+  if (!dragAtk) return false;
+  const d = dragAtk; dragAtk = null;
+  if (!d.moved) return false;
+  if (d.added) U.plan = U.plan.filter(x => x.uid !== d.uid);
+  if (U.selected === d.uid) U.selected = null;
+  AIM.on = false; drawAim(); render();
+  return true;
+}
+addEventListener("pointercancel", () => { cancelAttackDrag(); });
