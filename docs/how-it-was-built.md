@@ -445,7 +445,9 @@ button stops working (`backup` skill) (27 Nov 2026).
   patching, and a card whose element is replaced stops hearing the finger, so a dragged card's
   ghost stayed stuck on the screen. `js/input.js` now also listens on the whole page while a card
   is held, and Space and E wait until you let go. Any new "hold and drag" input should do the same.
+  The same goes for Escape: dragging an attacker (`dragAtk`) is cancelled by `cancelAttackDrag()`
+  (5 Dec 2026), so every hold-and-drag needs its own Escape and cancelled-touch path.
 
 ---
 
-Last checked: 2026-12-04, the held-card fix (one trap added).
+Last checked: 2026-12-05, Escape while dragging an attacker (one line added to the held-card trap).

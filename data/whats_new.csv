@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+65,2026-12-05,"Pressing Escape while dragging one of your characters toward a target now cancels the attack pick. Before, letting go afterwards still chose that attack."
 63,2026-12-03,"Pressing Escape while dragging a card from your hand now puts the card back. Before, letting go afterwards still played it."
 62,2026-12-02,"The Peek symbol is now a small half-closed eye, so it differs from the Scout eye."
 61,2026-12-02,"The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column.|Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it.|New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift.|Glitch no longer has Swift."

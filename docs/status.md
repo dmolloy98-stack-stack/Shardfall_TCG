@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 62: **Update 62** (2026-12-02): The Peek symbol is now a small half-closed eye, so it differs from the Scout eye.
+Update 65: **Update 65** (2026-12-05): Pressing Escape while dragging one of your characters toward a target now cancels the attack pick. Before, letting go afterwards still chose that attack.
 
-**Update 61** (2026-12-02): The Attack, Clear and Done blocking buttons are bigger and sit at the bottom right, beside Pass turn. On a phone they are in the side column. Blocking is fixed: tapping cards to block no longer gets lost, and the attackers no longer flicker. An attacker you block now says who is blocking it. New skill: Peek. When a Peek character enters, look at the top card of your deck, then keep it on top or put it on the bottom. Smart Monkey has Peek instead of Swift. Glitch no longer has Swift.
+**Update 63** (2026-12-03): Pressing Escape while dragging a card from your hand now puts the card back. Before, letting go afterwards still played it.
 
-**Update 60** (2026-12-02): A quick double tap on the step button (To battle, End step) now moves on one step, so it can't skip your Battle by accident.
+**Update 62** (2026-12-02): The Peek symbol is now a small half-closed eye, so it differs from the Scout eye.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
