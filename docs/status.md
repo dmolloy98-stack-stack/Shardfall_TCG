@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 65: **Update 65** (2026-12-05): Pressing Escape while dragging one of your characters toward a target now cancels the attack pick. Before, letting go afterwards still chose that attack.
+Update 66: **Update 66** (2026-12-06): On a touch screen, putting a second finger on another card in your hand while you are dragging one no longer leaves a stuck ghost card on the table.
+
+**Update 65** (2026-12-05): Pressing Escape while dragging one of your characters toward a target now cancels the attack pick. Before, letting go afterwards still chose that attack.
 
 **Update 63** (2026-12-03): Pressing Escape while dragging a card from your hand now puts the card back. Before, letting go afterwards still played it.
-
-**Update 62** (2026-12-02): The Peek symbol is now a small half-closed eye, so it differs from the Scout eye.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
