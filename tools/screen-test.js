@@ -159,6 +159,25 @@ const TESTS = [
     expect(await pg.evaluate(() => document.querySelectorAll('.ghost, .dragging, .held').length) === 0, 'a ghost card was left on the screen');
     expect(await pg.evaluate(u => S.players[0].field.chars.some(c => c.uid === u), uid), 'letting go did not play the card');
   }],
+  ['match: a second finger on another hand card while one is held leaves no stuck ghost', async ({ pg }) => {
+    await quickMatch(pg);
+    const uids = await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 10; render(); return p.hand.filter(c => c.type === 'Character').map(c => c.uid).slice(0, 2); });
+    expect(uids.length === 2, 'need two characters in hand');
+    const r = await pg.evaluate(async ([a, c]) => {
+      const fire = (el, type, id, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: id, clientX: x, clientY: y, button: 0, pointerType: 'touch' }));
+      const ea = document.querySelector(`.hand-card[data-uid="${a}"]`), ec = document.querySelector(`.hand-card[data-uid="${c}"]`);
+      const ra = ea.getBoundingClientRect(), rc = ec.getBoundingClientRect();
+      fire(ea, 'pointerdown', 1, ra.x + 20, ra.y + 20); fire(ea, 'pointermove', 1, ra.x + 20, ra.y - 150);
+      fire(ec, 'pointerdown', 2, rc.x + 20, rc.y + 20); fire(ec, 'pointermove', 2, rc.x + 20, rc.y - 150);
+      const ghosts = document.querySelectorAll('.ghost').length;
+      fire(ec, 'pointerup', 2, rc.x + 20, rc.y - 150); fire(ea, 'pointerup', 1, ra.x + 20, ra.y - 150);
+      await new Promise(res => setTimeout(res, 500));
+      return { ghosts, left: document.querySelectorAll('.ghost, .dragging, .held').length, plays: S.moves.filter(m => m[1] === 'play').length };
+    }, uids);
+    expect(r.ghosts === 1, 'the second finger started a second drag');
+    expect(r.left === 0, 'a ghost or held card was left on the screen');
+    expect(r.plays === 1, 'the first card was not played exactly once');
+  }],
   ['match: attack the other player directly', async ({ pg }) => {
     await quickMatch(pg);
     const uid = await pg.evaluate(() => {

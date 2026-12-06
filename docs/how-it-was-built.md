@@ -446,8 +446,10 @@ button stops working (`backup` skill) (27 Nov 2026).
   ghost stayed stuck on the screen. `js/input.js` now also listens on the whole page while a card
   is held, and Space and E wait until you let go. Any new "hold and drag" input should do the same.
   The same goes for Escape: dragging an attacker (`dragAtk`) is cancelled by `cancelAttackDrag()`
-  (5 Dec 2026), so every hold-and-drag needs its own Escape and cancelled-touch path.
+  (5 Dec 2026), so every hold-and-drag needs its own Escape and cancelled-touch path. A second finger on another
+  hand card while one is held is ignored (`handDown`, 6 Dec 2026); before, it replaced the held
+  card's record and the first ghost stayed on the screen for good.
 
 ---
 
-Last checked: 2026-12-05, Escape while dragging an attacker (one line added to the held-card trap).
+Last checked: 2026-12-06, a second finger while a card is held (a line added to the held-card trap).

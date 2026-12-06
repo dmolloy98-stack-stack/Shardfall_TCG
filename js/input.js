@@ -13,6 +13,7 @@ function stagePoint(e) {
 function handDown(e) {
   const el = e.target.closest(".hand-card");
   if (!el || e.button === 2) return;
+  if (drag) return;   // a second finger on another card while one is held is ignored, so no ghost is left behind
   const uid = Number(el.dataset.uid);
   drag = { uid, el, start: stagePoint(e), moved: false, pointerId: e.pointerId, tilt: 0 };
   el.classList.add("held");   // the card lifts toward you as soon as you touch it
