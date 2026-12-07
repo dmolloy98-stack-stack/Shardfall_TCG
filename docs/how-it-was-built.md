@@ -231,6 +231,8 @@ the limit, are left out with a note, never an error. (27 Nov 2026)
 attribute and picks a branch. A second handler, or a second branch for the same action, causes
 double actions.
 
+**Space presses a keyboard-focused button first (7 Dec 2026).** Space is also the next-step shortcut, and it used to win even when you had tabbed to Menu or Pass turn. The keydown handler in `js/input.js` now skips the shortcut when the target is a keyboard-focused (`:focus-visible`) button or link. A mouse-focused button doesn't count, so clicking something and then pressing Space still steps on. Any new global key shortcut should yield to a focused control the same way.
+
 **The step button ignores a second press for a third of a second.** A quick double tap on "To battle" used to go straight on to "End step" and silently skip the Battle (found by playing, 2 Dec 2026). The guard is in the one `phase` branch of the board click handler (`js/input.js`, `U.phaseAt`); the auto-flow and keyboard Space go through the same click, so they are covered too.
 
 **On a screen, an attack plays out one fight at a time.** The first version resolved every fight in
@@ -452,4 +454,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-06, a second finger while a card is held (a line added to the held-card trap).
+Last checked: 2026-12-07, pull request #67, Space on a keyboard-focused button (new entry above).

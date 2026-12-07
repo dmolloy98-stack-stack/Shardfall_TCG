@@ -246,6 +246,17 @@ const TESTS = [
     await pg.click('[data-act="phase"]');   // a deliberate second press still works
     expect(await pg.evaluate(() => S.phase) === 3, 'a later press did not move on');
   }],
+  ['match: Space on a button you tabbed to presses that button, not the next-step shortcut', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.autoFlow = false; });
+    const phase = await pg.evaluate(() => S.phase);
+    await pg.keyboard.press('Tab');   // starts keyboard focus, so the button counts as keyboard-focused
+    await pg.focus('#board [data-act="menu"]');
+    await pg.keyboard.press(' ');
+    await pg.waitForTimeout(300);
+    expect(await modalOpen(pg), 'Space on the focused Menu button did not open the menu');
+    expect(await pg.evaluate(() => S.phase) === phase, 'Space also moved the game on a step');
+  }],
   ['match: the game menu opens and Undo takes a move back', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 10; act(() => move('play', p.hand.find(c => c.type === 'Character' && canPlay(c, p)).uid)); });
