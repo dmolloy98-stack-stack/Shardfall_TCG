@@ -209,7 +209,9 @@ document.addEventListener("keydown", e => {
   if (U.screen === "game" && $("#modal").hidden && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.("input, textarea")) {
     const press = act => { const b = $(`#board [data-act="${act}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } };
     const held = !!drag;   // Space and E do nothing while a card is held, so the step can't change under your finger
-    if (e.key === " ") { if (!held) press("phase"); return; }
+    // Space presses a button that the keyboard has focused (Tab to Menu, then Space opens the menu); only otherwise is it the next-step shortcut
+    const onButton = e.key === " " && e.target.closest?.("button, a[href], [role=button], select, summary") && e.target.matches?.(":focus-visible");
+    if (e.key === " ") { if (!held && !onButton) press("phase"); return; }
     if (e.key === "e" || e.key === "E") { if (!held) press("pass"); return; }
   }
   if (e.key === "Tab" && !$("#modal").hidden) {   // keep Tab inside an open pop-up, not on the board behind it
