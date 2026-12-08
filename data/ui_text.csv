@@ -75,6 +75,8 @@ save_sure_text,This replaces the progress and settings on this device. Press aga
 save_loaded,Loaded. Shardfall is restarting…,Save code
 gamemenu_title,Game menu,Game menu
 gamemenu_resume,Resume,Game menu
+gamemenu_restart_sure,"Press again: give up and restart",Game menu
+gamemenu_leave_sure,"Press again: give up and leave",Game menu
 gamemenu_settings,Settings,Game menu
 gamemenu_log,Battle log,Game menu
 gamemenu_rules,How to play,Game menu

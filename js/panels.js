@@ -295,6 +295,11 @@ $("#modal").addEventListener("click", e => {
   if (!b) return;
   const m = b.dataset.m, uid = Number(b.dataset.uid);
   if (m === "detail") { const c = findCard(uid); if (c) showDetail(c); return; }
+  // Restart and Main menu throw the match away, so the first press only asks (a second press goes ahead).
+  if ((m === "restart" || m === "mainmenu") && U.screen === "game" && S && !S.over && !b.dataset.sure) {
+    b.dataset.sure = "1"; b.textContent = T(m === "restart" ? "gamemenu_restart_sure" : "gamemenu_leave_sure");
+    return;
+  }
   closeModal();
   if (m === "play") act(() => move("play", uid));
   else if (m === "arm") { U.armed = { uid, from: "hand" }; render(); }

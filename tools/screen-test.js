@@ -265,6 +265,24 @@ const TESTS = [
     await pg.click('[data-m="undo"]');
     expect(await pg.evaluate(() => S.players[0].field.chars.length) === n - 1, 'Undo did not take the card back');
   }],
+  ['match: Restart and Main menu in the game menu ask once before giving up the match', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { window.__m = S; });
+    await pg.click('[data-act="menu"]');
+    await pg.click('[data-m="restart"]');
+    expect(await modalOpen(pg), 'one tap on Restart closed the menu');
+    expect(await pg.evaluate(() => S === window.__m), 'one tap on Restart already restarted the match');
+    expect(/again/i.test(await pg.textContent('[data-m="restart"]')), 'Restart did not ask to be pressed again');
+    await pg.click('[data-m="mainmenu"]');
+    expect(await modalOpen(pg) && await pg.evaluate(() => U.screen) === 'game', 'one tap on Main menu left the match');
+    await pg.click('[data-m="mainmenu"]');
+    expect(await pg.evaluate(() => U.screen) === 'menu', 'the second tap on Main menu did not leave');
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game'); await pg.waitForTimeout(1600);
+    await pg.evaluate(() => { window.__m = S; });
+    await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.click('[data-m="restart"]');
+    expect(await pg.evaluate(() => S !== window.__m), 'the second tap on Restart did not restart');
+  }],
   ['match: winning shows the end screen', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('declare', [{ uid: c.uid }])); });
