@@ -451,7 +451,11 @@ button stops working (`backup` skill) (27 Nov 2026).
   (5 Dec 2026), so every hold-and-drag needs its own Escape and cancelled-touch path. A second finger on another
   hand card while one is held is ignored (`handDown`, 6 Dec 2026); before, it replaced the held
   card's record and the first ghost stayed on the screen for good.
+- **Buttons that throw a match away ask twice** (8 Dec 2026). In the game menu, Restart and Main
+  menu change their words to "Press again…" on the first press and only act on the second (the
+  same two-press idea as the save code window). Before, one slip next to Resume lost the match.
+  Any new button that abandons a match should ask the same way (`data-sure`, `js/panels.js`).
 
 ---
 
-Last checked: 2026-12-07, pull request #67, Space on a keyboard-focused button (new entry above).
+Last checked: 2026-12-08, pull request #68, Restart and Main menu ask twice (new entry above).
