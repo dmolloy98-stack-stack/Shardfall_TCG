@@ -226,6 +226,36 @@ const TESTS = [
     await pg.waitForFunction(() => !S.combat, null, { timeout: 6000 });   // the fights play out one at a time
     expect(await pg.evaluate(u => !S.pending && S.players[0].health === 25 && !findChar(u), ids[1]), 'the block did not stop the attacker');
   }],
+  ['match: a Tower blocks two attackers; tapping it between them keeps its first block, and attackers are not dimmed', async ({ pg }) => {
+    await quickMatch(pg);
+    const ids = await pg.evaluate(() => {
+      const [me, ai] = S.players;
+      me.field.chars.length = 0; ai.field.chars.length = 0;
+      const put = (p, id) => { const c = newCard(DATA.cardsById[id]); c.owner = p.idx; putOnField(c, p); c.hasAttacked = false; return c; };
+      const tower = put(me, 'simple_defender');
+      const a = put(ai, 'simple_farmer'), b = put(ai, 'simple_wanderer'), c = put(ai, 'simple_bowman');
+      S.pending = null; S.active = 1; S.phase = PHASE.BATTLE;
+      move('declare', [a, b, c].map(x => ({ uid: x.uid }))); render();
+      return { t: tower.uid, a: a.uid, b: b.uid };
+    });
+    // The owner's phone playtest, 8 Dec 2026: the attackers flashed dark and bright on every tap.
+    expect(await pg.evaluate(() => document.querySelectorAll('.field-card.attacking.spent').length === 0), 'attackers look spent (dimmed) while you block them');
+    const tap = sel => pg.click(sel, { force: true });
+    await tap(`.field-card[data-uid="${ids.t}"]`);
+    await tap(`.field-card[data-uid="${ids.a}"]`);
+    expect(await pg.evaluate(u => U.selected === u && !!document.querySelector(`.field-card.selected.blocking[data-uid="${u}"]`), ids.t), 'the Tower did not stay picked for its second attacker');
+    expect(await pg.evaluate(() => !document.querySelector('#banner').hidden), 'no message said the Tower can block one more');
+    // Tapping the Tower now puts it down; its first block stays (it used to be taken back).
+    await tap(`.field-card[data-uid="${ids.t}"]`);
+    expect(await pg.evaluate(([t, a]) => U.selected == null && JSON.stringify(U.blocks) === JSON.stringify([[t, a]]), [ids.t, ids.a]), 'tapping the Tower took its first block back');
+    await tap(`.field-card[data-uid="${ids.t}"]`);
+    await tap(`.field-card[data-uid="${ids.b}"]`);
+    expect(await pg.evaluate(([t, a, b]) => JSON.stringify(U.blocks) === JSON.stringify([[t, a], [t, b]]) && U.selected == null, [ids.t, ids.a, ids.b]), 'the Tower did not end up blocking both attackers');
+    // A full Tower, picked and tapped again, is taken back as before.
+    await tap(`.field-card[data-uid="${ids.t}"]`);
+    await tap(`.field-card[data-uid="${ids.t}"]`);
+    expect(await pg.evaluate(() => U.blocks.length === 0), 'tapping a picked, full Tower twice did not take its blocks back');
+  }],
   ['match: end the turn, the computer plays, and it comes back to you', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.aiSpeed = 'fast'; U.passCheck = false; });

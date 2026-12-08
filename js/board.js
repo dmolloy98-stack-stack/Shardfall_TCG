@@ -174,7 +174,10 @@ function fieldHTML(p, side) {
     if (side === "bottom" && blocking && canBlock(c) && c.owner === pd.owner) cls.push("ready");
     const marks = battleMarks(c);
     cls.push(...marks.cls);
-    if (c.hasAttacked && c.owner === S.active && S.phase === PHASE.BATTLE) cls.push("spent");
+    // Dimmed once its attack is over. Not while the attack is being blocked: the defender taps these
+    // cards, and the dim, with the red pulse on top, flashed the whole row dark and bright on every
+    // tap (the owner's phone playtest, 8 Dec 2026).
+    if (c.hasAttacked && c.owner === S.active && S.phase === PHASE.BATTLE && !S.combat?.attackers.some(x => x.uid === c.uid)) cls.push("spent");
     if (U.selected === c.uid) cls.push("selected");
     if (U.finalHero === c.uid) cls.push("final-hero");
     if (humanPending && pd.kind === "target" && pd.targetType !== "area" && isValidTarget({ uid: c.uid })) cls.push("targetable");
