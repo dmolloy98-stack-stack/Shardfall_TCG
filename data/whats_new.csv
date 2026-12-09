@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+69,2026-12-08,"Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones.|A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back."
 68,2026-12-08,"In the game menu, Restart and Main menu now ask you to press again before they throw the match away, so a slip of the finger no longer loses it."
 67,2026-12-07,"With the keyboard, Tab to a button (like Menu or Pass turn) and press Space: it now presses that button, instead of moving the game on a step."
 66,2026-12-06,"On a touch screen, putting a second finger on another card in your hand while you are dragging one no longer leaves a stuck ghost card on the table."

@@ -127,6 +127,7 @@ block_none,No blocks,Button
 block_safe,Every hit is blocked,Board
 block_tired,"{name} is tired: it attacked on your last turn, so it can't block",Board
 block_pulled,{name} was pulled in by Challenge and must block that attacker,Board
+block_one_more,{name} can block one more: tap another attacker,Board
 block_waiting,{name} is choosing blockers…,Board
 tag_attacking,Attacking,Board
 tag_to_shard,→ Shard,Board

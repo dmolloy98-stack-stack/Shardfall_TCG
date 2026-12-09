@@ -455,6 +455,8 @@ button, .btn { touch-action: manipulation; }
 .field-card[data-side="top"].attacking .card { --step: 14px; }
 .field-card.blocking .card { --glow: drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 1.5px #8fc7ff) drop-shadow(0 0 10px #8fc7ff); }
 .field-card.pulled .card { --glow: drop-shadow(0 0 1.5px #ffd27a) drop-shadow(0 0 1.5px #ffd27a) drop-shadow(0 0 10px #ffd27a); }
+/* a picked blocker stays gold even once it blocks, so a Tower waiting for its second attacker shows it */
+.field-card.selected.blocking .card { --glow: drop-shadow(0 0 1.5px var(--brass)) drop-shadow(0 0 1.5px var(--brass)) drop-shadow(0 0 12px var(--brass)); }
 .field-card.tired .card { filter: brightness(0.6) saturate(0.6); }
 .battle-tag {
   position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; pointer-events: none;

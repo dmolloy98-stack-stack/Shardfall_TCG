@@ -455,7 +455,15 @@ button stops working (`backup` skill) (27 Nov 2026).
   menu change their words to "Press again…" on the first press and only act on the second (the
   same two-press idea as the save code window). Before, one slip next to Resume lost the match.
   Any new button that abandons a match should ask the same way (`data-sure`, `js/panels.js`).
+- **A glow switched on by a tap flashes on phones** (fixed 8 Dec 2026). With Heavy effects off (every
+  phone at first), looping animations play once, so a pulse added by a class (`.attackable`) plays one
+  flash each time the class comes and goes. The attackers being blocked were also dimmed as "spent",
+  and the pulse's brightness replaced the dim, so on every tap the whole enemy row went dark, bright,
+  dark: cards seemed to vanish and come back. Don't dim a card that the player is meant to tap, and
+  look at a new state with Heavy effects off. A related lesson from the same playtest: when a tapped
+  piece stays picked for a second tap (a Tower's second attacker), its picked look must win over any
+  other glow, and tapping it again must not undo what it already did.
 
 ---
 
-Last checked: 2026-12-08, pull request #68, Restart and Main menu ask twice (new entry above).
+Last checked: 2026-12-08, pull request #69, a glow switched on by a tap flashes on phones (new entry above).

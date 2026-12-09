@@ -84,13 +84,18 @@ function sendAttack(all) {
 // Blocking
 // ---------------------------------------------------------------------------
 // Tap one of your characters, then the attacker it should block. A Tower can take two attackers.
-// Tapping a placed blocker again takes it back.
+// Tapping a placed blocker again takes it back. A Tower with one block placed and room for another
+// stays picked; tapping it then just puts it down with its one block (the owner's phone playtest,
+// 8 Dec 2026: tapping it to "pick it again" for the second attacker took the first block back).
 function blockTap(c) {
   const me = S.pending.owner;
   if (c.owner === me) {
     if (pulledBy(c.uid).length && !(skillNow(c, "Tower") && pulledBy(c.uid).length < blockLimit(c))) { banner(T("block_pulled", { name: c.name })); return; }
     if (!canBlock(c) && !pulledBy(c.uid).length) { banner(T("block_tired", { name: c.name })); return; }
-    if (U.selected === c.uid && U.blocks.some(([b]) => b === c.uid)) { U.blocks = U.blocks.filter(([b]) => b !== c.uid); U.selected = null; }
+    const placed = U.blocks.filter(([b]) => b === c.uid).length;
+    const room = blockLimit(c) - pulledBy(c.uid).length - placed;
+    if (U.selected === c.uid && placed && room > 0) U.selected = null;
+    else if (U.selected === c.uid && placed) { U.blocks = U.blocks.filter(([b]) => b !== c.uid); U.selected = null; }
     else U.selected = U.selected === c.uid ? null : c.uid;
     render();
     return;
@@ -109,6 +114,7 @@ function blockTap(c) {
   }
   const left = blockLimit(b) - pulledBy(b.uid).length - U.blocks.filter(([x]) => x === b.uid).length;
   if (left <= 0) U.selected = null;
+  else if (U.blocks.some(([x, a]) => x === b.uid && a === c.uid)) banner(T("block_one_more", { name: b.name }));
   render();
 }
 function sendBlocks() {

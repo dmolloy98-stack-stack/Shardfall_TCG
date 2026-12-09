@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 68: **Update 68** (2026-12-08): In the game menu, Restart and Main menu now ask you to press again before they throw the match away, so a slip of the finger no longer loses it.
+Update 69: **Update 69** (2026-12-08): Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones. A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back.
+
+**Update 68** (2026-12-08): In the game menu, Restart and Main menu now ask you to press again before they throw the match away, so a slip of the finger no longer loses it.
 
 **Update 67** (2026-12-07): With the keyboard, Tab to a button (like Menu or Pass turn) and press Space: it now presses that button, instead of moving the game on a step.
-
-**Update 66** (2026-12-06): On a touch screen, putting a second finger on another card in your hand while you are dragging one no longer leaves a stuck ghost card on the table.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
