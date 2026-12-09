@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 69: **Update 69** (2026-12-08): Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones. A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back.
+Update 70: **Update 70** (2026-12-09): The browser's Back button (and a phone's back swipe) no longer throws you out of a match: it opens the game menu, and a second press closes it. From the Almanac it takes you back to where you were, instead of leaving Shardfall.
+
+**Update 69** (2026-12-08): Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones. A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back.
 
 **Update 68** (2026-12-08): In the game menu, Restart and Main menu now ask you to press again before they throw the match away, so a slip of the finger no longer loses it.
-
-**Update 67** (2026-12-07): With the keyboard, Tab to a button (like Menu or Pass turn) and press Space: it now presses that button, instead of moving the game on a step.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

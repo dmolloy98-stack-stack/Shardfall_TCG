@@ -265,6 +265,13 @@ table, where they were too small to hit (the owner, 2 Dec 2026). On a phone with
 board they are repeated full size in the side column (`renderControls()` in `js/help.js`) and the
 table's copies are hidden, like the step and Pass buttons. A new Battle button needs both.
 
+**The browser's Back button is handled by `trackBackButton()` in `js/ui.js`.** The game is one page,
+so Back (and a phone's back swipe) used to leave it and lose the match. Any screen but the menu now
+pushes one history step; Back in a match opens the game menu (or closes a pop-up), and Back from the
+Almanac returns to where it was opened from. Going back to the menu by a button undoes that step with
+`history.back()`, which the `ignorePop` counter keeps from being read as a Back press. A new
+full-screen view that should not be lost needs a line in the `popstate` handler. (Dec 2026)
+
 ## Saving and loading
 
 **Everything saved is listed in one place.** `SAVE_KEYS` in `js/saves.js` lists every item kept in
@@ -466,4 +473,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-08, pull request #69, a glow switched on by a tap flashes on phones (new entry above).
+Last checked: 2026-12-09, pull request #70, the browser Back button no longer leaves a match (new entry above).

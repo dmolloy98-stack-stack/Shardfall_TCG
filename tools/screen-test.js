@@ -313,6 +313,24 @@ const TESTS = [
     await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'the second tap on Restart did not restart');
   }],
+  ['match: the browser Back button opens the game menu instead of leaving the match', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { window.__m = S; });
+    await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => S === window.__m && U.screen === 'game'), 'Back left the match');
+    expect(await modalOpen(pg), 'Back did not open the game menu');
+    await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
+    expect(!(await modalOpen(pg)) && await pg.evaluate(() => S === window.__m && U.screen === 'game'), 'a second Back did not close the menu and stay in the match');
+    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="almanac"]');
+    await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.screen === 'game' && S === window.__m), 'Back from the Almanac did not return to the match');
+    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="mainmenu"]'); await pg.click('[data-m="mainmenu"]');
+    await pg.waitForFunction(() => U.screen === 'menu');
+    await pg.click('#btn-almanac');
+    await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.screen) === 'menu', 'Back from the Almanac did not return to the menu');
+    expect(await pg.evaluate(() => location.href.includes('game.local')), 'Back left the page from a screen that is not the menu');
+  }],
   ['match: winning shows the end screen', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('declare', [{ uid: c.uid }])); });

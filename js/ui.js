@@ -358,6 +358,7 @@ function clickChar(uid) {
 // ---------------------------------------------------------------------------
 function showScreen(name) {
   U.screen = name;
+  trackBackButton(name);
   // The game screen behaves like an app: no page scrolling, bouncing or zooming.
   document.documentElement.classList.toggle("in-game", name === "game");
   for (const id of ["menu", "almanac", "guide", "builder", "game"]) $("#" + id).hidden = id !== name;
@@ -369,6 +370,35 @@ function showScreen(name) {
   if (name === "game") { fitStage(); render(); scheduleAI(); }
   window.scrollTo(0, 0);
 }
+
+// The browser's Back button (and a phone's back swipe) used to leave the whole page: a match in
+// progress was lost, and the Almanac, guide and deck builder threw you out of the game. Now a screen
+// other than the menu gets one history step of its own: Back in a match closes the pop-up or opens the
+// game menu (so a slip can't lose the match), and Back anywhere else returns to the menu.
+let backSteps = 0, ignorePop = 0;
+function trackBackButton(name) {
+  try {
+    if (name === "menu") { if (backSteps) { backSteps = 0; ignorePop++; history.back(); } return; }
+    if (!backSteps) { backSteps = 1; history.pushState({ shardfall: 1 }, ""); }
+  } catch {}
+}
+window.addEventListener("popstate", () => {
+  if (ignorePop) { ignorePop--; return; }
+  if (!backSteps) return;   // Back from the menu itself leaves the page, as it should
+  if (U.screen === "game") {
+    try { history.pushState({ shardfall: 1 }, ""); } catch {}   // stay in the match
+    if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); }
+    else showGameMenu();
+    return;
+  }
+  if (U.screen === "almanac" && U.almanacReturn === "game" && S) {   // opened from the game menu: Back returns to the match
+    try { history.pushState({ shardfall: 1 }, ""); } catch {}
+    showScreen("game");
+    return;
+  }
+  backSteps = 0;
+  showScreen("menu");
+});
 
 // On phones the board is shrunk a lot, so the space around it is put to use: the
 // tutorial coach gets its own panel beside the board (or under it, held upright),
