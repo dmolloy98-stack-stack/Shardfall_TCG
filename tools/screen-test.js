@@ -427,6 +427,34 @@ const TESTS = [
     await pg.waitForTimeout(300);
     expect(await pg.evaluate(() => PREFS.get('decks', []).some(d => d.name === 'Screen test deck')), 'the deck was not saved');
   }],
+  ['deck builder: the browser Back button and Escape ask before throwing away unsaved changes', async ({ pg }) => {
+    await pg.click('#btn-decks');
+    await pg.click('[data-create]');
+    await pg.click('[data-new=""]');
+    await pg.waitForSelector('[data-add]');
+    await pg.click('[data-add]');   // an unsaved change
+    await pg.goBack();
+    await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.screen) === 'builder', 'Back left the deck builder with unsaved changes');
+    expect(await modalOpen(pg), 'Back did not ask about saving');
+    await pg.click('#modal-content [data-close]');   // Keep building
+    await pg.keyboard.press('Escape');
+    expect(await modalOpen(pg), 'Escape did not ask about saving');
+    await pg.click('[data-bld="discard"]');
+    expect(await pg.evaluate(() => U.screen) === 'menu', 'Leave without saving did not go to the menu');
+  }],
+  ['screens: Escape goes back from the Almanac, the guide and the deck-choosing screen', async ({ pg }) => {
+    await pg.click('#btn-almanac');
+    await pg.keyboard.press('Escape');
+    expect(await pg.evaluate(() => U.screen) === 'menu', 'Escape did not leave the Almanac');
+    await pg.click('#btn-rules');
+    await pg.keyboard.press('Escape');
+    expect(await pg.evaluate(() => U.screen) === 'menu', 'Escape did not leave the guide');
+    await pg.click('#door-quick');
+    expect(await pg.evaluate(() => U.menuView) === 'setup', 'the deck-choosing screen did not open');
+    await pg.keyboard.press('Escape');
+    expect(await pg.evaluate(() => U.menuView) === 'home', 'Escape did not leave the deck-choosing screen');
+  }],
   ['deck codes: copy a deck as a code, then paste it back as a new deck', async ({ pg }) => {
     await pg.click('#btn-decks');
     await pg.click('[data-create]');

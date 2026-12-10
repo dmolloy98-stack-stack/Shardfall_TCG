@@ -270,7 +270,9 @@ so Back (and a phone's back swipe) used to leave it and lose the match. Any scre
 pushes one history step; Back in a match opens the game menu (or closes a pop-up), and Back from the
 Almanac returns to where it was opened from. Going back to the menu by a button undoes that step with
 `history.back()`, which the `ignorePop` counter keeps from being read as a Back press. A new
-full-screen view that should not be lost needs a line in the `popstate` handler. (Dec 2026)
+full-screen view that should not be lost needs a line in the `popstate` handler. The deck builder
+must ask about unsaved changes on Back too (10 Dec): the handler re-pushes the step and calls
+`leaveBuilder()`. Escape outside a match is each screen's own Back button (`js/input.js`). (Dec 2026)
 
 ## Saving and loading
 
@@ -473,4 +475,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-09, pull request #70, the browser Back button no longer leaves a match (new entry above).
+Last checked: 2026-12-10, pull request for the deck builder Back/Escape fix (new text added to the Back button entry).

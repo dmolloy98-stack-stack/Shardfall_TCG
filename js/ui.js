@@ -396,6 +396,10 @@ window.addEventListener("popstate", () => {
     showScreen("game");
     return;
   }
+  if (U.screen === "builder") {   // Back must not throw away unsaved deck changes: ask first, as the builder's own Back does
+    if (!$("#modal").hidden) { try { history.pushState({ shardfall: 1 }, ""); } catch {} if ($("#modal").dataset.dismissable) closeModal(); return; }
+    if (builderDirty()) { try { history.pushState({ shardfall: 1 }, ""); } catch {} leaveBuilder(); return; }
+  }
   backSteps = 0;
   showScreen("menu");
 });
