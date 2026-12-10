@@ -27,6 +27,49 @@ them; nothing is lost while they wait.
 - **Simple Messenger and Digital Drainage** keep their own code (round two, step 4): truly
   one-of-a-kind. Nothing to do unless a future card shares their pattern.
 
+## New ideas from the owner (added 9 Dec), not designed yet
+
+Both are the owner's ideas. Card, story and look details are the owner's to decide; Claude builds
+once they are settled.
+
+### A mystery deck with a new ability, "Plot"
+- **The deck:** a new deck and cards with a Sherlock Holmes style mystery theme, most likely in
+  the **Mortal** fracture.
+- **The champion's look:** a masked gunslinger-detective in a dark blue-and-black suit, face
+  covered. The owner's inspiration is the feel of Cassidy's blue-and-black outfit in Overwatch,
+  but the design must be original, not a copy of that character.
+- **Plot, as the owner described it:** the card is placed face down where areas and equipment go
+  (the backline). It goes off when its effect's condition comes true. Once it is going off, it
+  cannot be stopped; it can only be dealt with before it goes off or after it has happened.
+- **Open questions for the owner:**
+  - What sets each Plot off: a condition printed on the card (for example "when an enemy
+    attacks"), a set number of turns, or the player choosing to reveal it?
+  - How can the opponent deal with it before it goes off: destroy a face-down card, reveal it,
+    or only guess around it?
+  - Does the opponent see anything (its cost, or just "a Plot")? Is it paid for when placed or
+    when it goes off?
+  - Does a face-down Plot count toward the backline limit of 10?
+  - Is "Plot" its own card type, or a skill on spells, areas or equipment?
+- **Notes for when this is built:** face-down cards must stay hidden in two-player mode on one
+  device and in Play a Friend (`docs/online-play.md`). The computer opponent needs to learn to
+  place and play around Plots. The champion's art is the owner's (art is outside Claude's scope).
+
+### A card creator space for players
+- **The idea:** a separate area where players make their own cards, invent abilities and test the
+  limits, kept apart from normal play.
+- **Guidance it needs:** what stats a card should have for its cost, how fractures (worlds),
+  tribes and classes work, how champions and their abilities work, and what each skill does.
+- **Open questions for the owner:**
+  - Can made-up cards only be played in this space (against the computer or a friend), or ever
+    in other modes?
+  - How free are made-up abilities: pick from the existing ability words, or write new ones
+    (which need code)?
+  - Should it warn or block when a card's stats are far above the usual for its cost?
+  - Can players share their cards with others (a code, like the save code)?
+- **Notes for when this is built:** the deck builder and the ability-word list
+  (`data/README.md`) are the natural starting points. Made-up cards should never change the
+  real card data, trophies or mastery unless the owner says so.
+
 ## Open points on built features
 
 ### Random events (switched off in normal play, 27 Nov)
