@@ -70,6 +70,10 @@ once they are settled.
   (`data/README.md`) are the natural starting points. Made-up cards should never change the
   real card data, trophies or mastery unless the owner says so.
 
+## Small things noticed (10 Dec)
+- The browser Back button on the deck-choosing screen (Quick match, Two players, My Decks list) leaves
+  the whole page, because that screen is part of the menu and has no history step of its own.
+
 ## Open points on built features
 
 ### Random events (switched off in normal play, 27 Nov)
