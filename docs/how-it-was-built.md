@@ -272,7 +272,9 @@ Almanac returns to where it was opened from. Going back to the menu by a button 
 `history.back()`, which the `ignorePop` counter keeps from being read as a Back press. A new
 full-screen view that should not be lost needs a line in the `popstate` handler. The deck builder
 must ask about unsaved changes on Back too (10 Dec): the handler re-pushes the step and calls
-`leaveBuilder()`. Escape outside a match is each screen's own Back button (`js/input.js`). (Dec 2026)
+`leaveBuilder()`. The menu's deck-choosing view (`U.menuView === "setup"`) counts as a screen too (11 Dec):
+`showSetup`/`showMenuHome` call `trackBackButton("menu")`, and Back there returns to the three doors.
+Escape outside a match is each screen's own Back button (`js/input.js`). (Dec 2026)
 
 ## Saving and loading
 
@@ -475,4 +477,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-10, pull request for the deck builder Back/Escape fix (new text added to the Back button entry).
+Last checked: 2026-12-11, pull request for Back on the deck-choosing screen (Back button entry extended).
