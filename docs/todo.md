@@ -70,6 +70,39 @@ once they are settled.
   (`data/README.md`) are the natural starting points. Made-up cards should never change the
   real card data, trophies or mastery unless the owner says so.
 
+## New skills to write (owner picked all eight, 11 Dec), for a later week
+
+Project skills (`.claude/skills/`) the owner wants added, to save time on jobs that keep coming
+up. Not this week (low usage left); pick up in a later week. Each one also gets a line in the
+"Skills for routine jobs" list in `CLAUDE.md` when it is written.
+
+1. **new-mechanic**: adding a brand-new kind of card or rule (Plot is the first): hidden cards
+   staying secret in two-player and Play a Friend, teaching the computer to use and play around
+   it, the tutorial, the guide, the word table and tests. Today's skills only cover new cards made
+   from existing ability words.
+2. **card-art**: the owner's Higgsfield art workflow: each deck's own art style (Digital = a mix of
+   Cyberpunk 2077 and Spyro the Dragon), files named by CardID in the Art folder in Drive (one
+   subfolder per fracture; a hybrid's first fracture is its main one), and each card's inspiration
+   in the "Shardfall – Art log" sheet. Writing it means the owner deciding how this fits the
+   "art is out of scope" rule (for example: Claude organizes and logs art the owner directs, but
+   doesn't invent it).
+3. **computer-opponent**: teaching the computer to play new cards, decks and mechanics well
+   (`js/ai.js`, `data/ai_styles.csv`), checked with win rates. The imported `game-ai` skill is
+   general enemy-AI advice that doesn't fit a card game.
+4. **tutorial-update**: keeping the tutorial (`js/tutorial-steps.js`) and the guide
+   (`guide.html`, its screenshots via `tools/guide-shots.js`) current when a rule or mechanic
+   changes. Nothing covers them today.
+5. **interaction-sweep**: the written steps for the daily improvement task: taps, clicks and flows
+   only (not screen-reader or colour-blindness fixes), one small fix of about 20 minutes, merge
+   only if small and low-risk, and the change-history log. So every daily run works the same way.
+6. **card-budget**: plain guidance on what stats and abilities a card should get for its cost,
+   from the current cards. Helps the owner design cards, and the card creator space will need the
+   same guidance.
+7. **save-upgrade**: changing how progress is saved without players losing theirs (`js/saves.js`,
+   `tools/saves-test.js`). Needed before "save champions beaten" or new campaign stages.
+8. **weekly-summary**: a fixed format for the Saturday summary (email and push), so it reads the
+   same each week.
+
 ## Open points on built features
 
 ### Random events (switched off in normal play, 27 Nov)
