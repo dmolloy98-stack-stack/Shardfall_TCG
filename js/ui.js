@@ -378,7 +378,8 @@ function showScreen(name) {
 let backSteps = 0, ignorePop = 0;
 function trackBackButton(name) {
   try {
-    if (name === "menu") { if (backSteps) { backSteps = 0; ignorePop++; history.back(); } return; }
+    // The menu's deck-choosing view counts as a screen of its own: Back returns to the three doors
+    if (name === "menu" && U.menuView !== "setup") { if (backSteps) { backSteps = 0; ignorePop++; history.back(); } return; }
     if (!backSteps) { backSteps = 1; history.pushState({ shardfall: 1 }, ""); }
   } catch {}
 }
@@ -400,6 +401,7 @@ window.addEventListener("popstate", () => {
     if (!$("#modal").hidden) { try { history.pushState({ shardfall: 1 }, ""); } catch {} if ($("#modal").dataset.dismissable) closeModal(); return; }
     if (builderDirty()) { try { history.pushState({ shardfall: 1 }, ""); } catch {} leaveBuilder(); return; }
   }
+  if (U.screen === "menu") { backSteps = 0; showMenuHome(); return; }   // Back from deck choosing: to the three doors
   backSteps = 0;
   showScreen("menu");
 });

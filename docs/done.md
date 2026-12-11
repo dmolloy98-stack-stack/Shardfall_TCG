@@ -5,6 +5,11 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Back on the deck-choosing screen (11 Dec), built
+
+The browser Back button (and a phone's back swipe) on Quick match, Two players and My Decks used to leave
+the whole page. It now returns to the three doors. Covered by a screen test.
+
 ## Zombie changes undone — the owner's call (29 Nov), built
 
 After the champion level-ups (#48) Zombie read 57.5% (60.6% in GitHub's quick run), so the owner had

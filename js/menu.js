@@ -63,8 +63,8 @@ function renderSetup() {
   $("#btn-start").textContent = mode.start ? T(mode.start) : "";
   $("#btn-start").disabled = !!problem && U.setupMode !== "campaign";
 }
-function showMenuHome() { U.menuView = "home"; renderMenu(); }
-function showSetup(mode) { U.setupMode = mode; U.menuView = "setup"; renderMenu(); window.scrollTo?.(0, 0); }
+function showMenuHome() { U.menuView = "home"; trackBackButton("menu"); renderMenu(); }
+function showSetup(mode) { U.setupMode = mode; U.menuView = "setup"; trackBackButton("menu"); renderMenu(); window.scrollTo?.(0, 0); }
 
 // The start menu's buttons, by their id in index.html, and what each one does. The menu has one
 // click handler (below): a new menu button is one line here, never a handler of its own.

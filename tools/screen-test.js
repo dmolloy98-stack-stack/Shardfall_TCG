@@ -427,6 +427,23 @@ const TESTS = [
     await pg.waitForTimeout(300);
     expect(await pg.evaluate(() => PREFS.get('decks', []).some(d => d.name === 'Screen test deck')), 'the deck was not saved');
   }],
+  ['menu: the browser Back button on the deck-choosing screen goes back to the three doors', async ({ pg }) => {
+    await pg.click('#door-quick');
+    expect(await pg.evaluate(() => U.menuView) === 'setup', 'the deck choice did not open');
+    await pg.goBack(); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => location.href.includes('game.local')), 'Back left the page from the deck choice');
+    expect(await pg.evaluate(() => U.screen === 'menu' && U.menuView) === 'home', 'Back did not return to the three doors');
+    await pg.click('#door-two');   // again, and the on-screen Back button must not leave a stray history step
+    await pg.click('#btn-back');
+    await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.menuView) === 'home', 'the Back button did not return to the doors');
+    await pg.click('#door-quick');
+    await pg.click('[data-deck="simple_starter"]');
+    await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game');
+    await pg.goBack(); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.screen === 'game' && !document.getElementById('modal').hidden), 'Back in a match did not open the game menu');
+  }],
   ['deck builder: the browser Back button and Escape ask before throwing away unsaved changes', async ({ pg }) => {
     await pg.click('#btn-decks');
     await pg.click('[data-create]');
