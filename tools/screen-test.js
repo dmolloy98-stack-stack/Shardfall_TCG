@@ -522,6 +522,26 @@ const PHONE_TESTS = [
     const vp = pg.viewportSize();
     expect(b && b.x >= -1 && b.y >= -1 && b.x + b.width <= vp.width + 1 && b.y + b.height <= vp.height + 1, 'the table goes off the screen');
   }],
+  ['phone: Almanac tabs, filter chips and Back can be hit just above and below their edge (thumb-sized area)', async ({ pg }) => {
+    await pg.tap('#btn-almanac');
+    await pg.waitForSelector('#alm-back', { state: 'visible' });
+    // a point 5 px above / below the middle of each small control must still land on that control
+    const miss = await pg.evaluate(() => {
+      const bad = [];
+      for (const sel of ['#alm-back', '.tab', '.chip']) {
+        const el = [...document.querySelectorAll(sel)].find(e => e.offsetParent && e.getBoundingClientRect().top > 0);
+        if (!el) { bad.push(sel + ' not found'); continue; }
+        const r = el.getBoundingClientRect();
+        const need = sel === '.chip' ? 17 : 21;   // half of 40 px (chips) or 44 px, less a small margin
+        for (const dy of [-need, need]) {
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2 + dy);
+          if (!hit || !el.contains(hit)) bad.push(sel + (dy < 0 ? ' above' : ' below'));
+        }
+      }
+      return bad;
+    });
+    expect(!miss.length, 'a tap just outside these misses them: ' + miss.join(', '));
+  }],
 ];
 
 (async () => {

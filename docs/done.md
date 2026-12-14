@@ -5,6 +5,13 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Bigger tap areas on the Almanac and the Back buttons (14 Dec), built
+
+On a phone the Almanac tabs and filter chips (32-33 px tall) and the Back buttons (38 px) were smaller
+than the 44 px the game aims for. They look the same, but each now has an invisible thumb-sized area
+around it (same trick as the table buttons; chips stop at 40 px so rows never overlap). Only on touch
+screens. Covered by a phone screen test.
+
 ## Back on the deck-choosing screen (11 Dec), built
 
 The browser Back button (and a phone's back swipe) on Quick match, Two players and My Decks used to leave

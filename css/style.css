@@ -1590,6 +1590,13 @@ html.intro-on .menu-inner { visibility: hidden; }
   }
   .si-token { position: relative; }
   .si-token::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  /* Almanac tabs and filter chips and the Back buttons are 32-38 px tall on a phone: same invisible
+     thumb-sized area. The chips' area stops at 40 px so two rows of chips (8 px apart) never overlap. */
+  .tab, .chip, #btn-back, #alm-back, #bld-back, #guide-back { position: relative; }
+  .tab::after, #btn-back::after, #alm-back::after, #bld-back::after, #guide-back::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%);
+  }
+  .chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 40px; transform: translate(-50%, -50%); }
 }
 
 /* ------------------------------------------------------- the crystal look for cards, buttons and panels
