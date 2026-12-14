@@ -477,4 +477,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-11, pull request for Back on the deck-choosing screen (Back button entry extended).
+Last checked: 2026-12-14, pull request for bigger phone tap areas on the Almanac and Back buttons (nothing new to record: it reuses the invisible tap-area pattern).
