@@ -274,7 +274,9 @@ full-screen view that should not be lost needs a line in the `popstate` handler.
 must ask about unsaved changes on Back too (10 Dec): the handler re-pushes the step and calls
 `leaveBuilder()`. The menu's deck-choosing view (`U.menuView === "setup"`) counts as a screen too (11 Dec):
 `showSetup`/`showMenuHome` call `trackBackButton("menu")`, and Back there returns to the three doors.
-Escape outside a match is each screen's own Back button (`js/input.js`). (Dec 2026)
+Escape outside a match is each screen's own Back button (`js/input.js`). The Rules guide opened from the
+game menu was missed at first (15 Dec): it dropped Back to the main menu with the match still alive but
+unreachable, so any screen opened from the in-match menu (`almanacReturn`/`guideReturn` = `"game"`) needs its own line in `popstate`. (Dec 2026)
 
 ## Saving and loading
 
@@ -477,4 +479,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-14, pull request for bigger phone tap areas on the Almanac and Back buttons (nothing new to record: it reuses the invisible tap-area pattern).
+Last checked: 2026-12-15, daily run: browser Back from the Rules guide opened in a match (added to the Back button entry).

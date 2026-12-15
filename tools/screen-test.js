@@ -331,6 +331,17 @@ const TESTS = [
     expect(await pg.evaluate(() => U.screen) === 'menu', 'Back from the Almanac did not return to the menu');
     expect(await pg.evaluate(() => location.href.includes('game.local')), 'Back left the page from a screen that is not the menu');
   }],
+  ['match: the browser Back button from Rules (opened in the game menu) returns to the match', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { window.__m = S; });
+    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="rules"]');
+    expect(await pg.evaluate(() => U.screen) === 'guide', 'Rules did not open');
+    await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => U.screen === 'game' && S === window.__m), 'Back from Rules dropped the player to the main menu and left the match');
+    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="rules"]');
+    await pg.click('#guide-back');
+    expect(await pg.evaluate(() => U.screen === 'game' && S === window.__m), 'the Rules Back button did not return to the match');
+  }],
   ['match: winning shows the end screen', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { S.players[1].health = 1; const p = S.players[0], c = newCard(DATA.cardsById.simple_swordsman); c.owner = 0; putOnField(c, p); c.hasAttacked = false; S.players[1].field.chars.length = 0; S.phase = PHASE.BATTLE; act(() => move('declare', [{ uid: c.uid }])); });
