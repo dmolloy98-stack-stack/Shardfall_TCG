@@ -392,7 +392,7 @@ window.addEventListener("popstate", () => {
     else showGameMenu();
     return;
   }
-  if (U.screen === "almanac" && U.almanacReturn === "game" && S) {   // opened from the game menu: Back returns to the match
+  if (S && ((U.screen === "almanac" && U.almanacReturn === "game") || (U.screen === "guide" && U.guideReturn === "game"))) {   // the Almanac or Rules opened from the game menu: Back returns to the match
     try { history.pushState({ shardfall: 1 }, ""); } catch {}
     showScreen("game");
     return;
