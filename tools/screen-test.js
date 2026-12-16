@@ -276,6 +276,17 @@ const TESTS = [
     await pg.click('[data-act="phase"]');   // a deliberate second press still works
     expect(await pg.evaluate(() => S.phase) === 3, 'a later press did not move on');
   }],
+  ['match: a quick double tap on Pass turn keeps the "Pass your turn?" window open, and a later tap on the dark edge closes it', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.autoFlow = false; U.passCheck = true; if (S.phase === PHASE.DRAW) act(() => move('draw')); const p = S.players[0]; p.mana = p.manaMax = 10; render(); });   // plenty of mana, so a card can always be played and the window always asks
+    await pg.dblclick('[data-act="pass"]');
+    await pg.waitForTimeout(150);
+    expect(await modalOpen(pg), 'the second tap of a double tap closed the Pass your turn window');
+    expect(await pg.evaluate(() => S.active) === 0, 'the double tap passed the turn');
+    await pg.waitForTimeout(450);
+    await pg.mouse.click(5, 5);   // a deliberate tap on the dark edge still closes it
+    expect(!(await modalOpen(pg)), 'a later tap on the dark edge did not close the window');
+  }],
   ['match: Space on a button you tabbed to presses that button, not the next-step shortcut', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.autoFlow = false; });

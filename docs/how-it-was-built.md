@@ -235,6 +235,8 @@ double actions.
 
 **The step button ignores a second press for a third of a second.** A quick double tap on "To battle" used to go straight on to "End step" and silently skip the Battle (found by playing, 2 Dec 2026). The guard is in the one `phase` branch of the board click handler (`js/input.js`, `U.phaseAt`); the auto-flow and keyboard Space go through the same click, so they are covered too.
 
+**The pop-up's dark edge ignores a tap for 0.4 seconds after the window opens.** A quick double tap on "Pass turn" (or a hand card) opened the window and the second tap, landing on the dark edge, closed it again, so it looked like the button did nothing (found by playing, 16 Dec 2026). The guard is in the one click handler of the window (`js/panels.js`, `modalOpenedAt`). Buttons inside the window are not guarded, only the backdrop.
+
 **On a screen, an attack plays out one fight at a time.** The first version resolved every fight in
 one instant, so all the attackers swooped at once, piled on top of each other and looked like
 faint ghost cards, and nobody could see who hit for how much (the owner's playtest, 1 Dec 2026). Now a match
@@ -479,4 +481,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-15, daily run: browser Back from the Rules guide opened in a match (added to the Back button entry).
+Last checked: 2026-12-16, daily run: the pop-up window's dark edge ignores a double tap (added after the step-button guard entry).

@@ -4,10 +4,12 @@
 // ---------------------------------------------------------------------------
 // Modals
 // ---------------------------------------------------------------------------
+let modalOpenedAt = -1e9;   // when the pop-up opened: the dark backdrop ignores a tap for a moment after (a double tap must not open and close it)
 let modalOpener = null;   // what had keyboard focus before the pop-up opened, so closing can give it back
 function openModal(html, { dismissable = true } = {}) {
   if ($("#modal").hidden) modalOpener = document.activeElement;   // a pop-up replacing a pop-up keeps the first opener
   $("#modal-content").innerHTML = html;
+  if ($("#modal").hidden) modalOpenedAt = performance.now();
   $("#modal").hidden = false;
   $("#modal").dataset.dismissable = dismissable ? "1" : "";
   const first = $("#modal-content").querySelector("button");
@@ -260,6 +262,7 @@ function showGameMenu() {
 // never a second click handler on the window (a duplicate once made a click count twice).
 $("#modal").addEventListener("click", e => {
   const t = e.target;
+  if (t.classList.contains("modal-backdrop") && performance.now() - modalOpenedAt < 400) return;   // the second tap of a quick double tap
   if (t.closest("[data-close]") && $("#modal").dataset.dismissable) { closeModal(); return; }
   if (openModal.choose && t.closest("[data-pick],[data-opt]")) { chooseClick(t); return; }
   const bug = t.closest("[data-bug]");
