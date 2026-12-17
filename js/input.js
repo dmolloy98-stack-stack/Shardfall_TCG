@@ -110,6 +110,9 @@ $("#board").addEventListener("click", e => {
   const a = el.dataset.act;
   const uid = Number(el.dataset.uid);
   const human = humanTurn();
+  // While a card is held (a second finger on the phone's side buttons), the step buttons wait, so the
+  // step or turn can't change under the card, the same as Space and E (below).
+  if (drag && (a === "phase" || a === "pass" || a === "deck")) return;
   if (a === "menu") return showGameMenu();
   if (a === "curtain") {   // the pass-the-device screen: whoever must act now has the device (js/board.js)
     const kind = takeDevice();
