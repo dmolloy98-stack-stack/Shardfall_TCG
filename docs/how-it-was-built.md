@@ -237,6 +237,8 @@ double actions.
 
 **The pop-up's dark edge ignores a tap for 0.4 seconds after the window opens.** A quick double tap on "Pass turn" (or a hand card) opened the window and the second tap, landing on the dark edge, closed it again, so it looked like the button did nothing (found by playing, 16 Dec 2026). The guard is in the one click handler of the window (`js/panels.js`, `modalOpenedAt`). Buttons inside the window are not guarded, only the backdrop.
 
+**While a card is held, the step buttons wait.** On a phone the side buttons (Next step, Pass turn) sit under the other thumb, so a second finger could end the turn or skip a step while a card was being dragged (found by driving the game, 17 Dec 2026). Space and E already did nothing while held; the board click handler (`js/input.js`) now does the same for `phase`, `pass` and `deck` when `drag` is set, and the side buttons go through that same click.
+
 **On a screen, an attack plays out one fight at a time.** The first version resolved every fight in
 one instant, so all the attackers swooped at once, piled on top of each other and looked like
 faint ghost cards, and nobody could see who hit for how much (the owner's playtest, 1 Dec 2026). Now a match
@@ -481,4 +483,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-16, daily run: the pop-up window's dark edge ignores a double tap (added after the step-button guard entry).
+Last checked: 2026-12-17, daily run: the step buttons wait while a card is held (added after the step-button guard entry).

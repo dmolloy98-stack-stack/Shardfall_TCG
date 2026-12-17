@@ -178,6 +178,25 @@ const TESTS = [
     expect(r.left === 0, 'a ghost or held card was left on the screen');
     expect(r.plays === 1, 'the first card was not played exactly once');
   }],
+  ['match: tapping Next step or Pass turn with a second finger does nothing while a card is held', async ({ pg }) => {
+    await quickMatch(pg);
+    const uid = await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 10; render(); return p.hand.find(c => c.type === 'Character')?.uid; });
+    expect(uid, 'no character in hand');
+    const r = await pg.evaluate(async u => {
+      const fire = (el, type, id, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: id, clientX: x, clientY: y, button: 0, pointerType: 'touch' }));
+      const el = document.querySelector(`.hand-card[data-uid="${u}"]`), rc = el.getBoundingClientRect();
+      fire(el, 'pointerdown', 1, rc.x + 20, rc.y + 20); fire(el, 'pointermove', 1, rc.x + 20, rc.y - 150);
+      const phase = S.phase, active = S.active;
+      document.querySelector('#board [data-act="phase"]')?.click();   // what the phone's side button does
+      document.querySelector('#board [data-act="pass"]')?.click();
+      const same = S.phase === phase && S.active === active;
+      fire(el, 'pointerup', 1, rc.x + 20, rc.y - 150);
+      await new Promise(res => setTimeout(res, 400));
+      return { same, played: S.players[0].field.chars.some(c => c.uid === u) };
+    }, uid);
+    expect(r.same, 'the step or the turn changed while a card was held');
+    expect(r.played, 'the held card was not played when let go');
+  }],
   ['match: attack the other player directly', async ({ pg }) => {
     await quickMatch(pg);
     const uid = await pg.evaluate(() => {
