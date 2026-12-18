@@ -483,4 +483,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-17, daily run: the step buttons wait while a card is held (added after the step-button guard entry).
+Last checked: 2026-12-18, daily run (PR #79): only the dashboard's "next daily run" wording changed; nothing new to record.
