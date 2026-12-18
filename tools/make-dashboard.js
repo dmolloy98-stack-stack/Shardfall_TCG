@@ -325,10 +325,10 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
   }
   const WOKE = {
     now: 'Claude has started. This usually takes 10 to 20 minutes; this list updates by itself.',
-    later: "Saved. Claude couldn't be woken from this page, so it will happen at the next daily run (about 6:25 am).",
-    unsure: "Saved. Claude may or may not have started; if not, it will happen at the next daily run (about 6:25 am).",
+    later: "Saved. Claude couldn't be woken from this page, so it will happen at the next daily run (about 1:00 am Arizona time).",
+    unsure: "Saved. Claude may or may not have started; if not, it will happen at the next daily run (about 1:00 am Arizona time).",
     reauth: 'Saved. Reconnect Claude Code Remote in claude.ai Settings → Connectors to start it from here; otherwise it happens at the next daily run.',
-    noconn: 'Saved. The Claude Code Remote connector isn’t available here, so it will happen at the next daily run (about 6:25 am).',
+    noconn: 'Saved. The Claude Code Remote connector isn’t available here, so it will happen at the next daily run (about 1:00 am Arizona time).',
   };
 
   async function merge(pr) {
