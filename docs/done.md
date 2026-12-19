@@ -5,6 +5,15 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Weekly inspiration on the dashboard (19 Dec), built
+
+The owner set up a weekly scheduled task, "Shardfall weekly inspiration" (Saturdays about 2 am
+Arizona time), that studies other card games and emails him ideas for Shardfall. At his request
+the dashboard now has a "Weekly inspiration" panel with a short summary of the latest run (date,
+focus, headline idea, the ideas, games studied, games to play) and a link to the inspiration log
+sheet, where he marks each idea Yes, No or Later. The task writes the summary to the dashboard's
+own database after each run.
+
 ## Fight suspense (19 Dec), built
 
 From the Stormbound ideas: the owner wanted the suspense of units killing or damaging each other,

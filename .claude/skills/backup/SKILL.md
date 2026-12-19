@@ -71,8 +71,12 @@ Publish it with the Artifact tool, `file_path` = that file, `url:
 first). It is built from the project's files, so never edit it by hand.
 
 **Leave out the `capabilities` field** on this publish. The page keeps its own small database and
-the right to wake a scheduled task (both declared once, 27 Nov 2026); leaving the field out keeps
-them, while passing it (even `{}`) would switch off the pull-request panel and its Merge button.
+the right to wake a scheduled task (both declared once, 27 Nov 2026; the `inspiration` rule was
+added 19 Dec 2026); leaving the field out keeps them, while passing it (even `{}`) would switch off
+the pull-request panel, its Merge button and the inspiration panel. If a new database rule is ever
+needed, the publish must restate the whole set: `db` rules `prs`, `merge_requests` and
+`inspiration` (each `read: "view", write: "admin"`), `user: {}`, and `mcp` with server
+`Claude Code Remote`, tool `fire_trigger`, plus the new rule.
 
 **The pull-request panel** at the top reads the open pull requests from the page's database, not
 from the build. Whenever a run opens, merges or closes a pull request (and only then; the owner
@@ -84,6 +88,13 @@ them. The owner's **Merge to main** button writes `merge_requests/<number>` with
 `requested` and wakes the "Shardfall merge from dashboard" scheduled task
 (`trig_01UAGxMNpmLNdtB7J3pyfJDV`, also in `tools/make-dashboard.js`), which merges only when every
 GitHub check passed and sets the status to `merged` or `failed` with a plain-words note.
+
+**The weekly inspiration panel** shows document `latest` in collection `inspiration`, written only
+by the "Shardfall weekly inspiration" scheduled task (`trig_01K4YjqJGW3Nf95YcGcSj5vA`) after each
+run, never by a backup: `{run_at, lens, subject, headline, headline_why, ideas: [{name, pitch}],
+games: [..], play: [..], email_sent, log_updated, problem}` (`problem` only when something failed).
+The page sets every value as text. Its link to the inspiration log sheet is in
+`tools/make-dashboard.js`.
 
 ## Restoring from the backups
 

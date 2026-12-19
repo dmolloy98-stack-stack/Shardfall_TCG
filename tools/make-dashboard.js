@@ -1,5 +1,6 @@
-// Builds the owner's "Shardfall dashboard", a claude.ai page: what waits on the owner, open
-// questions, what's left to do, what was finished lately, ideas, balance, skills and links. It is
+// Builds the owner's "Shardfall dashboard", a claude.ai page: what waits on the owner, the latest
+// weekly inspiration run, open questions, what's left to do, what was finished lately, ideas,
+// balance, skills and links. It is
 // made from the project's own files (docs/todo.md, docs/done.md, docs/world.md, the skills, the
 // data), the same facts as docs/status.md, so it can't drift.
 //   node tools/make-dashboard.js <out.html> [--prs prs.json]
@@ -99,9 +100,16 @@ const prs = prArg >= 0 && fs.existsSync(args[prArg + 1]) ? JSON.parse(fs.readFil
 // The live pull-request panel: the page reads the open list from its own database (document
 // prs/open, written by the "Shardfall merge from dashboard" and daily scheduled tasks), and its
 // "Merge to main" button writes merge_requests/<number> and wakes that scheduled task. The page
-// is published with capabilities db, user and mcp (Claude Code Remote: fire_trigger); later
-// publishes leave the capabilities field out so they are kept. Steps: backup skill.
+// is published with capabilities db (rules for prs, merge_requests and inspiration), user and mcp
+// (Claude Code Remote: fire_trigger); later publishes leave the capabilities field out so they are
+// kept. Steps: backup skill.
 const MERGE_TASK = 'trig_01UAGxMNpmLNdtB7J3pyfJDV';
+// The weekly inspiration panel: the "Shardfall weekly inspiration" scheduled task
+// (trig_01K4YjqJGW3Nf95YcGcSj5vA, Saturdays about 2 am Arizona time) studies other card games,
+// emails the owner ideas for Shardfall, and writes a short summary of the run to document
+// inspiration/latest in the page's database (shape in the backup skill). The owner marks each idea
+// Yes, No or Later in the inspiration log sheet, and the next run builds on those picks.
+const INSPIRATION_LOG = 'https://docs.google.com/spreadsheets/d/1xD65RykBrtkIqR_Q3LTrOQ9uIAmQBIEmQnMc9XPf09k/edit';
 
 // Skills and the project agent.
 const outside = new Set(Object.keys(JSON.parse(read('skills-lock.json')).skills || {}));
@@ -199,6 +207,10 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
 .pr-msg { margin: 8px 0 0; color: var(--ice); }
 .pr-msg:empty { display: none; }
 .merged-line { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+.insp-head, .insp-meta { color: var(--muted); font-size: 0.93rem; }
+.insp-head { margin: 10px 0 6px; }
+.insp-bad { color: #ff8a78; }
+#inspiration .links { margin-top: 12px; }
 @media (max-width: 520px) { .pr { grid-template-columns: 1fr; } .pr .act { grid-column: 1; grid-row: auto; flex-direction: row; } .pr .act button { flex: 1; } }
 @media (max-width: 520px) { .bar { grid-template-columns: 6.5em 1fr 3.4em; } body { font-size: 16px; } .tally { grid-template-columns: repeat(2, 1fr); } section { padding: 16px; } }
 </style>
@@ -233,6 +245,13 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
     <h2 id="h-you">Other things waiting on you</h2>
     ${waiting.length ? ul(waiting) : '<p>Nothing right now.</p>'}
     ${reminders.map(s => `<h3>Reminder</h3><p>${md(s.head.replace(/^Art: /, 'Art: '))}. Steps are in <a href="${doc('docs/todo.md')}">the to-do list</a>.</p>`).join('')}
+  </section>
+
+  <section id="inspiration" aria-labelledby="h-insp">
+    <h2 id="h-insp">Weekly inspiration</h2>
+    <p class="note" style="margin-top:0">Every Saturday at about 2 am Arizona time, Claude studies other card games and emails you ideas for Shardfall. Mark each idea Yes, No or Later in the log, and the next run builds on your picks.</p>
+    <div id="insp-live" aria-live="polite"><p>Loading the latest run…</p></div>
+    <div class="links"><a href="${INSPIRATION_LOG}" target="_blank" rel="noopener">Open the inspiration log</a></div>
   </section>
 
   <section id="questions" aria-labelledby="h-q">
@@ -397,9 +416,44 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
     checked.textContent = open.checked_at ? 'Checked with GitHub ' + when(open.checked_at) + '.' : '';
   }
 
+  // The weekly inspiration panel: a short summary of the latest run (document inspiration/latest).
+  const insp = $('insp-live');
+  const few = (a, n) => (Array.isArray(a) ? a : []).filter(x => x != null && x !== '').slice(0, n);
+  function renderInsp(d) {
+    insp.replaceChildren();
+    if (!d) { insp.append(el('p', null, 'No run yet. The first one comes on Saturday at about 2 am Arizona time.')); return; }
+    const head = [d.run_at ? when(d.run_at) : '', d.lens ? 'Focus: ' + d.lens : ''].filter(Boolean).join(' · ');
+    if (head) insp.append(el('p', 'insp-head', head));
+    if (d.headline) {
+      const p = el('p'); p.append(el('b', null, d.headline));
+      if (d.headline_why) p.append(document.createTextNode(': ' + String(d.headline_why)));
+      insp.append(p);
+    }
+    const ideas = few(d.ideas, 6).filter(i => i && typeof i === 'object' && i.name);
+    if (ideas.length) {
+      insp.append(el('h4', null, 'Ideas'));
+      const ul = el('ul');
+      ideas.forEach(i => { const li = el('li'); li.append(el('b', null, i.name)); if (i.pitch) li.append(document.createTextNode(': ' + String(i.pitch))); ul.append(li); });
+      insp.append(ul);
+    }
+    const games = few(d.games, 6).map(String), play = few(d.play, 4).map(String);
+    if (games.length) insp.append(el('p', 'insp-meta', 'Games studied: ' + games.join(', ')));
+    if (play.length) insp.append(el('p', 'insp-meta', 'Play this week: ' + play.join(', ')));
+    const problems = [d.email_sent === false ? 'The email was not sent.' : '', d.log_updated === false ? 'The log was not updated.' : '', d.problem ? String(d.problem) : ''].filter(Boolean);
+    if (problems.length) insp.append(el('p', 'insp-bad', problems.join(' ')));
+    else if (d.subject) insp.append(el('p', 'insp-meta', 'Emailed: ' + d.subject));
+  }
+
   (async () => {
     db = window.claude && window.claude.use ? await window.claude.use('db') : null;
-    if (!db) { if (!box.querySelector('li')) box.replaceChildren(el('p', null, 'Open this page in claude.ai to see the live list and the Merge button.')); return; }
+    if (!db) {
+      insp.replaceChildren(el('p', null, 'Open this page in claude.ai to see the latest run.'));
+      if (!box.querySelector('li')) box.replaceChildren(el('p', null, 'Open this page in claude.ai to see the live list and the Merge button.'));
+      return;
+    }
+    const inspSlow = setTimeout(() => insp.replaceChildren(el('p', null, 'The latest run is taking a while to load. Try reopening the page.')), 10000);
+    db.doc('inspiration/latest').onSnapshot(s => { clearTimeout(inspSlow); renderInsp(s.exists ? (s.data() || null) : null); },
+      () => { clearTimeout(inspSlow); insp.replaceChildren(el('p', null, 'Couldn’t load the latest run. Try reopening the page.')); });
     const user = await claude.use('user');
     canWrite = user ? !!(await user.canEdit()) : false;
     mcp = await claude.use('mcp');

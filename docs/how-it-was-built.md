@@ -387,7 +387,10 @@ owner didn't want a timed refresh. **Merge to main** saves a request in that dat
 "Shardfall merge from dashboard" scheduled task, which still merges only when every check is green;
 the daily run picks up any request that didn't wake it. The request is saved before the wake-up so
 a failed wake-up loses nothing. Republish the dashboard without a `capabilities` field, or the
-button stops working (`backup` skill) (27 Nov 2026).
+button stops working (`backup` skill) (27 Nov 2026). The weekly inspiration panel works the same
+way: the "Shardfall weekly inspiration" scheduled task writes a summary of each run to the same
+database, and the page only shows it. Its database rule was added in the one publish that restated
+all the capabilities; adding another rule means restating all of them again, never `{}` (19 Dec 2026).
 
 ## The owner's decisions that shape the code
 
@@ -499,4 +502,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-19 (this PR): no new pattern; the small Close button in pop-up windows joined the existing thumb-sized invisible tap area list (`@media (pointer: coarse)` in `css/style.css`).
+Last checked: 2026-12-19 (this PR): the dashboard's weekly inspiration panel joined the existing "held pull requests wait on the dashboard" entry (a second scheduled task writes to the page's database; how to add a database rule safely).
