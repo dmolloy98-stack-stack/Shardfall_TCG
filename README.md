@@ -95,6 +95,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/battle.js` | Attacking and blocking on screen: the attackers and blockers you have picked, until they are sent as one move, and their previews |
 | `js/input.js` | Dragging cards from the hand, taps on the table, and keyboard shortcuts |
 | `js/table-effects.js` | Deaths, hits and other reactions on the table |
+| `js/suspense.js` | Fight suspense: blockers stepping in, the standoff before a fight, health counting down, cracks on characters one blow from dying, match point |
 | `js/panels.js` | Pop-up windows and Settings |
 | `js/menu.js` | The start menu: three doors (Campaign, Quick Match, Two Players) and the smaller buttons, then a step for picking your deck and the opponent's (or just looking after your decks); and the Almanac |
 | `js/storm.js` | The falling-shards animation behind the main menu |

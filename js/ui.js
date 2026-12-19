@@ -188,6 +188,8 @@ const U = {
   manaSeen: [], manaSpent: [],   // last mana shown per player, and crystals just spent
   lungeVec: new Map(),   // uid -> how far an attacker swoops toward its target
   arriving: new Map(),   // uid -> until when a showcased card is still on its way to the table
+  beatSkip: null,       // skips the pause before a fight (js/suspense.js, js/battle.js)
+  blowWait: null,       // when the latest blow lands on screen (js/table-effects.js)
   busyUntil: 0,          // the computer waits for big animations to finish (js/fx.js)
   stats: null, endBadges: [], dragAttackAt: 0, lungeAt: 0,
   turnLandedAt: 0,
@@ -269,7 +271,7 @@ function scheduleAI() {
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
   clearTimeout(U.aiTimer); clearTimeout(U.fightTimer);
-  Object.assign(U, { fightTimer: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
+  Object.assign(U, { fightTimer: null, beatSkip: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
 }
 

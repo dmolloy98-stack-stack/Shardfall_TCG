@@ -182,6 +182,7 @@ onGameEvent((type, d) => {
     creditFight(d.uid, d.amount);
     const clash = U.clash && now - U.clash.at < 30 ? U.clash : null;
     const wait = delay + (clash?.swift != null && !REDUCED_MOTION ? clash.n++ * SWIFT_GAP : 0);
+    U.blowWait = { uid: d.uid, wait };   // when this blow lands, for the health count-down (js/suspense.js)
     const tier = feelTier(d.amount);
     later(wait, () => {
       damageNumber(p.x + (Math.random() - 0.5) * 30, p.y, d.amount, overkill);

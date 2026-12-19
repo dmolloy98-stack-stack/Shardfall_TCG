@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 70: **Update 70** (2026-12-09): The browser's Back button (and a phone's back swipe) no longer throws you out of a match: it opens the game menu, and a second press closes it. From the Almanac it takes you back to where you were, instead of leaving Shardfall.
+Update 80: **Update 80** (2026-12-19): Fights have more suspense. After you attack, the blockers step in one at a time, and an attacker nobody blocks says NO BLOCK. Before a fight where a card will fall, and before an attack's biggest fight, both sides pull back and hold for a moment. Health now counts down when a blow lands, and a character left on 1 health wobbles: BARELY! In the Battle step, characters one blow from dying tremble and show cracks, and a player facing a big attack braces. The blow that wins the match gets MATCH POINT: the table dims and the loser's health beats like a heart. Tap anywhere to skip any of these pauses. They are shorter with Heavy effects off.
+
+**Update 70** (2026-12-09): The browser's Back button (and a phone's back swipe) no longer throws you out of a match: it opens the game menu, and a second press closes it. From the Almanac it takes you back to where you were, instead of leaving Shardfall.
 
 **Update 69** (2026-12-08): Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones. A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back.
-
-**Update 68** (2026-12-08): In the game menu, Restart and Main menu now ask you to press again before they throw the match away, so a slip of the finger no longer loses it.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,7 +46,7 @@ Average game: 14.0 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 34 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
+- 35 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
 - 38 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 

@@ -175,6 +175,7 @@ their own story or coaching, then hand over to the same engine.
 | How a card looks (frames, art, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
 | Pop-up windows: card details, game menu, choices, full log, Settings | `js/panels.js` (`openModal()`, `showDetail()`, `showSettings()`) |
 | Deaths, hits and other table reactions to game events | `js/table-effects.js` (`DEATHS`; which one a world uses is its Death column in `data/factions.csv`) |
+| Fight suspense: the block reveal, the pause before a fight that matters (standoff, match point), health counting down, "on the brink" cracks, bracing for a big attack | `js/suspense.js` (`SUSPENSE` holds the timings). `paceFights()` in `js/battle.js` asks `fightBeat()` before each fight and waits that long (a tap skips it); `js/board.js` asks `brinkOf()`; `cardHTML()` in `js/cards.js` adds back `drainHold()` until a blow lands. Looks only: no rules |
 | The main menu, deck choice or Almanac | `js/menu.js` |
 | The falling-shards menu background | `js/storm.js` |
 | Animations and feedback | `js/fx.js` and `css/style.css`; the words that float up from a character are `float_…` rows in `data/ui_text.csv`, their colours `FLOATS` in `js/table-effects.js` |

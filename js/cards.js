@@ -195,7 +195,7 @@ function cardHTML(c, opts = {}) {
     if (opts.field) {
       const st = stats(c), raw = rawStats(c);
       const hpLow = c.currentHealth < (c.baseHealth ?? c.health);
-      statsHTML = `<div class="stats"><span class="a${st.a > c.attack ? " up" : ""}">⚔${st.a}</span><span class="h${hpLow ? " low" : ""}${st.h > c.currentHealth ? " up" : ""}">♥${Math.max(0, raw.h)}</span></div>`;
+      statsHTML = `<div class="stats"><span class="a${st.a > c.attack ? " up" : ""}">⚔${st.a}</span><span class="h${hpLow ? " low" : ""}${st.h > c.currentHealth ? " up" : ""}">♥${Math.max(0, raw.h) + drainHold(c.uid)}</span></div>`;   // drainHold: a blow not landed yet (js/suspense.js)
     } else {
       const g = grieveBonus(c);   // Soul Shepard grows even in the hand
       statsHTML = `<div class="stats"><span class="a${g.a ? " up" : ""}">⚔${c.attack + g.a}</span><span class="h${g.h ? " up" : ""}">♥${c.health + g.h}</span></div>`;

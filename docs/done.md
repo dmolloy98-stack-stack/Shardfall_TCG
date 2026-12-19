@@ -5,6 +5,17 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Fight suspense (19 Dec), built
+
+From the Stormbound ideas: the owner wanted the suspense of units killing or damaging each other,
+not a board that moves by itself, and picked all four. Looks and pacing only, in `js/suspense.js`:
+the block reveal (blockers step in one at a time, NO BLOCK on an unblocked attacker), the standoff
+before a fight where a card falls or the attack's biggest fight (health counts down, BARELY! on 1
+health), on the brink (cracks and a tremble in the Battle step; the player braces for a big attack),
+and match point before the winning blow. Tap to skip; shorter with Heavy effects off. Fights keep
+the order the attacker chose: reordering them ("biggest last") would change results, so the
+biggest fight gets the longest pause instead.
+
 ## Bigger tap areas on the Almanac and the Back buttons (14 Dec), built
 
 On a phone the Almanac tabs and filter chips (32-33 px tall) and the Back buttons (38 px) were smaller
