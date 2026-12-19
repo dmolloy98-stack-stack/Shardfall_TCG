@@ -146,11 +146,81 @@ where new worlds' champions go in the campaign and whether a finished campaign o
 whether tokens appear in the Almanac (today they don't); the words "Unbound" (now the
 `fracture_none` row of the word table) and "Mixed"; the balance target once there are many pairings.
 
+## Lanes (owner picked 19 Dec, from the Stormbound ideas): planning, not built
+
+**The rule, in one sentence:** "A character can only block attackers in its own lane." The
+Frontline becomes three lanes (left, middle, right), up to 2 characters in each, facing straight
+across. Blocking, Towers and everything else stay. The owner wants it easy for a brand-new player.
+
+**Owner's decisions needed before building** (Claude's suggestion in brackets; nothing assumed):
+1. What happens when a card puts a character on a full lane or a full side: Herd, Simple Farmer,
+   Rise from the Dead, Reanimate, stolen characters (Orangutan, The Man Ape, Plaguemancer...)?
+   (Suggest: you pick a lane with room; if all are full it fails, as it does today when full.)
+2. Challenge (6 cards): pull an enemy from any lane, or only its own? (Suggest: only its own
+   lane, so the one-sentence rule has no exceptions.)
+3. The big shard: which lane does it land in, and who can attack it? (Suggest: the middle lane,
+   attacked only by characters there. The middle becomes the lane worth fighting for.)
+4. Can a character change lanes? (Suggest: not at first, so the choice matters. A later skill
+   could allow it.)
+5. Tower: it can block two attackers, and a lane holds only two enemies, so one Tower can lock a
+   lane. Keep, or change? (Suggest: keep and watch the win rates.)
+6. Is 2 a lane the right number, and is there a lanes-off option (early campaign, a setting)?
+   (Suggest: 2; lanes on everywhere, with the tutorial teaching them.)
+
+**Problems Claude can see coming:**
+- **Going first gets stronger.** Empty lanes mean more unblocked hits, so games get faster; the
+  first player already wins 59%. Measure win rates in every step, before switching lanes on.
+- **The computer has to learn where to put things.** If it places badly, lanes feel pointless.
+  This is the biggest job, and it also triples the choices the computer thinks through, which
+  can slow its turns on phones (speed budget).
+- **Every character play needs a lane.** One more decision on every turn: dragging can show the
+  three lanes; tapping to play needs a lane pick. The phone table must fit 3 lanes of 2.
+- **The block screen** (changed in Updates 69 and 70, the touchiest part on phones) must show only
+  the legal blockers for each attacker, and say why the others can't block.
+- **Recorded matches and bug-report replays** from before lanes won't replay; the play
+  fingerprint changes; a match saved in the middle needs a safe default lane.
+- **Everything that explains the rules changes:** tutorial, Rules guide, Almanac, words table,
+  hints, campaign champions' lines, screen tests and picture comparison.
+- **Two players on one device:** each player must see "their left" the same way when the
+  device is passed. Play a Friend isn't built yet, so it can be designed with lanes from the start.
+- New design space later, not needed now: lane words for cards ("allies in this lane").
+
+**Building order (Claude's plan):**
+1. Rules only, behind a switch that is off: lanes, 2 a lane, blocking in lane, the decisions
+   above; tests for each; play unchanged while the switch is off.
+2. The computer: where to place, attack and block with lanes. Win rates and first-player rate
+   with lanes on vs off.
+3. The screen: desktop and phone table, playing into a lane, the block screen; screenshots.
+   Look options from the look-advisor first if the owner wants a say on how lanes look.
+4. Tutorial, guide, words; switch lanes on; a balance pass; the owner plays it.
+
+## Fight suspense (owner picked all four, 19 Dec): not built
+
+Look and pacing only; no rule changes. Fights have no luck, so the suspense comes from the other
+player's choices and from how the blows land. Fits alongside the existing hit-stop, shake,
+damage numbers and OVERKILL.
+1. **Block reveal:** after attacks are declared, blockers step in one at a time with a short
+   "thinking" beat; the fights then play with the biggest one given the most build-up.
+2. **Standoff:** in fights that matter, both cards pull back and hold, then the blow lands and
+   health drains down; a character left on 1 health wobbles and cracks but stands.
+3. **On the brink:** characters one hit from dying tremble and show cracks; a champion under a
+   big attack reacts.
+4. **Match point:** an attack that could win the match dims the table, pulses the health number
+   and pauses longer before the result.
+
+**Watch for:** the order fights happen in is a rule (it changes results, for example with
+Overwhelm and abilities that trigger on death). So "biggest last" must either be a rule change
+the owner agrees to, or stay as pacing only: keep the declared order and give the biggest fight
+the longest pause (Claude's suggestion). Longer pauses make every turn, the computer's too,
+slower: they must be tap-to-skip, softer with Heavy effects off, and within the speed budget.
+
 ## Offered, not picked yet (23 Nov)
 
 From the "what's next" list; the owner may pick them later.
 - **Watch your last match again** (a replay on the end screen, from the move list).
 - **Computer difficulty: Easy / Normal / Hard.**
+- From the Stormbound ideas (19 Dec), board-space versions not picked: spots instead of lanes,
+  front row and back row, and lanes that pay out 1 mana (could go on top of lanes later).
 
 ## Card levels and mastery (like Team Fight Tactics)
 
@@ -248,3 +318,5 @@ means "not now"; the owner may pick it up later.
 - **Card-sheet "card lab" and other early tools** (options 2 and 3 when the data moved to CSV files): on hold since the start; the My Decks builder exists now.
 - **Champion cards leveling up** (a Legends of Runeterra style change of the card itself): turned down 27 Nov; the passive abilities level up instead (see "Champion leveling" above).
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.
+- **Units marching on their own** (Stormbound's March skill, everyone marching, marching rows): turned down 19 Dec. The owner wants the suspense of fights, not a board that moves by itself (see "Fight suspense").
+- **Automatic draw and a hand that refills each turn** (from the Stormbound ideas): on hold since 19 Dec; drawing and hand size stay as they are. The owner liked auto-draw and a refill but worried mana would get too scarce. Ideas ready for then: faster early mana, a refill to 4, shattering a card for +1 mana once a turn, saving up to 2 unspent mana, lanes that pay mana.
