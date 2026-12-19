@@ -185,6 +185,8 @@ function fieldHTML(p, side) {
     const attackable = side === "top" && battleTargetable(c);
     if (attackable) cls.push("attackable");
     if (recent(U.hits, c.uid, 450)) cls.push("hit");
+    const brink = brinkOf(c);   // one blow from dying (js/suspense.js)
+    if (brink) cls.push("brink");
     let vars = `--d:${((c.uid * 0.37) % 3).toFixed(2)}s`;
     const lv = U.lungeVec.get(c.uid);
     if (recent(U.lunges, c.uid, 450 + (lv?.wind || 0))) {
@@ -205,7 +207,7 @@ function fieldHTML(p, side) {
     const said = c.tired ? "sr_tired" : cls.includes("ready") ? (blocking ? "sr_can_block" : "sr_ready") : "";
     const state = said ? `<span class="sr-only">${esc(T(said))}</span>` : "";
     const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
-    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
+    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
 }

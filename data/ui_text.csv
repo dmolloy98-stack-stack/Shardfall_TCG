@@ -176,6 +176,10 @@ float_pierce,PIERCE,Floating word
 float_reanimate,REANIMATE,Floating word
 float_redirect,REDIRECT,Floating word
 float_noReply,» NO REPLY,Floating word
+suspense_blocks,BLOCKS,Fight suspense
+suspense_no_block,NO BLOCK,Fight suspense
+suspense_barely,BARELY!,Fight suspense
+suspense_match_point,MATCH POINT,Fight suspense
 float_equip,EQUIP,Floating word
 float_absorb,+{a}/+{h},Floating word
 float_plusAll,+{n} ALL,Floating word

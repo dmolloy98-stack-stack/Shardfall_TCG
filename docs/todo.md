@@ -146,7 +146,11 @@ where new worlds' champions go in the campaign and whether a finished campaign o
 whether tokens appear in the Almanac (today they don't); the words "Unbound" (now the
 `fracture_none` row of the word table) and "Mixed"; the balance target once there are many pairings.
 
-## Lanes (owner picked 19 Dec, from the Stormbound ideas): planning, not built
+## Lanes: DISCONTINUED (owner, 19 Dec), kept as a reference
+
+The owner picked lanes, saw this plan, then dropped the idea. Not to be built or offered again
+unless the owner raises it.
+
 
 **The rule, in one sentence:** "A character can only block attackers in its own lane." The
 Frontline becomes three lanes (left, middle, right), up to 2 characters in each, facing straight
@@ -193,26 +197,6 @@ across. Blocking, Towers and everything else stay. The owner wants it easy for a
 3. The screen: desktop and phone table, playing into a lane, the block screen; screenshots.
    Look options from the look-advisor first if the owner wants a say on how lanes look.
 4. Tutorial, guide, words; switch lanes on; a balance pass; the owner plays it.
-
-## Fight suspense (owner picked all four, 19 Dec): not built
-
-Look and pacing only; no rule changes. Fights have no luck, so the suspense comes from the other
-player's choices and from how the blows land. Fits alongside the existing hit-stop, shake,
-damage numbers and OVERKILL.
-1. **Block reveal:** after attacks are declared, blockers step in one at a time with a short
-   "thinking" beat; the fights then play with the biggest one given the most build-up.
-2. **Standoff:** in fights that matter, both cards pull back and hold, then the blow lands and
-   health drains down; a character left on 1 health wobbles and cracks but stands.
-3. **On the brink:** characters one hit from dying tremble and show cracks; a champion under a
-   big attack reacts.
-4. **Match point:** an attack that could win the match dims the table, pulses the health number
-   and pauses longer before the result.
-
-**Watch for:** the order fights happen in is a rule (it changes results, for example with
-Overwhelm and abilities that trigger on death). So "biggest last" must either be a rule change
-the owner agrees to, or stay as pacing only: keep the declared order and give the biggest fight
-the longest pause (Claude's suggestion). Longer pauses make every turn, the computer's too,
-slower: they must be tap-to-skip, softer with Heavy effects off, and within the speed budget.
 
 ## Offered, not picked yet (23 Nov)
 
@@ -320,3 +304,4 @@ means "not now"; the owner may pick it up later.
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.
 - **Units marching on their own** (Stormbound's March skill, everyone marching, marching rows): turned down 19 Dec. The owner wants the suspense of fights, not a board that moves by itself (see "Fight suspense").
 - **Automatic draw and a hand that refills each turn** (from the Stormbound ideas): on hold since 19 Dec; drawing and hand size stay as they are. The owner liked auto-draw and a refill but worried mana would get too scarce. Ideas ready for then: faster early mana, a refill to 4, shattering a card for +1 mana once a turn, saving up to 2 unspent mana, lanes that pay mana.
+- **Lanes** (three lanes, block only in your own lane; from the Stormbound ideas): picked, planned, then turned down 19 Dec. The plan stays above as a reference ("Lanes: DISCONTINUED").

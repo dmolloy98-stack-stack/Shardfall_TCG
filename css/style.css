@@ -1860,6 +1860,39 @@ html.intro-on .menu-inner { visibility: hidden; }
 #stage.final-blow .field-card.final-hero { z-index: 30; filter: drop-shadow(0 0 18px #fff); }
 @media (prefers-reduced-motion: reduce) { .heavy-focus, .bonus-pop { animation: none; opacity: 0; } }
 
+/* Fight suspense (js/suspense.js): block reveal, standoff, health counting down, on the brink,
+   bracing for a big attack, match point. One-time effects, except the brink tremble (a loop,
+   switched off with Heavy effects off and reduced motion). */
+.field-card.step-in .card { animation: step-in 0.5s ease-out; }
+.field-card[data-side="top"].step-in .card { --step: 16px; }
+.field-card[data-side="bottom"].step-in .card { --step: -16px; }
+@keyframes step-in { 0% { translate: 0 0; } 40% { translate: 0 var(--step); scale: 1.07; filter: drop-shadow(0 0 12px #8fd3ff); } 100% { translate: 0 0; } }
+.field-card.standoff .card { animation: standoff 0.7s ease-in-out; }
+.field-card[data-side="top"].standoff .card { --pull: -12px; }
+.field-card[data-side="bottom"].standoff .card { --pull: 12px; }
+@keyframes standoff { 0% { translate: 0 0; } 35%, 80% { translate: 0 var(--pull); scale: 1.04; } 100% { translate: 0 0; } }
+.field-card.standoff .stats .h { animation: standoff-hp 0.7s ease-in-out; }
+@keyframes standoff-hp { 35%, 80% { scale: 1.35; text-shadow: 0 0 8px #ff6b6b, 0 2px 2px #000; } }
+.standoff-focus { z-index: 3; }
+.stats .h.draining { animation: draining 0.5s ease-out; }
+@keyframes draining { 0% { color: #fff; scale: 1.5; text-shadow: 0 0 10px #ff3b2b; } 100% { scale: 1; } }
+.field-card.teeter .card { animation: teeter 0.9s ease-in-out; transform-origin: 50% 100%; }
+@keyframes teeter { 15% { rotate: -6deg; } 35% { rotate: 5deg; } 55% { rotate: -3deg; } 75% { rotate: 1.5deg; } 100% { rotate: 0deg; } }
+.field-card.brink .card { animation: brink 0.32s linear infinite; }
+@keyframes brink { 0%, 100% { translate: 0 0; } 25% { translate: -1px 0.5px; } 50% { translate: 1px -0.5px; } 75% { translate: -0.5px -0.5px; } }
+.brink-cracks { position: absolute; inset: 6% 8%; width: 84%; height: 88%; pointer-events: none; z-index: 2;
+  fill: none; stroke: rgba(255, 235, 220, 0.85); stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 2px #ff4a3a); }
+.plate.brace, .si-player.brace { animation: brace 0.6s ease-out 2; }
+@keyframes brace { 0% { translate: 0 0; } 20% { translate: -4px 0; box-shadow: 0 0 22px rgba(255, 60, 40, 0.9); } 45% { translate: 3px 0; } 70% { translate: -2px 0; } 100% { translate: 0 0; } }
+.plate.match-beat .life b, .si-player.match-beat .si-life b { animation: match-beat 0.6s ease-in-out 3; }
+@keyframes match-beat { 0%, 100% { scale: 1; } 15% { scale: 1.35; color: #ff6b6b; } 30% { scale: 1.05; } 45% { scale: 1.25; color: #ff6b6b; } }
+.match-point-dim { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(0, 0, 0, 0.5); animation: heavy-focus 1.4s ease-in-out forwards; }
+html.light-fx .field-card.brink .card { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .field-card.brink .card, .field-card.step-in .card, .field-card.standoff .card, .field-card.teeter .card, .plate.brace, .si-player.brace { animation: none; }
+  .match-point-dim { animation: none; opacity: 0; }
+}
+
 /* The computer aims before it acts (js/fx.js aiAim) */
 .ai-aim { position: absolute; inset: 0; z-index: 45; pointer-events: none; animation: fade-in 0.15s; }
 .ai-aim svg { position: absolute; inset: 0; overflow: visible; }

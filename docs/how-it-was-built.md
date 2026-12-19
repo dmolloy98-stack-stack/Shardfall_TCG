@@ -192,6 +192,15 @@ expected, not a bug, and the shipped recorded matches were made again. (Nov 2026
 
 ## The screen
 
+**Pauses before a fight are asked for, not slept.** Fights on a screen are played one move at a
+time by `paceFights()` (`js/battle.js`). Before each one it asks `fightBeat()` (`js/suspense.js`)
+how long to hold; the beat works out the fight on a copy of the game (like the fight previews), so it
+knows if a card dies or the match ends, starts its look, and returns the wait. A tap anywhere skips
+it (`U.beatSkip`). Damage already in the rules but not yet landed on screen is added back by
+`drainHold()` when a card is drawn, so health never drops before the blow hits. Anything that wants
+a pause between fights should go through the same beat, so tap-to-skip and Heavy effects keep
+working (19 Dec 2026).
+
 **Two players on one device: whoever must act holds the device.** The screen remembers who is
 holding the device (`U.seat`). Before each redraw, `checkHandOver()` (`js/board.js`) compares it
 with the player who must act now (`decider()`: the one answering a question, else the one whose
@@ -382,6 +391,9 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ## The owner's decisions that shape the code
 
+- Fight suspense (the block reveal, standoff, on the brink, match point) is looks and pacing only;
+  the fights themselves don't change. The Stormbound ideas of units marching on their own, lanes,
+  and a hand that refills were turned down or put on hold (19 Dec 2026).
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
   it does). In code the fracture is still `group` and the file is `factions.csv` (Nov 2026).
 - Art and sound are out of Claude's scope; the code leaves slots for them (Nov 2026).
@@ -412,6 +424,10 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ## Traps already fallen into
 
+- **The order fights happen in is a rule, not a look.** Overwhelm, and abilities that go off when a
+  character dies, can give a different result in another order. Fight suspense wanted "the biggest
+  fight last"; it gives the biggest fight the longest pause instead and keeps the declared order
+  (`js/suspense.js`, Dec 2026). Reordering fights for drama would change who wins.
 - **Turning a rule's number to 0 can switch off more than the rule.** `isProtected()` checked the
   "3 characters" number first, so setting it to 0 silently switched off the Protected skill too
   (caught Nov 2026 before release). When a number turns a rule off, test the things that should
@@ -483,4 +499,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-18, daily run (PR #79): only the dashboard's "next daily run" wording changed; nothing new to record.
+Last checked: 2026-12-19 (PR #80): fight suspense added a pattern (pauses before a fight go through one beat), a trap (fight order is a rule) and an owner decision.

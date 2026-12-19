@@ -243,11 +243,21 @@ function paceFights() {
   const first = S.combat.next === 0;
   const wait = Math.max(first ? 450 : FIGHT_GAP, (U.busyUntil || 0) - performance.now());
   const game = S;
+  const ok = () => S === game && S.combat?.blocks && !S.pending && !S.over && !U.curtain;
   U.fightTimer = setTimeout(() => {
     U.fightTimer = null;
-    if (S !== game || !S.combat?.blocks || S.pending || S.over || U.curtain) return;
-    move("fight");
-    afterAction();
+    if (!ok()) return;
+    // A fight that matters gets a beat first: a standoff, or match point (js/suspense.js). A tap
+    // skips it (U.beatSkip).
+    const go = () => {
+      clearTimeout(U.fightTimer); U.fightTimer = null; U.beatSkip = null;
+      if (!ok()) return;
+      move("fight");
+      afterAction();
+    };
+    const hold = fightBeat();
+    if (hold > 0) { U.fightTimer = setTimeout(go, hold); U.beatSkip = go; }
+    else go();
   }, wait);
 }
 
