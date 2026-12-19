@@ -296,14 +296,16 @@ function resolveAttacker(x, blocks) {
 // A character knocked out in the first strike never strikes back. The attacker's blow goes to the
 // blockers in the order the defender lined them up (a Challenge pull first); Overwhelm sends what is
 // left over to what it was attacking. (The owner's rule, 29 Nov 2026: the defender picks the order.)
+// "rule: defend <n>" (The Man Ape): +n to all stats while blocking. The extra health is a shield
+// that soaks damage first.
+const shieldOf = b => { const d = cardRule(b, "defend"); return d ? Number(d[0]) : 0; };
+// How hard a blocker hits back. Parry: double damage when blocking. (Also read by the "on the brink"
+// cracks in js/suspense.js, so the screen never disagrees with the fight.)
+const blowOf = b => { const s = stats(b); return (s.a + shieldOf(b)) * (s.parry ? 2 : 1); };
 function fight(a, blockers, at) {
   const p = ownerOf(a), defender = foeOf(p);
   const alive = c => ownerOf(c).field.chars.includes(c);
   log(`${blockers.map(b => b.name).join(" and ")} block${blockers.length > 1 ? "" : "s"} ${a.name}.`);
-  // "rule: defend <n>" (The Man Ape): +n to all stats while blocking. The extra health is a shield
-  // that soaks damage first.
-  const shieldOf = b => { const d = cardRule(b, "defend"); return d ? Number(d[0]) : 0; };
-  const blowOf = b => { const s = stats(b); return (s.a + shieldOf(b)) * (s.parry ? 2 : 1); };   // Parry: double damage when blocking
   const swiftA = isSwift(a);
   const anySwift = swiftA || blockers.some(isSwift);
   emit("clash", { attacker: a.uid, target: blockers[0].uid, blockers: blockers.map(b => b.uid), swift: anySwift ? (swiftA ? a.uid : blockers.find(isSwift).uid) : null });

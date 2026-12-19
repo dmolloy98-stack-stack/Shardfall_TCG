@@ -157,12 +157,12 @@ function drainBlow(uid, amount, wait) {
 // ---------------------------------------------------------------------------
 // Is this character one blow from dying? Only in the Battle step: a character on the defending side
 // that an attacker could kill, and, once blocks are chosen, anyone in a fight that could kill it.
-// A hint, not a promise: it compares Attack with Health (a Parry blocker counts double).
+// A hint, not a promise: it compares the blows with Health, ignoring Swift and the order of blows.
 function brinkOf(c) {
   if (!S || S.over || S.phase !== PHASE.BATTLE) return false;
   const h = rawStats(c).h;
   if (h <= 0) return false;
-  const hit = e => stats(e).a * (e.owner !== S.active && stats(e).parry ? 2 : 1);
+  const hit = e => (e.owner === S.active ? stats(e).a : blowOf(e));   // a blocker hits back with blowOf (js/rules-combat.js)
   const cb = S.combat;
   if (cb?.blocks) {
     const mine = cb.attackers.some(x => x.uid === c.uid)
@@ -191,11 +191,9 @@ onGameEvent((type, d) => {
     const total = d.attackers.reduce((n, x) => n + (findChar(x.uid) ? stats(findChar(x.uid).c).a : 0), 0);
     if (total >= BIG_HIT || total >= them.health / 5) flashPlate(them.idx, "brace");
   } else if (type === "charDamage") {
-    // When the blow lands: the same wait the damage number uses (js/table-effects.js).
-    const now = performance.now();
-    const delay = now - U.lungeAt < 80 && !REDUCED_MOTION ? 190 + (U.lungeWind || 0) : 0;
-    const clash = U.clash && now - U.clash.at < 30 ? U.clash : null;
-    const wait = delay + (clash?.swift != null && !REDUCED_MOTION ? Math.max(0, clash.n - 1) * SWIFT_GAP : 0);
+    // When the blow lands: worked out once by js/table-effects.js (its listener runs first, as it
+    // loads first), the same wait its damage number uses.
+    const wait = U.blowWait?.uid === d.uid ? U.blowWait.wait : 0;
     if (findChar(d.uid) && d.amount > 0) drainBlow(d.uid, d.amount, wait);
   } else if (type === "newGame") DRAIN.clear();
 });

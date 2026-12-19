@@ -189,6 +189,7 @@ const U = {
   lungeVec: new Map(),   // uid -> how far an attacker swoops toward its target
   arriving: new Map(),   // uid -> until when a showcased card is still on its way to the table
   beatSkip: null,       // skips the pause before a fight (js/suspense.js, js/battle.js)
+  blowWait: null,       // when the latest blow lands on screen (js/table-effects.js)
   busyUntil: 0,          // the computer waits for big animations to finish (js/fx.js)
   stats: null, endBadges: [], dragAttackAt: 0, lungeAt: 0,
   turnLandedAt: 0,
