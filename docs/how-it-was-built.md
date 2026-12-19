@@ -499,4 +499,4 @@ button stops working (`backup` skill) (27 Nov 2026).
 
 ---
 
-Last checked: 2026-12-19 (PR #80): fight suspense added a pattern (pauses before a fight go through one beat), a trap (fight order is a rule) and an owner decision.
+Last checked: 2026-12-19 (this PR): no new pattern; the small Close button in pop-up windows joined the existing thumb-sized invisible tap area list (`@media (pointer: coarse)` in `css/style.css`).

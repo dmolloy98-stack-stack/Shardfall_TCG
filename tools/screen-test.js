@@ -583,6 +583,23 @@ const PHONE_TESTS = [
     });
     expect(!miss.length, 'a tap just outside these misses them: ' + miss.join(', '));
   }],
+  ['phone: the Close button in a card window can be hit just above and below its edge (thumb-sized area)', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.locator('.hand-card').first().tap();
+    await pg.waitForSelector('#modal-content .btn-small[data-close]', { state: 'visible' });
+    const miss = await pg.evaluate(() => {
+      const el = document.querySelector('#modal-content .btn-small[data-close]');
+      const r = el.getBoundingClientRect(), bad = [];
+      for (const dy of [-21, 21]) {
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2 + dy);
+        if (!hit || !el.contains(hit)) bad.push(dy < 0 ? 'above' : 'below');
+      }
+      return bad;
+    });
+    expect(!miss.length, 'a tap just outside Close misses it: ' + miss.join(', '));
+    await pg.tap('#modal-content .btn-small[data-close]');
+    expect(!(await modalOpen(pg)), 'Close did not close the window');
+  }],
 ];
 
 (async () => {
