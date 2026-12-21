@@ -1583,6 +1583,13 @@ html.intro-on .menu-inner { visibility: hidden; }
   width: max(100%, var(--tap, 0px)); height: max(100%, var(--tap, 0px));
   transform: translate(-50%, -50%);
 }
+/* The GRAVE pile is only ~29 px wide on a phone. It grows to the left (over the deck pile, which
+   does nothing when tapped), never to the right, so it can't steal a tap from a card in the backline. */
+.pile.grave::after {
+  content: ""; position: absolute; right: 0; top: 50%;
+  width: max(100%, var(--tap, 0px)); height: max(100%, var(--tap, 0px));
+  transform: translateY(-50%);
+}
 @media (pointer: coarse) {
   .hint-x, .hint-off, .link-btn, .coach-quit { position: relative; }
   .hint-x::after, .hint-off::after, .link-btn::after, .coach-quit::after {

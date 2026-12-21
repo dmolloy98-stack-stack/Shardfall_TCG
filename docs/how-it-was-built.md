@@ -502,4 +502,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-19 (this PR): the dashboard's weekly inspiration panel joined the existing "held pull requests wait on the dashboard" entry (a second scheduled task writes to the page's database; how to add a database rule safely).
+Last checked: 2026-12-21 (this PR): the GRAVE pile got a thumb-sized tap area on phones using the existing --tap size, growing left only so it never takes taps from the backline; nothing new to record.
