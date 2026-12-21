@@ -583,6 +583,19 @@ const PHONE_TESTS = [
     });
     expect(!miss.length, 'a tap just outside these misses them: ' + miss.join(', '));
   }],
+  ['phone: the GRAVE pile can be tapped a thumb-width to its left (not only its 29 px), without taking taps from the backline on its right', async ({ pg }) => {
+    await quickMatch(pg);
+    const r = await pg.evaluate(() => {
+      const el = document.querySelector('#board .pile.grave[data-player="0"]');
+      const b = el.getBoundingClientRect();
+      const at = (x, y) => { const h = document.elementFromPoint(x, y); return !!h && el.contains(h); };
+      const my = b.top + b.height / 2;
+      return { width: b.width, left: at(b.left - (44 - b.width) + 1, my), right: at(b.right + 3, my) };
+    });
+    expect(r.left, 'a tap 44 px wide from the right edge of the GRAVE pile misses it (it is only ' + Math.round(r.width) + ' px wide)');
+    expect(!r.right, 'the GRAVE pile now catches taps on the backline slot to its right');
+    await pg.tap('#board .pile.grave[data-player="0"]', { position: { x: -5, y: 10 }, force: true }).catch(() => {});
+  }],
   ['phone: the Close button in a card window can be hit just above and below its edge (thumb-sized area)', async ({ pg }) => {
     await quickMatch(pg);
     await pg.locator('.hand-card').first().tap();
