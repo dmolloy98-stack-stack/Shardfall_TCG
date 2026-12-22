@@ -102,8 +102,8 @@ function campaignClick(b) {
   else if (d.campDeck != null) { closeModal(); showScreen("menu"); showSetup("campaign"); }
   else if (d.campReset != null) {
     // Ask once more on the button itself before wiping progress.
-    if (d.sure) { PREFS.set("campaign", 0); showCampaign(); }
-    else { d.sure = "1"; b.textContent = "Tap again to lock all champions"; }
+    if (tapConfirmed(b)) { PREFS.set("campaign", 0); showCampaign(); }
+    else b.textContent = "Tap again to lock all champions";
   }
 }
 
