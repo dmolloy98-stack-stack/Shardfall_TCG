@@ -164,7 +164,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 
 ## The starter decks
 
-Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games with 25 starting health and the finished champions, all five starters win 44–56% of their games (2,000 games, 29 Nov 2026, random events off). A game lasts about 14 turns in total (both players' turns counted). With the first-player draw skip and the second player's mana token, the first player wins about 57% of games.
+Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 43–55% of their games (1,000 games, 22 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip and the second player's mana token, the first player wins about 60% of games.
 
 | Deck | Style | Cards costing 0–2 / 3–4 / 5+ | Characters |
 |---|---|---|---|
