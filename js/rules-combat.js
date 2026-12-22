@@ -54,6 +54,7 @@ function sendToGraveyard(p, c) {
   updateRally(p);
   emit("death", { uid: c.uid, group: c.group });
   log(`${c.name} was destroyed.`);
+  if (i >= 0) alliesNotice(p, c, "allyDies");
   if (gain) {
     ask({
       kind: "choose", source: shepard, owner: p.idx, title: shepard.name,

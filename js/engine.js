@@ -455,8 +455,15 @@ function initBattlefieldCharacter(c, p) {
 
   runHook(c, "enter", { owner: p });
   updateRally(p);
+  alliesNotice(p, c, "allyEnters");
   triggerSignal(c, p);
   triggerPeek(c, p);
+}
+
+// Tells a player's other characters that one of theirs entered or died ("allyEnters" and "allyDies"
+// clauses). Cards that set each other off can loop: see "Traps" in docs/how-it-was-built.md.
+function alliesNotice(p, c, when) {
+  for (const x of p.field.chars.slice()) if (x !== c && p.field.chars.includes(x)) runHook(x, when, { owner: p, that: c });
 }
 
 // Equipment entering the field levels up White Belt Students.

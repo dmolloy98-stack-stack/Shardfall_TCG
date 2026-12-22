@@ -118,7 +118,10 @@ function attach(e, target) {
   // "rule: teach <Skill>" (API Key): the holder gains the skill for good. Level Up is not
   // given back to a character that has already used all its levels.
   const teach = cardRule(e, "teach")?.[0];
-  if (teach && !hasSkill(target, teach) && (teach !== "Level Up" || (target.levelUpCount || 0) < levelCap(target))) target.skills.push(teach);
+  if (teach && !hasSkill(target, teach) && (teach !== "Level Up" || (target.levelUpCount || 0) < levelCap(target))) {
+    target.skills.push(teach);
+    if (teach === "Reanimate") target.reanimated = false;   // a fresh Reanimate, as "grant" gives (Cursed Katana)
+  }
   emit("text", { uid: target.uid, say: "equip" });
 }
 

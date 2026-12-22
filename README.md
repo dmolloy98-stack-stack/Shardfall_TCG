@@ -139,6 +139,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/replay-test.js` | Replays a few recorded matches (`tools/recorded-matches.json`) and says which move first plays differently: `node tools/replay-test.js .`. When a change is meant to alter play, record them again with `--update` |
 | `tools/data-test.js` | Reads the card data the way the game does and says in plain words what is wrong (an unknown skill, an Effect the game can't read, a deck breaking the deck rules): `node tools/data-test.js .` |
 | `tools/kinds-test.js` | Checks the fracture, tribe and class rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
+| `tools/linked-test.js` | Checks the cards that set each other off (Simple Baker, Packet Sniffer...) and the bridge cards between two worlds, and that they can't loop forever: `node tools/linked-test.js .` |
 | `tools/events-test.js` | Checks the random events: `node tools/events-test.js .` |
 | `tools/champions-test.js` | Checks the champion abilities: `node tools/champions-test.js .` |
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
