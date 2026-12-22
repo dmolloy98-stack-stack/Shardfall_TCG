@@ -4,16 +4,15 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 86: **Update 86** (2026-12-22): 15 new cards. Five build a combo with how their own world already plays, like Howler Monkey, which fetches a Banana every time another Monkey arrives. Ten new cards belong to two worlds at once, one for every pair, like Graveyard Gibbon (Wild and Undead) and Cursed Katana (Undead and Mortal). All five starter decks are rebuilt around their best cards, old and new, so expect a stronger opponent. Decks you built yourself are not changed.
+Update 87: **Update 87** (2026-12-22): The 15 newest cards now have their stories. Play a card once to unlock its story in the Almanac.
+
+**Update 86** (2026-12-22): 15 new cards. Five build a combo with how their own world already plays, like Howler Monkey, which fetches a Banana every time another Monkey arrives. Ten new cards belong to two worlds at once, one for every pair, like Graveyard Gibbon (Wild and Undead) and Cursed Katana (Undead and Mortal). All five starter decks are rebuilt around their best cards, old and new, so expect a stronger opponent. Decks you built yourself are not changed.
 
 **Update 80** (2026-12-19): Fights have more suspense. After you attack, the blockers step in one at a time, and an attacker nobody blocks says NO BLOCK. Before a fight where a card will fall, and before an attack's biggest fight, both sides pull back and hold for a moment. Health now counts down when a blow lands, and a character left on 1 health wobbles: BARELY! In the Battle step, characters one blow from dying tremble and show cracks, and a player facing a big attack braces. The blow that wins the match gets MATCH POINT: the table dims and the loser's health beats like a heart. Tap anywhere to skip any of these pauses. They are shorter with Heavy effects off.
-
-**Update 70** (2026-12-09): The browser's Back button (and a phone's back swipe) no longer throws you out of a match: it opens the game menu, and a second press closes it. From the Almanac it takes you back to where you were, instead of leaving Shardfall.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
-- **Stories for the 15 new cards** (22 Dec). The cards are in the game with no story text under them. Claude can draft one line each for the owner to pick from or reword.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.

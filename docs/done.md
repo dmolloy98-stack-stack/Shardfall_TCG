@@ -5,6 +5,12 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Stories for the 15 new cards (22 Dec), built
+
+Claude drafted one line for each card and the owner approved all 15 as written. Two hide a clue
+(Simple Baker and Harvest Bot; see the clue log in `docs/world.md`). The owner saw a version of
+Harvest Bot with no clue and kept the one with it.
+
 ## 15 new cards and rebuilt starter decks (22 Dec), built
 
 From the Bazaar study. The owner asked for one linked card per world (a combo with how that world's

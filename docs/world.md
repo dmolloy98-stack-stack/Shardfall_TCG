@@ -152,6 +152,8 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Campaign, after beating Boss Level | Somewhere in the code, a turnip field keeps loading | The same, a little louder |
 | Boss Level, when it loses | "CONTINUE? 3... 2... I only wanted to level up. All of it." | Its motive |
 | Card stories (Nov 2026): Simple Farmer, Simple Barkeep, Simple Defender, Simpledom | The same row every morning and never wondering why; the same drink for everyone; guarding without being told against what; the sun rising at the same minute every day | The Simple world runs like a program: made, not grown |
+| Card story: Simple Baker (22 Dec 2026) | Every loaf comes out the same, and nobody in the village has ever seen a burnt one | The Simple world runs like a program: made, not grown |
+| Card story: Harvest Bot (22 Dec 2026) | "Plants the same row every morning. Knows exactly why." It answers Simple Farmer, who "has never wondered why" | Cyber is behind the Simple world: Boss Level made it |
 | Card story: The Simplistic | "Everything was fine before. Everything will be fine again. Everything is fine." | It repeats itself, like the rest of its lines |
 | Card stories: Jungle, Primeval Forest | The jungle "wasn't here last week"; the oldest trees in a jungle "only a week old" | The jungle was put there (matches The Man Ape's story card) |
 | Card stories: Hungry Corpse, Soul Shepard | The first thing found in the wreckage, so everyone decided it was to blame; it gathers the fallen and never asks whose fault it was | The Zombies are victims, blamed for being found first |
