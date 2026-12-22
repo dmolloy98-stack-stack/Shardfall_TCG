@@ -168,22 +168,23 @@ Every starter has 35 cards and follows the deck rules: at most 4 copies of a car
 
 | Deck | Style | Cards costing 0–2 / 3–4 / 5+ | Characters |
 |---|---|---|---|
-| Simple | Go wide with humble characters and basic tools | 23 / 5 / 7 | 22 |
-| Monkey | Synergy: Rally monkeys power each other up | 20 / 5 / 10 | 25 |
-| Zombie | Big cost, high reward, slightly spell reliant | 13 / 10 / 12 | 22 |
-| Fighter | Martial artists that grow with equipment | 22 / 6 / 7 | 20 |
-| Digital | Glass cannons that Level Up | 19 / 8 / 8 | 28 |
+| Simple | Go wide with humble characters and basic tools | 18 / 10 / 7 | 27 |
+| Monkey | Synergy: Rally monkeys power each other up | 25 / 3 / 7 | 29 |
+| Zombie | Big cost, high reward, slightly spell reliant | 13 / 11 / 11 | 30 |
+| Fighter | Martial artists that grow with equipment | 18 / 11 / 6 | 22 |
+| Digital | Glass cannons that Level Up | 24 / 7 / 4 | 35 |
 
 ### Simple: a very simple way to play
 
 The beginner's deck. Its cards do one clear thing each, so it's the best place to learn how combat, mana and equipment work.
 
-**How it plays:** fill the table early with 1- and 2-mana characters, then make them hit harder with cheap equipment (Sword, Bow, Helm, Staff) and the Simpledom area (+2 to all stats for Simple characters).
+**How it plays:** fill the table early with 1- and 2-mana characters, then make them hit harder with cheap equipment (Sword and Helm) and the Simpledom area (+2 to all stats for Simple characters).
 
 **Key cards**
 - **Simple Farmer** (4 copies): when played, it pulls another Simple Farmer from your deck into your hand. With three Farmers on the table, **Simpler Farmer** jumps onto the field from your deck, and it gets stronger for each Farmer beside it.
 - **Herd** puts three Farmers on the table at once, often enough to call the Simpler Farmer by itself.
-- **Simple Wizard** and **Slap** pick off small enemies. **Simplify** turns any big threat into a 1/1.
+- **Simple Baker** gives every Simple character that arrives after it +1/+1, so Farmers and Herd get bigger. **Village Gravedigger** raises a Reanimated Corpse each time another Simple character dies.
+- **Simple Wizard** (4 copies) picks off small enemies. **Orchard Hand** grows with every other Simple character beside it.
 - **Simple Defender** (Challenge and Tower) can block two attackers at once and grows +2 health every turn.
 - Finishers: **Simplicity** shrinks the whole enemy side by 2 in every stat and heals you. **The Simplistic** (8 mana, 5/5) gives every Simple card on the table +3 to each stat, makes Simple spells deal or give 3 more, and stops curse spells from targeting Simple cards.
 
@@ -191,27 +192,27 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 
 ### Monkey: reliant on synergy
 
-**How it plays:** flood the table with cheap monkeys. Once you control three or more Rally characters of the same faction, each one gets **+1 Attack**, so the swarm hits hard. The deck has 20 Rally characters so Rally switches on in most games.
+**How it plays:** flood the table with cheap monkeys. Once you control three or more Rally characters of the same faction, each one gets **+1 Attack**, so the swarm hits hard. The deck has 25 Rally characters so Rally switches on in most games.
 
 **Key cards**
-- **Baby Monkey, Fat Monkey, Smart Monkey and Chimp** (3 copies each, 0–1 mana): the Rally swarm.
-- **Monkey Apprentice** fetches a **Banana** (+1 health to a character), and each Banana fetches a **Peel** (1 damage, or 2 with three monkeys out).
-- **Primate** puts two cheap monkeys from your deck straight onto the table. **Orangutan** gains health for every other monkey you control.
-- **Jungle** (+1 Attack) and **Tree Branch** (costs 1 with three monkeys out) reward a full table.
-- Finishers: **Arboreal Intelligence** gives every monkey +5 to all stats, **Gorilla** grows every time it survives damage, and **The Man Ape** defends with +10 to all stats and, after each of your Battle phases, can sacrifice another Monkey to grow +1 to all stats and heal fully. **Call of the Jungle** returns up to three Monkey cards from your graveyard to your hand.
+- **Baby Monkey, Fat Monkey, Smart Monkey and Chimp** (4 copies each, 0–1 mana): the Rally swarm.
+- **Monkey Apprentice** fetches a **Banana** (+1 health to a character), and each Banana fetches a **Peel** (1 damage, or 2 with three monkeys out). **Howler Monkey** fetches a Banana every time another Monkey arrives.
+- **Primate** puts two cheap monkeys from your deck straight onto the table.
+- **Graveyard Gibbon** (Rally and Reanimate) gives your other Monkeys Reanimate when it comes back from the dead.
+- Finishers: **Arboreal Intelligence** gives every monkey +5 to all stats, **Gorilla** grows every time it survives damage, and **The Man Ape** defends with +10 to all stats and, after each of your Battle phases, can sacrifice another Monkey to grow +1 to all stats and heal fully.
 
 **Strengths and weaknesses:** overwhelming when the swarm lands. Most monkeys are small, though, so losing a few characters can switch Rally off for the whole team, and area damage hurts.
 
 ### Zombie: big cost, high reward, slightly spell reliant
 
-**How it plays:** survive the early turns behind walls and corpses that come back from the dead, then take over with expensive payoff cards. Zombie is the slowest starter. It wins long games.
+**How it plays:** survive the early turns behind corpses that come back from the dead, then take over with expensive payoff cards. Zombie is the slowest starter. It wins long games.
 
 **Key cards**
-- **Breathing Wall** (0/5 with Challenge and Tower): a wall that can block two attackers at once, which shields the rest of your table.
 - **Hungry Corpse** and **Reanimated Corpse** have **Reanimate**: they come back once after dying. Hungry Corpse returns stronger.
 - **Sneaky Skinbag** makes a new Reanimated Corpse every turn. **Shadow-Stitched Soldier** comes back with +3 to all stats.
+- **Gravebell Ringer** deals 1 damage to the opposing player and heals you 1 each time another of your characters dies.
 - **Midnight Madness** gives every Undead-world character +2 to all stats.
-- Spells: **Flame Surge** clears small swarms (your walls survive it), **Infection** steals an enemy character, **Death's Grasp** destroys anything, and **Rise from the Dead** returns a fallen Zombie.
+- Spells: **Fire Storm** clears the table of small characters, and **Infection** steals an enemy character.
 - **Soul Shepard** feeds on the fallen: each time another of your Undead characters goes to the graveyard, it absorbs its stats or returns it to your hand.
 - Finishers: **Plaguemancer** steals an enemy and gives it Reanimate. **Zombombadier** deals damage to every character and player when it arrives, and Evolves (+3 to all stats) when it reanimates.
 
@@ -224,10 +225,11 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 **Key cards**
 - **White Belt Student** levels up each time equipment enters the field. After three level-ups it becomes a **Black Belt Student**, which becomes a **5th Degree Master** after surviving three combats.
 - **Weapons Enthusiast** equips anything for 1 mana, and **Sensei** makes all your equipment free while it's on the table.
-- **Nunchucks** and **Bo Staff** (4 copies each, 2 mana): efficient weapons with Flash, so you can equip them in the middle of Battle.
+- **Bo Staff** (4 copies, 2 mana) has Flash, so you can equip it in the middle of Battle. **Cursed Katana** (4 copies, +3/+1) gives its holder Reanimate, so it comes back once after dying.
+- **Armory Keeper** draws a card each time equipment enters your field.
 - **Seasoned Monk** and **Black Belt Student** have **Parry** and hit back twice as hard when blocking. **Dojo** gives every Fighter Parry and +2 to all stats.
-- **Fight Choreographer** gives every other Fighter +2 to all stats. **Master Rat** brings four Turtles that power each other up.
-- Removal: **Bite the Ear** and **Crane Kick** (7 damage).
+- **Fight Choreographer** gives every other Fighter +2 to all stats.
+- Removal: **Bite the Ear**.
 - **IP Man** turns the first hit each turn (on you or on him) back onto an enemy character or player. **Kenshi's Blade** lets the character holding it strike an enemy for 3 once per Battle Phase.
 
 **Strengths and weaknesses:** strong in fights and punishing to attack into because of Parry. Removing a well-equipped character costs it a lot of investment, though.
@@ -238,10 +240,10 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 
 **Key cards**
 - **Glitch** (Level Up, Rush and Swift) and **Speedrunner** (Rush and Swift) attack the turn they arrive and strike first.
-- Level Up triggers: **Spam Bot**, **Digital Girlfriend**, **Upgrade**, **Gymfluencer** (twice), **API Key** and **Server Farm** (every End Phase), **Beta Tester** (levels itself every End Phase), **Pro Gamer** (each time it attacks) and the **Data Transfer** area.
-- **Pesky Programmer** gains +2 Attack per level. **Overclocker** is a 7/1 that can level up too.
+- Level Up triggers: **Spam Bot**, **Digital Girlfriend**, **Gymfluencer** (twice), **Beta Tester** (levels itself every End Phase) and **Pro Gamer** (each time it attacks).
+- **Packet Sniffer** deals 1 damage to the opposing player each time another of your characters Levels Up.
 - **Data Collector** gains +1 Health each time another of your characters levels up, growing into a Challenge wall.
-- Finishers: **Boss Level** (7 mana, 6/4) has no limit on Level Up, and **Digital Drainage** (9 mana) levels up your whole team three times and weakens every enemy.
+- Finisher: **Boss Level** (7 mana, 6/4) has no limit on Level Up.
 
 **Strengths and weaknesses:** explosive if your characters survive long enough to level, but nearly all of them have 1 health. Area damage and fast removal hit Digital hardest.
 
@@ -259,6 +261,7 @@ The design sheet left some Digital slots blank; these were filled in to fit the 
 - **Attack and block (Nov 2026, the owner's change, in the style of Magic and Legends of Runeterra):** characters no longer pick an enemy to fight. Once a turn you choose which ready characters attack, all at once, and they all go for the other player (or the big shard). The defender chooses blockers: any character that isn't tired can block one attacker, a **Tower** can block two, and several blockers can gang up on one attacker. Attacking tires a character until its next turn, so it can't block. **Challenge** now lets its attacker pull in an enemy that must block it. Damage still stays on characters. The old "3 or more characters makes you Protected" rule is off; the Protected skill still works. It moved the balance (Digital, full of 1-Health characters, fell to 39.5%), so Glitch and Speedrunner became 2/2 instead of 2/1 (the owner's pick).
 - **Balance changes** (tested in computer-vs-computer games): Zombie's Sneaky Skinbag and Shadow-Stitched Soldier cost 4 instead of 5, and Hungry Corpse is 2/1 instead of 1/1 (a 27 Nov 2026 step to Skinbag 3 and Corpse 2/2 was undone on 29 Nov, once Soul Shepard's new level-up made Zombie strong again). Monkey's Ape costs 4 instead of 5, Gorilla 5 instead of 6, and Baby Monkey is 1/1 instead of 0/1. Simple's Staff is 2/1 instead of 3/1, and Herd costs 5 instead of 4. Fighter's Seasoned Monk is 2/1 instead of 1/1, and Black Belt Student costs 3 instead of 4.
 - **Starter decks tuned** (about 100 deck versions tried over roughly 27,000 computer-vs-computer games, each change kept only when it helped against the other four decks). Simple: 2 Simple Messengers out, 2 Simple Wizards in. Monkey, a cheaper swarm: Orangutans, Tree Branches and Banana Tree out; one more each of Smart Monkey, Baby Monkey, Chimp and Fat Monkey, and a second Man Ape. Digital, a faster glass cannon: Server Farm, API Key, Data Collector, Gaming Headset, Digital Drainage and Catfish out; 2 more each of Speedrunner, Noob and Digital Girlfriend. Fighter: Crane Kicks out, 2 more Bite the Ear; and Seasoned Monk is now 2/2 (was 2/1) and White Belt Student 1/1 (was 0/1). Zombie is unchanged. Changing how the computer plays each deck made almost no difference, so the play styles stay as they were.
+- **Starter decks rebuilt around the best cards** (22 Dec 2026, about 50,000 computer-vs-computer games, after 15 new cards joined the game). Thousands of deck versions were played to see how much each card helps its deck win, then the strongest versions were trimmed so no starter runs away with it. The strongest Monkey deck found won about 80% against the old starters, so the one in the game holds some of that back.
 - **Frontline and backline:** characters stand on the frontline, with no limit on how many. Areas and stored equipment share the backline behind it (up to 10 cards, set by `max_field_backline` in `game_rules.csv`) instead of two separate rows of 5. The row names come from `zone_frontline` and `zone_backline` in `ui_text.csv`.
 - **The look: shattered crystal.** Shardfall is a world that broke into shards, and the whole game now looks like it: cool ice-blue on near-black. Cards are frosted crystal tinted by their fracture, with pale facets and one fine glowing crack; buttons are faceted blue glass with a bright rim (the main button stays amber); panels are dark crystal with an ice rim; the menu backdrop is falling ice-blue shards. The main board (the Shattered Crystal skin) is dark slabs with glowing seams and long cracks. The earlier violet Stained Glass look is still a board in Settings, and the window behind it is drawn by `tools/make-glass.js`. A card played from no particular fracture assembles out of light.
 - **Board skins:** the main board is **Shattered Crystal**: dark crystal slabs with chipped corners (one for each player's half, lit in their deck's colour, with seams that glow and slowly breathe), a bright crack where the two halves meet, long glowing cracks across the table, and a few shards drifting down. Its cracks are drawn by `tools/make-crystal.js` (change `SEED` there for a new arrangement). Settings (on the main menu or in ☰ Menu) also offers Stained Glass (the earlier window look), Crystal Altar, Shattered Battlefield (floating islands over a shard rift, each side styled after its deck) and War Map. Mana is a row of 10 crystals (lit, spent, or not earned yet), health is a life crystal that is green from 75% health, orange down to 35%, then red and cracked, card backs carry a shard emblem, played cards sparkle, defeated characters shatter, and a shard falls into the turn crystal when the turn passes.
