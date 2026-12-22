@@ -518,4 +518,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (this PR): added the trap about "press again to confirm" buttons and `tapConfirmed` (`js/dom.js`).
+Last checked: 2026-12-22 (PR 86): added how the starter decks are tuned (fresh shuffles for every game; balance the five together) and the new ability words `allyEnters`, `allyDies` and `that`.
