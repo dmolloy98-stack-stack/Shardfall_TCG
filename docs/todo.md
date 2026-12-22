@@ -16,6 +16,10 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
+- **15 draft cards to read** (21 Dec, from the Bazaar study): 5 linked cards, one per world, that
+  build a combo with how that world's deck plays now, and 10 bridge cards, one for each pair of
+  worlds. They are rows marked Draft at the bottom of the card sheet's Cards tab. The owner marks
+  the ones to build as Ready; none is in the game yet.
 
 ## Still to do from earlier rounds
 
@@ -26,6 +30,10 @@ them; nothing is lost while they wait.
   prompts, the campaign and trophies, the champions' lines, the tutorial, and the intro.
 - **Simple Messenger and Digital Drainage** keep their own code (round two, step 4): truly
   one-of-a-kind. Nothing to do unless a future card shares their pattern.
+- **Shard Infusions, the "fusions" idea** (owner, 21 Dec): giving a character a gift from another
+  world, like an enchantment. The owner likes the idea but not yet how it works, so it waits: he
+  will tweak the design before anything is built. The first version is idea 3 in the Drive doc
+  "Shardfall – The Bazaar game study".
 
 ## New ideas from the owner (added 9 Dec), not designed yet
 
@@ -69,6 +77,36 @@ once they are settled.
 - **Notes for when this is built:** the deck builder and the ability-word list
   (`data/README.md`) are the natural starting points. Made-up cards should never change the
   real card data, trophies or mastery unless the owner says so.
+
+## Deck ideas: a new mechanic gets its own deck (added 21 Dec), not designed yet
+
+The owner's rule (21 Dec): a big new mechanic is not mixed into the current decks. It gets enough
+cards of its own that a player can build a whole deck around it. (Linked cards are the exception:
+combos are a theme every deck can have.) The dashboard shows this list in its inspiration panel;
+add each new deck idea here as a `###` heading.
+
+### A combo fighter deck (chain counters)
+- **The mechanic:** a counter that climbs (x2, x3, x4) as your cards set each other off, and pays
+  you for long combos.
+- **The feel, in the owner's words:** it rewards combos and is obvious about it, "to the point of
+  where it almost seems too much".
+- **Inspiration:** platform fighters and fighting games: Super Smash Bros, Tekken, Mortal Kombat,
+  Avatar Legends: The Fighting Game. Characters must be original.
+
+### A combining robot team deck (Fuse)
+- **The mechanic:** characters combine into one bigger character.
+- **Inspiration:** Power Rangers, where the team joins up to form the giant robot. The team and the
+  robot must be original.
+
+### A Charge deck
+- **The mechanic:** cards with a visible counter that fills as you do something, go off when full,
+  then start again.
+- **Theme:** the owner will think of one.
+
+### A mystery deck (Plot)
+- **The mechanic:** face-down cards that go off when their condition comes true.
+- **Inspiration:** Sherlock Holmes. The details and open questions are under "New ideas from the
+  owner" above.
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 
@@ -304,4 +342,6 @@ means "not now"; the owner may pick it up later.
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.
 - **Units marching on their own** (Stormbound's March skill, everyone marching, marching rows): turned down 19 Dec. The owner wants the suspense of fights, not a board that moves by itself (see "Fight suspense").
 - **Automatic draw and a hand that refills each turn** (from the Stormbound ideas): on hold since 19 Dec; drawing and hand size stay as they are. The owner liked auto-draw and a refill but worried mana would get too scarce. Ideas ready for then: faster early mana, a refill to 4, shattering a card for +1 mana once a turn, saving up to 2 unspent mana, lanes that pay mana.
+- **More modes, such as Shardstorm** (both players pick boosts during a match; from the Bazaar study): not needed now, may come later (21 Dec).
+- **A chain counter and reaction limit in every deck** (from the Bazaar study): turned down 21 Dec. It may become its own deck instead (see "Deck ideas"). Until there is a limit, a new card must never be able to set itself off again: in a test copy, "when another of your characters levels up, level up your characters" plus Boss Level locked the game in an endless loop.
 - **Lanes** (three lanes, block only in your own lane; from the Stormbound ideas): picked, planned, then turned down 19 Dec. The plan stays above as a reference ("Lanes: DISCONTINUED").

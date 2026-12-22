@@ -13,6 +13,7 @@ Update 80: **Update 80** (2026-12-19): Fights have more suspense. After you atta
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
+- **15 draft cards to read** (21 Dec, from the Bazaar study): 5 linked cards, one per world, that build a combo with how that world's deck plays now, and 10 bridge cards, one for each pair of worlds. They are rows marked Draft at the bottom of the card sheet's Cards tab. The owner marks the ones to build as Ready; none is in the game yet.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.

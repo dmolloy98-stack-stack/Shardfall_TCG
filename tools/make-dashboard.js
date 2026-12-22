@@ -66,7 +66,13 @@ const round = F.round ? F.bullets(F.round.lines) : [];
 const stillTodo = find(/^Still to do/);
 const openPoints = find(/^Open points/);
 const offered = F.offered ? F.bullets(F.offered.lines) : [];
-const ideaSecs = todo.filter(s => /not yet designed|idea|leveling|levels and mastery/i.test(s.head) && !/^(Offered|Turned|Not doing|Art:)/.test(s.head));
+const deckIdeas = find(/^Deck ideas/);   // shown in the inspiration panel, one fold-out per "### " deck
+const ideaSecs = todo.filter(s => s !== deckIdeas && /not yet designed|idea|leveling|levels and mastery/i.test(s.head) && !/^(Offered|Turned|Not doing|Art:)/.test(s.head));
+const decksHtml = deckIdeas ? (() => {
+  const all = blocks(deckIdeas.lines), out = [];
+  for (const b of all) { if (b.sub) out.push({ name: b.sub, bs: [] }); else if (out.length) out[out.length - 1].bs.push(b); }
+  return out.map(d => `<details><summary>${md(d.name)}</summary><div>${renderBlocks(d.bs)}</div></details>`).join('');
+})() : '';
 const reminders = todo.filter(s => /^Art:|remind/i.test(s.head));
 const parked = todo.filter(s => /^(Not doing|Turned down)/.test(s.head));
 const parkedItems = parked.flatMap(s => blocks(s.lines).filter(b => b.li !== undefined).map(b => b.li));
@@ -248,7 +254,11 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
   </section>
 
   <section id="inspiration" aria-labelledby="h-insp">
-    <h2 id="h-insp">Weekly inspiration</h2>
+    <h2 id="h-insp">Inspiration</h2>
+    ${decksHtml ? `<h3>Deck ideas</h3>
+    <p class="note" style="margin-top:0">New mechanics that would each get their own deck. Nothing here is being built yet.</p>
+    ${decksHtml}` : ''}
+    <h3>Weekly research</h3>
     <p class="note" style="margin-top:0">Every Saturday at about 2 am Arizona time, Claude studies other card games and emails you ideas for Shardfall. Mark each idea Yes, No or Later in the log, and the next run builds on your picks.</p>
     <div id="insp-live" aria-live="polite"><p>Loading the latest run…</p></div>
     <div class="links"><a href="${INSPIRATION_LOG}" target="_blank" rel="noopener">Open the inspiration log</a></div>

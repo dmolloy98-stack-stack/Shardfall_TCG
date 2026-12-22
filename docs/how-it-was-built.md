@@ -499,7 +499,13 @@ all the capabilities; adding another rule means restating all of them again, nev
   look at a new state with Heavy effects off. A related lesson from the same playtest: when a tapped
   piece stays picked for a second tap (a Tower's second attacker), its picked look must win over any
   other glow, and tapping it again must not undo what it already did.
+- **Cards that set each other off can loop forever** (found 21 Dec 2026 while testing draft cards in a
+  copy). `levelUp()` tells every other character through `allyLevelUp` straight away, so a card that
+  answers a Level Up with a Level Up never stops once Boss Level (no level cap) is on the table, and
+  the game freezes. The owner decided against a reaction limit for now. So before adding a card that
+  reacts to something, check that what it causes can't lead back to what it reacts to, and try two
+  copies of it together.
 
 ---
 
-Last checked: 2026-12-21 (this PR): the GRAVE pile got a thumb-sized tap area on phones using the existing --tap size, growing left only so it never takes taps from the backline; nothing new to record.
+Last checked: 2026-12-21 (this PR): the owner decided that a big new mechanic gets its own deck instead of being mixed into the current ones (kept in `docs/todo.md`, "Deck ideas"), and that there is no reaction limit for now, so the trap about cards that set each other off was added.

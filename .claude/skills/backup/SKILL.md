@@ -89,7 +89,10 @@ them. The owner's **Merge to main** button writes `merge_requests/<number>` with
 (`trig_01UAGxMNpmLNdtB7J3pyfJDV`, also in `tools/make-dashboard.js`), which merges only when every
 GitHub check passed and sets the status to `merged` or `failed` with a plain-words note.
 
-**The weekly inspiration panel** shows document `latest` in collection `inspiration`, written only
+**Deck ideas in the inspiration panel** come from the "Deck ideas" section of `docs/todo.md` at
+build time, one fold-out per `###` heading. Add a new deck idea there, then rebuild the dashboard.
+
+**The weekly inspiration panel** (under "Weekly research") shows document `latest` in collection `inspiration`, written only
 by the "Shardfall weekly inspiration" scheduled task (`trig_01K4YjqJGW3Nf95YcGcSj5vA`) after each
 run, never by a backup: `{run_at, lens, subject, headline, headline_why, ideas: [{name, pitch}],
 games: [..], play: [..], email_sent, log_updated, problem}` (`problem` only when something failed).
