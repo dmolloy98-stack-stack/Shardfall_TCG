@@ -179,8 +179,8 @@ function loadSaveCode(btn) {
   const code = byId("save-code-in").value;
   const check = readSaveCode(code);
   if (check.error) { saveCodeMessage(check.error); return; }
-  if (!btn.dataset.sure) {   // a second press confirms, since this replaces everything saved here
-    btn.dataset.sure = "1"; btn.textContent = T("save_sure");
+  if (!tapConfirmed(btn)) {   // a second press confirms, since this replaces everything saved here
+    btn.textContent = T("save_sure");
     saveCodeMessage(T("save_sure_text"));
     return;
   }
@@ -299,8 +299,8 @@ $("#modal").addEventListener("click", e => {
   const m = b.dataset.m, uid = Number(b.dataset.uid);
   if (m === "detail") { const c = findCard(uid); if (c) showDetail(c); return; }
   // Restart and Main menu throw the match away, so the first press only asks (a second press goes ahead).
-  if ((m === "restart" || m === "mainmenu") && U.screen === "game" && S && !S.over && !b.dataset.sure) {
-    b.dataset.sure = "1"; b.textContent = T(m === "restart" ? "gamemenu_restart_sure" : "gamemenu_leave_sure");
+  if ((m === "restart" || m === "mainmenu") && U.screen === "game" && S && !S.over && !tapConfirmed(b)) {
+    b.textContent = T(m === "restart" ? "gamemenu_restart_sure" : "gamemenu_leave_sure");
     return;
   }
   closeModal();

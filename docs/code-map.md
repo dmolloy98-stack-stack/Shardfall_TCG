@@ -236,7 +236,7 @@ their own story or coaching, then hand over to the same engine.
 
 ## Size and shape
 
-About 7,900 lines of JavaScript in 34 files (November 2026). Small page helpers (`$`, `byId`, `esc`) are `js/dom.js`, loaded before every screen file. The largest are `js/engine.js` at about
+About 7,900 lines of JavaScript in 34 files (November 2026). Small page helpers (`$`, `byId`, `esc`, `tapConfirmed`) are `js/dom.js`, loaded before every screen file. The largest are `js/engine.js` at about
 515, `js/effects.js` at about 490 and `js/board.js` at about 460 (the big
 shard, the Protected shell and the rune ring are in `js/board-marks.js`; the fight and spell previews moved from `js/fx.js` to `js/previews.js`, and the tutorial's lessons to `js/tutorial-steps.js`, in Nov 2026) (the rules were split into seven files in Nov 2026; `js/ui.js`, also split, is about 350). The menu, the Almanac, the menu background and the
 start-up code used to live in `ui.js`; they are now `menu.js`, `storm.js` and `boot.js`. In
