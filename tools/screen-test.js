@@ -335,13 +335,32 @@ const TESTS = [
     expect(/again/i.test(await pg.textContent('[data-m="restart"]')), 'Restart did not ask to be pressed again');
     await pg.click('[data-m="mainmenu"]');
     expect(await modalOpen(pg) && await pg.evaluate(() => U.screen) === 'game', 'one tap on Main menu left the match');
+    await pg.waitForTimeout(450);
     await pg.click('[data-m="mainmenu"]');
     expect(await pg.evaluate(() => U.screen) === 'menu', 'the second tap on Main menu did not leave');
     await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
     await pg.waitForFunction(() => U.screen === 'game'); await pg.waitForTimeout(1600);
     await pg.evaluate(() => { window.__m = S; });
-    await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.click('[data-m="restart"]');
+    await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.waitForTimeout(450); await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'the second tap on Restart did not restart');
+  }],
+  ['match: a quick double tap on Main menu or Restart (or the campaign\'s Start over) does not confirm by accident', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { window.__m = S; });
+    await pg.click('[data-act="menu"]');
+    await pg.dblclick('[data-m="mainmenu"]');
+    expect(await pg.evaluate(() => U.screen) === 'game' && await modalOpen(pg), 'a quick double tap on Main menu left the match');
+    await pg.dblclick('[data-m="restart"]');
+    expect(await pg.evaluate(() => S === window.__m), 'a quick double tap on Restart restarted the match');
+    await pg.waitForTimeout(450);
+    await pg.click('[data-m="restart"]');
+    expect(await pg.evaluate(() => S !== window.__m), 'a later tap on Restart did not confirm');
+    await pg.evaluate(() => { PREFS.set('campaign', 2); showCampaign(); });
+    await pg.dblclick('[data-camp-reset]');
+    expect(await pg.evaluate(() => PREFS.get('campaign', 0)) === 2, 'a quick double tap on Start over wiped the campaign progress');
+    await pg.waitForTimeout(450);
+    await pg.click('[data-camp-reset]');
+    expect(await pg.evaluate(() => PREFS.get('campaign', 0)) === 0, 'a later tap on Start over did not confirm');
   }],
   ['match: the browser Back button opens the game menu instead of leaving the match', async ({ pg }) => {
     await quickMatch(pg);
@@ -354,7 +373,7 @@ const TESTS = [
     await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="almanac"]');
     await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
     expect(await pg.evaluate(() => U.screen === 'game' && S === window.__m), 'Back from the Almanac did not return to the match');
-    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="mainmenu"]'); await pg.click('[data-m="mainmenu"]');
+    await pg.evaluate(() => { document.querySelector('[data-act="menu"]').click(); }); await pg.click('[data-m="mainmenu"]'); await pg.waitForTimeout(450); await pg.click('[data-m="mainmenu"]');
     await pg.waitForFunction(() => U.screen === 'menu');
     await pg.click('#btn-almanac');
     await pg.goBack().catch(() => {}); await pg.waitForTimeout(300);
@@ -532,6 +551,7 @@ const TESTS = [
     await pg.fill('#deck-code-in', code);
     await pg.click('[data-dc="use"]');
     expect((await pg.textContent('#deck-code-msg')).includes("haven't saved"), 'unsaved changes were not warned about');
+    await pg.waitForTimeout(450);   // a quick double tap does not count as the second press
     await pg.click('[data-dc="use"]');   // a second press opens it anyway
     await pg.waitForSelector('#modal', { state: 'hidden' });
     expect(await pg.evaluate(w => B.id === null && B.name === 'Code test deck' && JSON.stringify(B.cards) === w, want), 'the pasted deck is not the same deck');

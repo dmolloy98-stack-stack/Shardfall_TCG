@@ -244,6 +244,8 @@ double actions.
 
 **The step button ignores a second press for a third of a second.** A quick double tap on "To battle" used to go straight on to "End step" and silently skip the Battle (found by playing, 2 Dec 2026). The guard is in the one `phase` branch of the board click handler (`js/input.js`, `U.phaseAt`); the auto-flow and keyboard Space go through the same click, so they are covered too.
 
+**"Press again to confirm" buttons ignore a double tap.** Restart and Main menu in the game menu, Start over in the campaign, loading a save code and pasting a deck over unsaved changes all ask for a second press. A quick double tap used to count as that second press and threw the match or the progress away (found by playing, 22 Dec 2026). Use `tapConfirmed(button)` from `js/dom.js` for any new button like this: it counts the second press only 0.4 seconds or more after the first.
+
 **The pop-up's dark edge ignores a tap for 0.4 seconds after the window opens.** A quick double tap on "Pass turn" (or a hand card) opened the window and the second tap, landing on the dark edge, closed it again, so it looked like the button did nothing (found by playing, 16 Dec 2026). The guard is in the one click handler of the window (`js/panels.js`, `modalOpenedAt`). Buttons inside the window are not guarded, only the backdrop.
 
 **While a card is held, the step buttons wait.** On a phone the side buttons (Next step, Pass turn) sit under the other thumb, so a second finger could end the turn or skip a step while a card was being dragged (found by driving the game, 17 Dec 2026). Space and E already did nothing while held; the board click handler (`js/input.js`) now does the same for `phase`, `pass` and `deck` when `drag` is set, and the side buttons go through that same click.
@@ -508,4 +510,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-21 (this PR): the owner decided that a big new mechanic gets its own deck instead of being mixed into the current ones (kept in `docs/todo.md`, "Deck ideas"), and that there is no reaction limit for now, so the trap about cards that set each other off was added.
+Last checked: 2026-12-22 (this PR): added the trap about "press again to confirm" buttons and `tapConfirmed` (`js/dom.js`).
