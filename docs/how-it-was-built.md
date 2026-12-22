@@ -51,7 +51,8 @@ written in a small ability language (`js/effects.js`). This way the owner design
 code, and most new cards need no programming. Code is only for a genuinely new kind of ability.
 When a one-off ability turns out to be a pattern, it becomes a general ability word (Nov 2026:
 `pick`, `take`, `discardDraw`, `drainLife`; 22 Nov: `levelDown`, `statline`, `*`, `has:`, tokens
-for `summon`). Only two cards still need one-off code: Simple Messenger and Digital Drainage.
+for `summon`; 22 Dec: `allyEnters` and `allyDies`, with `that` for the character that came or
+went). Only two cards still need one-off code: Simple Messenger and Digital Drainage.
 Every such move is checked by playing each changed card on the same table in the old and new
 versions and comparing the result exactly (`tools/card-equivalence.js`, `ability-words` skill); the big automatic games alone miss cards that no
 starter deck holds.
@@ -66,6 +67,13 @@ message naming the file and the row; one the game can live with (a deck breaking
 shows as a note on the menu. `tools/data-test.js` fails GitHub's tests with the same sentence. A
 new check of the data should add to `warnings` (in `buildData`) or throw a message starting
 `data/<file>.csv, …`, so both reach the screen. (Nov 2026)
+
+**Starter decks are tuned by many games, with fresh shuffles.** A card's worth is measured by
+playing thousands of different versions of a deck and comparing the games where the card was drawn.
+Two lessons from Dec 2026: every game needs its own seed (reusing one set of seeds against each
+opponent repeats the same draws, and a deck swung by 17 points on luck alone), and the best version
+of each deck alone is not the goal, because the five drift apart (Monkey to 64%, Cyber to 38%). Tune
+them together, then hold the strongest back. (Dec 2026)
 
 **The game files are the master copy.** If the card sheet and the game disagree, the game wins and
 the sheet is fixed to match (`tools/sheet-check.js` lists the differences).
@@ -510,4 +518,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (this PR): added the trap about "press again to confirm" buttons and `tapConfirmed` (`js/dom.js`).
+Last checked: 2026-12-22 (PR 86): added how the starter decks are tuned (fresh shuffles for every game; balance the five together) and the new ability words `allyEnters`, `allyDies` and `that`.

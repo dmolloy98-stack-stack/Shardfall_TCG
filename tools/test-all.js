@@ -10,7 +10,7 @@
 //   - those games still play exactly as before: their fingerprints match the numbers below.
 //     When a change is meant to alter how the game plays, update these numbers (and the one
 //     in CLAUDE.md) in the same change.
-const EXPECTED = { ai: -1855667693, rand: 309202726 };
+const EXPECTED = { ai: 1665171677, rand: 405458652 };
 
 const { execFileSync } = require('child_process');
 const fs = require('fs');

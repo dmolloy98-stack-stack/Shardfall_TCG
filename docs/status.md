@@ -4,51 +4,51 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 80: **Update 80** (2026-12-19): Fights have more suspense. After you attack, the blockers step in one at a time, and an attacker nobody blocks says NO BLOCK. Before a fight where a card will fall, and before an attack's biggest fight, both sides pull back and hold for a moment. Health now counts down when a blow lands, and a character left on 1 health wobbles: BARELY! In the Battle step, characters one blow from dying tremble and show cracks, and a player facing a big attack braces. The blow that wins the match gets MATCH POINT: the table dims and the loser's health beats like a heart. Tap anywhere to skip any of these pauses. They are shorter with Heavy effects off.
+Update 86: **Update 86** (2026-12-22): 15 new cards. Five build a combo with how their own world already plays, like Howler Monkey, which fetches a Banana every time another Monkey arrives. Ten new cards belong to two worlds at once, one for every pair, like Graveyard Gibbon (Wild and Undead) and Cursed Katana (Undead and Mortal). All five starter decks are rebuilt around their best cards, old and new, so expect a stronger opponent. Decks you built yourself are not changed.
+
+**Update 80** (2026-12-19): Fights have more suspense. After you attack, the blockers step in one at a time, and an attacker nobody blocks says NO BLOCK. Before a fight where a card will fall, and before an attack's biggest fight, both sides pull back and hold for a moment. Health now counts down when a blow lands, and a character left on 1 health wobbles: BARELY! In the Battle step, characters one blow from dying tremble and show cracks, and a player facing a big attack braces. The blow that wins the match gets MATCH POINT: the table dims and the loser's health beats like a heart. Tap anywhere to skip any of these pauses. They are shorter with Heavy effects off.
 
 **Update 70** (2026-12-09): The browser's Back button (and a phone's back swipe) no longer throws you out of a match: it opens the game menu, and a second press closes it. From the Almanac it takes you back to where you were, instead of leaving Shardfall.
-
-**Update 69** (2026-12-08): Choosing blockers is calmer: the attackers no longer flash dark and bright each time you tap, which made cards seem to vanish on phones. A Tower (like Simple Defender) is easier to set up for two attackers: it stays picked, with a gold outline, after its first block, and tapping it again no longer takes that first block back.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
-- **15 draft cards to read** (21 Dec, from the Bazaar study): 5 linked cards, one per world, that build a combo with how that world's deck plays now, and 10 bridge cards, one for each pair of worlds. They are rows marked Draft at the bottom of the card sheet's Cards tab. The owner marks the ones to build as Ready; none is in the game yet.
+- **Stories for the 15 new cards** (22 Dec). The cards are in the game with no story text under them. Claude can draft one line each for the owner to pick from or reword.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.
 
 ## The game in numbers
-- **Cards:** 113 (Spell 34, Area 7, Character 57, Equipment 15).
-- **By fracture:** N/A 12, Simple 20, Wild 21, Undead 20, Mortal 20, Cyber 21.
+- **Cards:** 128 (Spell 34, Area 7, Character 71, Equipment 16).
+- **By fracture:** N/A 12, Simple 25, Wild 26, Undead 25, Mortal 25, Cyber 26.
 - **Champions:** The Simplistic, The Man Ape, Soul Shepard, IP Man, Boss Level.
 - **Starter decks:** Simple Starter (Simple), Monkey Starter (Wild), Zombie Starter (Undead), Fighter Starter (Mortal), Digital Starter (Cyber).
-- **Ability words:** 85 cards have an Effect; only 2 use one-off code (messenger, digitalDrainage).
+- **Ability words:** 100 cards have an Effect; only 2 use one-off code (messenger, digitalDrainage).
 - **Rules:** a match starts with 25 health and 6 cards; the big shard falls in round 8.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-02 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2026-12-22 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-zombie_starter        55.0%  (88/160)
-monkey_starter        51.9%  (83/160)
-simple_starter        51.3%  (82/160)
-fighter_starter       46.9%  (75/160)
-digital_starter       45.0%  (72/160)
-First player wins: 59.0%
-Average game: 14.0 turns (both players' turns counted)
+monkey_starter        56.9%  (91/160)
+fighter_starter       56.3%  (90/160)
+simple_starter        48.1%  (77/160)
+zombie_starter        48.1%  (77/160)
+digital_starter       40.6%  (65/160)
+First player wins: 65.5%
+Average game: 13.1 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **-1855667693**, random games (rand 300) **309202726**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **1665171677**, random games (rand 300) **405458652**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
 - 35 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
-- 38 tools in `tools/` (the README's file table lists them).
+- 39 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)

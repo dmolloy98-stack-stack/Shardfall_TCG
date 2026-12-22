@@ -5,6 +5,19 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## 15 new cards and rebuilt starter decks (22 Dec), built
+
+From the Bazaar study. The owner asked for one linked card per world (a combo with how that world's
+deck already plays) and two cards per deck that talk to two worlds, then approved all 15 drafts and
+asked for the decks to be optimized for the best cards. The cards needed two new ability words,
+`allyEnters` and `allyDies`. The decks came from about 50,000 computer-vs-computer games: random
+versions first, to measure how much each card helps, then better and better versions, then milder
+ones of the strong decks so no starter runs away. Kept on purpose: each deck's style, one
+champion, plenty of cheap cards, at least 16 Rally cards in Monkey. Cyber stays the weakest: no
+version of it with today's cards did clearly better. Not in any starter, because
+they lowered its win rate: Monkey Swordsmith, Backup Ghost, Cybernetic Trainer, Village Blacksmith,
+Harvest Bot and Button Masher.
+
 ## Weekly inspiration on the dashboard (19 Dec), built
 
 The owner set up a weekly scheduled task, "Shardfall weekly inspiration" (Saturdays about 2 am

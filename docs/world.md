@@ -46,7 +46,10 @@ Every card has three kinds of label, so cards can work together in more than one
   (anything that should be dead but is living), **Mortal** (people who train past human limits)
   and **Cyber** (hackers, gamers and living software). Card art will be what sets Mortal apart from
   Simple. A card from none is **Unbound**. A card can be from two fractures (Master Rat is Mortal
-  and Wild, the only one now; Weapons Enthusiast became Mortal only in Dec 2026): a shard where
+  and Wild; ten bridge cards, one for every pair of today's worlds, joined it on 22 Dec 2026:
+  Orchard Hand, Village Gravedigger, Graveyard Gibbon, Monkey Swordsmith, Cursed Katana, Backup
+  Ghost, Cybernetic Trainer, Village Blacksmith, Harvest Bot and Button Masher; Weapons Enthusiast
+  became Mortal only in Dec 2026): a shard where
   two worlds fused. The first fracture listed is the card's main one (its frame colour and big badge). In the data
   this column was once called Faction. (Renamed Nov 2026: Monkey became Wild, Zombie became
   Undead, Fighter became Mortal, Digital became Cyber.)

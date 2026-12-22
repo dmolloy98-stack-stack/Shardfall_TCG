@@ -26,6 +26,8 @@ const WHEN = {
   reanimate: { says: "When it comes back through Reanimate", desc: "When the character comes back through Reanimate" },
   allyLevelUp: { says: "When another of its owner's characters levels up", desc: "When another of its owner's characters levels up" },
   gearEnters: { says: "When equipment enters its owner's field", desc: "When equipment enters its owner's field" },
+  allyEnters: { says: "When another character enters its owner's field", desc: "When another character enters its owner's field (`that` is the character that entered)" },
+  allyDies: { says: "When another of its owner's characters dies", desc: "When another of its owner's characters is sent to the graveyard (`that` is the character that died; one that comes back through Reanimate hasn't died)" },
   maxLevel: { says: "When it reaches its last level", desc: "When the character reaches its last level" },
   cost: { says: "Its cost", desc: "Changes the card's mana cost" },
   aura: { says: "While it is on the field", desc: "A lasting bonus while the character or area is on the field: stats, or a skill" },
@@ -75,7 +77,7 @@ const words = text => (text.match(/"[^"]*"|\S+/g) || []).map(w => w.replace(/^"|
 const PILE_BASES = ["grave", "graves", "deck", "hand"];
 // Who an action can affect, each with its plain-English meaning (tools/explain-effect.js reads it).
 const SELECTOR_WORDS = {
-  self: "this card", target: "the picked target", holder: "the character holding it", allies: "your characters",
+  self: "this card", target: "the picked target", that: "the character that entered or died", holder: "the character holding it", allies: "your characters",
   enemies: "the other player's characters", everyone: "every character", me: "you", foe: "the other player",
   gear: "stored equipment on both backlines", grave: "your graveyard", graves: "both graveyards", deck: "your deck", hand: "your hand",
 };
@@ -123,6 +125,7 @@ function select(sel, ctx) {
   switch (sel.base) {
     case "self": list = ctx.card ? [ctx.card] : []; break;
     case "target": list = ctx.target ? [ctx.target] : []; break;
+    case "that": list = ctx.that ? [ctx.that] : []; break;   // allyEnters and allyDies: who it was
     case "holder": list = ctx.holder ? [ctx.holder] : []; break;
     case "allies": list = ctx.owner.field.chars.slice(); break;
     case "enemies": list = foeOf(ctx.owner).field.chars.slice(); break;

@@ -16,10 +16,8 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
-- **15 draft cards to read** (21 Dec, from the Bazaar study): 5 linked cards, one per world, that
-  build a combo with how that world's deck plays now, and 10 bridge cards, one for each pair of
-  worlds. They are rows marked Draft at the bottom of the card sheet's Cards tab. The owner marks
-  the ones to build as Ready; none is in the game yet.
+- **Stories for the 15 new cards** (22 Dec). The cards are in the game with no story text under them.
+  Claude can draft one line each for the owner to pick from or reword.
 
 ## Still to do from earlier rounds
 
