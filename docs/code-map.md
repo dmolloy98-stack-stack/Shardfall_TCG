@@ -205,7 +205,7 @@ their own story or coaching, then hand over to the same engine.
 | Dozing (all looping effects pause after 20 seconds with nothing happening) | `wake()` and `DOZE_MS` in `js/ui.js`; `html.doze` in `css/style.css` |
 | Heavy effects on/off (the always-on looping effects) | `U.heavyFx` and `applyHeavyFx()` in `js/ui.js` (Settings); the `html.light-fx` rules at the end of `css/style.css`; `js/storm.js` holds still |
 | Battle log panel, computer speed | `logPanelHTML()`, `showLog()` in `js/board.js`, `AI_SPEEDS` in `js/ui.js`; both are in Settings |
-| Colours and sizes | `css/style.css`; the board skins are `css/skins.css` (loaded right after it) |
+| Colours and sizes | `css/style.css`; the boards are `css/skins.css` (loaded right after it) |
 | Deck codes (a deck as one line of text, to share) | `deckCode()`, `readDeckCode()` and the window `showDeckCode()` in `js/decks.js`; its buttons are `data-dc` in the window's click handler in `js/panels.js`; words are the `deckcode_…` rows in `data/ui_text.csv` |
 | Where the table's fixed buttons sit (Menu, phase, Pass turn, the other hand) | `L` in `js/layout.js` (with `boxStyle()` in `js/ui.js`), used by `render()` in `js/board.js` |
 | The screen state `U` (everything the screen remembers) | declared in full, with notes, in `js/ui.js` |
@@ -232,7 +232,8 @@ their own story or coaching, then hand over to the same engine.
 | A random event (a mini shard fall in rounds 4 and 12, two rounds long; off in normal play, only `newGame({ events: true })` has them, for a later shake-up mode) | names and descriptions in `data/events.csv`; what each does is `EVENT_ON_START` and `eventNow()` in `js/rules-events.js` (the top of the file says how to add one), with the cost and area-bonus effects in `costFromEffect` and `auraBonus` in `js/effects.js`; the warning card is `eventPill()` in `js/table-effects.js` |
 | A champion's home on the board (the main board, Two Worlds) | its `near` and `far` recipes in `CHAMPION_LANDS`, or its world's in `WORLD_LANDS`, in `js/art-boards.js`; `setLands()` in `js/board.js` puts them on the stage; how to: `docs/line-art.md` |
 | How the health shard, mana, the big shard, card backs, piles, the coin or the attack and health symbols are drawn | `js/art-pieces.js` (every crystal is one drawing, `#crystal` in `index.html`, coloured by `--c` in `css/style.css`); how to: `docs/line-art.md` |
-| The board's look (Two Worlds and the other skins) | the `.skin-*` rules in `css/skins.css`; the list of skins is `SKINS` in `js/board.js`, the one to start with is `startSkin()` in `js/ui.js`; the long cracks are redrawn by `tools/make-crystal.js` |
+| The other boards in Settings (Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield, War Map) | their `near` and `far` recipes in `SKIN_LANDS` in `js/art-skins.js`; the colours of the gap and the light, and a board's own lanes, are the `.skin-*` rules in `css/skins.css`; the list is `SKINS` in `js/board.js`, the one to start with is `startSkin()` in `js/ui.js` |
+| What flies when a card is hit or destroyed (bananas, bones, petals, cubes…) | `WORLD_BITS` and `impactAt()` in `js/fx.js`; the pictures are the `bang-`, `bit-` and `spark-` pieces in `js/art-pieces.js` |
 | The playable single-file copy | `tools/build-single.js` |
 | The version on the menu and the What's new window | `data/whats_new.csv` (top row = the version); `showWhatsNew()` in `js/menu.js`; a row is added with each pull request (`pr-cycle` skill) |
 | The "Something went wrong" window and its bug report | `showBugReport()` and `bugReport()` in `js/panels.js` (any uncaught error opens it once per visit); replay a report with `node tools/replay-report.js <file>` |

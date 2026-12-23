@@ -29,32 +29,32 @@ function annotate(marks) {
     const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top));
     return { x: l - sr.left, y: t - sr.top, w: Math.max(...rs.map(r => r.right)) - l, h: Math.max(...rs.map(r => r.bottom)) - t };
   };
-  const gold = "#ffd27a";
-  let svg = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${gold}"/></marker>
-    <filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.9"/></filter></defs>`;
+  const gold = "#ffd45c", ink = "#17142b";   // drawn like the game: flat colour inside a dark ink line
+  let svg = `<defs><marker id="ah" viewBox="-2 -2 15 14" refX="6" refY="5" markerWidth="5.5" markerHeight="5" orient="auto"><path d="M0 0L11 5L0 10z" fill="${gold}" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>`;
+  const inked = (tag, w) => `<${tag} fill="none" stroke="${ink}" stroke-width="${w + 5}" stroke-linecap="round"/><${tag} fill="none" stroke="${gold}" stroke-width="${w}" stroke-linecap="round"`;
   for (const m of marks) {
     let r = null;
     if (m.box) {
       r = rectOf(m.box);
       const p = m.pad ?? 6;
       r = { x: r.x - p, y: r.y - p, w: r.w + p * 2, h: r.h + p * 2 };
-      svg += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="none" stroke="${gold}" stroke-width="3.5" filter="url(#sh)"/>`;
+      svg += inked(`rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10"`, 4) + "/>";
     }
     if (m.arrow) {
       const to = Array.isArray(m.arrow.to) && typeof m.arrow.to[0] === "number" ? m.arrow.to : (() => { const t = rectOf(m.arrow.to); return [t.x + t.w / 2, t.y + t.h / 2]; })();
       const [x1, y1] = m.arrow.from, [x2, y2] = to;
       const bend = m.arrow.bend ?? 0.2;
       const cx = (x1 + x2) / 2 - (y2 - y1) * bend, cy = (y1 + y2) / 2 + (x2 - x1) * bend;
-      svg += `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${gold}" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)" filter="url(#sh)"/>`;
+      svg += inked(`path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"`, 6) + ` marker-end="url(#ah)"/>`;
     }
     if (m.n != null) {
       const [bx, by] = m.at || [Math.max(20, r.x - 4), Math.max(20, r.y - 4)];
-      svg += `<g filter="url(#sh)"><circle cx="${bx}" cy="${by}" r="17" fill="${gold}" stroke="#1b130d" stroke-width="2"/><text x="${bx}" y="${by + 6.5}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-weight="800" font-size="19" fill="#1b130d">${m.n}</text></g>`;
+      svg += `<g><circle cx="${bx}" cy="${by}" r="18" fill="${gold}" stroke="${ink}" stroke-width="3.5"/><text x="${bx}" y="${by + 6.5}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-weight="800" font-size="20" fill="${ink}">${m.n}</text></g>`;
     }
     if (m.label) {
       const [lx, ly] = m.at || [r.x, r.y - 30];
-      const w = m.label.length * 10.2 + 28;
-      svg += `<g filter="url(#sh)"><rect x="${lx}" y="${ly - 22}" width="${w}" height="36" rx="8" fill="#1b0f07" stroke="${gold}" stroke-width="2"/><text x="${lx + 14}" y="${ly + 3}" font-family="Alegreya Sans, sans-serif" font-weight="700" font-size="19" fill="#ffe3a8">${m.label}</text></g>`;
+      const w = m.label.length * 9.2 + 30;
+      svg += `<g><rect x="${lx}" y="${ly - 23}" width="${w}" height="38" rx="10" fill="#fffaf0" stroke="${ink}" stroke-width="4"/><text x="${lx + 14}" y="${ly + 3}" font-family="Alegreya Sans, sans-serif" font-weight="800" font-size="19" fill="${ink}">${m.label}</text></g>`;
     }
   }
   const layer = document.createElement("div");
@@ -99,7 +99,7 @@ function showDiagram(html) {
   document.getElementById("app").hidden = true;
   const d = document.createElement("div");
   d.id = "diagram";
-  d.style.cssText = "position:fixed;left:0;top:0;padding:28px 36px;background:#1c110a;display:inline-flex;flex-direction:column;align-items:center;gap:18px;font-family:var(--font-body);color:var(--parchment)";
+  d.style.cssText = "position:fixed;left:0;top:0;padding:28px 36px;background:#161d49;display:inline-flex;flex-direction:column;align-items:center;gap:18px;font-family:var(--font-body);color:#eaf0ff";
   d.innerHTML = html;
   document.body.appendChild(d);
 }
@@ -130,7 +130,7 @@ function showDiagram(html) {
     { box: ".phases", n: 7 },
     { box: '[data-act="phase"]', n: 8 },
     { box: ['.pile.deck[data-player="0"]', '.pile.grave[data-player="0"]'], n: 9 },
-    { box: [270, 592, 1040, 135], n: 10 },
+    { box: '.lane.back[data-side="bottom"]', n: 10, at: [1012, 622], pad: 2 },
     { box: '.plate[data-player="0"]', n: 11 },
     { box: '[data-act="menu"]', n: 12 },
     { box: ".turn-crystal", n: 13 },
@@ -143,8 +143,8 @@ function showDiagram(html) {
   await page.waitForTimeout(1200);
   await page.evaluate(annotate, [
     { box: ".hand-card.playable", pad: 4 },
-    { arrow: { from: [760, 760], to: [960, 505], bend: 0.15 } },
-    { label: "Drag a glowing card onto the table", at: [870, 470] },
+    { arrow: { from: [760, 760], to: [985, 500], bend: 0.15 } },
+    { label: "Drag a glowing card onto the table", at: [925, 470] },
     { label: "Glowing green = you have enough mana", at: [1020, 760] },
     { label: "Tap a card to read it", at: [80, 840] },
     { arrow: { from: [330, 836], to: [445, 836], bend: 0 } },
@@ -160,12 +160,12 @@ function showDiagram(html) {
     { box: '[data-act="attackgo"]', pad: 4 },
     { box: '.field-card[data-side="top"]', pad: 10 },
     { arrow: { from: [372, 486], to: [545, 505], bend: 0.05 } },
-    { arrow: { from: [400, 352], to: [515, 405], bend: -0.1 } },
+    { arrow: { from: [1130, 876], to: [1000, 930], bend: 0.1 } },
     { label: "1  Tap the characters that attack", at: [40, 490] },
-    { label: "2  Press Attack: they all go for the player", at: [40, 330] },
-    { label: "3  The other side chooses blockers", at: [40, 250] },
+    { label: "2  Press Attack: they all go for the player", at: [1010, 850] },
+    { label: "3  The other side chooses blockers", at: [40, 270] },
   ]);
-  await jpg("battle.jpg", { x: 0, y: 66, width: 1440, height: 534 });
+  await jpg("battle.jpg", { x: 0, y: 66, width: 1440, height: 934 });
 
   // The diagrams are taken at double resolution so their small text stays sharp.
   await page.close();
@@ -186,15 +186,15 @@ function showDiagram(html) {
   const fight = await page.evaluate(() => {
     newGame({ deckId: "simple_starter", mode: "ai" });
     const card = n => `<div style="font-size:19px">${cardHTML(cardByName(n))}</div>`;
-    const lab = (t, s) => `<div style="text-align:center;max-width:230px"><b style="font-size:20px;color:#ffe3a8">${t}</b><div style="color:#b7a68a;font-size:16px">${s}</div></div>`;
+    const lab = (t, s) => `<div style="text-align:center;max-width:230px"><b style="font-size:20px;color:#ffe08a">${t}</b><div style="color:#c3cdef;font-size:16px">${s}</div></div>`;
     return `<div style="display:flex;align-items:center;gap:26px">
       <div style="display:grid;gap:10px;justify-items:center">${lab("Attacker", "Simple Bowman")}${card("Simple Bowman")}</div>
-      <div style="font-size:54px;color:#ffd27a;line-height:1">⚔</div>
+      <div style="font-size:64px;line-height:1">${inkText("⚔")}</div>
       <div style="display:grid;gap:10px;justify-items:center">${lab("Blocker", "Simple Farmer")}${card("Simple Farmer")}</div></div>
       <ol style="margin:0;padding-left:1.3em;font-size:19px;line-height:1.5;max-width:560px">
-        <li><b style="color:#ffe3a8">The Bowman has Swift (»),</b> so it strikes first. Without Swift, both would strike at the same time.</li>
-        <li><b style="color:#ffe3a8">The Bowman deals its ⚔ Attack</b> (1) to the Farmer's ♥ Health (1).</li>
-        <li><b style="color:#ffe3a8">The Farmer drops to 0 Health</b> and is knocked out before it can strike back.</li></ol>`;
+        <li><b style="color:#ffe08a">The Bowman has Swift ${skillPic("swift")},</b> so it strikes first. Without Swift, both would strike at the same time.</li>
+        <li><b style="color:#ffe08a">The Bowman deals its ${inkText("⚔")} Attack</b> (1) to the Farmer's ${inkText("♥")} Health (1).</li>
+        <li><b style="color:#ffe08a">The Farmer drops to 0 Health</b> and is knocked out before it can strike back.</li></ol>`;
   });
   await page.evaluate(showDiagram, fight);
   await page.waitForTimeout(300);
@@ -206,9 +206,9 @@ function showDiagram(html) {
     newGame({ deckId: "simple_starter", mode: "ai" });
     const f = cardByName("Simple Farmer"); putOnField(f, S.players[0]); attach(cardByName("Sword"), f);
     const card = (c, o) => `<div style="font-size:19px">${cardHTML(c, o)}</div>`;
-    const sign = t => `<div style="font-size:48px;color:#ffd27a;font-weight:800">${t}</div>`;
+    const sign = t => `<div style="font-size:48px;color:#ffd45c;font-weight:800">${t}</div>`;
     return `<div style="display:flex;align-items:center;gap:22px">${card(cardByName("Simple Farmer"))}${sign("+")}${card(cardByName("Sword"))}${sign("=")}${card(f, { field: true })}</div>
-      <p style="margin:0;font-size:19px;max-width:620px;text-align:center">The Sword's <b style="color:#ffe3a8">+1 Attack</b> is added to the Farmer. Underlined numbers on the table show a bonus.</p>`;
+      <p style="margin:0;font-size:19px;max-width:620px;text-align:center">The Sword's <b style="color:#ffe08a">+1 Attack</b> is added to the Farmer. Underlined numbers on the table show a bonus.</p>`;
   });
   await page.evaluate(showDiagram, equip);
   await page.waitForTimeout(300);

@@ -31,9 +31,8 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
   like stained glass, around a bold line-art picture that moves when the card acts. Rarity is a frame and a small gem.
 - **Board:** Two Worlds by default: each half is the home of that player's champion, in the cards'
   line art, with light coming through the crack between them. The pieces on it (crystals, piles, card
-  backs, buttons) are drawn the same way. Other boards in Settings: Shattered
-  Crystal (the main board until 23 Dec 2026), Stained Glass, Crystal Altar, Shattered Battlefield,
-  War Map.
+  backs, buttons) are drawn the same way. Other boards in Settings, in the same line art: Shattered
+  Crystal, Stained Glass, Crystal Altar, Shattered Battlefield, War Map.
 - **Players:** blue (`#4cc9f0`) and pink (`#ff5d8f`). Health is a life crystal: green from 75%,
   orange down to 35%, then red and cracked, beating like a heart when low.
 - **Protected** (half damage): a shell of 24 pale-blue shards on the health gem that light one by
@@ -64,7 +63,8 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 - 23 Dec 2026: **Everything gets the line-art style, to keep the game consistent** (owner). The win and lose
   screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
-  deck choice, the trophies, an app icon, the tribe and class badges, and every window, tab and bubble.
+  deck choice, the trophies, an app icon, the tribe and class badges, every window, tab and bubble, hits and
+  deaths (each world throws its own things), the five older boards and the guide's pictures.
   Claude chose the pictures and the poses; the owner has not reviewed them yet.
 - 23 Dec 2026: **A phone held sideways gets a bigger table** (owner's pick, option A). Playing upright is on
   hold.

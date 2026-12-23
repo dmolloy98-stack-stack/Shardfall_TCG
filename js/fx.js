@@ -131,20 +131,38 @@ function damageNumber(x, y, amount, overkill) {
   el.textContent = `-${amount}`;
   if (overkill > 0) el.innerHTML += `<small>OVERKILL</small>`;
 }
-// A white flash and a ring where a blow lands.
-function impactAt(x, y, amount) {
+// What flies off when each world's cards strike, fall or arrive (the pictures: PIECES in js/art-pieces.js).
+// A world with no entry here gets the last one, and the plain burst.
+const WORLD_BITS = { Simple: ["bit-leaf", "bit-turnip"], Wild: ["bit-banana", "bit-leaf"], Undead: ["bit-bone", "bit-goo"], Mortal: ["bit-petal", "bit-slash"], Cyber: ["bit-cube", "bit-byte"], none: ["bit-flame", "chip-violet"] };
+function worldBits(x, y, world, n, reach = 1) {
   if (REDUCED_MOTION) return;
-  fxDiv("impact-ring", `left:${x}px;top:${y}px;--s:${feelTier(amount).ring}`, 500);
+  const kinds = WORLD_BITS[world] || WORLD_BITS.none;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + Math.random() * 0.6, r = (46 + Math.random() * 48) * reach;
+    fxDiv("bit", `left:${x}px;top:${y}px;--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r - 18).toFixed(0)}px;--r:${((Math.random() - 0.5) * 540).toFixed(0)}deg;--s:${(0.7 + Math.random() * 0.5).toFixed(2)};background-image:var(--art-${kinds[k % kinds.length]})`, 950);
+  }
+}
+// The world of the card that just struck uid (null: a player): the other fighter, or the card just played.
+function strikerWorld(uid) {
+  const now = performance.now(), clash = U.clash && now - U.clash.at < 60 ? U.clash.uids.find(u => u !== uid) : null;
+  const by = clash ?? (now - U.lungeAt < 80 ? U.lastAttacker : null);
+  return (by != null ? findCard(by) : now - U.castAt < 1200 ? U.castCard : null)?.group;
+}
+// A burst where a blow lands, and bits of the striker's world flying off it.
+function impactAt(x, y, amount, world) {
+  if (REDUCED_MOTION) return;
+  fxDiv("bang", `left:${x}px;top:${y}px;--s:${feelTier(amount).ring};--r:${(Math.random() * 60 - 30).toFixed(0)}deg;background-image:var(--art-bang-${WORLD_BITS[world] ? world : "none"})`, 450);
+  worldBits(x, y, world, 4 + Math.min(6, amount), feelTier(amount).ring);
 }
 // Bits of the life crystal fly off when a player is hit.
-const TIER_COLORS = { healthy: ["#e3ffe8", "#3fd26b"], hurt: ["#fff0d6", "#ff9a2e"], low: ["#ffe0e0", "#ff3b3b"] };
+const TIER_CHIP = { healthy: "chip-green", hurt: "chip-gold", low: "chip-red" };
 function crystalChips(idx, n, spread = 1) {
   if (REDUCED_MOTION) return;
-  const colors = TIER_COLORS[lifeTier(S.players[idx]).cls];
+  const chip = TIER_CHIP[lifeTier(S.players[idx]).cls];
   const at = lifeCenter(idx), up = sideOf(idx) === "top" ? 1 : -1;
   for (let k = 0; k < n; k++) {
     const a = (Math.random() - 0.5) * Math.PI * spread, r = 60 + Math.random() * 90 * spread;
-    fxDiv("life-chip", `left:${at.x}px;top:${at.y}px;--dx:${Math.sin(a) * r}px;--dy:${up * Math.cos(a) * r}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${colors[k % 2]};--s:${0.6 + Math.random() * 0.8}`, 900);
+    fxDiv("life-chip", `left:${at.x}px;top:${at.y}px;--dx:${Math.sin(a) * r}px;--dy:${up * Math.cos(a) * r}px;--r:${(Math.random() - 0.5) * 540}deg;--s:${0.6 + Math.random() * 0.8};background-image:var(--art-${chip})`, 900);
   }
   for (const plate of document.querySelectorAll(`.plate[data-player="${idx}"], .si-player[data-player="${idx}"]`)) {
     plate.classList.remove("struck"); void plate.offsetWidth; plate.classList.add("struck");

@@ -72,6 +72,9 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 - A deck with no champion gets its world's plain land (`WORLD_LANDS`). A new champion or world shows
   its world's land, or the village, until its own is drawn; `tools/art-test.js` lists what is missing.
 - Scenery is a still picture, dimmed toward the night (`LAND_LOOK`) so the cards stand out.
+- **The other boards** in Settings are in `js/art-skins.js` (`SKIN_LANDS`), with the same two pictures. They
+  belong to the board, not the champion; only the Shattered Battlefield follows each deck's world. A new board
+  needs its two pictures, a row in `SKINS` (`js/board.js`) and its gap colours in `css/skins.css`.
 
 ## The pieces on the table
 
@@ -86,6 +89,10 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 - **The skill symbols** (`SKILL_ART`, by SkillID) are recipes too, 24 x 24. `skillIconHTML(skill)` shows
   one; `skillPic("rush")` puts one inside a sentence. Keep them readable at 9 pixels. A skill with no
   drawing shows the character from its IconKey, so a new skill from the sheet always works.
+- **Hits and deaths** (`bang-`, `bit-` and `spark-` in `PIECES`): a comic burst in the attacker's world's
+  colour, and bits of that world flying off: leaves and turnips, bananas, bones, petals, cubes. A new world
+  needs a colour in `PIECE_BANG` and its bits in `WORLD_BITS` (`js/fx.js`); until then it gets a plain burst.
+- **The cracks the big shard leaves** (`scarHTML()` in `js/board-marks.js`) are inked splits that run to a point.
 - **The menu's falling shards** (`js/storm.js`) are drawn on a canvas in the same style.
 - Buttons, the phase bar and badges are plain style rules: an ink border (`--line`), a flat colour and a
   thin pale rim. A new kind of button only sets `--btn` and `--btn-rim`.
