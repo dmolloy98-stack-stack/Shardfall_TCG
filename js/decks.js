@@ -9,6 +9,13 @@ const DECK_RULES = {
   unknownCopies: DATA.rules.max_unknown_copies ?? 2,
   champions: DATA.rules.max_unknown_kinds ?? 1,   // different Unknown cards: a deck's champion
 };
+// Signature cards in a deck without their champion ("Signature cards" in js/data.js), and in words
+// what to do about it (null when there are none).
+const deckStrays = cards => strayCards(Object.keys(cards), DATA.cardsById);
+function strayText(cards) {
+  const c = DATA.cardsById[deckStrays(cards)[0]];
+  return c ? T("deck_stray", { card: c.name, champion: DATA.cardsById[c.signatureOf].name }) : null;
+}
 const copyLimit = card => (card.rarity === "Unknown" ? DECK_RULES.unknownCopies : DECK_RULES.copies);
 // Cards that can go in a deck: every card in the game.
 const buildable = card => !!card;
@@ -47,7 +54,7 @@ function registerCustomDecks() {
     const champions = Object.keys(d.cards).filter(k => DATA.cardsById[k].rarity === "Unknown").length;
     DATA.decks[d.id] = {
       id: d.id, name: d.name, faction: mainFaction(d.cards), custom: true, isPlayable: true, isAI: false,
-      size, champions, ready: size >= DECK_RULES.min && champions <= DECK_RULES.champions,
+      size, champions, stray: strayText(d.cards), ready: size >= DECK_RULES.min && champions <= DECK_RULES.champions && !deckStrays(d.cards).length,
       description: size >= DECK_RULES.min ? `Your deck · ${size} cards` : `Unfinished · ${size} of ${DECK_RULES.min} cards`,
       cards: Object.entries(d.cards).map(([cardId, quantity]) => ({ cardId, quantity })),
     };
@@ -71,6 +78,7 @@ function deckProblem(deckId) {
   const d = DATA.decks[deckId];
   if (!d) return "Choose a deck.";
   if (d.custom && d.champions > DECK_RULES.champions) return `${d.name} has ${d.champions} champions (Unknown cards); a deck can have only one. Tap Edit to fix it.`;
+  if (d.custom && d.stray) return `${d.name}: ${d.stray} ${T("deck_tap_edit")}`;
   if (d.custom && !d.ready) return `${d.name} needs ${DECK_RULES.min - d.size} more card${DECK_RULES.min - d.size === 1 ? "" : "s"} before you can play it. Tap Edit to finish it.`;
   return null;
 }
@@ -194,8 +202,9 @@ function renderPool() {
     .sort((a, b) => a.manaCost - b.manaCost || a.name.localeCompare(b.name));
   byId("bld-cards").innerHTML = cards.map(c => {
     const n = B.cards[c.id] || 0, max = copyLimit(c);
-    return `<div class="bld-card${n ? " in-deck" : ""}${n >= max ? " full" : ""}">
-      <button type="button" class="bld-add" data-add="${c.id}" aria-label="Add ${esc(c.name)} (${n} of ${max} in your deck)">${cardHTML(c)}</button>
+    const locked = c.signatureOf && !B.cards[c.signatureOf];   // a signature card whose champion isn't in this deck
+    return `<div class="bld-card${n ? " in-deck" : ""}${n >= max || locked ? " full" : ""}">
+      <button type="button" class="bld-add" data-add="${c.id}" aria-label="Add ${esc(c.name)} (${n} of ${max} in your deck)${locked ? `. ${esc(T("builder_needs", { champion: DATA.cardsById[c.signatureOf].name }))}` : ""}">${cardHTML(c)}</button>
       ${n ? `<span class="bld-count">${n}/${max}</span>` : ""}
       <button type="button" class="bld-info" data-info="${c.id}" aria-label="Read ${esc(c.name)}">i</button>
     </div>`;
@@ -216,6 +225,8 @@ function renderDeckPanel() {
   const tips = [];
   const champs = entries.filter(e => e.card.rarity === "Unknown");
   if (champs.length > DECK_RULES.champions) tips.push(`A deck has only one champion (Unknown card), but this one has ${champs.map(e => e.card.name).join(" and ")}. Take one out to play it.`);
+  const stray = strayText(B.cards);
+  if (stray) tips.push(stray);
   if (size && types.Character < 15) tips.push(`Most decks want at least 15 characters; this one has ${types.Character}. Characters are what attack and defend.`);
   if (size >= 10 && curve[1] + curve[2] + curve[3] < size * 0.4) tips.push("Add more cheap cards (1 to 3 mana) so you have something to play in your first turns.");
   const faction = mainFaction(B.cards);
@@ -224,7 +235,7 @@ function renderDeckPanel() {
     <button type="button" class="bld-head" data-sheet aria-expanded="${B.sheet}">
       ${medal(faction)}
       <span class="bld-size"><b>${size}</b> / ${DECK_RULES.min} cards</span>
-      <span class="bld-status ${need > 0 ? "" : "ok"}">${need > 0 ? `${need} more to play` : "Ready to play"}</span>
+      <span class="bld-status ${need > 0 || stray ? "" : "ok"}">${need > 0 ? `${need} more to play` : stray ? esc(T("builder_fix")) : "Ready to play"}</span>
       <span class="bld-toggle" aria-hidden="true">${B.sheet ? "▾" : "▴"}</span>
     </button>
     <div class="bld-panel-body">
@@ -259,6 +270,10 @@ function addCard(id) {
   const champs = Object.keys(B.cards).filter(k => k !== id && DATA.cardsById[k].rarity === "Unknown");
   if (c.rarity === "Unknown" && !n && champs.length >= DECK_RULES.champions) {
     flashNote(`A deck has one champion (Unknown card). Take out ${champs.map(k => DATA.cardsById[k].name).join(" and ")} first.`);
+    return;
+  }
+  if (c.signatureOf && !B.cards[c.signatureOf]) {
+    flashNote(T("builder_signature", { card: c.name, champion: DATA.cardsById[c.signatureOf].name }));
     return;
   }
   if (n >= copyLimit(c)) {
@@ -358,7 +373,7 @@ byId("bld-name").addEventListener("input", e => { B.name = e.target.value; });
 const WALK = [
   { at: "#bld-cards", title: "Pick your cards", text: "Every card in the game is here. Tap a card to add a copy to your deck. Tap the <b>i</b> on a card to read it first." },
   { at: "#bld-filters", title: "Filter", text: "Show one fracture (the shattered world a card is from) or one type of card. You can mix fractures, but cards from the same fracture are made to work together. Rally, for example, needs three characters of one fracture." },
-  { at: ".bld-head", sheet: true, title: "Your deck", text: `A deck needs at least <b>${DECK_RULES.min} cards</b>. You can have up to ${DECK_RULES.copies} copies of a card. Unknown cards are champions: one per deck, up to ${DECK_RULES.unknownCopies} copies. Tap <b>−</b> in the list to take one out.` },
+  { at: ".bld-head", sheet: true, title: "Your deck", text: `A deck needs at least <b>${DECK_RULES.min} cards</b>. You can have up to ${DECK_RULES.copies} copies of a card. Unknown cards are champions: one per deck, up to ${DECK_RULES.unknownCopies} copies. Each champion has a signature card that only its own deck can use. Tap <b>−</b> in the list to take one out.` },
   { at: ".bld-curve", sheet: true, title: "Mana curve", text: "How many cards cost each amount. Keep plenty of cheap cards (1 to 3 mana) so you have something to play in your first turns, and only a few big, expensive ones." },
   { at: ".bld-types", sheet: true, title: "Card types", text: "Characters do the fighting, so most decks want at least 15. Spells, equipment and areas back them up." },
   { at: ".builder-bar", title: "Name it and save", text: "Give your deck a name at the top and press <b>Save deck</b>. It appears on the main menu next to the starter decks, ready to play." },

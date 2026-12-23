@@ -558,6 +558,31 @@ const TESTS = [
     await pg.keyboard.press('Escape');
     expect(await pg.evaluate(() => U.menuView) === 'home', 'Escape did not leave the deck-choosing screen');
   }],
+  ['deck builder: a signature card needs its champion in the deck', async ({ pg }) => {
+    await pg.click('#btn-decks');
+    await pg.click('[data-create]');
+    await pg.click('[data-new="monkey_starter"]');
+    await pg.waitForSelector('[data-add]');
+    const n = id => pg.evaluate(i => B.cards[i] || 0, id);
+    const note = () => pg.textContent('#bld-note');
+    await pg.evaluate(() => { B.cards = { the_man_ape: 2, chimp: 4, ape: 29 }; renderBuilder(); });
+    await pg.click('#bld-cards [data-add="early_harvest"]');
+    expect(await n('early_harvest') === 0 && (await note()).includes('The Simplistic'), "another champion's signature card went in without its champion");
+    await pg.click('#bld-cards [data-add="call_the_cousins"]');
+    expect(await n('call_the_cousins') === 1, "the champion's own signature card did not go in");
+    expect((await pg.textContent('.bld-status')).includes('Ready'), 'a deck with its champion and signature card is not ready');
+    await pg.evaluate(() => { removeCard('the_man_ape'); removeCard('the_man_ape'); addCard('ape'); });
+    await pg.evaluate(() => { B.cards.gorilla = 4; renderDeckPanel(); });
+    expect((await pg.textContent('.bld-status')).includes('fix') && (await pg.textContent('#bld-deck')).includes('Call the Cousins only works'), 'taking the champion out gave no warning');
+    await pg.click('#bld-save');
+    expect(await pg.evaluate(() => /Call the Cousins/.test(deckProblem(B.id) || '')), 'a deck with a stray signature card can be played');
+  }],
+  ['Almanac: a champion shows its signature card, and tapping it opens the card', async ({ pg }) => {
+    await pg.click('#btn-almanac');
+    await pg.click('[data-tab="champions"]');
+    await pg.click('.champ-sig [data-card="continue"]');
+    expect((await pg.textContent('#modal')).includes('only a deck with Boss Level can use it'), 'the card does not say which deck can use it');
+  }],
   ['deck codes: copy a deck as a code, then paste it back as a new deck', async ({ pg }) => {
     await pg.click('#btn-decks');
     await pg.click('[data-create]');
@@ -648,6 +673,7 @@ const PHONE_TESTS = [
     await pg.waitForSelector('#modal-content .btn-small[data-close]', { state: 'visible' });
     const miss = await pg.evaluate(() => {
       const el = document.querySelector('#modal-content .btn-small[data-close]');
+      el.scrollIntoView({ block: 'center' });   // a long card's window is taller than a phone: a player scrolls down to Close
       const r = el.getBoundingClientRect(), bad = [];
       for (const dy of [-21, 21]) {
         const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2 + dy);

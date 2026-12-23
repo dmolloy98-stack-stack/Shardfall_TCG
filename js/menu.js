@@ -153,9 +153,9 @@ function championsHTML() {
     const info = DATA.championAbilities[id], card = DATA.cardsById[id], g = CHAMPIONS[id]?.guide || { notes: [], status: [], pairs: [] };
     fill = t => champGuideText(id, t);
     if (!card) return "";
-    const grows = !info.goal;
+    const grows = !info.goal, sig = DATA.cardsById[info.signature];
     return `<article class="champ-entry" style="--fc:${DATA.factions[card.group]?.color || "#c9b48d"}">
-      <div class="champ-card">${cardHTML(card)}</div>
+      <div class="champ-card">${cardHTML(card)}${sig ? `<div class="champ-sig"><small>${esc(T("champ_signature"))}</small><button type="button" class="chip-card" data-card="${sig.id}">${cardHTML(sig)}</button></div>` : ""}</div>
       <div class="champ-text">
         <h2>${esc(info.name)}</h2>
         <p class="sub">${esc(card.name)} · ${esc(groupLabel(card.group))} deck</p>
@@ -163,6 +163,7 @@ function championsHTML() {
           <dt>${esc(T("champ_starting_health"))}</dt><dd>${startingHealthOf(id)}</dd>
           <dt>${grows ? "What it does" : "At the start"}</dt><dd>${esc(info.now)}</dd>
           ${grows ? "" : `<dt>Levels up when</dt><dd>${esc(info.when)}</dd><dt>After leveling up</dt><dd>${esc(info.then)}</dd>`}
+          ${sig ? `<dt>${esc(T("champ_signature"))}</dt><dd>${esc(T("champ_signature_text", { card: sig.name, cost: sig.manaCost, ability: sig.ability }))}</dd>` : ""}
         </dl>
         <h3>Good to know</h3>
         <ul>${g.notes.map(n => `<li>${esc(fill(n))}</li>`).join("")}</ul>

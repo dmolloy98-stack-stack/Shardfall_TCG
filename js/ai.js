@@ -34,6 +34,7 @@ function aiStyle(idx) {
 const PLAN_DEPTH = 2, PLAN_WIDTH = 3;
 const SHARD_CHIP = 1.2;   // what a point of damage on the big shard is worth to the computer
 const SHARD_CLAIM = 6;
+const MANA_WORTH = 9;     // what 1 more maximum mana is worth to the computer at 0 (less the more it has, nothing at 10)
 const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
 function charValue(c) {
@@ -42,6 +43,9 @@ function charValue(c) {
   return st.a * 1.4 + st.h + (isSwift(c) ? 1.5 : 0) + (c.manaCost || 0) * 0.8 + (c.skills || []).length;
 }
 
+// What a player's maximum mana is worth: the first crystals matter most, and past 10 more hardly helps.
+// It grows by itself every turn, so within a turn this only changes when a card grows or steals it.
+const manaValue = p => { const m = Math.min(10, p.manaMax); return MANA_WORTH * m * (1 - (m - 1) / 20); };
 const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0);
 
 // Score a position from the point of view of player index me.
@@ -52,7 +56,8 @@ function evaluate(me) {
   const st = aiStyle(me);
   let score = fieldValue(mine) * st.board + mine.health * 1.2
     - fieldValue(theirs) - theirs.health * 1.2 * st.face
-    + mine.hand.length * st.hand;
+    + mine.hand.length * st.hand
+    + manaValue(mine) - manaValue(theirs);
   // The big shard: damage dealt to it is a small step toward claiming it (see js/rules-shard.js), and claiming it is worth SHARD_CLAIM on top of what it changes on the board.
   if (S.shardFell) score += (S.shardChip[me] - S.shardChip[1 - me]) * SHARD_CHIP;   // kept after the break, so breaking it never looks like a loss
   if (S.shardBy != null) score += S.shardBy === me ? SHARD_CLAIM : -SHARD_CLAIM;

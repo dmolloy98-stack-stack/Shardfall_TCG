@@ -55,7 +55,7 @@ All cards, decks, skills and balance numbers are CSV files in the [`data/`](data
 | [`data/home_shards.csv`](data/home_shards.csv) | The home shards: how a player's maximum mana grows (the first row is the default) |
 | [`data/tokens.csv`](data/tokens.csv) | Tokens: cards made during play (Master Rat's Turtles), same columns as cards.csv |
 | [`data/ai_styles.csv`](data/ai_styles.csv) | How the computer plays each fracture's deck: how much it values attacking, its own characters and cards in hand |
-| [`data/champion_abilities.csv`](data/champion_abilities.csv) | The champions' abilities: names, what they do, when they level up, and each champion's starting health (the rules are in `js/engine.js`) |
+| [`data/champion_abilities.csv`](data/champion_abilities.csv) | The champions' abilities: names, what they do, when they level up, and each champion's starting health and signature card (the rules are in `js/engine.js`) |
 | [`data/rarities.csv`](data/rarities.csv), [`data/factions.csv`](data/factions.csv) | Colors, symbols, equipment attach costs |
 | [`data/phases.csv`](data/phases.csv), [`data/ui_text.csv`](data/ui_text.csv) | Phase names, on-screen instructions, button labels |
 
@@ -166,27 +166,28 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 
 ## The starter decks
 
-Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 46–57% of their games (2,000 games, 22 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip, and the second player's extra card and mana token, the first player wins about half of the games.
+Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. Each also has 4 copies of its champion's **signature card**, which only a deck with that champion can use. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 42–57% of their games (2,000 games, 22 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip, and the second player's extra card and mana token, the first player wins about half of the games.
 
 | Deck | Style | Cards costing 0–2 / 3–4 / 5+ | Characters |
 |---|---|---|---|
-| Simple | Go wide with humble characters and basic tools | 18 / 10 / 7 | 27 |
-| Monkey | Synergy: Rally monkeys power each other up | 25 / 3 / 7 | 29 |
-| Zombie | Big cost, high reward, slightly spell reliant | 13 / 11 / 11 | 30 |
-| Fighter | Martial artists that grow with equipment | 18 / 11 / 6 | 22 |
-| Digital | Glass cannons that Level Up | 24 / 7 / 4 | 35 |
+| Simple | Go wide with humble characters and basic tools | 14 / 14 / 7 | 26 |
+| Monkey | Synergy: Rally monkeys power each other up | 23 / 6 / 6 | 27 |
+| Zombie | Big cost, high reward, slightly spell reliant | 13 / 13 / 9 | 27 |
+| Fighter | Martial artists that grow with equipment | 20 / 9 / 6 | 20 |
+| Digital | Glass cannons that Level Up | 28 / 4 / 3 | 31 |
 
 ### Simple: a very simple way to play
 
 The beginner's deck. Its cards do one clear thing each, so it's the best place to learn how combat, mana and equipment work.
 
-**How it plays:** fill the table early with 1- and 2-mana characters, then make them hit harder with cheap equipment (Sword and Helm) and the Simpledom area (+2 to all stats for Simple characters).
+**How it plays:** fill the table early with 1- and 2-mana characters, then make them hit harder with cheap equipment (Sword) and the Simpledom area (+2 to all stats for Simple characters).
 
 **Key cards**
 - **Simple Farmer** (4 copies): when played, it pulls another Simple Farmer from your deck into your hand. With three Farmers on the table, **Simpler Farmer** jumps onto the field from your deck, and it gets stronger for each Farmer beside it.
 - **Herd** puts three Farmers on the table at once, often enough to call the Simpler Farmer by itself.
 - **Simple Baker** gives every Simple character that arrives after it +1/+1, so Farmers and Herd get bigger. **Village Gravedigger** raises a Reanimated Corpse each time another Simple character dies.
 - **Simple Wizard** (4 copies) picks off small enemies. **Orchard Hand** grows with every other Simple character beside it.
+- **Early Harvest** (4 copies), The Simplistic's signature card, grows your maximum mana, so its ability levels up sooner.
 - **Simple Defender** (Challenge and Tower) can block two attackers at once and grows +2 health every turn.
 - Finishers: **Simplicity** shrinks the whole enemy side by 2 in every stat and heals you. **The Simplistic** (8 mana, 5/5) gives every Simple card on the table +3 to each stat, makes Simple spells deal or give 3 more, and stops curse spells from targeting Simple cards.
 
@@ -194,14 +195,15 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 
 ### Monkey: reliant on synergy
 
-**How it plays:** flood the table with cheap monkeys. Once you control three or more Rally characters of the same faction, each one gets **+1 Attack**, so the swarm hits hard. The deck has 25 Rally characters so Rally switches on in most games.
+**How it plays:** flood the table with cheap monkeys. Once you control three or more Rally characters of the same faction, each one gets **+1 Attack**, so the swarm hits hard. The deck has 23 Rally characters so Rally switches on in most games.
 
 **Key cards**
-- **Baby Monkey, Fat Monkey, Smart Monkey and Chimp** (4 copies each, 0–1 mana): the Rally swarm.
+- **Baby Monkey, Fat Monkey, Smart Monkey and Chimp** (3 or 4 copies each, 0–1 mana): the Rally swarm.
+- **Call the Cousins** (4 copies, 4 mana), The Man Ape's signature card, adds two Baby Monkeys at once.
 - **Monkey Apprentice** fetches a **Banana** (+1 health to a character), and each Banana fetches a **Peel** (1 damage, or 2 with three monkeys out). **Howler Monkey** fetches a Banana every time another Monkey arrives.
 - **Primate** puts two cheap monkeys from your deck straight onto the table.
 - **Graveyard Gibbon** (Rally and Reanimate) gives your other Monkeys Reanimate when it comes back from the dead.
-- Finishers: **Arboreal Intelligence** gives every monkey +5 to all stats, **Gorilla** grows every time it survives damage, and **The Man Ape** defends with +10 to all stats and, after each of your Battle phases, can sacrifice another Monkey to grow +1 to all stats and heal fully.
+- Finishers: **Gorilla** grows every time it survives damage, and **The Man Ape** defends with +10 to all stats and, after each of your Battle phases, can sacrifice another Monkey to grow +1 to all stats and heal fully.
 
 **Strengths and weaknesses:** overwhelming when the swarm lands. Most monkeys are small, though, so losing a few characters can switch Rally off for the whole team, and area damage hurts.
 
@@ -214,7 +216,7 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 - **Sneaky Skinbag** makes a new Reanimated Corpse every turn. **Shadow-Stitched Soldier** comes back with +3 to all stats.
 - **Gravebell Ringer** deals 1 damage to the opposing player and heals you 1 each time another of your characters dies.
 - **Midnight Madness** gives every Undead-world character +2 to all stats.
-- Spells: **Fire Storm** clears the table of small characters, and **Infection** steals an enemy character.
+- Spells: **Fire Storm** clears the table of small characters. **Funeral Procession** (4 copies), Soul Shepard's signature card, trades one of your characters for two Reanimated Corpses, and every death makes Soul Shepard bigger.
 - **Soul Shepard** feeds on the fallen: each time another of your Undead characters goes to the graveyard, it absorbs its stats or returns it to your hand.
 - Finishers: **Plaguemancer** steals an enemy and gives it Reanimate. **Zombombadier** deals damage to every character and player when it arrives, and Evolves (+3 to all stats) when it reanimates.
 
@@ -227,11 +229,11 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 **Key cards**
 - **White Belt Student** levels up each time equipment enters the field. After three level-ups it becomes a **Black Belt Student**, which becomes a **5th Degree Master** after surviving three combats.
 - **Weapons Enthusiast** equips anything for 1 mana, and **Sensei** makes all your equipment free while it's on the table.
-- **Bo Staff** (4 copies, 2 mana) has Flash, so you can equip it in the middle of Battle. **Cursed Katana** (4 copies, +3/+1) gives its holder Reanimate, so it comes back once after dying.
+- **Bo Staff** (3 copies, 2 mana) has Flash, so you can equip it in the middle of Battle. **Cursed Katana** (4 copies, +3/+1) gives its holder Reanimate, so it comes back once after dying.
 - **Armory Keeper** draws a card each time equipment enters your field.
 - **Seasoned Monk** and **Black Belt Student** have **Parry** and hit back twice as hard when blocking. **Dojo** gives every Fighter Parry and +2 to all stats.
 - **Fight Choreographer** gives every other Fighter +2 to all stats.
-- Removal: **Bite the Ear**.
+- **Come and Spar** (4 copies), IP Man's signature card, gives a character Challenge and Swift for a turn: pick a fight and strike first. It is the deck's way to remove an enemy.
 - **IP Man** turns the first hit each turn (on you or on him) back onto an enemy character or player. **Kenshi's Blade** lets the character holding it strike an enemy for 3 once per Battle Phase.
 
 **Strengths and weaknesses:** strong in fights and punishing to attack into because of Parry. Removing a well-equipped character costs it a lot of investment, though.
@@ -242,7 +244,7 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 
 **Key cards**
 - **Glitch** (Level Up, Rush and Swift) and **Speedrunner** (Rush and Swift) attack the turn they arrive and strike first.
-- Level Up triggers: **Spam Bot**, **Digital Girlfriend**, **Gymfluencer** (twice), **Beta Tester** (levels itself every End Phase) and **Pro Gamer** (each time it attacks).
+- Level Up triggers: **Spam Bot**, **Digital Girlfriend**, **Continue?** (4 copies; Boss Level's signature card, twice for 3 of your health), **Beta Tester** (levels itself every End Phase) and **Pro Gamer** (each time it attacks).
 - **Packet Sniffer** deals 1 damage to the opposing player each time another of your characters Levels Up.
 - **Data Collector** gains +1 Health each time another of your characters levels up, growing into a Challenge wall.
 - Finisher: **Boss Level** (7 mana, 6/4) has no limit on Level Up.

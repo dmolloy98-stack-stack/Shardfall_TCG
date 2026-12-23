@@ -116,6 +116,12 @@ New matches write `events: true` or `false` into `S.setup`; a recording made bef
 `events` and had them, so replays go through `replaySetup()`, which fills in the old default. When on,
 an event lasts two rounds (`event_length`), one turn for each player.
 
+**A signature card is tied to its champion in one place.** SignatureCard in
+`data/champion_abilities.csv` names the card; the card's own row says nothing special. The link is made
+when the data is read (`linkSignatures()`), and one function, `strayCards()`, answers "does this deck
+have a signature card without its champion?" for the starter decks' check, the deck builder and saved
+decks. The rule is about building a deck only: in a match a signature card is an ordinary card. (22 Dec 2026)
+
 **Home shards roll the match's dice only when they gamble.** How maximum mana grows is a row of
 `data/home_shards.csv`, picked for each deck and kept in `S.setup.homeShards`, so a match replays with
 the same shards. A shard with no Chance never calls `rand()`: matches without the Restless Shard keep
@@ -447,6 +453,10 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **The computer ignores what `evaluate()` doesn't count.** It judges a card by how the position looks
+  right after playing it. Maximum mana wasn't in the score, so it never played Early Harvest, and win
+  rates would have said nothing about the card. When a new card does something new, check in test games
+  that the computer plays it (22 Dec 2026; `manaValue()` in `js/ai.js`).
 - **Win rates that flatter themselves.** Two ways, both on 22 Dec 2026. Seeds that sit close together
   and repeat between pairings made `tools/winrates.js` say the first player won 59% when fresh games
   said 52%; it now gives every game its own spread-out seed. And champion health tuned and then
@@ -533,4 +543,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (PR 88): home shards, champion health and going second added.
+Last checked: 2026-12-22 (PR 89): signature cards and the computer's value for maximum mana added.
