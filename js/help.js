@@ -205,14 +205,14 @@ document.getElementById("hint").addEventListener("click", e => {
 // ---------------------------------------------------------------------------
 function showWelcome() {
   PREFS.set("welcomed", true);
-  openModal(`<div class="welcome"><h2 id="modal-title">Welcome to Shardfall</h2>
+  openModal(picWindow(windowArt("welcome"), `<div class="welcome"><h2 id="modal-title">Welcome to Shardfall</h2>
     <p class="sub">New to card games? Start here.</p>
     <p>The tutorial teaches you by playing a short game, one step at a time. It takes about five minutes.</p>
     <div class="detail-actions">
       <button type="button" class="btn btn-primary" data-w="tutorial">Start the tutorial</button>
       <button type="button" class="btn" data-w="guide">Read How to play</button>
     </div>
-    <button type="button" class="link-btn" data-close>Skip, I know how to play</button></div>`);
+    <button type="button" class="link-btn" data-close>Skip, I know how to play</button></div>`));
 }
 // Its buttons (data-w) are answered by the one #modal click handler in js/panels.js.
 

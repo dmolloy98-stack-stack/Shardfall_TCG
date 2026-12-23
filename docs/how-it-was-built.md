@@ -588,4 +588,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 102): the big moments.
+Last checked: 2026-12-23 (PR 103): pictures in windows; nothing here changed.

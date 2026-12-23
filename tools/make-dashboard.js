@@ -130,36 +130,47 @@ const nTodo = (stillTodo ? blocks(stillTodo.lines).filter(b => b.li !== undefine
 const nQs = storyQs.length + tbd.length + pointQs.length;
 const nDone = done.reduce((n, s) => n + (s.items.length || 1), 0);
 
+// The five champions for the top of the page, drawn by the game's own art files (js/art-*.js).
+const artFiles = JSON.parse(read('js/data.js').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
+const { figureHTML } = new Function(artFiles.map(read).join('\n') + '\nreturn { figureHTML };')();
+const cast = ['soul_shepard', 'the_man_ape', 'the_simplistic', 'ip_man', 'boss_level'].map(id => figureHTML(id, 'idle')).join('');
+
 const html = `<title>Shardfall Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: one column of panels on the game's night-crystal table; the gold title band on top. */
+/* The game's own look ("ink panels" in css/style.css): flat night colours, a dark ink line around each panel
+   with a thin pale rim, and the champions standing on top. */
 :root {
   color-scheme: dark;
-  --table: #070a18; --panel: #0e1430; --rim: #2a3a73; --ice: #9cc2ff;
-  --brass: #d9a64c; --parchment: #f2e7cf; --muted: #b7a68a; --good: #63d07a; --warn: #ff9a2e;
+  --table: #0a0e2a; --panel: #161a42; --rim: #7683b8; --ice: #a9c8ff; --line: #17142b; --face: #1c2556;
+  --brass: #ffd45c; --parchment: #f2e7cf; --muted: #b9c0dc; --good: #63d07a; --warn: #ff9a2e;
   --display: "IM Fell English SC", "Palatino Linotype", Georgia, serif;
   --body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(ellipse at top, #16204a, var(--table) 60%) fixed, var(--table); color: var(--parchment); font: 17px/1.5 var(--body); }
+body { margin: 0; background: var(--table); color: var(--parchment); font: 17px/1.5 var(--body); }
 .wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
 header { display: grid; gap: 6px; }
-h1 { margin: 0; font: 400 clamp(2.6rem, 9vw, 4.2rem)/1 var(--display); color: var(--brass); letter-spacing: 0.04em; text-shadow: 0 0 30px rgba(217, 166, 76, 0.3); }
+h1 { margin: 0; font: 400 clamp(2.6rem, 9vw, 4.2rem)/1 var(--display); color: var(--brass); letter-spacing: 0.04em;
+  text-shadow: 0 0.02em 0 #b8662a, 0 0.045em 0 #b8662a, 0.03em 0.03em 0 var(--line), -0.03em 0.03em 0 var(--line), 0.035em -0.01em 0 var(--line), -0.035em -0.01em 0 var(--line), 0 -0.03em 0 var(--line), 0 0.075em 0 var(--line); }
+.hero { position: relative; overflow: hidden; border: 4px solid var(--line); border-radius: 8px 30px 8px 30px; box-shadow: 0 0 0 2.5px #cfdcff; background: repeating-conic-gradient(from 4deg at 50% 96%, #34398f 0 9deg, #2b2f7c 9deg 18deg); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: #1b2454; border-top: 4px solid var(--line); }
+.cast { position: relative; z-index: 1; display: flex; justify-content: space-evenly; align-items: end; padding: 22px 8px 10px; }
+.cast .la { display: block; width: 17%; max-width: 132px; height: auto; aspect-ratio: 120 / 142; overflow: visible; filter: drop-shadow(0 0 1.5px #dfe7ff) drop-shadow(0 0 1.5px #dfe7ff); }
 .version { color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.links a { color: var(--parchment); text-decoration: none; border: 1.5px solid var(--rim); background: linear-gradient(#223066, #101838); border-radius: 8px; padding: 8px 14px; font-weight: 700; }
-.links a.play { border-color: var(--brass); background: linear-gradient(#b36b26, #6e3a12); }
-.links a:hover, .links a:focus-visible { border-color: var(--brass); outline: none; }
+.links a { color: var(--parchment); text-decoration: none; border: 2.5px solid var(--line); border-radius: 4px 12px 4px 12px; padding: 9px 16px 11px; font-weight: 700; background: linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 13%, transparent 13%), #3f58b8; box-shadow: inset 0 -4px 0 rgba(23, 20, 43, 0.28), 0 0 0 2px #a9b9ea; }
+.links a.play { background: linear-gradient(115deg, rgba(255, 255, 255, 0.36) 0 13%, transparent 13%), #f2b342; box-shadow: inset 0 -4px 0 rgba(120, 60, 10, 0.35), 0 0 0 2px #fff0c4; color: var(--line); }
+.links a:hover { filter: brightness(1.1); } .links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.tally a { text-decoration: none; color: inherit; background: var(--panel); border: 1.5px solid var(--rim); border-radius: 12px; padding: 12px 10px; text-align: center; }
-.tally a:hover, .tally a:focus-visible { border-color: var(--brass); outline: none; }
+.tally a { text-decoration: none; color: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0 16%, transparent 16%), var(--face); border: 3.5px solid var(--line); box-shadow: 0 0 0 2px var(--rim); border-radius: 5px 16px 5px 16px; padding: 12px 10px; text-align: center; }
+.tally a:hover, .tally a:focus-visible { box-shadow: 0 0 0 3px var(--brass); outline: none; }
 .tally b { display: block; font: 400 2.2rem/1 var(--display); }
 .tally span { color: var(--muted); font-size: 0.88rem; line-height: 1.2; display: block; margin-top: 4px; }
 .tally .you b { color: var(--brass); } .tally .q b { color: var(--ice); } .tally .ok b { color: var(--good); }
-section { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1.5px solid var(--rim); border-radius: 12px; padding: 18px 20px; min-width: 0; scroll-margin-top: 12px; }
-section.you { border-color: var(--brass); }
+section { background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 44px, transparent 44px), var(--panel); border: 3.5px solid var(--line); box-shadow: 0 0 0 2px var(--rim); border-radius: 7px 24px 7px 24px; padding: 18px 22px 20px; min-width: 0; scroll-margin-top: 12px; }
+section.you { box-shadow: 0 0 0 3px var(--brass); }
 h2 { margin: 0 0 10px; font: 400 1.6rem/1.1 var(--display); color: var(--brass); text-wrap: balance; }
 h3 { margin: 16px 0 6px; font-size: 1.02rem; color: var(--parchment); }
 h3:first-of-type { margin-top: 4px; }
@@ -175,35 +186,35 @@ code { font-size: 0.9em; color: var(--ice); background: rgba(156, 194, 255, 0.08
 .chip.done { background: rgba(99, 208, 122, 0.15); color: var(--good); }
 .chip.part { background: rgba(255, 154, 46, 0.15); color: var(--warn); }
 .chip.from { background: rgba(217, 166, 76, 0.13); color: var(--brass); text-transform: none; letter-spacing: 0; font-weight: 700; }
-details { border-top: 1px solid rgba(42, 58, 115, 0.7); padding: 8px 0; }
+details { padding-left: 16px !important; border-top: 1px solid rgba(118, 131, 184, 0.4); padding: 8px 0; }
 details:first-of-type { border-top: 0; }
 summary { cursor: pointer; font-weight: 700; list-style-position: outside; }
 summary small { color: var(--muted); font-weight: 400; }
 details > div { padding: 4px 0 4px 2px; }
 .bars { display: grid; gap: 8px; }
 .bar { display: grid; grid-template-columns: minmax(7.5em, 10em) 1fr 3.6em; gap: 10px; align-items: center; }
-.track { position: relative; height: 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.track { position: relative; height: 20px; border: 2.5px solid var(--line); border-radius: 5px; background: #0f1436; overflow: hidden; }
 .band { position: absolute; top: 0; bottom: 0; left: 40%; width: 20%; background: rgba(217, 166, 76, 0.14); }
 .mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(242, 231, 207, 0.35); }
-.fill { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 6px; }
+.fill { position: absolute; top: 0; bottom: 0; left: 0; border-right: 2.5px solid var(--line); }
 .pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 .pct.off { color: var(--warn); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .fact b { display: block; font: 400 1.9rem/1 var(--display); color: var(--parchment); }
 .fact span { color: var(--muted); font-size: 0.92rem; }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; padding: 0; list-style: none; }
-.skills li { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(42, 58, 115, 0.8); border-radius: 8px; padding: 8px 10px; font-size: 0.93rem; }
+.skills li { background: var(--face); border: 2.5px solid var(--line); border-radius: 4px 12px 4px 12px; padding: 8px 10px; font-size: 0.93rem; }
 .skills li b { display: block; color: var(--ice); font-weight: 700; }
 footer { color: var(--muted); font-size: 0.85rem; text-align: center; }
 .prs { list-style: none; padding: 0; gap: 10px; }
-.pr { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(42, 58, 115, 0.9); border-radius: 10px; padding: 12px 14px; }
+.pr { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; background: var(--face); border: 2.5px solid var(--line); border-radius: 4px 14px 4px 14px; padding: 12px 14px; }
 .pr .t { font-weight: 700; }
 .pr .t a { color: var(--ice); margin-right: 6px; }
 .pr .why, .pr .meta { grid-column: 1; color: var(--muted); font-size: 0.93rem; }
 .pr .why { color: var(--parchment); }
 .pr .act { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-button { font: 700 0.95rem/1 var(--body); border-radius: 8px; padding: 10px 14px; cursor: pointer; color: var(--parchment); border: 1.5px solid var(--brass); background: linear-gradient(#b36b26, #6e3a12); min-height: 44px; }
-button.ghost { border-color: var(--rim); background: linear-gradient(#223066, #101838); }
+button { font: 700 0.95rem/1 var(--body); border-radius: 4px 12px 4px 12px; padding: 10px 14px; cursor: pointer; color: var(--parchment); border: 2.5px solid var(--line); min-height: 44px; background: linear-gradient(115deg, rgba(255, 255, 255, 0.36) 0 13%, transparent 13%), #f2b342; box-shadow: inset 0 -4px 0 rgba(120, 60, 10, 0.35), 0 0 0 2px #fff0c4; color: var(--line); }
+button.ghost { background: linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 13%, transparent 13%), #3f58b8; box-shadow: inset 0 -4px 0 rgba(23, 20, 43, 0.28), 0 0 0 2px #a9b9ea; color: #fff; }
 button:hover, button:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
 button[disabled] { opacity: 0.55; cursor: default; outline: none; }
 .chip.wait { background: rgba(217, 166, 76, 0.15); color: var(--brass); }
@@ -222,6 +233,7 @@ button[disabled] { opacity: 0.55; cursor: default; outline: none; }
 </style>
 <div class="wrap">
   <header>
+    <div class="hero" aria-hidden="true"><div class="cast">${cast}</div></div>
     <h1>Shardfall</h1>
     <div class="version">${esc(DATA.version)} · ${esc(date(news[0]?.date))} · ${DATA.cardList.length} cards, ${champs.length} champions, ${DATA.deckOrder.filter(id => DATA.decks[id].isPlayable).length} starter decks</div>
     <nav class="links" aria-label="Links">

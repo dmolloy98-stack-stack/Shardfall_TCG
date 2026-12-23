@@ -113,6 +113,8 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
   champion is led by a hooded Shardkeeper.
 - **The menu's doors, the campaign map, the trophies, the home shards and the app icon** are in
   `js/art-menu.js`.
+- **Windows that explain something** (the welcome, a champion's ability, the big shard) show a picture beside
+  their words: `picWindow()` with a `WINDOW_ART` scene or a campaign stop, in `js/art-menu.js`.
 - **The big moments** (`js/moments.js`): the figure jumps into a band in its world's colour, with the words
   beside it.
 - **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big

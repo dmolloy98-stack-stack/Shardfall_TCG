@@ -249,8 +249,9 @@ ${figFace(60, 43, 6, m)}
 
 const figuresMade = new Map();
 const figureId = id => (FIGURES[id] ? id : "shardkeeper");
+const figureRecipe = (id, mood) => FIGURES[figureId(id)](mood === "lift" ? "win" : mood, mood === "lift");
 function figureHTML(id, mood = "idle") {
   const key = figureId(id) + " " + mood;
-  if (!figuresMade.has(key)) figuresMade.set(key, drawArt(`{ ~0,14\n${FIGURES[figureId(id)](mood === "lift" ? "win" : mood, mood === "lift")}\n}`, 120, 142).replace('class="la"', 'class="la figure"').replace("xMidYMid slice", "xMidYMax meet"));
+  if (!figuresMade.has(key)) figuresMade.set(key, drawArt(`{ ~0,14\n${figureRecipe(id, mood)}\n}`, 120, 142).replace('class="la"', 'class="la figure"').replace("xMidYMid slice", "xMidYMax meet"));
   return figuresMade.get(key);
 }

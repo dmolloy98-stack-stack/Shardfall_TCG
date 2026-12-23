@@ -165,7 +165,7 @@ their own story or coaching, then hand over to the same engine.
 | The badges for tribes and classes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
 | A champion's figure (end screen, campaign map, menu, deck tiles, speech bubbles) | `FIGURES` in `js/art-figures.js`, one drawing in three moods; `figureHTML(id, mood)` shows one |
 | The win, lose and draw screens | `endScreenHTML()` in `js/end-screen.js`; its words come from `js/progress.js` and `js/campaign.js` |
-| Pictures of the menu doors, campaign map, trophies, home shards, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
+| Pictures of the menu doors, campaign map, trophies, home shards, windows that explain something, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
 | What shows when the game's link is shared | the `og:` lines at the top of `index.html`; the picture is `assets/share.jpg`, drawn by `tools/make-icon.js` |
 | A small sign in the game's words (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) | type it in `data/ui_text.csv`; `inkText()` in `js/art-pieces.js` swaps it for its picture (`INK_SIGNS`) |
 | How windows, tiles, tabs and chips look | "ink panels" at the end of `css/style.css`: a kind of panel sets only `--face`, `--rim` and `--rim-w` |
