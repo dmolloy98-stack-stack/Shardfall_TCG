@@ -106,12 +106,15 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
 ## The screens around a match
 
 - **The champions as figures** (`js/art-figures.js`): one small standing drawing each, 120 x 142, in three
-  moods: `idle`, `win` and `lose`. Each celebrates and loses in character: IP Man bows either way, The
+  moods: `idle`, `win` and `lose`, and `lift`, which is `win` holding a piece of the big shard. Each celebrates and loses in character: IP Man bows either way, The
   Simplistic gives a thumbs up, Soul Shepard grins wickedly (a false trail, see the clue log in
   `docs/world.md`), Boss Level shows its own empty health bar. They are used on the end screens, the
   campaign map, the menu, the deck tiles and the speech bubbles, so a new champion needs one. A deck with no
   champion is led by a hooded Shardkeeper.
-- **The menu's doors, the campaign map, the trophies and the app icon** are in `js/art-menu.js`.
+- **The menu's doors, the campaign map, the trophies, the home shards and the app icon** are in
+  `js/art-menu.js`.
+- **The big moments** (`js/moments.js`): the figure jumps into a band in its world's colour, with the words
+  beside it.
 - **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big
   shapes: a badge is about 14 pixels wide on a table card.
 - **Signs typed in words** (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) are swapped for small pictures by `inkText()` in

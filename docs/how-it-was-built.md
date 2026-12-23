@@ -495,6 +495,9 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **Two big messages in one place hide each other.** Claiming the big shard showed a banner and a callout at
+  the same moment in the middle of the table, so the prize was never readable. Anything with news for the
+  player goes through `bigMoment()` (`js/moments.js`), which waits for its turn (23 Dec 2026).
 - **The computer ignores what `evaluate()` doesn't count.** It judges a card by how the position looks
   right after playing it. Maximum mana wasn't in the score, so it never played Early Harvest, and win
   rates would have said nothing about the card. When a new card does something new, check in test games
@@ -585,4 +588,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 101): two winning poses redrawn; nothing here changed.
+Last checked: 2026-12-23 (PR 102): the big moments.

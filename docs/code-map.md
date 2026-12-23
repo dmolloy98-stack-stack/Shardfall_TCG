@@ -165,7 +165,8 @@ their own story or coaching, then hand over to the same engine.
 | The badges for tribes and classes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
 | A champion's figure (end screen, campaign map, menu, deck tiles, speech bubbles) | `FIGURES` in `js/art-figures.js`, one drawing in three moods; `figureHTML(id, mood)` shows one |
 | The win, lose and draw screens | `endScreenHTML()` in `js/end-screen.js`; its words come from `js/progress.js` and `js/campaign.js` |
-| Pictures of the menu doors, campaign map, trophies, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
+| Pictures of the menu doors, campaign map, trophies, home shards, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
+| What shows when the game's link is shared | the `og:` lines at the top of `index.html`; the picture is `assets/share.jpg`, drawn by `tools/make-icon.js` |
 | A small sign in the game's words (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) | type it in `data/ui_text.csv`; `inkText()` in `js/art-pieces.js` swaps it for its picture (`INK_SIGNS`) |
 | How windows, tiles, tabs and chips look | "ink panels" at the end of `css/style.css`: a kind of panel sets only `--face`, `--rim` and `--rim-w` |
 | A champion that bends a core rule | its `rule:` clause in the Effect column; the rule itself is in the rules files (`js/rules-combat.js`, `js/rules-play.js` and others; list: `RULE_WORDS` in `js/effects.js`) |
@@ -191,6 +192,7 @@ their own story or coaching, then hand over to the same engine.
 | Health bar and big hits (white chunk, red screen edges, fresh cracks) | `hpBarHTML()`, `bigHit()`, `BIG_HIT` in `js/board.js`; the chunk drains in `js/motion.js` |
 | The computer aims before it acts | `aiDecide()` in `js/ai.js` picks the move without making it (`aiStep()` is decide-and-do); `scheduleAI()` in `js/ui.js` shows `aiAim()` (`js/fx.js`) first |
 | Heavy attacks wind up, bonuses add up, LETHAL, the killing blow | `windUp()`, `attackParts()`, `finale()` in `js/fx.js`; `fightPreview()` (lethal) in `js/previews.js`; the end screen's numbers and badges in `js/progress.js` |
+| A champion levels up, a new Boss Level phase, the big shard is claimed | `bigMoment()` in `js/moments.js` (they queue, and wait for a banner to finish); the words are the `moment_` rows of `data/ui_text.csv`, the poses `win` and `lift` in `js/art-figures.js` |
 | Spell previews on targets, end-of-turn hourglass, cards reacting to deaths | `targetPreview()`, `eotBadge()` in `js/previews.js`; `reactToDeath()` in `js/fx.js` |
 | Two players on one device: the pass-the-device screen (between turns, before and after blocking, a question on the other player's turn) | `checkHandOver()`, `curtainKind()`, `curtainHTML()` and `takeDevice()` in `js/board.js`; who holds the device is `U.seat`, and `viewIdx()` in `js/ui.js` shows their side; the words are the `curtain_…` rows in `data/ui_text.csv`; test: the "two players" screen tests |
 | Who wins: 0 health, both at once (a draw), an empty deck | `checkHealthWin()` and `deckOut()` in `js/rules-combat.js`; damage to everything at once (`damageEverything()` in `js/engine.js`) hits both players before checking, so both falling is a draw; test: `tools/combat-test.js` |

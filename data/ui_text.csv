@@ -171,6 +171,13 @@ sr_tired,"Tired: it attacked, so it can't block until its next turn",Board
 sr_ready,Ready to attack,Board
 sr_can_block,Can block,Board
 banner_attacked,Block the attack!,Board
+moment_level_up,Level up!,Board
+moment_shard,The big shard is claimed!,Board
+moment_card,+1 card,Board
+moment_cards,+{n} cards,Board
+moment_no_card,No card: the deck is empty,Board
+moment_phase_2,It draws 1 extra card each turn.,Board
+moment_phase_3,"It draws 1 extra card each turn, and its characters get +1 Attack and +1 Health.",Board
 banner_home_shard,"{turn} · {shard}: a card, not mana",Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
 target_strike,an enemy character to take {damage} damage (an ability: not an attack),Board

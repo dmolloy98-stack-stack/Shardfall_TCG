@@ -257,9 +257,7 @@ onGameEvent((type, d) => {
   } else if (type === "draw") {
     U.drawn.set(d.uid, now);
   } else if (type === "champLevel") {
-    const who = S.players[d.player], info = DATA.championAbilities[d.id];
-    banner(`${info.name}: LEVEL UP`);
-    floatText(L.midX, L.words[sideOf(d.player)], "CHAMPION LEVEL UP", "#ffd27a");
+    levelUpMoment(d.player, d.id);   // the champion jumps in (js/moments.js)
   } else if (type === "shardFall") {
     U.shardFellAt = now;
     later(250, () => { addTrauma(0.95); impactAt(L.shard.x, L.shard.y, 12); sparkle(L.shard.x, L.shard.y, 30); });
@@ -274,17 +272,14 @@ onGameEvent((type, d) => {
       if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
     });
   } else if (type === "shardClaim") {
-    const who = S.players[d.player];
     later(delay + 120, () => {
       addTrauma(0.85);
       for (let k = 0; k < 3; k++) sparkle(L.shard.x + (k - 1) * 30, L.shard.y + (k - 1) * 20, 22);
       impactAt(L.shard.x, L.shard.y, 14);
-      banner(`${who.name} claims the big shard`);
-      callout(`${d.drawn ? `+${d.drawn} card${d.drawn > 1 ? "s" : ""}` : "No card"}${d.extra ? " · " + d.extra : ""}`);
+      shardMoment(d);
     });
   } else if (type === "champPhase") {
-    banner(`Boss Level: ${BOSS_PHASES[d.phase]}`);
-    floatText(L.midX, L.words[sideOf(d.player)], BOSS_PHASES[d.phase], "#ff8a5e");
+    phaseMoment(d.player, d.phase);
   } else if (type === "manaToken") {
     floatText(L.mana[sideOf(d.player)].x, L.mana[sideOf(d.player)].y, "+1 MANA", "#ffd27a", true);
   } else if (type === "homeShard") {

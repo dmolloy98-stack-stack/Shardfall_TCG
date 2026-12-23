@@ -61,6 +61,9 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **The champion takes part in the big moments** (owner's go-ahead from a list Claude made). It
+  jumps in when it levels up, and holds up a piece of the shard when its player claims it. The computer's
+  aiming arrow is inked, the home shards have pictures, and a shared link shows all five champions.
 - 23 Dec 2026: **Everything gets the line-art style, to keep the game consistent** (owner). The win and lose
   screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
   deck choice, the trophies, an app icon, the tribe and class badges, every window, tab and bubble, hits and

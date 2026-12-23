@@ -3,6 +3,7 @@
 //   idle   standing ready        win   celebrating, each in its own way        lose   how it takes a loss
 // 120 wide, 142 high, feet at the bottom. The recipe language is in js/art-kit.js; who each champion is
 // is in docs/world.md (IP Man bows whether he wins or loses; The Simplistic says everything is fine).
+//   lift   the winning face again, holding a piece of the big shard (js/moments.js)
 //   figureHTML("ip_man", "win")   the picture's HTML
 
 // Two eyes and a mouth in each mood.
@@ -26,6 +27,15 @@ ${s > 0 && held ? `{ ~${hx},${hy}\n${held}\n}\n` : ""}${box ? `s ${skin} b ${art
 };
 const figTear = (x, y) => `{ dr0,9\nf t2 M${x} ${y}q4 6 0 8q-4 -2 0 -8Z\n}`;
 
+// The piece of the big shard a champion holds up when it claims it: its tip at the top, the hand at 0,0.
+const figPrize = (x = 0, y = 0, s = 1.15) => `{ ~${x},${y},0,${s} bo-3
+s v1 M-7 2L-12 -25L-3 -47L9 -33L8 2L0 8Z
+f #f3c6ff M-3 -47L-12 -25L-1 -22Z
+f #6c9cff M9 -33L-1 -22L0 8L8 2Z
+f #4fdcae M-7 2L-9.500 -11L-0.500 -6L0 8Z
+l.7 M-12 -25L-1 -22L9 -33M-3 -47L-1 -22L0 8
+i.8 w M-8.500 -26L-5.500 -36
+}`;
 // The Simplistic's win: a turnip on one hip and a big thumbs up. Everything is fine.
 const figThumbUp = `{ @43,72 sw1.5
 ${artTurnip(25, 86, 0.8)}
@@ -53,14 +63,14 @@ s.8 w M50.500 53Q60 58.500 69.500 53Q68 63.500 60 64Q52 63.500 50.500 53Z
 l.6 M51.500 56.500L54 59.500L56 57.500L58 60.500L60 58.500L62 60.500L64 57.500L66 59.500L68.500 56.500`;
 
 const FIGURES = {
-  the_simplistic: m => `s r2 M32 116Q24 76 46 62H74Q96 76 88 116Q60 125 32 116Z
+  the_simplistic: (m, lift) => `s r2 M32 116Q24 76 46 62H74Q96 76 88 116Q60 125 32 116Z
 f r3 M38 117Q32 84 46 70L50 119Z
 s d3 o 49 121 8 4.5
 s d3 o 71 121 8 4.5
 s g2 M38 112Q38 72 52 62H68Q82 72 82 112Q60 118 38 112Z
 s.8 y2 M53 88H67V101H53Z
 l.6 M51 91l4 1M63 86l-1 4M67 98l3 1M57 103l1 -4
-${m === "win" ? figThumbUp : figArms(m, { c: "g3", skin: "h1" })}
+${m === "win" && !lift ? figThumbUp : figArms(m, { c: "g3", skin: "h1", held: lift ? figPrize() : "" })}
 s cr M43 65Q60 76 77 65L80 74Q60 86 40 74Z
 { @60,64 sw${m === "lose" ? 3 : 1.5}
 s d1 M39 42Q38 16 60 16Q82 16 81 42Q81 54 75 57H45Q39 54 39 42Z
@@ -76,11 +86,11 @@ s.7 g1 M60 5Q51 1 52 -8Q58 -6 60 0Q62 -6 68 -8Q69 1 60 5Z
 }
 }`,
 
-  the_man_ape: m => `t13 o2 M47 102L43 115
+  the_man_ape: (m, lift) => `t13 o2 M47 102L43 115
 t13 o2 M73 102L77 115
 s h1 o 40 121 10 5
 s h1 o 80 121 10 5
-${m === "idle" ? "" : figArms(m, { dx: 27, y: 68, w: 14, c: "o2", skin: "h1", r: 9 })}
+${m === "idle" ? "" : figArms(m, { dx: 27, y: 68, w: 14, c: "o2", skin: "h1", r: 9, held: lift ? figPrize(0, -4) : "" })}
 s o2 M27 98Q22 62 44 54H76Q98 62 93 98Q60 118 27 98Z
 s h1 M42 98Q35 68 56 65Q60 68 64 65Q85 68 78 98Q60 108 42 98Z
 l.8 M60 70V98M49 84Q54 88 60 84Q66 88 71 84
@@ -116,15 +126,16 @@ s.7 t2 M60 11l5.5 7l-5.5 7l-5.5 -7Z
 ${m === "lose" ? "{ ~60,8,0,0.9\ns y2 M-14 6Q-8 -8 0 -10Q8 -8 14 6L8 3L4 9L0 2L-5 9L-8 3Z\ns.7 d3 b -2 -15 4 6 1\n}" : ""}
 }`,
 
-  ip_man: m => `s k o 49 122 9 4.5
+  ip_man: (m, lift) => `s k o 49 122 9 4.5
 s k o 71 122 9 4.5
-{ @60,120 sw${m === "idle" ? 1 : 0.6}
+{ @60,120 sw${m === "idle" || lift ? 1 : 0.6}
 s b4 M33 119Q35 76 48 64H72Q85 76 87 119Q60 126 33 119Z
 f b3 M39 119Q39 80 50 69L54 73Q46 92 48 122Z
 l.8 M60 70V122M60 80Q68 76 74 69
 s.6 y2 o 60 106 1.8 1.8
 s.6 y2 o 60 115 1.8 1.8
-${m === "idle" ? `t10 b4 M43 74Q30 90 46 98
+${m === "idle" || lift ? `${lift ? figPrize(105, 46, 1) : ""}
+t10 b4 M43 74Q30 90 46 98
 { @78,74 st10,-4,-8 bo-2
 t10 b4 M77 74L92 84L101 72
 s w M96 73L105 78L108 71L99 66Z
@@ -158,7 +169,7 @@ s.6 p1 M100 60q6 -5 10 1q-3 5 -10 -1Z
 s.6 w M12 72q6 -5 10 1q-3 5 -10 -1Z
 }` : ""}`,
 
-  boss_level: m => `s s4 M40 102H54V118H40ZM66 102H80V118H66Z
+  boss_level: (m, lift) => `s s4 M40 102H54V118H40ZM66 102H80V118H66Z
 s s3 M34 115H56V124H34ZM64 115H86V124H64Z
 s r3 M27 112L30 62H90L93 112L82 105L71 112L60 105L49 112L38 105Z
 s s4 M51 48H69V64H51Z
@@ -166,7 +177,7 @@ s v2 M34 60H86V74H80V96H72V106H48V96H40V74H34Z
 f v1 M37 63H50V73H43V92H40.500V74H37Z
 s k M48 74H72V90H66V96H54V90H48Z
 ${m === "lose" ? "f s4 M51 78H55V86H51ZM58 78H62V86H58ZM65 78H69V86H65Z" : "{ @60,84 pu\nf p2 M51 78H55V86H51Z\nf y2 M58 78H62V86H58Z\nf t2 M65 78H69V86H65Z\n}"}
-${figArms(m, { dx: 30, y: 68, w: 10, c: "s4", skin: "s3", r: 8, box: true })}
+${figArms(m, { dx: 30, y: 68, w: 10, c: "s4", skin: "s3", r: 8, box: true, held: lift ? figPrize(0, -4) : "" })}
 s y2 M20 56H42V74H34V80H18V64H20Z
 f y1 M23 59H33V63H21V67H23Z
 s y2 M100 56H78V74H86V80H102V64H100Z
@@ -185,7 +196,7 @@ s k M30 -12H90V-3H30Z
 ${m === "win" ? "f g2 M33 -9H87V-6H33Z\nf g1 M33 -9H87V-8H33Z" : m === "lose" ? "f r2 M33 -9H37V-6H33Z" : "f r2 M33 -9H87V-6H33Z\nf r1 M33 -9H87V-8H33Z"}
 ${m === "win" ? "{ dr0,-14\ns.6 t2 M10 34h7v7h-7ZM104 26h7v7h-7Z\ns.6 p2 M18 12h6v6h-6ZM98 6h6v6h-6Z\n}" : m === "lose" ? "{ dr0,10\ns.6 s2 M24 90h6v6h-6ZM92 94h6v6h-6Z\n}" : ""}`,
 
-  soul_shepard: m => `${m === "lose" ? "" : `s d2 M97 124L100 40Q100 24 90 23Q80 23 81 33Q83 39 88 37Q87 33 89 31Q94 30 94 40L91 124Z
+  soul_shepard: (m, lift) => `${m === "lose" || lift ? "" : `s d2 M97 124L100 40Q100 24 90 23Q80 23 81 33Q83 39 88 37Q87 33 89 31Q94 30 94 40L91 124Z
 l.6 M95 60l4 -1.500M94 74l4 -1.5`}
 s v4 M30 121Q33 78 48 64H72Q87 78 90 121Q60 129 30 121Z
 f v3 M36 121Q38 84 50 70Q52 96 48 124Z
@@ -194,8 +205,7 @@ s s4 M39 72Q60 87 81 72L87 84Q60 101 33 84Z
 ${m === "lose" ? `t9 v4 M42 82Q36 98 54 102
 t9 v4 M78 82Q84 98 66 102
 s s1 M52 98Q60 93 68 98Q70 105 60 106Q50 105 52 98Z
-l.6 M60 96V105` : `t9 v4 M79 80Q92 86 93 72
-s s1 o 94 70 6 5.5
+l.6 M60 96V105` : `${lift ? `{ @79,80 sw3\nt9 v4 M79 80Q100 88 105 66\ns s1 o 105.500 62 6.500 6\n${figPrize(106, 57)}\n}` : "t9 v4 M79 80Q92 86 93 72\ns s1 o 94 70 6 5.5"}
 { @41,80 sw${m === "win" ? 8 : 5}
 t9 v4 ${m === "win" ? "M41 80Q22 74 24 50" : "M41 80Q26 80 27 61"}
 { ~${m === "win" ? "24,44" : "27,59"}
@@ -220,14 +230,14 @@ ${artSoul(16, m === "win" ? 92 : 108, 0.6, `s.8 y2 M-18 -9Q0 -16 18 -9Q0 -3 -18 
 ${artSoul(106, m === "win" ? 98 : 110, 0.56, `s.8 t2 o -12 -6 4 4\ns.8 t2 o 12 -6 4 4`, "t1", m === "win" ? "bo-11" : "bo-3")}`,
 
   // A deck with no champion is led by a Shardkeeper: the player.
-  shardkeeper: m => `s d4 o 49 122 9 4.5
+  shardkeeper: (m, lift) => `s d4 o 49 122 9 4.5
 s d4 o 71 122 9 4.5
 s b3 M31 119Q33 76 47 62H73Q87 76 89 119Q60 127 31 119Z
 f b4 M37 119Q38 82 50 69L52 122Z
 l.8 M60 74V123
 s y2 M44 66Q60 76 76 66L79 75Q60 86 41 75Z
 s.8 v1 M60 74L66 81L60 90L54 81Z
-${figArms(m, { c: "b3", skin: "h1", held: m === "win" ? "{ ~0,-15,0,0.8\ns v1 M0 -20L9 -7L7 11L0 19L-8 10L-9 -8Z\nf #e6dbff M0 -18L-7.5 -7.500L0.5 -3Z\nl.5 M-9 -8L0.5 -3L9 -7M0.5 -3L0 19\n}" : "" })}
+${figArms(m, { c: "b3", skin: "h1", held: lift ? figPrize() : m === "win" ? "{ ~0,-15,0,0.8\ns v1 M0 -20L9 -7L7 11L0 19L-8 10L-9 -8Z\nf #e6dbff M0 -18L-7.5 -7.500L0.5 -3Z\nl.5 M-9 -8L0.5 -3L9 -7M0.5 -3L0 19\n}" : "" })}
 { ~0,${m === "lose" ? 5 : 0} @60,62 sw1.5
 s b3 M37 46Q33 12 60 10Q87 12 83 46Q82 62 60 66Q38 62 37 46Z
 f b4 M40 50Q36 24 52 15Q42 34 46 60Z
@@ -241,6 +251,6 @@ const figuresMade = new Map();
 const figureId = id => (FIGURES[id] ? id : "shardkeeper");
 function figureHTML(id, mood = "idle") {
   const key = figureId(id) + " " + mood;
-  if (!figuresMade.has(key)) figuresMade.set(key, drawArt(`{ ~0,14\n${FIGURES[figureId(id)](mood)}\n}`, 120, 142).replace('class="la"', 'class="la figure"').replace("xMidYMid slice", "xMidYMax meet"));
+  if (!figuresMade.has(key)) figuresMade.set(key, drawArt(`{ ~0,14\n${FIGURES[figureId(id)](mood === "lift" ? "win" : mood, mood === "lift")}\n}`, 120, 142).replace('class="la"', 'class="la figure"').replace("xMidYMid slice", "xMidYMax meet"));
   return figuresMade.get(key);
 }
