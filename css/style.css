@@ -2,7 +2,8 @@
    Layout: the menu and Almanac are normal scrolling pages; the game board is a
    fixed 1440x1000 stage (the same virtual size as the LÖVE version) scaled to fit. */
 :root {
-  --shard-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M20 1L36 14L32 38L20 47L8 38L4 14Z' fill='%23a78bfa' stroke='%23f1ebff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4 14L20 20L36 14M20 20L20 47M8 38L20 20L32 38' stroke='%23f1ebff' stroke-width='1' fill='none' opacity='.75'/%3E%3C/svg%3E");
+  --line: #17142b;      /* the ink every drawing is outlined with (js/art-kit.js) */
+  --ink-text: 0 2px 0 var(--line), 0 -1.5px 0 var(--line), 1.7px 0 0 var(--line), -1.7px 0 0 var(--line), 1.2px 1.4px 0 var(--line), -1.2px 1.4px 0 var(--line), 1.2px -1.2px 0 var(--line), -1.2px -1.2px 0 var(--line);   /* white letters with an ink edge */
   --table: #070a18;
   --wood: #101838;      /* (old name) now the deep indigo of the crystal buttons and bars */
   --wood-hi: #223066;
@@ -66,22 +67,24 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ buttons */
 .btn {
   appearance: none;
-  border: 2px solid var(--brass-dim);
-  background: linear-gradient(var(--wood-hi), var(--wood));
-  color: var(--parchment);
+  border: 2.5px solid var(--line);
+  border-radius: 4px 12px 4px 12px;
+  /* one flat colour with a pale facet in the corner and a darker foot, inside an ink line */
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 13%, transparent 13%), var(--btn, #3f58b8);
+  color: #fff;
   padding: 0.6em 1.3em;
-  border-radius: 6px;
   font-family: var(--font-display);
   font-size: 1.15rem;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
-  transition: border-color 0.15s, transform 0.1s, filter 0.15s;
+  text-shadow: 0 1px 0 rgba(23, 20, 43, 0.75);
+  box-shadow: 0 0 0 1.5px var(--btn-rim, rgba(var(--ice), 0.7)), inset 0 -4px 0 rgba(23, 20, 43, 0.3), 0 4px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, filter 0.15s;
 }
-.btn:hover:not(:disabled) { border-color: var(--brass); filter: brightness(1.12); }
+.btn:hover:not(:disabled) { --btn-rim: #fff; filter: brightness(1.1); }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { border-color: var(--brass); background: linear-gradient(#b36b26, #6e3a12); }
+.btn-primary { --btn: #f2b445; --btn-rim: #fff0c4; color: var(--line); text-shadow: none; }
 .btn-small { font-size: 1rem; padding: 0.4em 0.9em; }
 
 /* --------------------------------------------------------------------- menu */
@@ -164,7 +167,7 @@ button { font: inherit; color: inherit; }
 .door-title { font-family: var(--font-display); font-size: 34px; line-height: 1; }
 .door-text { color: rgba(242, 231, 207, 0.8); font-size: 15px; line-height: 1.35; }
 .door .door-go { margin-top: 6px; pointer-events: none; }
-.door-main .door-go { background: linear-gradient(#ffd27a, #e08a1e); color: #2a1606; }
+.door-main .door-go { --btn: #f2b445; --btn-rim: #fff0c4; color: var(--line); text-shadow: none; }
 .menu-actions.minor { justify-content: center; }
 /* The version line under the menu buttons; it opens What's new */
 .menu-version { appearance: none; justify-self: center; background: none; border: 0; padding: 10px 14px; min-height: 44px; cursor: pointer;
@@ -325,13 +328,12 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .card .glint { animation: none; background-position: 50% 0; opacity: 0.5; } }
 .card .medal { position: absolute; left: 0.4em; top: 0.4em; width: 1.7em; height: 1.7em; }
 .card .cost {
-  position: absolute; right: 0.25em; top: 0.25em;
-  width: 1.6em; height: 1.6em;
+  position: absolute; right: 0.1em; top: 0.1em;
+  width: 1.95em; height: 1.95em;
   display: grid; place-items: center;
   font-weight: 800; font-size: 0.8em;
-  color: #fff4d6;
-  background: radial-gradient(circle at 35% 30%, #f3b347, #9a4f12);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  color: var(--line);
+  background: var(--art-cost) center / 100% 100% no-repeat;
 }
 .card .name {
   position: absolute; left: 2.15em; right: 1.9em; top: 0.45em;
@@ -364,6 +366,11 @@ button { font: inherit; color: inherit; }
   font-weight: 800; font-size: 1.05em;
   font-variant-numeric: tabular-nums;
 }
+/* crossed swords and a heart, drawn (js/art-pieces.js); the heart turns red and cracks when hurt */
+.stats .a, .stats .h, .statline .a, .statline .h { display: inline-flex; align-items: center; gap: 0.08em; }
+.stats .a::before, .stats .h::before, .statline .a::before, .statline .h::before { content: ""; flex: none; width: 1.15em; height: 1.15em; background: var(--art-attack) center / contain no-repeat; }
+.stats .h::before, .statline .h::before { background-image: var(--art-health); }
+.stats .h.low::before { background-image: var(--art-hurt); }
 .card .stats .a { color: var(--atk); }
 .card .stats .h { color: var(--hp); }
 .card .stats .low { color: var(--danger); }
@@ -377,11 +384,8 @@ button { font: inherit; color: inherit; }
   font-size: 0.85em; font-weight: 800;
 }
 .card .sick { position: absolute; left: 0.9em; top: 3.15em; font-size: 0.85em; font-weight: 800; color: #5a4632; }
-/* Card backs carry the shard emblem. */
-.card.back {
-  background: var(--shard-emblem) center / 46% no-repeat, radial-gradient(circle at 50% 45%, #4b2e86, #1c1233 72%);
-  box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.5), inset 0 0 0 0.25em #8f7ad6, inset 0 0 0 0.5em rgba(20, 10, 40, 0.6);
-}
+/* Card backs: a shard on violet (js/art-pieces.js). */
+.card.back { background: var(--art-back) center / 100% 100% no-repeat; box-shadow: 0 0 0 0.2em var(--line), 0 0.3em 0.6em rgba(0, 0, 0, 0.5); }
 
 /* ------------------------------------------------------------------ game */
 #game {
@@ -441,10 +445,12 @@ button, .btn { touch-action: manipulation; }
   color: var(--parchment);
   cursor: pointer;
 }
-.pile.deck { background: linear-gradient(rgba(28, 18, 51, 0.6), rgba(28, 18, 51, 0.6)), var(--shard-emblem) center / 62% no-repeat, radial-gradient(circle at 50% 40%, #4b2e86, #1c1233 75%); box-shadow: 3px -3px 0 #1b2336, 6px -6px 0 #141a28, 0 6px 12px rgba(0,0,0,.5); border: 2px solid var(--fc); }
-.pile.grave { background: radial-gradient(circle at 50% 40%, #2a2038, #120c1e 80%); border: 2px solid #7d6aa8; box-shadow: 0 6px 12px rgba(0,0,0,.5); }
-.pile b { display: block; font-size: 21px; }
-.pile { font-size: 11px; }
+/* The deck is a stack of card backs with an edge in its world's colour; the graveyard a headstone. */
+.pile { font-size: 11px; border: 2px solid var(--line); }
+.pile b { display: block; font-size: 23px; line-height: 1.05; }
+.pile.deck { background: var(--art-back) center / 100% 100% no-repeat; color: #fff; text-shadow: var(--ink-text);
+  box-shadow: 0 0 0 2.5px var(--fc), 0 0 0 4.5px var(--line), 4px -4px 0 4px #6a4bb0, 4px -4px 0 6px var(--line), 0 9px 10px rgba(0, 0, 0, 0.4); }
+.pile.grave { background: var(--art-grave) center / 100% 100% no-repeat; color: var(--line); box-shadow: 0 0 0 2.5px #7d6aa8, 0 0 0 4.5px var(--line), 0 9px 10px rgba(0, 0, 0, 0.4); }
 
 .field-card { position: absolute; cursor: pointer; }
 /* characters on the table are drawn bigger than cards in the hand, the back row smaller */
@@ -470,17 +476,17 @@ button, .btn { touch-action: manipulation; }
 .battle-tag {
   position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
   padding: 2px 9px; border-radius: 9px; font: 800 13px/1.25 var(--font-body); letter-spacing: 0.04em;
-  background: rgba(10, 8, 20, 0.88); color: #ffd9cc; border: 1px solid var(--danger); z-index: 3;
+  background: rgba(23, 20, 43, 0.94); color: #ffd9cc; border: 1.5px solid var(--danger); z-index: 3;
 }
 #prompt .btn { white-space: nowrap; }
 /* Battle: the strip that replaces the row of steps, and the glowing edge of the table (js/battle.js) */
-.battle-strip { position: absolute; left: 470px; top: 374px; width: 500px; height: 26px; box-sizing: border-box; border-radius: 6px;
+.battle-strip { position: absolute; left: 470px; top: 374px; width: 500px; height: 26px; box-sizing: border-box; border-radius: 3px 9px 3px 9px;
   display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; white-space: nowrap; overflow: hidden;
-  font: 600 15px/1 var(--font-body); color: #ffe3da; border: 1.5px solid #ff6a4f;
-  background: linear-gradient(90deg, rgba(120, 20, 10, 0.75), rgba(175, 35, 18, 0.95) 30%, rgba(175, 35, 18, 0.95) 70%, rgba(120, 20, 10, 0.75)); }
+  font: 600 15px/1 var(--font-body); color: #fff; border: 2px solid var(--line);
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0 5%, transparent 5%), #b8382c; box-shadow: 0 0 0 1.5px #ffb9a8; }
 .battle-strip b { font-weight: 800; letter-spacing: 0.16em; }
-.battle-strip.blue { color: #e1efff; border-color: #7fb8ff; background: linear-gradient(90deg, rgba(14, 40, 90, 0.75), rgba(30, 80, 160, 0.95) 30%, rgba(30, 80, 160, 0.95) 70%, rgba(14, 40, 90, 0.75)); }
-.face-btn.go.block { border-color: #7fb8ff; background: rgba(30, 80, 160, 0.9); color: #e1efff; }
+.battle-strip.blue { background: linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0 5%, transparent 5%), #2f62a8; box-shadow: 0 0 0 1.5px #b9d9ff; }
+.face-btn.go.block { background: #2f62a8; box-shadow: 0 0 0 1.5px #b9d9ff, inset 0 -3px 0 rgba(23, 20, 43, 0.3); }
 .battle-edge { position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 6px;
   box-shadow: inset 0 0 0 4px rgba(226, 85, 61, 0.85), inset 0 0 60px rgba(226, 85, 61, 0.45); }
 .battle-edge.blue { box-shadow: inset 0 0 0 4px rgba(110, 170, 255, 0.85), inset 0 0 60px rgba(110, 170, 255, 0.45); }
@@ -495,8 +501,8 @@ button, .btn { touch-action: manipulation; }
 .field-card.blocked .battle-tag { color: #d6ebff; border-color: #8fc7ff; }
 .field-card.pulled .battle-tag { color: #ffe7b3; border-color: #ffd27a; }
 .field-card.tired .battle-tag { color: rgba(242, 231, 207, 0.75); border-color: rgba(242, 231, 207, 0.35); }
-.face-btn.clear { border-style: solid; border-color: rgba(242, 231, 207, 0.4); background: rgba(20, 16, 34, 0.75); color: #f2e7cf; }
-.face-btn.go { border-style: solid; background: rgba(150, 30, 12, 0.8); }
+.face-btn.clear { background: #3a3358; box-shadow: 0 0 0 1.5px rgba(242, 231, 207, 0.6), inset 0 -3px 0 rgba(23, 20, 43, 0.3); }
+.face-btn.go { background: #b8382c; }
 .field-card.hit .card { animation: hit 0.45s; }
 @keyframes hit {
   0% { filter: none; } 15% { filter: sepia(1) saturate(6) hue-rotate(-30deg); translate: -5px 2px; }
@@ -539,11 +545,12 @@ button, .btn { touch-action: manipulation; }
 /* middle band */
 .phases { position: absolute; left: 470px; top: 378px; width: 500px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .phase-step {
-  text-align: center; padding: 4px 0; border-radius: 5px;
+  text-align: center; padding: 3px 0; border-radius: 3px 9px 3px 9px; border: 2px solid var(--line);
   font-weight: 800; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
   background: rgba(0,0,0,.35); color: rgba(242,231,207,.5);
 }
-.phase-step.on { background: var(--brass); color: var(--ink); }
+.phase-step:not(.on) { box-shadow: 0 0 0 1px rgba(var(--ice), 0.35); }
+.phase-step.on { background: linear-gradient(115deg, #ffe08a 0 14%, transparent 14%), #f2b445; color: var(--line); box-shadow: 0 0 0 1.5px #fff0c4; }
 .instruction { position: absolute; left: 400px; width: 640px; top: 410px; text-align: center; font-size: 15px; color: rgba(242,231,207,.75); }
 .turn-info { position: absolute; left: 104px; top: 378px; font-size: 15px; line-height: 1.35; }
 .turn-info b { font-family: var(--font-display); font-weight: 400; font-size: 22px; color: var(--brass); display: block; }
@@ -552,8 +559,8 @@ button, .btn { touch-action: manipulation; }
 @keyframes glow { 50% { box-shadow: 0 0 18px rgba(217,166,76,.8); } }
 .face-btn {
   position: absolute; left: 520px; top: 400px; width: 400px; height: 32px;
-  border-radius: 8px; border: 2px dashed var(--danger);
-  background: rgba(120, 25, 10, 0.55); color: #ffd9cc; font-weight: 800; font-size: 18px; letter-spacing: 0.04em;
+  border-radius: 4px 12px 4px 12px; border: 2.5px solid var(--line);
+  background: #7c2620; box-shadow: 0 0 0 1.5px #ffb9a8, inset 0 -3px 0 rgba(23, 20, 43, 0.3); color: #fff; font-weight: 800; font-size: 18px; letter-spacing: 0.04em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; z-index: 5;
   cursor: pointer;
 }
@@ -666,15 +673,15 @@ button, .btn { touch-action: manipulation; }
 }
 .si-life { position: relative; width: 34px; height: 41px; flex: none; }
 .si-life svg { width: 100%; height: 100%; }
-.si-life b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 3px; font-size: 14px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000; font-variant-numeric: tabular-nums; }
+.si-life b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 3px; font-size: 15px; font-weight: 800; color: #fff; text-shadow: var(--ink-text); font-variant-numeric: tabular-nums; }
 .si-text { display: grid; gap: 1px; min-width: 0; line-height: 1.15; }
 .si-name { font-size: 12px; font-weight: 800; color: var(--pc); text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.si-mana { display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.si-mana { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .si-mana b { color: var(--parchment); font-size: 14px; }
 .si-mana svg { width: 12px; height: 15px; flex: none; }
 .si-mana.broke { animation: nudge 0.4s, broke 0.6s; }
 .si-hand { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.si-token { position: static; width: 24px; height: 24px; margin-left: 4px; font-size: 11px; }
+.mana-token.si-token { position: static; width: 24px; height: 24px; margin: -1px 0; font-size: 11px; }
 .si-player.targetable { border-color: var(--target); box-shadow: 0 0 0 2px var(--target), 0 0 14px var(--target); animation: pulse 1.1s ease-in-out infinite; }
 .si-player.attackable { border-color: var(--danger); box-shadow: 0 0 0 2px var(--danger), 0 0 14px var(--danger); animation: pulse 1.1s ease-in-out infinite; }
 .si-player.danger .si-life { animation: heartbeat 1.25s ease-in-out infinite; border-radius: 50%; }
@@ -884,22 +891,30 @@ dl.words dd { margin: 0; }
 .zone-label.front-label { width: 110px; }
 .zone-label.back-label { writing-mode: vertical-rl; rotate: 180deg; text-align: center; font-size: 10px; width: 14px; }
 
-/* crystal icons */
-.c-facet { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; }
-.c-shine { fill: url(#g-shine); opacity: 0.55; }
-.c-crack { fill: none; stroke: #2a0612; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Crystals: flat facets under thick ink, like the cards (js/art-pieces.js). --c is the crystal's
+   colour, --rim the pale edge that lifts it off a dark table. */
+.crystal { overflow: visible; stroke-linejoin: round; stroke-linecap: round; --rim: color-mix(in srgb, var(--c) 45%, #fff); }
+.c-body { fill: var(--c); }
+.c-tones { opacity: var(--tones, 1); }
+.c-lit { fill: #fff; opacity: 0.62; }
+.c-soft { fill: #fff; opacity: 0.3; }
+.c-dim { fill: var(--line); opacity: 0.14; }
+.c-deep { fill: var(--line); opacity: 0.32; }
+.c-facet, .c-ink, .c-rim, .c-glint, .c-crack { fill: none; stroke: var(--line); }
+.c-facet { stroke-width: 1.5; }
+.c-ink { stroke-width: 3.4; }
+.c-rim { stroke: var(--rim); stroke-width: 7; }
+.c-glint { stroke: #fff; stroke-width: 2.4; }
+.c-crack { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* player plate: life crystal, name and health */
 .plate { position: absolute; height: 60px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .plate .life { position: relative; width: 48px; height: 58px; flex: none; }
 .life-crystal { width: 100%; height: 100%; filter: drop-shadow(0 0 6px var(--life-glow)); transition: filter 0.4s; }
-.life-crystal .c-body { fill: url(#g-life); stroke: #d4ffdf; stroke-width: 1; }
-.life-crystal.healthy { --life-glow: rgba(63, 210, 107, 0.55); }
-.life-crystal.hurt { --life-glow: rgba(255, 154, 46, 0.6); }
-.life-crystal.hurt .c-body { fill: url(#g-life-hurt); stroke: #ffe2b8; }
-.life-crystal.low { --life-glow: rgba(255, 59, 59, 0.7); }
-.life-crystal.low .c-body { fill: url(#g-life-low); stroke: #ffd0d0; }
-.plate .life b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 4px; font-size: 19px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000; font-variant-numeric: tabular-nums; }
+.life-crystal.healthy { --c: #46cf6c; --life-glow: rgba(63, 210, 107, 0.55); }
+.life-crystal.hurt { --c: #ff9a2e; --life-glow: rgba(255, 154, 46, 0.6); }
+.life-crystal.low { --c: #f2463c; --life-glow: rgba(255, 59, 59, 0.7); }
+.plate .life b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 3px; font-size: 21px; font-weight: 800; color: #fff; text-shadow: var(--ink-text); font-variant-numeric: tabular-nums; }
 .plate .who { display: grid; line-height: 1.2; min-width: 0; }
 .plate .who .name { font-size: 17px; font-weight: 800; color: var(--pc); text-shadow: 0 1px 2px #000; }
 .plate .who em { font-style: normal; color: var(--muted); font-size: 13px; }
@@ -920,22 +935,18 @@ dl.words dd { margin: 0; }
 .mana { position: absolute; height: 40px; display: flex; align-items: center; gap: 10px; }
 .mana-row { display: flex; gap: 2px; }
 .mana-crystal { width: 22px; height: 27px; }
-.mana-crystal .c-body { fill: #231a3a; stroke: #5d4c96; stroke-width: 1.5; }
-.mana-crystal .c-shine, .mana-crystal .c-facet { opacity: 0.15; }
-.mana-crystal.locked .c-body { fill: none; stroke: #4a3f6e; stroke-dasharray: 3 2.5; }
-.mana-crystal.locked .c-shine, .mana-crystal.locked .c-facet { opacity: 0; }
-.mana-crystal.lit { filter: drop-shadow(0 0 4px rgba(130, 160, 255, 0.8)); }
-.mana-crystal.lit .c-body { fill: url(#g-mana); stroke: #e5edff; }
-.mana-crystal.lit .c-shine { opacity: 0.6; } .mana-crystal.lit .c-facet { opacity: 1; }
+/* full, spent, and not earned yet: a bright crystal, an empty dark one, and a dotted outline */
+.mana-crystal { --c: #37306a; --rim: #6b5fb0; --tones: 0.3; }
+.mana-crystal.lit { --c: #6f9bff; --rim: #dbe6ff; --tones: 1; }
+.mana-crystal.locked path { fill: none; stroke: #6b5fb0; stroke-width: 2.6; stroke-dasharray: 0.1 6; }
 .mana-num { display: grid; gap: 3px; line-height: 1; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mana-num b { font-size: 20px; color: #dfe7ff; }
 .mana-num small { font-size: 10px; letter-spacing: 0.14em; font-weight: 800; }
 .mana-token {
-  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  width: 34px; height: 34px; border-radius: 50%; flex: none; margin: -2px 0 -2px -2px;
   display: grid; place-items: center; padding: 0;
-  font-weight: 800; font-size: 14px; color: var(--ink);
-  background: radial-gradient(circle at 35% 30%, #fff1c2, var(--brass) 70%);
-  border: 2px solid #fff4d6; cursor: pointer;
+  font-weight: 800; font-size: 15px; color: var(--line);
+  background: var(--art-coin) center / 100% 100% no-repeat; border: 0; cursor: pointer;
   box-shadow: 0 0 12px rgba(255, 210, 122, 0.8);
   animation: glow 1.6s ease-in-out infinite;
 }
@@ -943,13 +954,11 @@ dl.words dd { margin: 0; }
 
 /* the turn crystal glows in the color of the player whose turn it is */
 .turn-crystal { position: absolute; left: 34px; top: 348px; width: 58px; height: 70px; color: var(--pc); }
-.big-crystal { width: 100%; height: 100%; filter: drop-shadow(0 0 8px var(--pc)) drop-shadow(0 0 22px var(--pc)); }
-.big-crystal .c-body { fill: var(--pc); stroke: #fff; stroke-width: 1; }
+.big-crystal { width: 100%; height: 100%; --c: var(--pc); filter: drop-shadow(0 0 12px var(--pc)); }
 .turn-crystal.landed .big-crystal { animation: landed 0.7s ease-out; }
 @keyframes landed { 0% { transform: scale(1.35); filter: brightness(2.2) drop-shadow(0 0 30px #fff); } 100% { transform: none; } }
 .falling-shard { position: absolute; left: 47px; top: 355px; width: 32px; height: 40px; animation: shard-fall 0.65s cubic-bezier(0.55, 0, 1, 0.6) forwards; }
-.fall-crystal { width: 100%; height: 100%; filter: drop-shadow(0 0 6px var(--pc)) drop-shadow(0 -30px 16px var(--pc)); }
-.fall-crystal .c-body { fill: var(--pc); stroke: #fff; }
+.fall-crystal { width: 100%; height: 100%; --c: var(--pc); filter: drop-shadow(0 -30px 16px var(--pc)); }
 @keyframes shard-fall { from { transform: translateY(-420px) rotate(-260deg) scale(0.5); opacity: 0.4; } to { transform: none; opacity: 1; } }
 
 /* sparkles and shattering */
@@ -993,7 +1002,7 @@ dl.words dd { margin: 0; }
 .deck-tile.create:hover { border-color: var(--brass); }
 .deck-tile .plus { grid-row: span 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; line-height: 1; color: var(--ink); background: var(--brass); }
 .deck-problem { margin: 0; color: #f1a78f; font-weight: 700; }
-.btn.danger { border-color: var(--danger); background: linear-gradient(#8a2a17, #4d140a); }
+.btn.danger { --btn: #b8382c; --btn-rim: #ffb9a8; }
 
 /* ------------------------------------------------------------ deck builder */
 #builder { background: radial-gradient(ellipse at top, #241634, var(--table) 70%); }
@@ -1140,12 +1149,11 @@ dl.words dd { margin: 0; }
 /* Aiming line from the attacker (or the hand) to the pointer. */
 #aim { position: absolute; left: 0; top: 0; width: 1440px; height: 1000px; z-index: 58; pointer-events: none; overflow: visible; opacity: 0; transition: opacity 0.12s; }
 #aim.on { opacity: 1; }
-#aim .aim-glow { fill: none; stroke: rgba(255, 90, 60, 0.35); stroke-width: 18; stroke-linecap: round; filter: blur(4px); }
+#aim .aim-glow { fill: none; stroke: var(--line); stroke-width: 15; stroke-linecap: round; }
 #aim .aim-line { fill: none; stroke: #ff7a5c; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 16 12; animation: aim-march 0.45s linear infinite; }
 @keyframes aim-march { to { stroke-dashoffset: -28; } }
 #aim .aim-reticle { fill: none; stroke: #ff7a5c; stroke-width: 4; }
 #aim .aim-reticle circle:last-of-type { fill: #ff7a5c; }
-#aim.ok .aim-glow { stroke: rgba(255, 210, 120, 0.45); }
 #aim.ok .aim-line, #aim.ok .aim-reticle { stroke: #ffd27a; }
 #aim.ok .aim-reticle circle:last-of-type { fill: #ffd27a; }
 
@@ -1154,7 +1162,7 @@ dl.words dd { margin: 0; }
   position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; z-index: 3; pointer-events: none;
   padding: 3px 10px; border-radius: 999px; white-space: nowrap;
   font: 800 17px var(--font-body); color: #fff; text-shadow: 0 1px 2px #000;
-  border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  border: 2px solid var(--line); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 6px rgba(0, 0, 0, 0.4);
   animation: badge-in 0.25s ease-out;
 }
 .fight-badge.win { background: #1f7a3a; }
@@ -1550,19 +1558,6 @@ html.intro-on .menu-inner { visibility: hidden; }
    glass, light coming through, and shards still falling. Cards (above), the Glass board skin,
    buttons and panels all share it. tools/make-glass.js draws the window behind the board. */
 
-/* buttons: little panes of glass in a lead frame */
-.btn {
-  border: 2px solid var(--lead);
-  border-radius: 4px 12px 4px 12px;
-  background: linear-gradient(160deg, rgba(167, 139, 250, 0.42), rgba(70, 48, 130, 0.9) 55%, #1b1032);
-  color: #f3ecff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.55);
-}
-.btn:hover:not(:disabled) { border-color: var(--lead); box-shadow: inset 0 0 0 1px rgba(255, 233, 170, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 0 14px rgba(167, 139, 250, 0.6); }
-.btn-primary { background: linear-gradient(160deg, rgba(255, 214, 130, 0.65), #b8691f 55%, #5a2a0c); color: #fff6e4; }
-.btn-primary:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgba(255, 244, 200, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0 16px rgba(255, 200, 110, 0.7); }
-
 /* panels and windows: dark lead with a glass rim */
 .modal-box, .coach-box {
   background: linear-gradient(160deg, #1e1536, #0f0a1d);
@@ -1604,7 +1599,7 @@ html.intro-on .menu-inner { visibility: hidden; }
   .hint-x::after, .hint-off::after, .link-btn::after, .coach-quit::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%);
   }
-  .si-token { position: relative; }
+  .mana-token.si-token { position: relative; }
   .si-token::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
   /* Almanac tabs and filter chips and the Back buttons are 32-38 px tall on a phone: same invisible
      thumb-sized area. The chips' area stops at 40 px so two rows of chips (8 px apart) never overlap. */
@@ -1636,25 +1631,6 @@ html.intro-on .menu-inner { visibility: hidden; }
   box-shadow: inset 0 0 0 0.15em rgba(8, 12, 30, 0.85), inset 0 0 0 0.25em rgba(205, 232, 255, 0.75), inset 0 0 1.1em rgba(5, 8, 22, 0.5);
 }
 .card .art::after { background: var(--card-facets) 0 0 / 100% 100%; opacity: 0.55; }
-/* Buttons: faceted blue glass with a bright rim; the main button stays warm amber. */
-.btn {
-  border: 1px solid rgba(var(--ice), 0.6);
-  border-radius: 3px 10px 3px 10px;
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0 16%, transparent 16% 62%, rgba(255, 255, 255, 0.06) 62%),
-    linear-gradient(160deg, rgba(var(--ice), 0.22), rgba(34, 50, 110, 0.92) 55%, #0a1230);
-  color: #eaf3ff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 0 12px rgba(120, 170, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.55);
-}
-.btn:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.95); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 14px rgba(150, 195, 255, 0.3), 0 0 14px rgba(var(--ice), 0.55); }
-.btn-primary {
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 16%, transparent 16% 62%, rgba(255, 255, 255, 0.07) 62%),
-    linear-gradient(160deg, rgba(255, 214, 130, 0.65), #b8691f 55%, #5a2a0c);
-  border-color: rgba(255, 232, 170, 0.8);
-}
-.btn-primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 16px rgba(255, 200, 110, 0.7); }
 /* Panels and windows: dark crystal with an ice rim and a pale facet in one corner. */
 .modal-box, .coach-box {
   background: linear-gradient(135deg, rgba(var(--ice), 0.1) 0 12%, transparent 12%), linear-gradient(160deg, #0d1432, #05070f);
@@ -1737,11 +1713,11 @@ html.intro-on .menu-inner { visibility: hidden; }
 @media (max-width: 520px) { .rule-table th, .rule-table td { padding: 3px 5px; } }
 
 /* Protected: a shell of light-blue shards over the health gem (wardHTML in js/ui.js) */
-.ward { position: absolute; left: -19px; top: -18px; width: 86px; height: 94px; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 4px rgba(120, 205, 255, 0.95)) drop-shadow(0 0 10px rgba(110, 190, 255, 0.55)); }
-.ward .s { fill: rgba(140, 210, 255, 0.3); stroke: rgba(230, 249, 255, 0.95); stroke-width: 0.9; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: ward-load 6s linear infinite; animation-delay: calc(var(--i) * 0.17s); }
-.ward .s:nth-child(3n) { fill: rgba(195, 236, 255, 0.42); }
-.ward .s:nth-child(4n + 1) { fill: rgba(110, 185, 255, 0.2); }
-.ward .s:nth-child(4n) { fill: rgba(140, 210, 255, 0.06); }   /* the middle stays clear so the gem's health color shows */
+.ward { position: absolute; left: -15px; top: -13px; width: 78px; height: 84px; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 4px rgba(120, 205, 255, 0.95)) drop-shadow(0 0 10px rgba(110, 190, 255, 0.55)); }
+.ward .s { fill: rgba(140, 214, 255, 0.62); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: ward-load 6s linear infinite; animation-delay: calc(var(--i) * 0.17s); }
+.ward .s:nth-child(3n) { fill: rgba(214, 243, 255, 0.8); }
+.ward .s:nth-child(4n + 1) { fill: rgba(96, 172, 240, 0.6); }
+.ward .s:nth-child(4n) { fill: none; stroke: none; }   /* the middle stays clear so the gem's health color shows */
 /* The shards light one after another, like a loading ring; one shard never lights (the loading ring
    on Protected cards stops at 99% the same way). */
 @keyframes ward-load { 0% { opacity: 0.3; } 4%, 85% { opacity: 1; } 100% { opacity: 0.3; } }
@@ -1777,15 +1753,19 @@ html.intro-on .menu-inner { visibility: hidden; }
 /* The big shard (shardHTML in js/ui.js): a tall crystal in the middle band, purple, blue and green.
    It drops in when it lands, shakes when hit, and glows brighter when it can be attacked. */
 .shard-rock { position: absolute; width: 80px; height: 132px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 6;
-  filter: drop-shadow(0 0 10px rgba(150, 110, 255, 0.85)) drop-shadow(0 0 22px rgba(70, 200, 255, 0.45)); animation: shard-bob 3.4s ease-in-out infinite alternate; }
+  filter: drop-shadow(0 0 14px rgba(150, 110, 255, 0.75)); animation: shard-bob 3.4s ease-in-out infinite alternate; }
 .shard-rock svg { display: block; width: 80px; height: 120px; overflow: visible; }
-.shard-rock .sr-body { fill: url(#shard-grad); stroke: #efe4ff; stroke-width: 1.5; animation: shard-hue 6s linear infinite; }
-.shard-rock .sr-facet { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; }
-.shard-rock .sr-crack { fill: none; stroke: #170a2e; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px #e7d4ff); }
+.shard-rock .sr-rim { fill: none; stroke: #efe4ff; stroke-width: 8.5; stroke-linejoin: round; }
+.shard-rock .sr-body { animation: shard-hue 6s linear infinite; }
+.shard-rock .sr-line, .shard-rock .sr-ink, .shard-rock .sr-crack, .shard-rock .sr-glint { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.shard-rock .sr-line { stroke-width: 1.7; }
+.shard-rock .sr-ink { stroke-width: 4; }
+.shard-rock .sr-crack { stroke-width: 3; }
+.shard-rock .sr-glint { stroke: #fff; stroke-width: 3; }
 .shard-rock .sr-hp { position: absolute; left: 50%; bottom: -4px; translate: -50% 0; min-width: 30px; padding: 1px 7px; border-radius: 10px;
-  background: rgba(14, 6, 30, 0.9); border: 1px solid #b994ff; color: #f1e8ff; font: 800 15px/1.2 var(--font-body, sans-serif); }
+  background: #493371; border: 2px solid var(--line); box-shadow: 0 0 0 1.5px #efe4ff; color: #fff; font: 800 15px/1.2 var(--font-body, sans-serif); }
 .shard-rock.attackable { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #d0a8ff) drop-shadow(0 0 30px #5dffb5); }
-.shard-rock.attackable .sr-hp { border-color: var(--danger); box-shadow: 0 0 10px var(--danger); }
+.shard-rock.attackable .sr-hp { box-shadow: 0 0 0 2px var(--danger), 0 0 10px var(--danger); }
 .shard-rock.landing { animation: shard-land 1.3s cubic-bezier(.3, .0, .4, 1) both; animation-delay: var(--age); }
 .shard-rock.hit svg { animation: shard-hit 0.4s ease-out; }
 @keyframes shard-bob { from { translate: 0 -3px; } to { translate: 0 3px; } }
@@ -1795,16 +1775,16 @@ html.intro-on .menu-inner { visibility: hidden; }
 
 /* The cracked table after the big shard falls (scarHTML in js/ui.js): glowing cracks from the spot
    it landed, purple through blue to green, slowly pulsing and shifting color for the rest of the match. */
-.shard-scar { position: absolute; left: 0; top: 0; width: 1440px; height: 1000px; pointer-events: none; overflow: visible; mix-blend-mode: screen; }
+.shard-scar { position: absolute; left: 0; top: 0; width: 1440px; height: 1000px; pointer-events: none; overflow: visible; }
 .shard-scar .scar-tint { animation: scar-breathe 4s ease-in-out infinite alternate; }
-.shard-scar .scar-line, .shard-scar .scar-glow { fill: none; stroke: url(#scar-grad); stroke-linecap: round; stroke-linejoin: round; }
-.shard-scar .scar-line { opacity: 0.95; }
-.shard-scar .scar-glow { opacity: 0.28; filter: blur(4px); }
+.shard-scar .scar-line, .shard-scar .scar-ink { fill: none; stroke: url(#scar-grad); stroke-linecap: round; stroke-linejoin: round; }
+.shard-scar .scar-line { opacity: 0.85; }
+.shard-scar .scar-ink { stroke: var(--line); opacity: 0.4; }
 .shard-scar { animation: scar-hue 9s linear infinite; }
 .shard-scar .scar-line { animation: scar-pulse 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -0.37s); }
-.shard-scar.forming .scar-line, .shard-scar.forming .scar-glow { stroke-dasharray: 1; animation: scar-open 1.6s ease-out both; animation-delay: calc(var(--age) + var(--k) * 0.02s); }
+.shard-scar.forming .scar-line, .shard-scar.forming .scar-ink { stroke-dasharray: 1; animation: scar-open 1.6s ease-out both; animation-delay: calc(var(--age) + var(--k) * 0.02s); }
 @keyframes scar-open { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes scar-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes scar-pulse { from { opacity: 0.5; } to { opacity: 0.85; } }
 @keyframes scar-breathe { from { opacity: 0.7; } to { opacity: 1; } }
 @keyframes scar-hue { 50% { filter: hue-rotate(-30deg); } }
 .event-pill.big { border-color: #c9a6ff; box-shadow: 0 0 14px rgba(170, 120, 255, 0.7); }
@@ -1853,9 +1833,9 @@ html.intro-on .menu-inner { visibility: hidden; }
   background: rgba(0, 0, 0, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
 .hpbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 .hpbar .chunk { width: calc(var(--chunk) * 100%); background: #fff; box-shadow: 0 0 6px #fff; }
-.hpbar .fill { width: calc(var(--hp) * 100%); background: linear-gradient(#7dffa0, #2fbf5b); }
-.hpbar.hurt .fill { background: linear-gradient(#ffc56b, #ff8a1e); }
-.hpbar.low .fill { background: linear-gradient(#ff7a6b, #d42323); }
+.hpbar .fill { width: calc(var(--hp) * 100%); background: linear-gradient(#a6f0b4 40%, #46cf6c 40%); }
+.hpbar.hurt .fill { background: linear-gradient(#ffd09a 40%, #ff9a2e 40%); }
+.hpbar.low .fill { background: linear-gradient(#ffa294 40%, #f2463c 40%); }
 .si-text .hpbar { display: block; width: 100%; height: 6px; margin: 2px 0 1px; }
 /* A big hit to you: the screen's edges flash red, the crystal shows fresh cracks */
 .edge-flash { position: fixed; inset: 0; z-index: 9000; pointer-events: none;
@@ -1875,9 +1855,9 @@ html.intro-on .menu-inner { visibility: hidden; }
   background: radial-gradient(circle 190px at var(--x) var(--y), transparent 40%, rgba(0, 0, 0, 0.55));
   animation: heavy-focus 0.6s ease-in-out forwards; }
 @keyframes heavy-focus { 0% { opacity: 0; } 35% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
-.fight-badge.lethal { background: linear-gradient(#ff3b2b, #8e0f0a); color: #fff; border-color: #ffd0c8; font-weight: 900; letter-spacing: 0.08em;
+.fight-badge.lethal { background: #cf2a1c; color: #fff; font-weight: 900; letter-spacing: 0.08em;
   box-shadow: 0 0 14px rgba(255, 50, 30, 0.9); animation: lethal-pulse 0.7s ease-in-out infinite alternate; }
-.face-btn.lethal { background: linear-gradient(#e0301f, #7a0d08) !important; color: #fff !important; box-shadow: 0 0 18px rgba(255, 50, 30, 0.9); animation: lethal-pulse 0.7s ease-in-out infinite alternate; }
+.face-btn.lethal { background: #cf2a1c !important; color: #fff !important; box-shadow: 0 0 0 1.5px #ffd0c8, 0 0 18px rgba(255, 50, 30, 0.9); animation: lethal-pulse 0.7s ease-in-out infinite alternate; }
 @keyframes lethal-pulse { to { filter: brightness(1.3); } }
 #stage.final-blow #board > .rg > *:not(.final-hero), #stage.final-blow #hand-layer { filter: grayscale(1) brightness(0.55); transition: filter 0.25s; }
 #stage.final-blow .field-card.final-hero { z-index: 30; filter: drop-shadow(0 0 18px #fff); }
@@ -1925,14 +1905,13 @@ html.intro-on .menu-inner { visibility: hidden; }
 .field-card.ai-aimed .card { --glow: drop-shadow(0 0 2px #ff5b4a) drop-shadow(0 0 12px rgba(255, 70, 50, 0.9)); }
 .plate.ai-aimed .life { filter: drop-shadow(0 0 8px #ff4b3a); }
 /* Spell previews on targets */
-.fight-badge.spell-pv.harm { background: linear-gradient(#c8321f, #7a150b); color: #fff; }
-.fight-badge.spell-pv.help { background: linear-gradient(#2fa85a, #146a33); color: #fff; }
+.fight-badge.spell-pv.harm { background: #b8382c; }
+.fight-badge.spell-pv.help { background: #1f7a3a; }
 /* End-of-turn hourglass */
-.eot-badge { position: absolute; left: -7px; top: -7px; z-index: 5; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px;
-  background: #1c1530; border: 1.5px solid rgba(255, 210, 122, 0.6); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); cursor: help; }
-.eot-badge.soon { border-color: #ffd27a; box-shadow: 0 0 10px rgba(255, 210, 122, 0.9); animation: eot-glow 1s ease-in-out infinite alternate; }
+.eot-badge { position: absolute; left: -7px; top: -7px; z-index: 5; width: 22px; height: 22px; border-radius: 50%; background: var(--art-hourglass) center / 74% no-repeat #493371; border: 2px solid var(--line); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); cursor: help; }
+.eot-badge.soon { box-shadow: 0 0 0 1.5px #ffd27a, 0 0 10px rgba(255, 210, 122, 0.9); animation: eot-glow 1s ease-in-out infinite alternate; }
 @keyframes eot-glow { to { filter: brightness(1.4); scale: 1.12; } }
-.small-card .eot-badge { width: 18px; height: 18px; font-size: 10px; }
+.small-card .eot-badge { width: 18px; height: 18px; }
 /* Cards react: allies flinch, Zombies lean toward the fallen; ready attackers are eager */
 .field-card.flinch .card { animation: flinch 0.45s ease-out; }
 @keyframes flinch { 25% { translate: -4px 0; rotate: -3deg; } 55% { translate: 3px 0; rotate: 2deg; } }

@@ -18,7 +18,7 @@ const GLYPHS = {
 const glyphOf = group => GLYPHS[DATA.factions[group]?.symbol] || GLYPHS.none;
 function medal(group, cls = "medal") {
   const color = DATA.factions[group]?.color || "#6c6255";
-  return `<svg class="${cls}" viewBox="0 0 24 24" style="--g-bg:${color}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="${color}" stroke="#1b130d" stroke-width="1"/><g color="#f6ecd2">${glyphOf(group)}</g></svg>`;
+  return `<svg class="${cls}" viewBox="0 0 24 24" style="--g-bg:${color}" aria-hidden="true"><circle cx="12" cy="12" r="10.8" fill="${color}" stroke="#17142b" stroke-width="2.2"/><g color="#f6ecd2">${glyphOf(group)}</g></svg>`;
 }
 function glyph(group) {
   return `<svg viewBox="0 0 24 24" style="--g-bg:transparent" aria-hidden="true"><g color="#1a1226">${glyphOf(group)}</g></svg>`;
@@ -105,9 +105,9 @@ function fSpikes(kind, edge) {
 }
 // The small gem between the stats: one facet line per tier, so rarity reads without color.
 function fGem(tier, edge) {
-  let s = `<svg class="rarity-gem" viewBox="0 0 20 20" aria-hidden="true"><polygon points="2,7 6,2 14,2 18,7 10,18" fill="${fShade(edge, -0.15)}" stroke="${fShade(edge, -0.65)}" stroke-width="1"/>`;
-  for (let i = 1; i < tier; i++) { const x = 2 + 16 * i / tier; s += `<line x1="${x.toFixed(1)}" y1="${x < 6 || x > 14 ? 7 : 2}" x2="10" y2="18" stroke="${fShade(edge, 0.55)}" stroke-width=".8"/>`; }
-  return s + `<line x1="2" y1="7" x2="18" y2="7" stroke="${fShade(edge, 0.55)}" stroke-width=".8"/></svg>`;
+  let s = `<svg class="rarity-gem" viewBox="0 0 20 20" aria-hidden="true"><polygon points="2,7 6,2 14,2 18,7 10,18" fill="${edge}"/><polygon points="2,7 6,2 10,7 10,18" fill="#fff" opacity=".45"/>`;
+  for (let i = 1; i < tier; i++) { const x = 2 + 16 * i / tier; s += `<line x1="${x.toFixed(1)}" y1="${x < 6 || x > 14 ? 7 : 2}" x2="10" y2="18" stroke="#17142b" stroke-width=".9"/>`; }
+  return s + `<path d="M2 7H18M2 7L6 2H14L18 7L10 18Z" fill="none" stroke="#17142b" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
 }
 function cardFrame(rarity) {
   if (FRAMES[rarity]) return FRAMES[rarity];
@@ -196,10 +196,10 @@ function cardHTML(c, opts = {}) {
     if (opts.field) {
       const st = stats(c), raw = rawStats(c);
       const hpLow = c.currentHealth < (c.baseHealth ?? c.health);
-      statsHTML = `<div class="stats"><span class="a${st.a > c.attack ? " up" : ""}">⚔${st.a}</span><span class="h${hpLow ? " low" : ""}${st.h > c.currentHealth ? " up" : ""}">♥${Math.max(0, raw.h) + drainHold(c.uid)}</span></div>`;   // drainHold: a blow not landed yet (js/suspense.js)
+      statsHTML = `<div class="stats"><span class="a${st.a > c.attack ? " up" : ""}">${st.a}</span><span class="h${hpLow ? " low" : ""}${st.h > c.currentHealth ? " up" : ""}">${Math.max(0, raw.h) + drainHold(c.uid)}</span></div>`;   // drainHold: a blow not landed yet (js/suspense.js)
     } else {
       const g = grieveBonus(c);   // Soul Shepard grows even in the hand
-      statsHTML = `<div class="stats"><span class="a${g.a ? " up" : ""}">⚔${c.attack + g.a}</span><span class="h${g.h ? " up" : ""}">♥${c.health + g.h}</span></div>`;
+      statsHTML = `<div class="stats"><span class="a${g.a ? " up" : ""}">${c.attack + g.a}</span><span class="h${g.h ? " up" : ""}">${c.health + g.h}</span></div>`;
     }
   }
   const cost = opts.costOverride ?? c.manaCost;

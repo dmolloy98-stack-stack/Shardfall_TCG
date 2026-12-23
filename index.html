@@ -22,13 +22,11 @@
 <noscript><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/skins.css"></noscript>
 </head>
 <body>
-<!-- Shared gradients for the crystal icons (mana, health, the turn crystal) -->
+<!-- The crystal every health, mana and turn crystal shows (js/art-pieces.js; colours in css/style.css) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="g-life" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3ffe8"/><stop offset="0.45" stop-color="#3fd26b"/><stop offset="1" stop-color="#0d5a2a"/></linearGradient>
-  <linearGradient id="g-life-hurt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d6"/><stop offset="0.45" stop-color="#ff9a2e"/><stop offset="1" stop-color="#8a3d06"/></linearGradient>
-  <linearGradient id="g-life-low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0e0"/><stop offset="0.45" stop-color="#ff3b3b"/><stop offset="1" stop-color="#6e0a0a"/></linearGradient>
-  <linearGradient id="g-mana" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#9cc2ff"/><stop offset="1" stop-color="#5a3fd8"/></linearGradient>
-  <linearGradient id="g-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <g id="crystal"><path class="c-rim" d="M20 1L36 14L32 38L20 47L8 38L4 14Z"/><path class="c-body" d="M20 1L36 14L32 38L20 47L8 38L4 14Z"/>
+    <g class="c-tones"><path class="c-lit" d="M20 1L4 14L20 20Z"/><path class="c-soft" d="M20 1L36 14L20 20Z"/><path class="c-dim" d="M36 14L20 20L32 38ZM8 38L20 20V47Z"/><path class="c-deep" d="M32 38L20 20V47Z"/>
+    <path class="c-facet" d="M4 14L20 20L36 14M20 20V47M8 38L20 20L32 38"/><path class="c-glint" d="M8.5 18.5L10 28"/></g><path class="c-ink" d="M20 1L36 14L32 38L20 47L8 38L4 14Z"/></g>
 </defs></svg>
 <main id="app">
 

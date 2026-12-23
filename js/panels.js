@@ -40,7 +40,7 @@ function showDetail(c, ctx = {}) {
   let actions = "", extra = "";
   if (ctx.field && c.owner != null && findChar(c.uid)) {
     const st = stats(c), raw = rawStats(c);
-    extra += `<div class="statline"><span class="a">⚔ ${st.a}</span><span class="h">♥ ${Math.max(0, raw.h)}</span></div>`;
+    extra += `<div class="statline"><span class="a">${st.a}</span><span class="h">${Math.max(0, raw.h)}</span></div>`;
     if (c.equipped?.length) extra += `<p><b>Equipped:</b> ${c.equipped.map(e => `${esc(e.name)} (+${e.attack}/+${e.health})`).join(", ")}</p>`;
     if (st.parry && !hasSkill(c, "Parry")) extra += `<p>Has Parry from an area.</p>`;
     if (c.disabled) extra += `<p class="reason">Disabled: this character has no abilities.</p>`;

@@ -91,6 +91,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-kit.js` | Turns a card's picture recipe into line art (see `docs/line-art.md`) |
 | `js/art-*.js` | The picture recipes: one file per world, plus Unbound and the champions |
 | `js/art-boards.js` | The champions' homes: the scenery of the Two Worlds board |
+| `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin and the small symbols |
 | `js/cards.js` | How a card is drawn: frames, badges, names |
 | `js/dom.js` | Small page helpers every screen file uses (`$`, `byId`, `esc`, `tapConfirmed`), loaded before them |
 | `js/ui.js` | The screen's core: its state, fast redraws, actions (Undo), screens and phone layout |

@@ -440,6 +440,17 @@ const TESTS = [
     await pg.evaluate(() => { S.players[1].health = 0; checkHealthWin(); });
     expect(await pg.evaluate(() => !Object.keys(PREFS.get('mastery', {}) || {}).length), 'a two-player match counted toward mastery');
   }],
+  ['two players: a tap in the first moment after the page opens counts', async ({ pg }) => {
+    // The page's clock runs 50 times slower, so every tap comes in its first instant (a fast computer).
+    await pg.addInitScript(() => { const now = performance.now.bind(performance); performance.now = () => now() / 50; });
+    await pg.reload();
+    await pg.waitForSelector('#btn-campaign', { state: 'attached' });
+    await pg.click('#door-two');
+    await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    await pg.click('#board [data-act="curtain"]');
+    expect(await pg.evaluate(() => !U.curtain), 'the first tap on the pass-the-device screen was ignored');
+  }],
   ['two players: blocking passes the device to the defender and back, and no hand shows meanwhile', async ({ pg }) => {
     await pg.click('#door-two');
     await pg.click('#btn-start');

@@ -127,6 +127,11 @@ describes itself again after every move, and the scenery region redraws whenever
 changes. A home (`js/art-boards.js`) is about 12 KB, so `setLands()` writes it to `--land-top` and
 `--land-bottom` only when a champion or the player on this side changes. (23 Dec 2026)
 
+**Pictures the style sheet needs are made from recipes when the game loads.** `js/art-pieces.js` draws
+the card back, the headstone and the small symbols once and hands them over as `--art-...`, so they use
+the same pen and colours as the cards and can change with them later. The attack and health symbols on a
+card are pictures now; the numbers beside them are plain text. (23 Dec 2026)
+
 **A new main board moves only the players who were on the old one.** `startSkin()` gives Two Worlds to
 new players and to anyone still on Shattered Crystal, and leaves a board someone had picked alone.
 `looks` says which update a saved choice was made in; raise it when the main board changes. (23 Dec 2026)
@@ -557,4 +562,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 92): the Two Worlds board (scenery on the stage, `startSkin()`).
+Last checked: 2026-12-23 (PR 93): the table pieces in line art (`js/art-pieces.js`).

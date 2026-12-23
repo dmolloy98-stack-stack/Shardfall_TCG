@@ -102,7 +102,7 @@ function drawArt(recipe, w, h, scenery) {
     } else throw new Error(`Line art: no step "${line}"`);
   }
   if (open.length) throw new Error("Line art: a { was never closed");
-  if (scenery) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H${w}V${h}H0Z" fill="${bg}"/>${out}</svg>`;
+  if (scenery) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round">${bg ? `<path d="M0 0H${w}V${h}H0Z" fill="${bg}"/>` : ""}${out}</svg>`;
   return `<svg class="la" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${bg}">${out}</svg>`;
 }
 // The picture for an ArtKey, or null when it has no recipe.

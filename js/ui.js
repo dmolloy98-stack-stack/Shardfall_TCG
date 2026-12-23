@@ -198,7 +198,7 @@ const U = {
   beatSkip: null,       // skips the pause before a fight (js/suspense.js, js/battle.js)
   blowWait: null,       // when the latest blow lands on screen (js/table-effects.js)
   busyUntil: 0,          // the computer waits for big animations to finish (js/fx.js)
-  stats: null, endBadges: [], dragAttackAt: 0, lungeAt: 0,
+  stats: null, endBadges: [], dragAttackAt: -1e9, lungeAt: 0,
   turnLandedAt: 0,
   hints: PREFS.get("hints", true),
   showLog: PREFS.get("showLog", true),     // the battle log panel on the table (Settings)

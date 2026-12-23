@@ -140,8 +140,8 @@ function drainBlow(uid, amount, wait) {
     const to = Math.max(0, rawStats(f.c).h) + drainHold(uid);
     if (el && amount > 1 && !REDUCED_MOTION) {
       const from = to + amount;
-      for (let n = 1; n <= amount; n++) setTimeout(() => { if (el.isConnected) el.textContent = `♥${from - n}`; }, (n - 1) * SUSPENSE.drainStep);
-      el.textContent = `♥${from}`;
+      for (let n = 1; n <= amount; n++) setTimeout(() => { if (el.isConnected) el.textContent = from - n; }, (n - 1) * SUSPENSE.drainStep);
+      el.textContent = from;
     }
     if (el) { el.classList.remove("draining"); void el.offsetWidth; el.classList.add("draining"); }
     if (to === 1) {   // survived with one health left
