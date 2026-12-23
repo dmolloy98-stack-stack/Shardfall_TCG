@@ -65,7 +65,8 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
   deck choice, the trophies, an app icon, the tribe and class badges, every window, tab and bubble, hits and
   deaths (each world throws its own things), the five older boards and the guide's pictures.
-  Claude chose the pictures and the poses; the owner has not reviewed them yet.
+  Claude chose the pictures and the poses. The owner has seen the winning poses and likes them, with two
+  changes: Soul Shepard grins as if it were evil, and The Simplistic gives a thumbs up.
 - 23 Dec 2026: **A phone held sideways gets a bigger table** (owner's pick, option A). Playing upright is on
   hold.
 - 23 Dec 2026: **The opening story is told in line-art pictures** (owner's request), one scene for each

@@ -107,7 +107,8 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
 
 - **The champions as figures** (`js/art-figures.js`): one small standing drawing each, 120 x 142, in three
   moods: `idle`, `win` and `lose`. Each celebrates and loses in character: IP Man bows either way, The
-  Simplistic still smiles, Boss Level shows its own empty health bar. They are used on the end screens, the
+  Simplistic gives a thumbs up, Soul Shepard grins wickedly (a false trail, see the clue log in
+  `docs/world.md`), Boss Level shows its own empty health bar. They are used on the end screens, the
   campaign map, the menu, the deck tiles and the speech bubbles, so a new champion needs one. A deck with no
   champion is led by a hooded Shardkeeper.
 - **The menu's doors, the campaign map, the trophies and the app icon** are in `js/art-menu.js`.
