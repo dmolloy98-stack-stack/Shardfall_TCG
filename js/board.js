@@ -47,14 +47,15 @@ function showChampion(p) {
   const c = champInfo(p);
   if (!c) return;
   const card = DATA.cardsById[c.ch.id];
-  openModal(`<h2 id="modal-title">${esc(c.info.name)}</h2>
+  // the champion at home; once its ability has leveled up, it celebrates
+  openModal(picWindow(stopArt(p.faction, c.ch.id, c.ch.level >= 2 ? "proud" : "next"), `<h2 id="modal-title">${esc(c.info.name)}</h2>
     <p class="sub">${esc(p.name)}'s champion ability · ${esc(card.name)}${c.grows ? "" : ` · Level ${c.ch.level} of 2`}</p>
     <p><b>Now:</b> ${esc(c.info.now)}</p>
     ${c.grows ? "" : `<p><b>Levels up when:</b> ${esc(c.info.when)}</p><p><b>Then:</b> ${esc(c.info.then)}</p>
     <p><b>Progress:</b> ${c.ch.level >= 2 ? "Leveled up" : esc(c.progress)}</p>`}
     ${c.grows ? `<p><b>Right now:</b> ${esc(c.progress)}</p>` : ""}
     <p class="sub">It works from turn one, even before ${esc(card.name)} is drawn.</p>
-    <div class="detail-actions" style="margin-top:16px"><button type="button" class="btn btn-small" data-close>Close</button></div>`);
+    <div class="detail-actions" style="margin-top:16px"><button type="button" class="btn btn-small" data-close>Close</button></div>`));
 }
 
 // Protected: shown on the player's plate while they take half damage.

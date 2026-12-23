@@ -8,7 +8,7 @@ const artBurst = (x, y, n, a, r = 420) => Array.from({ length: n }, (_, i) => {
   return `f ${a} M${x} ${y}L${P(t)}L${P(u)}Z`;
 }).join("\n");
 // A champion standing in a scene with its feet at (x, y).
-const artChampion = (x, y, s, id, mood = "idle") => `{ ~${artNum(x - 60 * s)},${artNum(y - 124 * s)},0,${s}\n${FIGURES[figureId(id)](mood)}\n}`;
+const artChampion = (x, y, s, id, mood = "idle") => `{ ~${artNum(x - 60 * s)},${artNum(y - 124 * s)},0,${s}\n${figureRecipe(id, mood)}\n}`;
 
 // ---------------------------------------------------------------------------
 // The doors, 320 x 150
@@ -111,7 +111,7 @@ ${artGrave(28, 132, 0.6, -8)}`,
 };
 // A stop: the champion at home. Beaten, it takes the loss in its own way; not reached yet, it is a dark shape.
 const stopArt = (world, champion, state) => sceneHTML(`stop ${champion} ${state}`, () => `${STOP_ART[world] || STOP_ART.Simple}
-${artChampion(80, 142, 0.98, champion, state === "cleared" ? "lose" : "idle")}`, 160, 150);
+${artChampion(80, 142, 0.98, champion, { cleared: "lose", proud: "win" }[state] || "idle")}`, 160, 150);
 
 // ---------------------------------------------------------------------------
 // The trophies, filed under a TrophyID (data/trophies.csv), 64 x 64. The mastery trophies are each
@@ -203,6 +203,33 @@ f w M32 27l-4 5.500h4Z
 s.8 p2 o 18 50 2.6
 s.8 g2 o 46 50 2.6`,
 };
+// Pictures for windows that explain something, 160 x 150 like the campaign's stops.
+const WINDOW_ART = {
+  // a Shardkeeper greets a new player under the falling shards
+  welcome: () => `# #28307a
+${artBurst(80, 70, 12, "#343d92", 200)}
+f #6f5bd0 o 80 66 46
+f #9a80ee o 80 66 36
+${artShard(22, 48, 0.5, "t2", "t1", 24)}
+${artShard(140, 40, 0.55, "p1", "#ffdbe8", 22)}
+${artShard(128, 92, 0.34, "b2", "b1", 26)}
+i1 #b9c9ff M36 22L44 6M151 14L156 2M136 66L142 54
+f #1c2556 M0 118Q80 100 160 118V150H0Z
+${artChampion(78, 145, 0.96, "shardkeeper", "lift")}`,
+  // the big shard where it landed, with the table split open around it
+  shard: () => `# v4
+${artBurst(80, 78, 12, "#3a2c6e", 200)}
+f v3 M0 104Q80 88 160 104V150H0Z
+l5.5 M80 122L52 116L34 128L4 122M80 122L110 114L128 126L158 118M80 124L64 138L70 150M84 124L104 138L98 150
+i2.6 #c79bff M80 122L52 116L34 128L4 122M80 122L110 114L128 126L158 118M80 124L64 138L70 150M84 124L104 138L98 150
+${artShard(48, 128, 0.62, "v1", "#e6dbff", -22)}
+${artShard(113, 128, 0.62, "g1", "#d9f7c8", 22)}
+${figPrize(80, 118, 2.05)}`,
+};
+const windowArt = name => sceneHTML(`window ${name}`, WINDOW_ART[name], 160, 150);
+// A window with a picture: the picture on the left (on top, on a phone held upright), the words beside it.
+const picWindow = (pic, words, cls = "") => `<div class="pic-window ${cls}"><div class="stop-pic" aria-hidden="true">${pic}</div><div>${words}</div></div>`;
+
 // The home shards, 64 x 64, by ShardID (data/home_shards.csv). One without a picture shows a lone crystal.
 const HOME_ART = {
   // your mana grows by one, turn after turn

@@ -771,6 +771,21 @@ const PHONE_TESTS = [
       expect(await pg.evaluate(() => { const s = document.querySelector('.mo-strip').getBoundingClientRect(); return [...document.querySelectorAll('.mo-words > *')].every(e => { const r = e.getBoundingClientRect(); return r.top >= s.top && r.bottom <= s.bottom && r.right <= s.right; }); }), `${id}: some words do not fit in the band`);
     }
   }],
+  ['phone: the windows with a picture always show their buttons', async ({ pg }) => {
+    const shows = async (open, sel) => {
+      await pg.evaluate(open);
+      const ok = await pg.evaluate(sel => { const m = document.querySelector('.modal-box'), b = m.querySelector(sel).getBoundingClientRect(); return !!m.querySelector('.stop-pic svg') && b.height > 0 && b.bottom <= m.getBoundingClientRect().bottom; }, sel);
+      await pg.evaluate(() => closeModal());
+      return ok;
+    };
+    expect(await shows(() => showWelcome(), '[data-w="tutorial"]'), 'the welcome');
+    await quickMatch(pg);
+    for (const [width, height] of [[844, 390], [667, 331]]) {
+      await pg.setViewportSize({ width, height });
+      expect(await shows(() => showChampion(S.players[0]), '[data-close]'), `the champion's ability at ${width} x ${height}`);
+      expect(await shows(() => { S.shard = { health: 7, max: 10 }; showShard(); S.shard = null; }, '[data-close]'), `the big shard at ${width} x ${height}`);
+    }
+  }],
   ['phone: a character, an area and equipment can be dragged onto the table', async ({ pg }) => {
     await quickMatch(pg);
     const ids = await pg.evaluate(() => {

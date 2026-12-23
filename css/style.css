@@ -1611,6 +1611,15 @@ html.intro-on .menu-inner { visibility: hidden; }
 .camp-story { font-style: italic; line-height: 1.45; margin: 12px auto 16px; max-width: 34em; }
 .camp-story.end { margin: 4px auto 10px; max-width: 30em; }
 .camp-intro .detail-actions { justify-content: center; }
+/* A window that explains something, with a picture beside its words (picWindow in js/art-menu.js). */
+.pic-window { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.pic-window .stop-pic { align-self: start; margin-top: 3px; }
+.shard-info ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.shard-info li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
+@media (max-width: 640px) { .pic-window { grid-template-columns: 1fr; gap: 14px; } .pic-window .stop-pic { width: 170px; } }
+@media (max-height: 520px) and (orientation: landscape) { .pic-window { grid-template-columns: minmax(0, 46vh) minmax(0, 1fr); gap: 18px; } .modal-box:has(.pic-window) { padding: 16px 20px; }
+  .pic-window :is(p, ul) { margin: 7px 0; line-height: 1.35; } .pic-window .welcome p { margin: 0; }
+  .pic-window .detail-actions:last-child { margin-top: 4px !important; position: sticky; bottom: -17px; padding: 6px 0 16px; background: #161a42; } }   /* Close is always in sight */
 @media (prefers-reduced-motion: reduce) { .card.lv3 { animation: none; } }
 
 /* Mana: crystals just spent flare and go dark; trying a card you can't afford shakes the row. */
