@@ -17,7 +17,7 @@ const DOOR_ART = {
   // everyone still to beat waits on the hill, the next one in front; once all are beaten they cheer you
   campaign: (all, next) => {
     const rest = all.filter(id => id !== next), done = !next;
-    const spots = done ? [[46, 118], [104, 122], [162, 120], [218, 122], [276, 118]] : [[34, 112], [82, 118], [130, 116], [292, 112]];
+    const spots = done ? [[34, 118], [108, 122], [164, 120], [218, 122], [276, 118]] : [[34, 112], [82, 118], [130, 116], [292, 112]];
     return `# o1
 ${artBurst(200, 62, 13, "#ffc77a")}
 f y1 o 200 62 40
