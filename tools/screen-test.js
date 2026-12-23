@@ -673,6 +673,7 @@ const PHONE_TESTS = [
     await pg.waitForSelector('#modal-content .btn-small[data-close]', { state: 'visible' });
     const miss = await pg.evaluate(() => {
       const el = document.querySelector('#modal-content .btn-small[data-close]');
+      el.scrollIntoView({ block: 'center' });   // a long card's window is taller than a phone: a player scrolls down to Close
       const r = el.getBoundingClientRect(), bad = [];
       for (const dy of [-21, 21]) {
         const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2 + dy);
