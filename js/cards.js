@@ -187,7 +187,8 @@ const nameFit = n => {
 function cardHTML(c, opts = {}) {
   const edge = DATA.rarities[c.rarity]?.color || "#8f97a3";
   const fc = DATA.factions[c.group]?.color || "#7a6d5c";
-  const art = artFor(c.artKey);
+  const drawn = LINE_ART[c.artKey] ? artTag(c.artKey) : "";   // drawn in code (js/art-kit.js)
+  const art = drawn ? null : artFor(c.artKey);   // no drawing yet: a painted picture, or the fracture's symbol
   const skills = (c.skills || []).map(s => `<span>${skillIconHTML(DATA.skills[s]?.icon || "•")}${esc(s)}</span>`).join("");
   const skillLen = (c.skills || []).reduce((n, s) => n + s.length + 2, 0);   // letters: a long list takes two smaller lines on the phone
   let statsHTML = "";
@@ -210,11 +211,11 @@ function cardHTML(c, opts = {}) {
     ? `<div class="level-pips" title="Level ${lv}">Lv ${lv}</div>`
     : `<div class="level-pips" title="Level ${lv} of ${cap}">${"★".repeat(Math.min(lv, cap))}${"☆".repeat(Math.max(0, cap - lv))}</div>`;
   const fr = cardFrame(c.rarity);
-  return `<div class="card framed f-${fr.kind}${lv ? " lv" + Math.min(lv, 3) : ""}" style="--edge:${edge};--fc:${fc}${nameFit(c.name)}"><div class="shape"><div class="face" style="${fr.clip}">
+  return `<div class="card framed f-${fr.kind}${lv ? " lv" + Math.min(lv, 3) : ""}${LINE_ART_FULL.has(c.artKey) ? " full-art" : ""}" style="--edge:${edge};--fc:${fc}${nameFit(c.name)}"><div class="shape"><div class="face" style="${fr.clip}">
     ${medal(c.group)}${groupsOf(c).length > 1 ? medal(groupsOf(c)[1], "medal second") : ""}
     ${opts.field ? "" : `<div class="cost">${cost}</div>`}
     <div class="name${TWO_LINE_NAMES.has(c.name) ? " two" : ""}"><span>${esc(c.name)}</span></div>
-    <div class="art">${art ? `<img src="${esc(art)}" alt="">` : glyph(c.group)}</div>
+    <div class="art${drawn ? " drawn" : ""}">${drawn || (art ? `<img src="${esc(art)}" alt="">` : glyph(c.group))}</div>
     ${tagsHTML(c)}
     <div class="skills${skillLen > 14 ? " many" : ""}">${skills}</div>
     ${opts.field && c.equipped?.length ? `<div class="equip-count" title="Equipped">●${c.equipped.length}</div>` : ""}

@@ -21,7 +21,7 @@ company design systems. Real versions on the real screen, so the owner can compa
 - Change game files (`js/`, `css/`, `data/`, `index.html`). Mock-ups are injected into a test
   browser only. Write only in the scratchpad folder you are given, and in `docs/look.md` when
   asked to record a decision.
-- Make or change art (card pictures, portraits) or sound. Looks use what the game draws in code:
+- Change the card pictures (their look is settled: `docs/line-art.md`), or make sound. Looks use what the game draws in code:
   colour, light, shape, layout, movement.
 - Decide a story clue. If an option hints at the hidden story, say which existing clue it echoes
   (`docs/world.md`, "Clue log"), and leave the choice to the owner.

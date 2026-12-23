@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 90: **Update 90** (2026-12-22): Boss Level now starts with 29 health instead of 27. Its Phase 2 starts at 19 health or less; its Final Phase still starts at 9 or less.
+Update 91: **Update 91** (2026-12-23): Every card has its own picture now, in bold line art. Pictures move when a card does something: they draw themselves when a card enters, strike when it attacks, and flinch when it is hit. Open a card to see it come alive. The five champions are special: their picture fills the whole card.
+
+**Update 90** (2026-12-22): Boss Level now starts with 29 health instead of 27. Its Phase 2 starts at 19 health or less; its Final Phase still starts at 9 or less.
 
 **Update 89** (2026-12-22): Five new cards: every champion now has a signature card that helps its ability. The Simplistic has Early Harvest, The Man Ape has Call the Cousins, IP Man has Come and Spar, Boss Level has Continue? and Soul Shepard has Funeral Procession. Only a deck with that champion can use its signature card. You can see them in the Almanac, on the Champions tab. Each starter deck now has 4 copies of its champion's signature card, in place of 4 other cards. Decks you built yourself are not changed.
-
-**Update 88** (2026-12-22): Pick a home shard for each deck, under the deck on the menu. It decides how your mana grows. The Steady Shard works as before. The Restless Shard is a gamble: from your turn 6 on, each turn has a 30% chance to give you a card instead of more mana. The player who goes second now starts with 7 cards instead of 6, so going second is no longer a disadvantage. Each champion now has its own starting health: Soul Shepard 28, Boss Level 27, The Simplistic 26, IP Man 23 and The Man Ape 22. A deck with no champion still starts with 25.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,8 +46,8 @@ Average game: 13.1 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 35 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
-- 40 tools in `tools/` (the README's file table lists them).
+- 43 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
+- 41 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)
@@ -74,6 +74,7 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 - `docs/code-map.md`
 - `docs/done.md`
 - `docs/how-it-was-built.md`
+- `docs/line-art.md`
 - `docs/look.md`
 - `docs/online-play.md`
 - `docs/play-numbers.md`

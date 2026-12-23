@@ -1,0 +1,90 @@
+# The card pictures
+
+Every card's picture is **line art drawn in code**: thick ink over a few flat colours. The owner chose
+this look ("Bold", 23 Dec 2026) over a thin pen on paper and a glowing line at night, and asked for
+every card, with the champions made special.
+
+## How it works
+
+- Each card has a short **recipe** in `js/art-<world>.js`, filed under its ArtKey. `js/art-kit.js`
+  turns a recipe into an SVG picture the first time the card is shown.
+- The card's HTML holds only `<card-art art="key">`. The element copies the picture in when it
+  reaches the screen, so redraws stay fast.
+- A picture **rests until something happens**. The movements are in `css/style.css` ("card
+  pictures"): the pen draws it when the card enters, parts strike when it attacks, eyes squeeze shut
+  when it is hit. Only the card in a window idles, and with Heavy effects off it rests after three
+  rounds. Measured before building: a table where every picture always moved ran at 22 frames a second
+  on a slowed computer; one or two at a time ran at 60.
+- **Champions** (`LINE_ART_FULL`) fill the whole card, 120 x 170 instead of 120 x 101.
+- A card with no recipe shows a painted picture from `assets/cards/<ArtKey>.png` if there is one, or
+  its fracture's symbol. `node tools/art-test.js .` checks every recipe and lists cards still to draw.
+
+## Rules for a new picture
+
+- Keep the subject big, and between 22 and 98 across. The tribe and class badges cover the bottom
+  corners, the Level Up stars cover the top middle (above 20), and a second fracture's emblem covers
+  the top left corner.
+- Look at it at phone size (about 35 pixels wide) before keeping it.
+- Families look like families: use the shared parts (`artFace`, `artBust`, `artFigure` in the kit;
+  `artMonkey`, `artZombie` and the rest in their world's file). Every villager wears the same face.
+- Each world moves its own way: Simple sways, Wild swings and bounces, Undead claws and twitches,
+  Mortal strikes, Cyber is square corners that slip out of place.
+- **Original drawings only.** Master Rat, his turtles, Boss Level and The Man Ape were drawn on
+  purpose not to look like famous characters. Never give a person an animal's features as a joke
+  about people.
+
+## The recipe language
+
+One step per line; a later step is drawn on top. The box is 120 wide and 101 high.
+
+| Step | Draws |
+|---|---|
+| `# b1` | the background colour |
+| `f g2 M0 0L10 10Z` | a flat shape |
+| `s g2 ...` | a shape with an ink outline |
+| `l M0 0L10 10` | an ink line |
+| `i y2 ...` | a line in a colour |
+| `t7 d2 M0 0L10 10` | a tube 7 wide with an outline (arms, tails, ropes); `T7` leaves its ends open |
+| `{ @60,90 sw4 st-6,2,15` … `}` | a group that moves around the point 60,90 |
+
+A number after `f s l i` changes the pen (`l.6` thinner). Shapes are an SVG path (`M...`), `o x y rx ry
+turn` (oval) or `b x y w h r` (box). `~x,y,turn,size` places a group. Colours are the names in
+`ART_COLORS`.
+
+Movements: `sw` sway, `bo` bob, `pu` swell, `fl` flicker, `gl` glitch, `dr` drift away, `bl` blink,
+`sp` turn, `st` strike when attacking (across, down, turn), `on` seen only during a strike.
+
+## Other art styles, as something to unlock (planned)
+
+The owner wants other styles to be unlockable (23 Dec 2026; see "What a higher level unlocks" in
+`docs/todo.md`). The thin pen and the glowing line are the same recipes with a different pen width and
+`ART_COLORS`, so they need no new drawings. Painted pictures would be a third kind.
+
+## Credit
+
+The idea of limbs as tubes, and the spring that settles a movement (`--la-spring` in
+`css/style.css`), come from https://github.com/JDhruv14/line-art-animation. Its pen was made two and a
+half times thicker so it reads at card size, and its always-running motion was replaced by one-time CSS
+movements. Its license:
+
+> MIT License
+> 
+> Copyright (c) 2026 JDhruv14
+> 
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+> 
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+> 
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.

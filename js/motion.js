@@ -159,7 +159,7 @@ function toGrave(card, idx, was) {
 function ghostFly(card, from, to, opts = {}) {
   if (!from || !to || U.screen !== "game") { opts.onLand?.(); return; }
   const el = document.createElement("div");
-  el.className = "ghost-card";
+  el.className = opts.hold ? "ghost-card cast" : "ghost-card";   // cast: a spell shown for a moment acts out its picture
   el.innerHTML = card ? cardHTML(card) : `<div class="card back"></div>`;
   el.style.cssText = `left:${to.x}px;top:${to.y}px`;
   fxLayer().appendChild(el);

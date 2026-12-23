@@ -26,7 +26,7 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
 - **Type:** IM Fell English SC for titles (old, hand-cut letters), Alegreya Sans for everything
   else.
 - **Cards** are frosted crystal panes tinted by their fracture, with lead lines and a fine crack,
-  like stained glass. Rarity is a frame and a small gem.
+  like stained glass, around a bold line-art picture that moves when the card acts. Rarity is a frame and a small gem.
 - **Board:** Shattered Crystal by default (dark crystal slabs split by glowing seams). Other
   boards in Settings: Stained Glass, Crystal Altar, Shattered Battlefield, War Map.
 - **Players:** blue (`#4cc9f0`) and pink (`#ff5d8f`). Health is a life crystal: green from 75%,
@@ -46,8 +46,8 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
   and tap targets come first, decoration second.
 - A looping effect goes on the Heavy effects list; nothing must make phones run hot.
 - A clue stays subtle, and is logged in `docs/world.md` once chosen.
-- Art (card pictures, champion portraits) and sound are the owner's; looks use what the game
-  draws in code: colour, light, shape, layout and movement.
+- Card pictures are line art drawn in code (`docs/line-art.md`). Painted art and sound are the
+  owner's.
 
 ## Inspiration the owner has pointed to
 
@@ -57,6 +57,10 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **The card pictures are bold line art** (owner's pick of three: thick ink over flat
+  colour, thin pen on paper, glowing line). One style for every deck; other styles will be something
+  to unlock. Champions are special: their picture fills the whole card. Inspiration: Stormbound's
+  simple look, not its rules.
 - **Battle step: a strip and a glowing edge** (owner, 1 Dec 2026; options B and C of three mock-ups). In Battle the row of steps becomes one strip that says what to do ("⚔ BATTLE · Choose your attackers"), and the table's edge glows: red while attacking, blue while choosing blockers ("🛡 BLOCK"). The owner's rule: the words must never cover attackers or blockers, so the strip sits where the steps were.
 - 24 Nov 2026: **Protected is the "loading ring"** (owner's pick of three, option B). A band of
   light fills the ring around a Protected card and stops at 99%; tick marks replace the runes; the

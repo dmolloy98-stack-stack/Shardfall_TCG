@@ -2029,3 +2029,85 @@ html.light-fx .rune-ring > i { animation-play-state: paused !important; }
 
 /* A skill symbol drawn as a picture (skillIconHTML in js/data.js): text-sized, text-coloured */
 .skill-svg { display: inline-block; width: 1.5em; height: 1em; vertical-align: -0.12em; margin-right: 0.08em; overflow: visible; }
+
+/* ------------------------------------------------------- card pictures drawn in code (js/art-kit.js)
+   A picture rests until its card does something. The table's own classes on a card (enter-*, lunge,
+   hit...) start one-time movements, so at most a card or two moves at once and a full table costs a
+   phone nothing. Only the card in a window idles: three rounds, then it rests (with Heavy effects
+   on, for as long as it is open). A part's movements are the m-* classes its recipe asks for. */
+.card .art.drawn::after { opacity: 0.16; }
+card-art { display: block; width: 100%; height: 100%; }
+.card .art svg.la { width: 100%; height: 100%; opacity: 1; filter: none; display: block; overflow: hidden; }
+.la path { stroke-linecap: round; stroke-linejoin: round; }
+.la path[stroke-linecap="butt"] { stroke-linecap: butt; }
+.la .m-on { opacity: 0; }
+/* The champions: the picture fills the whole card, and the words sit on the night around it. */
+.card.full-art .art { left: 0; right: 0; top: 0; height: 100%; border-radius: 0; box-shadow: none; z-index: -1; }
+.card.full-art .art::after {
+  opacity: 1;
+  background: linear-gradient(rgba(8, 10, 30, 0.92), rgba(8, 10, 30, 0.72) 12%, transparent 21%, transparent 60%, rgba(8, 10, 30, 0.78) 74%, rgba(8, 10, 30, 0.94));
+}
+.card.full-art .cracks, .card.full-art .face::before { display: none; }
+/* The badges stand in a column under the emblem, clear of the champion's hands. */
+.card.full-art .tags { left: 0.72em; right: auto; top: 2.3em; flex-direction: column; gap: 0.12em; }
+.card.full-art .tags span { flex-direction: column; gap: 0.12em; }
+.card.full-art .tag { width: 1.45em; height: 1.45em; }
+.card.full-art .medal { left: 0.62em; top: 0.55em; }   /* clear of the jagged frame */
+.card.full-art .cost { right: 0.6em; top: 0.6em; }
+.card.full-art .name { color: #ffeec2; text-shadow: 0 0 0.3em #080a1e, 0 0.06em 0.1em #080a1e; }
+.card.full-art .skills { color: #f6efdc; }
+.card.full-art .stats .a { color: #ff9c86; }
+.card.full-art .stats .h { color: #86e59b; }
+
+:root { --la-spring: linear(0.0, 0.136, 0.407, 0.692, 0.921, 1.067, 1.134, 1.141, 1.113, 1.072, 1.033, 1.003, 0.986, 0.98, 0.981, 0.986, 1); }   /* how a struck limb settles back */
+@keyframes la-line { from { stroke-dasharray: 0 1.1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dasharray: 1.1 0; fill-opacity: 1; } }
+@keyframes la-fade { from { opacity: 0; } }
+@keyframes la-strike {
+  0% { transform: none; animation-timing-function: ease-out; }
+  22% { transform: translate(calc(var(--sx, 0px) * -0.4), calc(var(--sy, 0px) * -0.4)) rotate(calc(var(--sr, 0deg) * -0.4)); animation-timing-function: cubic-bezier(.7, 0, 1, .6); }
+  42% { transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)); animation-timing-function: var(--la-spring); }
+  100% { transform: none; }
+}
+@keyframes la-show { 0%, 34% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes la-sway { 25% { rotate: var(--sw, 3deg); } 75% { rotate: calc(var(--sw, 3deg) * -1); } }
+@keyframes la-bob { 50% { translate: 0 var(--bo, -3px); } }
+@keyframes la-flicker { 25% { scale: 1.05 0.95; } 50% { scale: 0.97 1.06; } 75% { scale: 1.03 0.98; } }
+@keyframes la-glitch { 0%, 58%, 74%, 100% { translate: 0; } 60% { translate: var(--gx, 5px); } 64% { translate: calc(var(--gx, 5px) * -0.7); } 68% { translate: calc(var(--gx, 5px) * 0.4); } }
+@keyframes la-drift { 0% { translate: 0; opacity: 1; } 65% { translate: var(--dx, 0px) var(--dy, 0px); opacity: 0; } 66% { translate: 0; opacity: 0; } 100% { opacity: 1; } }
+@keyframes la-blink { 0%, 92%, 100% { scale: 1; } 96% { scale: 1 0.1; } }
+@keyframes la-spin { to { rotate: var(--sp, 360deg); } }
+@keyframes la-turn { 50% { rotate: var(--sp, 90deg); } }
+@keyframes la-pulse { 50% { scale: var(--pu, 1.05); } }
+@keyframes la-wince { 30%, 70% { scale: 1 0.15; } }
+@keyframes la-hit { 20% { translate: -4% 0; } 45% { translate: 3% 0; } 70% { translate: -1.5% 0; } }
+
+/* Entering: the pen draws the picture. */
+:is([class*="enter-"], [class*="spawn-"], .showcase) .la path.n { animation: la-line 0.45s ease-out var(--d, 0ms) backwards; }
+:is([class*="enter-"], [class*="spawn-"], .showcase) .la path:not(.n) { animation: la-fade 0.3s ease-out var(--d, 0ms) backwards; }
+/* Attacking: the parts that strike do, as the card swoops (--e and --e2: see .field-card.lunge). */
+.field-card.lunge .la .m-st { animation: la-strike 0.45s var(--e, 0ms); }
+.field-card.lunge .la .m-on { animation: la-show 0.45s var(--e, 0ms); }
+.field-card.lunge.winding .la :is(.m-st, .m-on) { animation-delay: var(--e2, 0ms); }
+/* A spell shown for a moment, and a big card's entrance, act out their picture. */
+.ghost-card.cast .la .m-st { animation: la-strike 0.7s 0.42s; }
+.ghost-card.cast .la .m-on { animation: la-show 0.7s 0.42s; }
+.showcase .la .m-st { animation: la-strike 0.6s 0.75s; }
+.showcase .la .m-on { animation: la-show 0.6s 0.75s; }
+/* Hit: the picture jolts and the eyes squeeze shut. An ability going off: the lively parts swell. */
+.field-card.hit .la { animation: la-hit 0.4s; }
+.field-card.hit .la .m-bl { animation: la-wince 0.45s; }
+.field-card.skill-glow .la :is(.m-pu, .m-fl, .m-bo) { --pu: 1.09; animation: la-pulse 0.45s ease-in-out 2; }
+/* In a window: the one card you are looking at is alive. */
+:is(.detail, .champ-card) > .card .la { --n: infinite; --fast: infinite; }
+html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
+:is(.detail, .champ-card) > .card .la .m { animation-duration: calc(3.4s + var(--i, 0) * 0.13s); animation-timing-function: ease-in-out; animation-iteration-count: var(--n); }
+:is(.detail, .champ-card) > .card .la .m-sw { animation-name: la-sway; }
+:is(.detail, .champ-card) > .card .la .m-bo { animation-name: la-bob; }
+:is(.detail, .champ-card) > .card .la .m-pu { animation-name: la-pulse; }
+:is(.detail, .champ-card) > .card .la .m-bl { animation-name: la-blink; }
+:is(.detail, .champ-card) > .card .la .m-gl { animation-name: la-glitch; animation-timing-function: steps(1); }
+:is(.detail, .champ-card) > .card .la .m-dr { animation-name: la-drift; }
+:is(.detail, .champ-card) > .card .la .m-tu { animation-name: la-turn; animation-duration: 7s; }
+:is(.detail, .champ-card) > .card .la .m-sp { animation-name: la-spin; animation-duration: 6s; animation-timing-function: linear; }
+:is(.detail, .champ-card) > .card .la .m-fl { animation-name: la-flicker; animation-duration: 0.9s; animation-iteration-count: var(--fast); }
+@media (prefers-reduced-motion: reduce) { .la, .la .m, .la path { animation: none !important; } }

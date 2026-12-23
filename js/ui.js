@@ -156,10 +156,10 @@ function patchChildren(box, html) {
 function morphInto(o, el) {
   for (const a of [...o.attributes]) if (!el.hasAttribute(a.name)) o.removeAttribute(a.name);
   for (const a of [...el.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
-  for (const c of o.children) if (c.__html == null) c.__html = c.outerHTML;   // so an unchanged card face is kept
+  for (const c of o.children) if (c.__html == null) c.__html = withoutArt(c.outerHTML);   // so an unchanged card face is kept
   const onlyElements = [...el.childNodes].every(n => n.nodeType === 1);
   if (onlyElements) patchChildren(o, el.innerHTML);
-  else if (o.innerHTML !== el.innerHTML) o.innerHTML = el.innerHTML;
+  else if (withoutArt(o.innerHTML) !== el.innerHTML) o.innerHTML = el.innerHTML;
 }
 
 // The screen state: everything the screen remembers that isn't the game itself (that is S). EVERY

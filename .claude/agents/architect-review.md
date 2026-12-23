@@ -34,7 +34,7 @@ project's own read-only tools (`node tools/test-all.js`, `git diff`, `wc -l`, `g
   jsdelivr or unpkg). Suggest no framework, bundler, TypeScript or module system.
 - Scripts load in the order of `GAME_SCRIPTS` (`js/data.js`, `js/boot.js` last) and share top-level
   names. That is a choice, not a flaw. Check that the order is right and names don't collide.
-- Art and sound belong to the owner. Code only leaves slots for them.
+- Card pictures are drawn in code (`docs/line-art.md`). Painted art and sound belong to the owner; code only leaves slots for them.
 
 ## Checks
 

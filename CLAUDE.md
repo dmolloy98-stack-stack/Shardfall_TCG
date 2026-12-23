@@ -46,8 +46,9 @@ builds it, tests it, and explains it.
   automated; answer in one short line.
 - **Never delete or trash the owner's Drive files or published pages without asking first.**
   To retire a file, rename it so it is obvious (for example "DISCONTINUED"), and keep it.
-- **Art and sound are out of scope.** Claude doesn't make or change them. Missing card art
-  images (`assets/cards/*.png`, which give 404 messages in tests) are known and expected.
+- **Card art: Claude draws it, as line art in code** (owner, 23 Dec 2026; this replaces "art is out
+  of scope"). The look and the rules are in `docs/line-art.md`. Painted art (Higgsfield, ComfyUI)
+  stays the owner's. **Sound is out of scope**: Claude doesn't make or change it.
 - Keep the story bible, `docs/world.md`, current. It holds the hidden-story spoilers and the
   clue log. Add every new clue there, and keep clues subtle.
 - A discontinued idea stays as a reference, clearly marked, rather than being erased. The

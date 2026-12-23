@@ -421,7 +421,12 @@ all the capabilities; adding another rule means restating all of them again, nev
   and a hand that refills were turned down or put on hold (19 Dec 2026).
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
   it does). In code the fracture is still `group` and the file is `factions.csv` (Nov 2026).
-- Art and sound are out of Claude's scope; the code leaves slots for them (Nov 2026).
+- Card pictures are line art that Claude draws in code (23 Dec 2026, replacing "art is out of
+  scope"). They are recipes, not image files, so a new art style can recolour every card; they rest
+  until a card acts, because a table of always-moving pictures dropped to 22 frames a second; and a
+  card's HTML holds only a marker (`<card-art>`), because full pictures in it slowed every redraw.
+  `morphInto()` compares with `withoutArt()`, or an unchanged card would be rebuilt. Sound and
+  painted art are still the owner's.
 - The current phone layout is good enough; the phone-only table is kept as a reference only.
 - Play a Friend will use Firebase; the counter window will always pause briefly online when the
   other player has spare mana, so the pause gives nothing away (21 Nov 2026).
@@ -543,4 +548,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (PR 90): nothing to add (Boss Level's starting health only).
+Last checked: 2026-12-23 (PR 91): the card pictures (recipes, resting until a card acts, `<card-art>`).

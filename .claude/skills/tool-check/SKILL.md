@@ -25,7 +25,7 @@ description: >
    allows cdnjs, jsdelivr, unpkg) or can be copied in as plain CSS/JS. Often the best answer is
    "use the idea, not the library" (as with Animate.css's heartBeat).
 3. **Is it about art or sound?** Those are the owner's area. Explain how it would work for the
-   owner (as with ComfyUI on their RTX 4060), but Claude doesn't make art or sound.
+   owner (as with ComfyUI on their RTX 4060), but Claude doesn't make painted art or sound (it does draw the cards' line art in code: `docs/line-art.md`).
 4. **Is it for Claude's own work** (skills, agents, code maps)? Then the questions are: does it
    save real time on jobs we repeat, and does it need installing (ask first)?
 5. **Cost and lock-in:** free? needs an account or key? hard to undo?
