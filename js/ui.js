@@ -279,12 +279,18 @@ function resetMatchScreen() {
 const thinkerName = p => (p.name === COMPUTER_NAME ? "The computer" : p.name);
 
 // opts.opponentDeckId and opts.foeChampion are used by the campaign (js/campaign.js).
+// Each side's home shard for a new match: the ones picked with the decks. The computer, and a deck
+// picked at random, bring the default.
+function matchHomeShards(opts) {
+  const two = (U.campaign == null) && U.mode === "hotseat";
+  return [homeShardFor(U.deckId), two && opts.opponentDeckId ? homeShardFor(opts.opponentDeckId, true) : DATA.homeShardOrder[0]];
+}
 function startGame(opts = {}) {
   if (deckProblem(U.deckId)) { showScreen("menu"); return; }
   endTutorial();
   resetMatchScreen();
   U.campaign = opts.campaign ?? null;
-  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, stepFights: true });
+  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, homeShards: matchHomeShards(opts), stepFights: true });
   showScreen("game");
   if (matchRule("curtain")) U.curtain = true; else banner("Your turn");
   if (matchType() === "ai" && matchRule("speech")) championMatchStarts();   // the computer's champion speaks (js/campaign.js; the campaign starts it itself)

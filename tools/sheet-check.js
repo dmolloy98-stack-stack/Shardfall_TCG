@@ -139,7 +139,7 @@ else {
 
 // Tabs that mirror a data file exactly, for the owner to read: the same columns, the same rows in the
 // same order (only rows the game reads; # comment lines are left out). Numbers are compared as numbers.
-const MIRRORS = { 'Game rules': 'game_rules', 'Champion abilities': 'champion_abilities', 'Random events': 'events', 'Trophies': 'trophies', 'Deck mastery': 'mastery', 'Computer styles': 'ai_styles', 'Tokens': 'tokens' };
+const MIRRORS = { 'Game rules': 'game_rules', 'Champion abilities': 'champion_abilities', 'Random events': 'events', 'Trophies': 'trophies', 'Deck mastery': 'mastery', 'Computer styles': 'ai_styles', 'Tokens': 'tokens', 'Home shards': 'home_shards' };
 for (const [tabName, file] of Object.entries(MIRRORS)) {
   const rows = table(file), sRows = tab(tabName);
   if (!sRows) { differ(`The ${tabName} tab is missing from the sheet file.`); continue; }

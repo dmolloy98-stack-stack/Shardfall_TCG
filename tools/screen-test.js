@@ -49,6 +49,32 @@ const TESTS = [
     for (const id of ['#btn-campaign', '#door-quick', '#door-two', '#btn-version']) expect(await pg.isVisible(id), `${id} is not shown`);
     expect(/Update \d+/.test(await pg.textContent('#btn-version')), 'the version line has no update number');
   }],
+  ['menu: each deck remembers its home shard, and the match uses it', async ({ pg }) => {
+    await pg.click('#door-quick');
+    await pg.click('[data-deck="zombie_starter"]');
+    await pg.click('#shard-list [data-homeshard="restless"]');
+    expect(await pg.getAttribute('#shard-list [data-homeshard="restless"]', 'aria-pressed') === 'true', 'the Restless Shard is not shown as picked');
+    await pg.click('[data-deck="simple_starter"]');
+    expect(await pg.getAttribute('#shard-list [data-homeshard="steady"]', 'aria-pressed') === 'true', 'another deck did not keep the Steady Shard');
+    await pg.click('[data-deck="zombie_starter"]');
+    await pg.click('[data-opp="simple_starter"]');
+    await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
+    expect(await pg.evaluate(() => S.players.map(p => p.homeShard).join()) === 'restless,steady', 'the match does not use the picked home shard');
+    expect(/Restless Shard/.test(await pg.textContent('.mana[data-player="0"]')), 'the shard is not named beside the mana');
+  }],
+  ['menu: two players each pick a home shard', async ({ pg }) => {
+    await pg.click('#door-two');
+    await pg.click('[data-deck="simple_starter"]');
+    await pg.click('[data-opp="random"]');
+    expect(!(await pg.isVisible('#opp-shard-block')), 'player 2 can pick a home shard before picking a deck');
+    await pg.click('[data-opp="simple_starter"]');
+    await pg.click('#opp-shard-list [data-homeshard="restless"]');
+    expect(await pg.getAttribute('#shard-list [data-homeshard="steady"]', 'aria-pressed') === 'true', "player 2's pick changed player 1's");
+    await pg.click('#btn-start');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    expect(await pg.evaluate(() => S.players.map(p => p.homeShard).join()) === 'steady,restless', 'the match does not use both picks');
+  }],
   ['menu: What\'s new opens and closes', async ({ pg }) => {
     await pg.click('#btn-version');
     await pg.waitForSelector('.whats-new li');
@@ -243,7 +269,7 @@ const TESTS = [
     await pg.click(`.field-card[data-uid="${ids[1]}"]`, { force: true });
     await pg.click('#board [data-act="blockdone"]', { force: true });
     await pg.waitForFunction(() => !S.combat, null, { timeout: 6000 });   // the fights play out one at a time
-    expect(await pg.evaluate(u => !S.pending && S.players[0].health === 25 && !findChar(u), ids[1]), 'the block did not stop the attacker');
+    expect(await pg.evaluate(u => !S.pending && S.players[0].health === S.players[0].maxHealth && !findChar(u), ids[1]), 'the block did not stop the attacker');
   }],
   ['match: a Tower blocks two attackers; tapping it between them keeps its first block, and attackers are not dimmed', async ({ pg }) => {
     await quickMatch(pg);
@@ -448,7 +474,7 @@ const TESTS = [
     await pg.click('#board [data-act="curtain"]');
     await settled();
     expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand1), 'the attacker does not get their own hand back');
-    expect(await pg.evaluate(() => S.active === 0 && !S.pending && S.players[1].health === 25), 'the block did not stop the attack');
+    expect(await pg.evaluate(() => S.active === 0 && !S.pending && S.players[1].health === S.players[1].maxHealth), 'the block did not stop the attack');
   }],
   ['campaign: the first champion\'s match starts', async ({ pg }) => {
     await pg.click('#btn-campaign');

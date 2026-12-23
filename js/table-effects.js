@@ -277,13 +277,19 @@ onGameEvent((type, d) => {
     floatText(720, sideOf(d.player) === "bottom" ? 900 : 120, BOSS_PHASES[d.phase], "#ff8a5e");
   } else if (type === "manaToken") {
     floatText(sideOf(d.player) === "bottom" ? 223 : 1203, sideOf(d.player) === "bottom" ? 470 : 250, "+1 MANA", "#ffd27a", true);
+  } else if (type === "homeShard") {
+    U.homeShardGift = { player: d.player, name: DATA.homeShards[d.id].name, at: now };   // the turn banner says it, below
   } else if (type === "turn") {
     U.selected = null; U.armed = null;
     turnHandover(d.player);
     if (matchRule("curtain")) checkHandOver();   // the pass-the-device screen (js/board.js)
     else if (S.shard && now - (U.shardFellAt || 0) < 100) banner("The big shard falls");
     else if (S.event && S.event.round === S.round) banner(`Mini shard fall: ${DATA.events[S.event.id].name}`);
-    else banner(isHere(active()) ? "Your turn" : `${active().name}'s turn`);
+    else {
+      const gift = U.homeShardGift, gave = gift && gift.player === d.player && now - gift.at < 100;
+      const turn = isHere(active()) ? "Your turn" : `${active().name}'s turn`;
+      banner(gave ? T("banner_home_shard", { turn, shard: gift.name }) : turn);
+    }
     if (isHere(active()) && !matchRule("curtain")) yourTurnMoment();
   } else if (type === "play") {
     histAdd({ kind: d.card.type === "Spell" ? "cast" : "play", id: d.card.id, player: d.player }, now);   // the turn history

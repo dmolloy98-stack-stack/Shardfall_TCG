@@ -12,7 +12,7 @@ const UPDATE = process.argv.includes('--update');
 const FILE = dir + '/tools/recorded-matches.json';
 eval(require(require('path').join(__dirname, 'rules-code'))(dir, ['champions', 'ai']) + `
 // The matches to record: the computer plays both sides. Between them they cover every starter
-// deck, a campaign match, a custom deck list, and an opponent picked at random.
+// deck, a campaign match, a custom deck list, an opponent picked at random, and a home shard that gambles.
 const mixed = [...DATA.decks.simple_starter.cards.slice(0, 8), ...DATA.decks.fighter_starter.cards.slice(0, 8)];
 const MATCHES = [
   { name: 'Simple v Wild', setup: { deckId: 'simple_starter', opponentDeckId: 'monkey_starter', mode: 'ai', seed: 101 } },
@@ -22,6 +22,7 @@ const MATCHES = [
   { name: 'Custom deck v Cyber', setup: { deckId: 'custom_test', opponentDeckId: 'digital_starter', mode: 'ai', seed: 505, lists: [mixed, DATA.decks.digital_starter.cards] } },
   { name: 'Random opponent', setup: { deckId: 'zombie_starter', mode: 'ai', seed: 606 } },
   { name: 'Shake-up: random events on', setup: { deckId: 'fighter_starter', opponentDeckId: 'monkey_starter', mode: 'ai', seed: 707, events: true } },
+  { name: 'Restless Shard v Steady Shard', setup: { deckId: 'zombie_starter', opponentDeckId: 'simple_starter', mode: 'ai', seed: 808, homeShards: ['restless', 'steady'] } },
 ];
 
 // What matters on the table after a move, as a short code. Names and wording are left out on

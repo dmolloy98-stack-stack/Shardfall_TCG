@@ -95,6 +95,7 @@ added, split or renamed, or the flow between them changes.
 | Attacking and blocking: tiring, Challenge pulls, Tower, gang blocks, the computer's blocks | `node tools/combat-test.js .` |
 | The Protected rule, Pierce and Protected skills | `node tools/protected-test.js .` |
 | The big shard fall, champion shard bonuses | `node tools/shard-test.js .` |
+| How a match starts: opening hands, each champion's starting health, home shards (`data/home_shards.csv`) | `node tools/start-test.js .` |
 | Champion abilities and champion cards | `node tools/champions-test.js .` |
 | A card's Effect or an ability word rewritten without meaning to change play | `node tools/card-equivalence.js <main copy>` (`ability-words` skill) |
 | Every card played at least once (any card or effect change) | `node tools/cards-test.js .` |

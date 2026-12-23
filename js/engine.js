@@ -16,6 +16,7 @@ const PHASE = { DRAW: 0, SETUP: 1, BATTLE: 2, END: 3 };
 const RULES = {
   startingHealth: DATA.rules.starting_player_health ?? 25,
   startingHand: DATA.rules.starting_hand_size ?? 6,
+  secondExtraCards: DATA.rules.second_player_extra_cards ?? 0,   // on top of startingHand, for the player who goes second
   manaGrowth: DATA.rules.mana_growth_per_turn ?? 1,
   maxChars: DATA.rules.max_field_characters ?? Infinity,   // no limit unless game_rules.csv sets one
   // Characters stand on the frontline; areas and stored equipment share the backline.

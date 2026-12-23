@@ -45,10 +45,24 @@ function addToHand(p, c, announce = true) {
   return true;
 }
 
+// The home shard a player brought to the match (data/home_shards.csv): how their maximum mana grows.
+// A player without one, or with one this version doesn't know, has the first row's (the Steady Shard).
+const homeShardOf = p => DATA.homeShards[p.homeShard] || DATA.homeShards[DATA.homeShardOrder[0]];
+// A new turn's mana. The Steady Shard always grows it. A shard with a Chance sometimes gives cards
+// instead, from the player's turn FromTurn on. It never does so into a full hand or from an empty deck,
+// where the card would be lost or lose the match. A shard with no Chance never rolls, so its matches
+// use the same random numbers as before home shards existed.
+function growMana(p) {
+  const h = homeShardOf(p);
+  const gift = h.chance > 0 && p.turnsPlayed >= h.from && p.deck.length > 0 && p.hand.length < RULES.maxHand && rand() * 100 < h.chance;
+  if (!gift) p.manaMax += RULES.manaGrowth;
+  p.mana = p.manaMax;
+  return gift ? h : null;
+}
+
 function startTurn(p) {
   p.turnsPlayed++;
-  p.manaMax += RULES.manaGrowth;
-  p.mana = p.manaMax;
+  const gift = growMana(p);
   p.hasDrawn = false;
   champHook(p, "turnStart");   // e.g. Humble Beginnings (js/rules-champions.js)
   for (const c of p.field.chars) {
@@ -57,6 +71,11 @@ function startTurn(p) {
     c.tired = false;   // attackers rest until their own next turn (they can't block before then)
     for (const sk of c.tempSkills || []) removeSkill(c, sk);   // e.g. Secure the Data lasts until your next turn
     c.tempSkills = [];
+  }
+  if (gift) {
+    log(`${p.name}'s ${gift.name} gives a card instead of more mana.`);
+    emit("homeShard", { player: p.idx, id: gift.id });
+    for (let k = 0; k < gift.draw && p.deck.length && p.hand.length < RULES.maxHand; k++) drawCard(p);
   }
 }
 
@@ -106,8 +125,9 @@ const replaySetup = setup => ({ ...setup, events: setup.events ?? true });
 //   lists        [deck list, deck list] to use instead of the saved decks (replays)
 //   randPick     a replay of a match whose opponent deck was picked at random
 //   events       true turns the random events on (off unless asked: kept for a later shake-up mode)
+//   homeShards   [home shard, home shard] by ShardID (data/home_shards.csv); left out: the default for both
 //   stepFights   true on a screen: an attack plays out one fight at a time ("fight" moves), so each blow can be seen
-function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, stepFights }) {
+function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, homeShards, stepFights }) {
   seed = (seed ?? newSeed()) >>> 0;
   S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false, stepFights: !!stepFights };
   let opp = opponentDeckId;
@@ -118,18 +138,23 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
     if (!opp) opp = others.length ? others[Math.floor(pick * others.length)] : deckId;
   }
   lists = lists || [deckId, opp].map(id => DATA.decks[id].cards.map(e => ({ cardId: e.cardId, quantity: e.quantity })));
-  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, stepFights: !!stepFights };
+  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, homeShards: [0, 1].map(i => (DATA.homeShards[homeShards?.[i]] ? homeShards[i] : DATA.homeShardOrder[0])), stepFights: !!stepFights };
   S.players = [makePlayer(0, deckId, false), makePlayer(1, opp, mode === "ai")];
   for (const p of S.players) {
     p.deck = buildDeck(lists[p.idx]);
+    p.homeShard = S.setup.homeShards[p.idx];
     p.champ = null;   // champion ability, see "Champion abilities" below
     const champion = S.noAbilities ? null : p.deck.find(c => c.rarity === "Unknown" && DATA.championAbilities[c.id]);
-    if (champion) p.champ = { id: champion.id, level: 1, n: 0 };
-    for (let k = 0; k < RULES.startingHand; k++) drawCard(p);
+    if (champion) {
+      p.champ = { id: champion.id, level: 1, n: 0 };
+      p.health = p.maxHealth = startingHealthOf(champion.id);
+    }
+    const hand = RULES.startingHand + (p.idx === 1 ? RULES.secondExtraCards : 0);
+    for (let k = 0; k < hand; k++) drawCard(p);
   }
   startTurn(S.players[0]);
-  // The first player skips their first draw, and the second player gets a one-time +1 mana token,
-  // to offset the advantage of going first.
+  // Going first is an advantage. To offset it, the first player skips their first draw, and the second
+  // player starts with an extra card (above) and gets a one-time +1 mana token.
   S.players[0].hasDrawn = true;
   S.phase = PHASE.SETUP;
   S.players[1].manaToken = true;

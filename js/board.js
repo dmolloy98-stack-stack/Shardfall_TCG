@@ -230,7 +230,9 @@ function manaHTML(p, side) {
     const usable = humanTurn() && p === active() && !S.pending;
     token = `<button type="button" class="mana-token" data-act="token" ${usable ? "" : "disabled"} title="One-time bonus for going second: tap to gain +1 mana this turn" aria-label="Use bonus mana token, plus 1 mana this turn">+1</button>`;
   }
-  return `<div class="mana" data-player="${p.idx}" style="left:140px;top:${top}px" aria-label="${p.mana} of ${p.manaMax} mana"><div class="mana-row">${crystals}</div><div class="mana-num"><span><b>${p.mana}</b> / ${p.manaMax}</span><small>MANA</small></div>${token}</div>`;
+  // a home shard that isn't the default is named by the mana, so both players know what to expect
+  const shard = homeShardOf(p), special = shard.id !== DATA.homeShardOrder[0];
+  return `<div class="mana" data-player="${p.idx}" style="left:140px;top:${top}px" aria-label="${p.mana} of ${p.manaMax} mana${special ? `, ${esc(shard.name)}` : ""}"${special ? ` title="${esc(shard.name)}: ${esc(shard.desc)}"` : ""}><div class="mana-row">${crystals}</div><div class="mana-num"><span><b>${p.mana}</b> / ${p.manaMax}</span><small>${special ? esc(shard.name) : "MANA"}</small></div>${token}</div>`;
 }
 
 // Board skins change only how the table looks, never the layout or the rules.

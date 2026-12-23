@@ -1,0 +1,3 @@
+ShardID,Name,Description,FromTurn,Chance,Draw
+steady,Steady Shard,Your maximum mana grows by 1 every turn.,,,
+restless,Restless Shard,"From your turn {from} on, each turn has a {chance}% chance to give you a card instead of growing your maximum mana.",6,30,1

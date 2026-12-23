@@ -4,15 +4,16 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 87: **Update 87** (2026-12-22): The 15 newest cards now have their stories. Play a card once to unlock its story in the Almanac.
+Update 88: **Update 88** (2026-12-22): Pick a home shard for each deck, under the deck on the menu. It decides how your mana grows. The Steady Shard works as before. The Restless Shard is a gamble: from your turn 6 on, each turn has a 30% chance to give you a card instead of more mana. The player who goes second now starts with 7 cards instead of 6, so going second is no longer a disadvantage. Each champion now has its own starting health: Soul Shepard 28, Boss Level 27, The Simplistic 26, IP Man 23 and The Man Ape 22. A deck with no champion still starts with 25.
+
+**Update 87** (2026-12-22): The 15 newest cards now have their stories. Play a card once to unlock its story in the Almanac.
 
 **Update 86** (2026-12-22): 15 new cards. Five build a combo with how their own world already plays, like Howler Monkey, which fetches a Banana every time another Monkey arrives. Ten new cards belong to two worlds at once, one for every pair, like Graveyard Gibbon (Wild and Undead) and Cursed Katana (Undead and Mortal). All five starter decks are rebuilt around their best cards, old and new, so expect a stronger opponent. Decks you built yourself are not changed.
-
-**Update 80** (2026-12-19): Fights have more suspense. After you attack, the blockers step in one at a time, and an attacker nobody blocks says NO BLOCK. Before a fight where a card will fall, and before an attack's biggest fight, both sides pull back and hold for a moment. Health now counts down when a blow lands, and a character left on 1 health wobbles: BARELY! In the Battle step, characters one blow from dying tremble and show cracks, and a player facing a big attack braces. The blow that wins the match gets MATCH POINT: the table dims and the loser's health beats like a heart. Tap anywhere to skip any of these pauses. They are shorter with Heavy effects off.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
+- **Signature cards: five samples to review** (22 Dec, from the Spellslingers study). The owner wants one signature card for each champion: a card that helps that champion's ability and that only a deck with that champion can use. (Spellslingers had three each; one is enough for Shardfall.) The samples are Draft rows 130 to 134 in the card sheet: Early Harvest (The Simplistic), Call the Cousins (The Man Ape), Come and Spar (IP Man), Continue? (Boss Level) and Funeral Procession (Soul Shepard). All five work with today's ability words. Once he approves them, build the rule that ties a card to a champion (deck builder, deck check, deck codes, Almanac), then bring them in.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.
@@ -27,27 +28,27 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-22 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2026-12-23 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-monkey_starter        56.9%  (91/160)
-fighter_starter       56.3%  (90/160)
-simple_starter        48.1%  (77/160)
-zombie_starter        48.1%  (77/160)
-digital_starter       40.6%  (65/160)
-First player wins: 65.5%
-Average game: 13.1 turns (both players' turns counted)
+zombie_starter        55.6%  (89/160)
+simple_starter        53.1%  (85/160)
+monkey_starter        51.9%  (83/160)
+fighter_starter       45.6%  (73/160)
+digital_starter       43.8%  (70/160)
+First player wins: 47.8%
+Average game: 12.9 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **1665171677**, random games (rand 300) **405458652**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **-749342684**, random games (rand 300) **-1371591741**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
 - 35 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
-- 39 tools in `tools/` (the README's file table lists them).
+- 40 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)

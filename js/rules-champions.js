@@ -23,6 +23,10 @@
 //   count(p, ch)        for an ability with levels: progress toward its goal (default ch.n)
 // The engine never names a champion; it asks champHook(p, "moment", ...) and champion helpers here.
 
+// A player's starting health: their champion's own (StartingHealth in data/champion_abilities.csv),
+// or the usual one with no champion.
+const startingHealthOf = championId => DATA.championAbilities[championId]?.startingHealth || RULES.startingHealth;
+
 const champOf = (p, id) => (p && p.champ && p.champ.id === id ? p.champ : null);
 
 // Runs a player's champion's rule for one moment. Returns what the rule returns, or undefined.

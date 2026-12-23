@@ -210,12 +210,30 @@ Cards made during play by another card's Effect (`summon turtle 4`, Master Rat's
 columns as cards.csv. Tokens never go in a deck, aren't shown in the Almanac or the deck builder,
 never go back to a hand and never come back from a graveyard.
 
+### home_shards.csv: how mana grows
+
+Each player brings one home shard to a match, picked under their deck on the menu. The first row is
+the default, and the one the computer always brings. A new shard is a new row and needs no code, as
+long as what it does fits these columns.
+
+| Column | Meaning |
+|---|---|
+| ShardID | Permanent ID. Saved choices use it, so don't change it |
+| Name | Name shown on the menu and beside the mana |
+| Description | What players read. `{from}`, `{chance}` and `{draw}` are filled in from the columns below |
+| FromTurn | The player's own turn from which the shard can act (their 6th turn is 6) |
+| Chance | Chance in 100, each turn, that it gives cards instead of growing maximum mana. Empty means never |
+| Draw | How many cards it gives |
+
+A shard never gives a card into a full hand or from an empty deck; mana grows as usual instead.
+
 ### game_rules.csv: balance numbers
 
 | RuleID | Meaning |
 |---|---|
-| starting_player_health | Health each player starts with |
+| starting_player_health | Health a player starts with when their deck has no champion. A champion has its own: StartingHealth in champion_abilities.csv |
 | starting_hand_size | Cards in the opening hand |
+| second_player_extra_cards | Extra cards in the opening hand of the player who goes second |
 | max_hand_size | Most cards a hand can hold; a card drawn or returned to a full hand goes to the graveyard |
 | mana_growth_per_turn | Maximum mana gained each turn |
 | max_field_backline | Most cards on one side's backline (areas and stored equipment together) |
@@ -255,6 +273,7 @@ A deck that holds a champion (an Unknown card) gets that champion's ability from
 | Then | What it does after leveling up |
 | Goal | The number the progress counts up to (the code uses this number, so change it here, not in the text only) |
 | Counts | What the progress counts, in a few words ("Fights won") |
+| StartingHealth | Health a player with this champion starts with. Empty uses `starting_player_health` |
 
 You can reword the text freely. What each ability does is written in `js/rules-champions.js` (one entry per champion), so a new ability needs code. Each champion's bonus for breaking the big shard is in the same entry. Soul Shepard's growth is a `rule: grieve Any 10` on its own card in cards.csv: +1 Health for each of the first 10 characters that die (are sent to a graveyard from the table, either side), then +1 Attack for each one after. Its Goal here must be the same number (`tools/champions-test.js` checks).
 

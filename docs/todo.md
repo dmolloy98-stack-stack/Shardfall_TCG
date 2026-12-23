@@ -16,6 +16,13 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
+- **Signature cards: five samples to review** (22 Dec, from the Spellslingers study). The owner wants
+  one signature card for each champion: a card that helps that champion's ability and that only a
+  deck with that champion can use. (Spellslingers had three each; one is enough for Shardfall.) The
+  samples are Draft rows 130 to 134 in the card sheet: Early Harvest (The Simplistic), Call the
+  Cousins (The Man Ape), Come and Spar (IP Man), Continue? (Boss Level) and Funeral Procession (Soul
+  Shepard). All five work with today's ability words. Once he approves them, build the rule that
+  ties a card to a champion (deck builder, deck check, deck codes, Almanac), then bring them in.
 
 ## Still to do from earlier rounds
 
@@ -45,15 +52,19 @@ once they are settled.
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
   (the backline). It goes off when its effect's condition comes true. Once it is going off, it
   cannot be stopped; it can only be dealt with before it goes off or after it has happened.
-- **Open questions for the owner:**
-  - What sets each Plot off: a condition printed on the card (for example "when an enemy
-    attacks"), a set number of turns, or the player choosing to reveal it?
-  - How can the opponent deal with it before it goes off: destroy a face-down card, reveal it,
-    or only guess around it?
-  - Does the opponent see anything (its cost, or just "a Plot")? Is it paid for when placed or
-    when it goes off?
-  - Does a face-down Plot count toward the backline limit of 10?
-  - Is "Plot" its own card type, or a skill on spells, areas or equipment?
+- **Decided (owner, 22 Dec): do it the way Magic Spellslingers did its Traps.** (Idea 4 in the Drive
+  doc "Shardfall – Magic Spellslingers game study".)
+  - A condition printed on the card sets it off, and it goes off by itself.
+  - It is paid for on your own turn, when you place it.
+  - The opponent sees a face-down card, but not its name or its cost.
+  - The opponent deals with it by baiting it with a cheap card, or with a card that removes Plots.
+  - Plot is its own card type, next to Spell.
+  - How it works in Play a Friend is for later.
+- **Still open for the owner:**
+  - **The mana.** The opponent can see your mana go down when you place a Plot, so they could work
+    out its cost. The owner saw this problem. Claude's suggestion: on the opponent's side your
+    crystals don't change until your next turn.
+  - Does a face-down Plot count toward the backline limit of 10? (Suggestion: yes.)
 - **Notes for when this is built:** face-down cards must stay hidden in two-player mode on one
   device and in Play a Friend (`docs/online-play.md`). The computer opponent needs to learn to
   place and play around Plots. The champion's art is the owner's (art is outside Claude's scope).
@@ -103,6 +114,34 @@ add each new deck idea here as a `###` heading.
 - **The mechanic:** face-down cards that go off when their condition comes true.
 - **Inspiration:** Sherlock Holmes. The details and open questions are under "New ideas from the
   owner" above.
+
+### Case Files (for the mystery deck)
+- **The mechanic:** a story in three cards, such as The Clue, The Suspect and The Reveal. A deck
+  holds one Case. Its first card starts near the top of the deck, and playing one puts the next in
+  the top three cards.
+- **Inspiration:** the Class cards in Magic Spellslingers. The owner likes it (22 Dec); no cards or
+  deck yet. Build Plot first.
+
+### A poison deck (counters on the enemy's deck)
+- **The mechanic:** poison counters land on random cards in the **top 5** of the enemy's deck (the
+  owner's pick, 22 Dec). When they draw that card, they lose that much health.
+- **Inspiration:** Teemo (League of Legends) and Ashiok (Magic Spellslingers).
+- **What tests showed:** in the top 5, 62% to 69% of counters went off; spread over the whole deck,
+  only 18%. Suggested: both players see how many counters there are but not where, and only a normal
+  draw sets them off. The world isn't chosen yet. More in idea 3 of the Spellslingers study.
+
+### A borrowed shards deck (cards from other worlds)
+- **The mechanic:** cards that bring in a card from another world (always a choice of 1 of 3), and
+  cards that reward you for playing cards that didn't start in your deck. It may be Unbound.
+- **Sample cards the owner likes (22 Dec):** Shard Trader (2 mana, 1/2, Signal: pick 1 of 3 random
+  cards from a world that isn't in your deck), Sticky Fingers (3-mana spell: look at the top 3 cards
+  of the enemy's deck and copy one), Lost and Found (3-mana area: cards that didn't start in your
+  deck cost 1 less).
+- **Inspiration:** Ashiok (Magic Spellslingers).
+
+### A fire deck (burning your own cards)
+- **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
+- **The champion:** a fire giant that feels like Surtur mixed with Way Big, not a copy of either.
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 

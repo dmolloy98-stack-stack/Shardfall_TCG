@@ -1,9 +1,11 @@
 // Win rates: plays every starter deck against every other (the computer on both sides) and
 // prints each deck's win rate, the first player's win rate and the average game length.
 //   node tools/winrates.js [games per pairing]      (default 10; 50 gives a solid read)
-// Uses tools/selftest.js, so the games are the same ones every time for the same rules.
+// Uses tools/selftest.js, so the games are the same ones every time for the same rules. Every game has
+// its own seed (SELFTEST_SPREAD): with seeds that repeated between pairings, 400 games once said the
+// first player won 59% when 2,000 fresh ones said 52%.
 // Targets the owner has accepted so far: every starter between about 45% and 58%, the first
-// player around 54%, and a match of about 14 turns (both players' turns counted).
+// player around 50%, and a match of about 14 turns (both players' turns counted).
 // Add --check to warn when a starter deck's win rate leaves CHECK_RANGE (GitHub runs this on every
 // pull request and shows the warning on it; the warning never blocks a merge).
 const { execFile } = require('child_process');
@@ -17,7 +19,7 @@ const csv = fs.readFileSync(path.join(root, 'data/decks.csv'), 'utf8').split(/\r
 const decks = csv.map(l => l.split(',')[0]);
 const runOne = deck => new Promise((resolve, reject) => {
   const file = path.join(os.tmpdir(), `winrates-${process.pid}-${deck}.txt`);
-  execFile(process.execPath, ['tools/selftest.js', '.', 'ai', n, file], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20, env: { ...process.env, SELFTEST_DECK: deck } }, (err, out) => {
+  execFile(process.execPath, ['tools/selftest.js', '.', 'ai', n, file], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20, env: { ...process.env, SELFTEST_DECK: deck, SELFTEST_SPREAD: '1' } }, (err, out) => {
     if (err) return reject(err);
     const res = JSON.parse(out.slice(out.indexOf('{')));
     const lines = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];

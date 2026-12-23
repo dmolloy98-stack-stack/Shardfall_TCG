@@ -55,6 +55,17 @@ function registerCustomDecks() {
 }
 registerCustomDecks();
 
+// The home shard (data/home_shards.csv) picked for a deck on the deck-choice screen, remembered for
+// each deck: { deckId: ShardID }. Player 2 (two players on one device) has their own pick for each deck.
+const homeShardKey = (deckId, player2) => (player2 ? "p2:" : "") + deckId;
+function homeShardFor(deckId, player2 = false) {
+  const id = (PREFS.get("homeShards", {}) || {})[homeShardKey(deckId, player2)];
+  return DATA.homeShards[id] ? id : DATA.homeShardOrder[0];
+}
+function setHomeShard(deckId, shardId, player2 = false) {
+  PREFS.set("homeShards", { ...(PREFS.get("homeShards", {}) || {}), [homeShardKey(deckId, player2)]: shardId });
+}
+
 // Why a deck can't be played yet, or null when it's ready.
 function deckProblem(deckId) {
   const d = DATA.decks[deckId];
@@ -221,7 +232,7 @@ function renderDeckPanel() {
         ${curve.map((n, i) => `<div class="bar" title="${n} card${n === 1 ? "" : "s"} costing ${i}${i === 7 ? " or more" : ""}"><span style="height:${(n / tall) * 100}%"></span><b>${n || ""}</b><small>${i === 7 ? "7+" : i}</small></div>`).join("")}
         <p class="bld-caption">Mana curve: cards at each cost</p>
       </div>
-      <div class="bld-types">${TYPES.map(t => `<span><b>${types[t]}</b> ${t === "Character" ? "characters" : t.toLowerCase() + (types[t] === 1 ? "" : "s")}</span>`).join("")}</div>
+      <div class="bld-types">${TYPES.map(t => `<span><b>${types[t]}</b> ${t === "Character" ? "characters" : t.toLowerCase() + (types[t] === 1 ? "" : "s")}</span>`).join("")}<span><b>${startingHealthOf(champs[0]?.card.id)}</b> ${esc(T("builder_starting_health"))}</span></div>
       ${size ? `<p class="bld-avg">Average cost <b>${(entries.reduce((n, e) => n + e.card.manaCost * e.n, 0) / size).toFixed(1)}</b> mana${B.id && recordText(B.id) ? ` · Record against the computer: <b>${recordText(B.id)}</b>` : ""}</p>` : ""}
       ${tips.map(t => `<p class="bld-tip">💡 ${esc(t)}</p>`).join("")}
       ${entries.length ? `<ul class="bld-list">${entries.map(({ card, n }) => `
