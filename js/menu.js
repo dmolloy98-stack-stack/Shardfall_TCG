@@ -66,7 +66,7 @@ function renderSetup() {
   // computer always brings the default one.
   const shards = (deckId, player2) => DATA.homeShardOrder.map(id => {
     const h = DATA.homeShards[id];
-    return `<button type="button" class="shard-tile" data-homeshard="${id}" data-for="${esc(deckId)}"${player2 ? " data-player2" : ""} aria-pressed="${id === homeShardFor(deckId, player2)}"><strong>${esc(h.name)}</strong><span>${esc(h.desc)}</span></button>`;
+    return `<button type="button" class="shard-tile" data-homeshard="${id}" data-for="${esc(deckId)}"${player2 ? " data-player2" : ""} aria-pressed="${id === homeShardFor(deckId, player2)}"><span class="shard-pic" aria-hidden="true">${homeShardArt(id)}</span><strong>${esc(h.name)}</strong><span>${esc(h.desc)}</span></button>`;
   }).join("");
   $("#shard-label").textContent = T(mode.shard || "setup_shard", { deck: DATA.decks[U.deckId].name });
   $("#shard-list").innerHTML = shards(U.deckId, false);

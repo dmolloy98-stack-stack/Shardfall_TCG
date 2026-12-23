@@ -94,7 +94,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-skins.js` | The scenery of the other boards in Settings |
 | `js/art-intro.js` | The opening story's pictures |
 | `js/art-figures.js` | The champions as little figures, ready, celebrating or taking a loss |
-| `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies and the app icon |
+| `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies, the home shards and the app icon |
 | `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
 | `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
 | `js/cards.js` | How a card is drawn: frames, badges, names |
@@ -130,6 +130,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `docs/look.md` | The look book: the owner's vision for how the game looks, today's look, the rules every new look keeps, and look decisions |
 | `docs/world.md` | The story bible: the Shardfall, Shardkeepers, factions and champions, tone, and the hidden-clue log |
 | `js/fx.js` | Game feel: aiming line, impacts sized small, medium or large (shake, hit-stop, rings), Swift blows landing before the reply, big entrances, skill spotlights, wind-ups and the final blow |
+| `js/moments.js` | The big moments: a champion jumps into a band across the table when it levels up or its player claims the big shard |
 | `js/previews.js` | What an attack or spell would do, shown on its target before you commit, and the end-of-turn hint |
 | `js/motion.js` | Cards that travel: drawn cards slide out of the deck, played cards fly from the hand to the table (the computer's from its hidden hand), cards drift into the graveyard, the hand closes up smoothly, a cast spell is shown in the middle of the table, and health counts down instead of jumping |
 | `js/guide.js` | Fills the guide's rule numbers, skills, rarities and decks from the CSV files |
@@ -158,7 +159,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
 | `tools/protected-test.js` | Checks the Protected rule and the Pierce and Protected skills: `node tools/protected-test.js .` |
 | `tools/shard-test.js` | Checks the big shard fall: when it lands, attacking it, who claims it and each champion's shard bonus: `node tools/shard-test.js .` |
-| `tools/make-icon.js` | Turns the app icon's drawing (`APP_ICON` in `js/art-menu.js`) into the files in `assets/icons/`: `node tools/make-icon.js` |
+| `tools/make-icon.js` | Turns the app icon's drawing (`APP_ICON` in `js/art-menu.js`) into the files in `assets/icons/`, and draws `assets/share.jpg`, the picture that shows with the game's link in a message: `node tools/make-icon.js` |
 | `tools/screen-test.js` | Automatic screen tests: a test browser clicks and drags through the menu, Settings, the Almanac, a match, the campaign, the tutorial and the deck builder, at desktop and phone size: `node tools/screen-test.js`. GitHub runs it on every pull request |
 | `tools/picture-test.js` | Picture comparison: photographs the same scenes from an older version and this one and flags any that look different, with before / after / difference pictures in a `report.html`: `node tools/picture-test.js <older game folder>`. GitHub runs it on every pull request against `main` |
 | `tools/browser-check.js` | Opens the game in a test browser at desktop and phone size, plays a few rounds, saves screenshots and checks the text is readable: `node tools/browser-check.js <folder>` (needs Node.js and Playwright) |

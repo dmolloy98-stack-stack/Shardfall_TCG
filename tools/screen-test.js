@@ -123,6 +123,22 @@ const TESTS = [
     expect(await pg.evaluate(() => !!document.activeElement?.closest('#modal')), 'Shift+Tab moved keyboard focus out of the pop-up');
     await pg.click('#modal-content [data-close]');
   }],
+  ['match: a champion levelling up and a claimed shard show the champion and every word, one after the other', async ({ pg }) => {
+    await pg.waitForTimeout(1700);   // the "Your turn" banner
+    await pg.evaluate(() => { emit('champLevel', { player: 0, id: 'the_simplistic' }); emit('shardClaim', { player: 0, drawn: 1, extra: 'all its characters are fully healed' }); });
+    const seen = async words => {
+      await pg.waitForFunction(w => document.querySelector('.moment')?.textContent.includes(w), words, { timeout: 6000 });
+      await pg.waitForTimeout(900);
+      return pg.evaluate(() => { const m = document.querySelector('.moment'), s = m.querySelector('.mo-strip').getBoundingClientRect();
+        return { n: document.querySelectorAll('.moment').length, fig: !!m.querySelector('.mo-fig svg'), banner: !document.querySelector('#banner').hidden,
+          fits: [...m.querySelectorAll('.mo-words > *')].every(e => { const r = e.getBoundingClientRect(); return r.top >= s.top && r.bottom <= s.bottom && r.right <= s.right; }) }; });
+    };
+    for (const words of ['Level up!', 'All your characters are fully healed']) {
+      const m = await seen(words);
+      expect(m.n === 1 && m.fig && !m.banner, `"${words}": the champion is missing, or something else is on top of it`);
+      expect(m.fits, `"${words}": some words do not fit in the band`);
+    }
+  }],
   ['match: banners are also announced to screen readers', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => banner('Test announcement'));
@@ -743,6 +759,16 @@ const PHONE_TESTS = [
     expect(!r.covered, `${r.covered} cards are under the side panels or buttons`);
     expect(!r.small, 'a side button is too small for a thumb');
     expect(Math.abs(r.wide) < 2, 'the table does not fill the width of the screen');
+  }],
+  ["phone: the longest level-up words fit in the champion's band", async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.waitForTimeout(1700);
+    for (const id of ['the_man_ape', 'soul_shepard']) {
+      await pg.evaluate(id => emit('champLevel', { player: 0, id }), id);
+      await pg.waitForFunction(w => document.querySelector('.moment')?.textContent.includes(w), await pg.evaluate(id => DATA.championAbilities[id].name, id), { timeout: 6000 });
+      await pg.waitForTimeout(900);
+      expect(await pg.evaluate(() => { const s = document.querySelector('.mo-strip').getBoundingClientRect(); return [...document.querySelectorAll('.mo-words > *')].every(e => { const r = e.getBoundingClientRect(); return r.top >= s.top && r.bottom <= s.bottom && r.right <= s.right; }); }), `${id}: some words do not fit in the band`);
+    }
   }],
   ['phone: a character, an area and equipment can be dragged onto the table', async ({ pg }) => {
     await quickMatch(pg);

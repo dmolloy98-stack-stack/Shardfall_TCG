@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+102,2026-12-23,"Your champion jumps in when it levels up, and holds up the shard when you claim it. You can now read what the shard gave you.|The computer's aiming arrow is drawn like the rest of the game.|The home shards have pictures.|Sharing the game's link shows a picture of all five champions."
 101,2026-12-23,"Two champions win in a new way: The Simplistic gives you a thumbs up, and Soul Shepard grins."
 100,2026-12-23,"On a phone held sideways, the campaign map and its Fight button fit on the screen without scrolling."
 99,2026-12-23,"Hits land with a comic burst, and each world throws its own things: bananas, bones, petals, turnips, cubes.|The five older boards (Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield and War Map) are redrawn to match the cards.|The big shard cracks the table with inked splits.|How to play has new pictures."

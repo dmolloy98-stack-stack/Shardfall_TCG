@@ -203,6 +203,30 @@ f w M32 27l-4 5.500h4Z
 s.8 p2 o 18 50 2.6
 s.8 g2 o 46 50 2.6`,
 };
+// The home shards, 64 x 64, by ShardID (data/home_shards.csv). One without a picture shows a lone crystal.
+const HOME_ART = {
+  // your mana grows by one, turn after turn
+  steady: () => `# b5
+f b4 M0 47Q32 38 64 46V64H0Z
+${artShard(13, 57, 0.42, "t2", "t1", 0)}
+${artShard(30, 57, 0.68, "b2", "b1", 0)}
+${artShard(50, 57, 1, "v1", "#e6dbff", 0)}
+i1.1 y2 M7 31L25 17L39 9M31 8.500L39.500 8.500L37 16`,
+  // now and then it throws you a card instead
+  restless: () => `# v3
+${artBurst(24, 40, 9, "#5b3f8c", 90)}
+f v4 M0 50Q32 42 64 50V64H0Z
+${artShard(22, 58, 0.96, "p1", "#ffdbe8", -12)}
+i1 y1 M33 17L37 24L33 26L38 33M6 22L9 28L5 31
+{ ~47,24,16 st4,-6,8
+s w b -10 -13 20 26 3
+s.8 v2 b -6.500 -9.500 13 19 1.5
+s.6 y2 M0 -6L4 0L0 6L-4 0Z
+}
+i.8 w M34 41L39 37M39 47L45 42`,
+};
+const homeShardArt = id => sceneHTML(`home ${id}`, () => HOME_ART[id]?.() || `# b5\n${artShard(32, 58, 1.1, "t2", "t1", 0)}`, 64, 64);
+
 const trophyArt = t => sceneHTML(`trophy ${t.id}`, () => {
   if (TROPHY_ART[t.id]) return TROPHY_ART[t.id];
   const deck = t.deck && DATA.decks[t.deck], lead = deck && Object.keys(FIGURES).find(id => DATA.cardsById[id]?.group === deck.faction);

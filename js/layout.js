@@ -37,7 +37,6 @@ const DESK = {
   hand: { w: CARD_W, y: 770, gap: 105, room: 800, bend: 0.05, turn: 0.0007, line: 740 },
   shard: { x: 365, y: 398 },                   // the big shard (js/board-marks.js)
   mid: { x: 720, y: 430 },                     // where a card is shown big, and shockwaves start
-  words: { top: 120, bottom: 900 },            // big words about one player ("CHAMPION LEVEL UP")
   plate: { top: { x: 570, y: 40 }, bottom: { x: 570, y: 960 } },   // each player's name plate...
   life:  { top: { x: 554, y: 33 }, bottom: { x: 554, y: 967 } },   // ...and the health shard on it
   mana:  { top: { x: 1203, y: 250 }, bottom: { x: 223, y: 470 } },   // "+1 MANA"
@@ -61,7 +60,7 @@ function phoneLayout(w, h, left, right, low) {
     top: { chars: top, backline: top + lift }, bottom: { chars: bottom, backline: bottom + lift },
     frontW: x1 - x0, oppHand: { x: panelX, y: 20 },
     hand: { w: 112, y: hand, gap: 122, room: x1 - x0 - 10, bend: 0.012, turn: 0.0004, line: hand + 24 },
-    shard: { x: x1 - 44, y: band + 26 }, mid: { x: mid, y: band + 60 }, words: { top: top + 40, bottom: hand - 40 },
+    shard: { x: x1 - 44, y: band + 26 }, mid: { x: mid, y: band + 60 },
     plate: { top: { x: x0 + 20, y: top + 60 }, bottom: { x: x0 + 20, y: H - 90 } }, life: { top: { x: x0 + 20, y: top + 60 }, bottom: { x: x0 + 20, y: H - 90 } },
     mana: { top: { x: x0 + 30, y: top + 90 }, bottom: { x: x0 + 30, y: H - 120 } },
     pile: { top: { x: panelX, y: top + 90 }, bottom: { x: panelX, y: H - 60 } },
