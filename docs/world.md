@@ -106,7 +106,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   fight, Boss Level raises the level cap, Soul Shepard grows with every soul that is lost, from
   any world (after 10, its gathered souls give Attack instead of Health). The Simplistic's is Humble Beginnings, chosen by the owner; the hidden-clue phrase "Start small,
   then level up" was kept out of it.
-- Their art is still to come.
+- Their pictures are line art that fills the whole card (23 Dec 2026, `js/art-champions.js`).
 
 ## Tone
 
@@ -198,7 +198,6 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 
 ## Open questions
 
-- Champion art.
 - Which other factions helped Boss Level, and what do their champions say about it?
 - Do rarities mean something in the story? One idea: Unknown shards are fragments from
   the moment of the break, which would explain why there is only one per deck.

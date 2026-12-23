@@ -88,7 +88,9 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/engine.js` | The rules core: the game state, stats and skills (turns, combat and playing cards are the `rules-*.js` files). Every move comes in through one front door and is written down as a short note; with the match seed (shown in the game log) the notes replay a match exactly |
 | `js/effects.js` | Reads each card's Effect from cards.csv, checks it, and runs it; also holds the few one-off card scripts |
 | `js/ai.js` | Computer opponent: plans its Setup plays a few steps ahead, picks which characters attack and which block (trying each idea on a copy of the game), and plays each faction in its own style. `aiDecide()` says what it will do before doing it, so the screen can show it aiming |
-| `js/cards.js` | How a card is drawn: frames, art, badges, names |
+| `js/art-kit.js` | Turns a card's picture recipe into line art (see `docs/line-art.md`) |
+| `js/art-*.js` | The picture recipes: one file per world, plus Unbound and the champions |
+| `js/cards.js` | How a card is drawn: frames, badges, names |
 | `js/dom.js` | Small page helpers every screen file uses (`$`, `byId`, `esc`, `tapConfirmed`), loaded before them |
 | `js/ui.js` | The screen's core: its state, fast redraws, actions (Undo), screens and phone layout |
 | `js/board.js` | Everything drawn on the table: players' plates, health, mana, the battle log, turn history and the hand |

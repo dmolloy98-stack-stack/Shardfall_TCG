@@ -17,8 +17,8 @@ description: >
    pick it up?".
 2. Skim the top of the Drive change history or `git log --oneline -30` so ideas don't repeat
    what was just built.
-3. Respect the scope the owner gives ("excluding art and sound", "focus on feel"). **Art and
-   sound are always out of scope** unless the owner raises them.
+3. Respect the scope the owner gives ("excluding art and sound", "focus on feel"). **Painted
+   art and sound are always out of scope** unless the owner raises them.
 
 ## Format the owner likes
 

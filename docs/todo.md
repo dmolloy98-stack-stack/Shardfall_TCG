@@ -149,9 +149,9 @@ up. Not this week (low usage left); pick up in a later week. Each one also gets 
 2. **card-art**: the owner's Higgsfield art workflow: each deck's own art style (Digital = a mix of
    Cyberpunk 2077 and Spyro the Dragon), files named by CardID in the Art folder in Drive (one
    subfolder per fracture; a hybrid's first fracture is its main one), and each card's inspiration
-   in the "Shardfall – Art log" sheet. Writing it means the owner deciding how this fits the
-   "art is out of scope" rule (for example: Claude organizes and logs art the owner directs, but
-   doesn't invent it).
+   in the "Shardfall – Art log" sheet. Since 23 Dec 2026 the cards use line art Claude draws in code
+   (`docs/line-art.md`), so this would now be about painted pictures as an unlockable style. Ask the
+   owner whether it is still wanted.
 3. **computer-opponent**: teaching the computer to play new cards, decks and mechanics well
    (`js/ai.js`, `data/ai_styles.csv`), checked with win rates. The imported `game-ai` skill is
    general enemy-AI advice that doesn't fit a card game.
@@ -283,7 +283,9 @@ It applies to **cards** and to **whole decks**, to show mastery of them. The wor
 - Different card animations.
 - Different card-back art.
 - A golden title for the card.
-- Alternate art.
+- Alternate art: other art styles for the cards (owner, 23 Dec 2026). The bold line art is everyone's
+  first style. A thin pen and a glowing line need no new drawings (`docs/line-art.md`). Not decided:
+  what unlocks a style, and whether it covers one deck or every card.
 - Other things the owner has not thought of yet.
 
 **How a level is earned.**
@@ -300,8 +302,7 @@ It applies to **cards** and to **whole decks**, to show mastery of them. The wor
   campaign" flag could hang off that.
 - Cards are drawn in `cardHTML` (`js/cards.js`), so extra looks (gold title, animation class)
   would go there and in `css/style.css`.
-- Alternate art and card backs need art, which is outside what Claude makes. Claude can build
-  the slot (a level picks which image to show); the owner supplies the images.
+- Painted art is the owner's; line-art styles and card backs drawn in code can be Claude's.
 - Not paying for levels, as far as the owner has said so far. The first idea was "pay to
   upgrade" like Team Fight Tactics, but the later answers talk only about earning levels. Ask
   again before building anything that costs money.
@@ -336,17 +337,17 @@ opponent can fight.
 - A general area that gives stats or bonuses **by tribe** played, so it works in mixed decks.
 - Cards are the owner's design. Claude builds and tests them once they are written in the sheet.
 
-## Art: remind the owner about ComfyUI next time art comes up
+## Painted art with ComfyUI, if the owner wants it later
 
-The owner put art aside for now (18 Nov) and asked to be reminded, the next time they ask about
-art, of the ComfyUI plan and its step-by-step setup. The plan: ComfyUI on the owner's PC (RTX 4060,
+The owner was reminded on 23 Dec 2026, and chose line art drawn in code for the cards instead. The
+plan, kept in case painted art is wanted (for an unlockable style, say): ComfyUI on the owner's PC (RTX 4060,
 8 GB) with an SDXL model, free per image. Steps: 1) download ComfyUI's Windows portable version from
 its official GitHub releases page (github.com/comfyanonymous/ComfyUI), unzip it to a drive with about
 30 GB free, run `run_nvidia_gpu.bat` (it opens at 127.0.0.1:8188); 2) download an SDXL model (SDXL 1.0
 from Stability AI on Hugging Face, or an SDXL fantasy-art model whose license allows selling) into
 `ComfyUI\models\checkpoints` and restart; 3) test with the default workflow (pick the model, type a
 prompt, press Queue, check `ComfyUI\output`); 4) then connect Claude (Claude Code desktop app on the
-PC, or Remote Control) and decide about the "art is out of scope" rule in CLAUDE.md. Nothing has been
+PC, or Remote Control). Nothing has been
 downloaded from GitHub; Claude needs the owner's go-ahead before installing any ComfyUI tool.
 
 ## Not doing for now
@@ -361,7 +362,7 @@ A short record so the same ideas aren't offered again (see the `ideas-menu` skil
 means "not now"; the owner may pick it up later.
 
 - **Sound and music:** on hold; the owner will handle sound later.
-- **Art:** out of scope for Claude; the owner plans to make it with ComfyUI (see "Art: remind the owner about ComfyUI" above).
+- **Painted art:** the owner's (see "Painted art with ComfyUI" above). The cards' line art is Claude's.
 - **Campaign gifts** (a reward after each campaign win): on hold (Nov 2026).
 - **Challenges** (special goals for a match): on hold (Nov 2026).
 - **Phone-only table layout:** discontinued; the current phone layout is good enough. Kept as a reference in `docs/phone-table/`.

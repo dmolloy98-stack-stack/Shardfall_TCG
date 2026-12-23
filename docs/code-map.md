@@ -172,7 +172,8 @@ their own story or coaching, then hand over to the same engine.
 | How smart the computer is, or how each world's deck plays | `js/ai.js` (`PLAN_DEPTH`; attacks `aiPlanAttack()`, blocks `aiChooseBlocks()`, danger of a counter-attack `threatAgainst()`); each world's style is `data/ai_styles.csv` |
 | What a champion says, or how the computer plays it | `js/champions.js` (`CHAMPIONS`, keyed by the champion card's CardID); the speech bubbles are in `js/campaign.js` |
 | Layout, phone layout | `js/ui.js` (the screen state `U`, screens, phone layout); what is drawn on the table is `js/board.js` (special pieces: `js/board-marks.js`), taps and drags `js/input.js`; picking attackers and blockers before they are sent, and their badges, `js/battle.js` |
-| How a card looks (frames, art, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
+| A card's picture | its recipe in `js/art-<world>.js` (`js/art-champions.js` for champions), the kit in `js/art-kit.js`, the movements in `css/style.css` ("card pictures"); how to: `docs/line-art.md` |
+| How a card looks (frames, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
 | Pop-up windows: card details, game menu, choices, full log, Settings | `js/panels.js` (`openModal()`, `showDetail()`, `showSettings()`) |
 | Deaths, hits and other table reactions to game events | `js/table-effects.js` (`DEATHS`; which one a world uses is its Death column in `data/factions.csv`) |
 | Fight suspense: the block reveal, the pause before a fight that matters (standoff, match point), health counting down, "on the brink" cracks, bracing for a big attack | `js/suspense.js` (`SUSPENSE` holds the timings). `paceFights()` in `js/battle.js` asks `fightBeat()` before each fight and waits that long (a tap skips it); `js/board.js` asks `brinkOf()`; `cardHTML()` in `js/cards.js` adds back `drainHold()` until a blow lands. Looks only: no rules |
