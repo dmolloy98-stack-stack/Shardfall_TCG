@@ -124,6 +124,7 @@ const TESTS = [
     await pg.click('#modal-content [data-close]');
   }],
   ['match: a champion levelling up and a claimed shard show the champion and every word, one after the other', async ({ pg }) => {
+    await quickMatch(pg);
     await pg.waitForTimeout(1700);   // the "Your turn" banner
     await pg.evaluate(() => { emit('champLevel', { player: 0, id: 'the_simplistic' }); emit('shardClaim', { player: 0, drawn: 1, extra: 'all its characters are fully healed' }); });
     const seen = async words => {
