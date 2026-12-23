@@ -174,7 +174,7 @@ Deck rules (set in game_rules.csv): at least 35 cards, at most 4 copies of a car
 |---|---|
 | SkillID | Permanent ID |
 | Name | Name used on cards and in cards.csv |
-| IconKey | Symbol shown on cards: one character, or `svg:<name>` for a small picture drawn by the game (`svg:eye` is Peek's eye; new pictures are added in `js/data.js`) |
+| IconKey | A character to show for a skill the game has no drawing for yet. Skills with a drawing (all of today's; `SKILL_ART` in `js/art-pieces.js`) don't use it |
 | Description | Explanation shown in card details and the Almanac |
 | DisplayOrder | Order in the Almanac's Skills tab |
 

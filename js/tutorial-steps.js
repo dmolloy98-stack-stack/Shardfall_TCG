@@ -153,7 +153,7 @@ const TUT_STEPS = [
   },
   {
     text: () => (humanBlocking()
-      ? "The Trainer played <b>Simple Bowman</b>. It has <b>Rush</b> (➜), so it can attack on the turn it is played, and it is attacking you.<br><br>Block it: tap your <b>new Farmer</b>, then the <b>Bowman</b>, then press <b>Done blocking</b>."
+      ? `The Trainer played <b>Simple Bowman</b>. It has ${skillPic("rush")}<b>Rush</b>, so it can attack on the turn it is played, and it is attacking you.<br><br>Block it: tap your <b>new Farmer</b>, then the <b>Bowman</b>, then press <b>Done blocking</b>.`
       : "The Trainer's turn."),
     target: () => (humanBlocking() ? (U.blocks.length ? [actEl("blockdone")] : U.selected === tid("farmerB") ? [fieldEl("bowman")] : [fieldEl("farmerB")]) : []).filter(Boolean),
     allow: (name, pairs) => name === "block" && pairs.length === 1 && pairs[0][0] === tid("farmerB") && pairs[0][1] === tid("bowman"),
@@ -167,7 +167,7 @@ const TUT_STEPS = [
   },
   {
     title: "Swift strikes first",
-    text: "The Bowman also has <b>Swift</b> (»): a Swift character strikes <b>first</b>. Its hit knocked your Farmer out before your Farmer could hit back.<br><br>But the block kept the Bowman's hit off <b>you</b>. Blocking trades your characters for your health.",
+    text: `The Bowman also has ${skillPic("swift")}<b>Swift</b>: a Swift character strikes <b>first</b>. Its hit knocked your Farmer out before your Farmer could hit back.<br><br>But the block kept the Bowman's hit off <b>you</b>. Blocking trades your characters for your health.`,
     target: () => [fieldEl("bowman"), graveEl(0)], next: true,
   },
   {
@@ -185,7 +185,7 @@ const TUT_STEPS = [
   },
   {
     title: "Skills",
-    text: "Look at <b>Simple Barkeep</b>: it has the <b>Signal</b> skill (⌁). A skill is a keyword with its own rule. Signal means <i>“use this card's ability when it enters the table.”</i><br><br>Play the Barkeep, then give your equipped <b>Farmer</b> +1 Health.",
+    text: `Look at <b>Simple Barkeep</b>: it has the ${skillPic("signal")}<b>Signal</b> skill. A skill is a keyword with its own rule. Signal means <i>“use this card's ability when it enters the table.”</i><br><br>Play the Barkeep, then give your equipped <b>Farmer</b> +1 Health.`,
     target: () => (S.pending ? [fieldEl("farmerA")] : [handEl("barkeep"), fieldEl("farmerA")]),
     allow: (name, x) => (name === "playCard" && x === tid("barkeep")) || (name === "chooseTarget" && targetUid(x) === tid("farmerA")),
     done: () => onField("barkeep") && !S.pending,
@@ -219,7 +219,7 @@ const TUT_STEPS = [
   },
   {
     title: "Tower and Challenge",
-    text: "The Trainer played <b>Breathing Wall</b>. Two of its skills:<ul><li><b>▰ Tower</b>: it never attacks, but it can <b>block two</b> attackers at once.</li><li><b>! Challenge</b>: when a Challenge character attacks, it picks one of your characters that must block it. (The Wall never attacks, so not this one.)</li></ul>With 5 Health, the Wall can stop both your characters.",
+    text: `The Trainer played <b>Breathing Wall</b>. Two of its skills:<ul><li>${skillPic("tower")}<b>Tower</b>: it never attacks, but it can <b>block two</b> attackers at once.</li><li>${skillPic("challenge")}<b>Challenge</b>: when a Challenge character attacks, it picks one of your characters that must block it. (The Wall never attacks, so not this one.)</li></ul>With 5 Health, the Wall can stop both your characters.`,
     target: () => [fieldEl("wall")], next: true,
   },
   {
