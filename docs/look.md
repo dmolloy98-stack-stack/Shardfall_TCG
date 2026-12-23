@@ -66,8 +66,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   request). The crystals, the big shard and the cracks it leaves, the Protected shell, card backs, the
   deck and graveyard, the +1 coin, the attack and health symbols, gems and badges, the phase bar and
   the buttons. Colours keep their meaning: health green, orange, red; players blue and pink; attack
-  red. Not redrawn yet: the falling shards behind the main menu, the opening story's glass windows
-  (stained glass on purpose) and the skill symbols.
+  red. The opening story's windows stay stained glass on purpose.
+- 23 Dec 2026: **The menu's falling shards and the skill symbols match too** (owner's request). The
+  sky is flat bands of night; the shards are mostly ice blue, with some violet, teal and pink. Each
+  skill has a small coloured picture. Claude chose the pictures. Most follow the old character's
+  shape; Rally became a flag and Overwhelm a hammer, because a tower and crossed swords already mean
+  Tower and Attack. Peek keeps the owner's half-closed eye.
 - 23 Dec 2026: **The board is Two Worlds, tailored to each champion** (owner's pick of three; the
   others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
   is that player's champion's home. Mentioned as possible later steps, not decided: areas that change

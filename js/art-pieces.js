@@ -1,6 +1,6 @@
 // The pieces of the table, drawn like the cards (js/art-kit.js): the crystals for health, mana and
 // the turn, the big shard, and the small pictures the style sheet lays on card backs, the piles,
-// the +1 coin and the numbers on a card (the owner's pick, 23 Dec 2026).
+// the +1 coin, the numbers on a card and the skills (the owner's pick, 23 Dec 2026).
 
 // ---------------------------------------------------------------------------
 // The crystal. One drawing (#crystal in index.html) serves every crystal; css/style.css ("crystals")
@@ -87,5 +87,71 @@ f y2 M8 7.5H16Q15 10 12 11.5Q9 10 8 7.5ZM7.5 20Q8 16 12 15Q16 16 16.5 20Z
 l.9 M6.5 4Q6.5 9 11 12Q6.5 15 6.5 20M17.5 4Q17.5 9 13 12Q17.5 15 17.5 20
 t2.2 d2 M5 3.5H19M5 20.5H19`],
 };
+
+// ---------------------------------------------------------------------------
+// The skill symbols, filed under a skill's SkillID (data/skills.csv), 24 x 24. A skill with no drawing
+// here shows the character from its IconKey instead. Keep them readable at 9 pixels.
+// ---------------------------------------------------------------------------
+const SKILL_ART = {
+  flash: `s y2 M12 1.5L14.8 9.2L22.5 12L14.8 14.8L12 22.5L9.2 14.8L1.5 12L9.2 9.2Z
+f w M12 5.5L13.2 10.8L12 12L10.8 10.8ZM5.5 12L10.8 10.8L12 12Z`,
+  cloak: `s v2 M12 1.8Q20.5 4 20.8 21.5L16.5 20L12 22L7.5 20L3.2 21.5Q3.5 4 12 1.8Z
+f k M12 6.5Q17.2 8 16.8 15.5Q12 18.5 7.2 15.5Q6.8 8 12 6.5Z
+f y1 o 9.7 12.3 1.3 1.5
+f y1 o 14.3 12.3 1.3 1.5`,
+  reanimate: `t3.6 g2 M11 5.2H12A7.4 7.4 0 1 1 4.6 13
+s g2 M12 1.4V9.2L4.4 5.3Z`,
+  rush: `s o2 M1.8 8.6H11.5V3L22.2 12L11.5 21V15.4H1.8Z
+i.9 o1 M4 10.8H13`,
+  overwhelm: `t3.2 d1 M5.8 19.6L12.6 11.4
+s s2 M6.6 7L13 1.6L22 11.6L15.6 17.2Z
+i.9 w M9.6 7.2L13 4.4`,
+  parry: `s d2 o 12 12 10.3 10.3
+i.8 d1 M5.2 10.4A7.2 7.2 0 0 1 9.4 5.4
+s.85 y1 M14.6 3.6L6.6 12.8H11L9 20.4L17.4 10.8H12.8Z`,
+  tower: `s s2 M4.5 22V11L3 9.5V2.5H7V5H10V2.5H14V5H17V2.5H21V9.5L19.5 11V22Z
+f s1 M6 21V11.5H9V21Z
+s k M9.8 22V17Q12 13.5 14.2 17V22Z`,
+  challenge: `s r2 o 12 12 10.2 10.2
+i2 w M12 6V12.8M12 17.4V17.5`,
+  signal: `t3.2 t2 M3.9 13.2A8.6 8.6 0 0 1 20.1 13.2
+s y2 o 12 17.2 4.3 4.3`,
+  rally: `t2.4 d1 M5 3.4V20.6
+s r2 M5.6 3.2Q10 0.9 13.6 3.6Q17.6 6.2 22.2 3.6V13.8Q17.6 16.4 13.6 13.7Q10 11.2 5.6 13.6Z
+i.9 r1 M8.6 5.9Q10.6 5.2 12.4 6.3`,
+  level_up: `s g2 M12 1.8L21.5 11.5H15.8V22H8.2V11.5H2.5Z
+i.9 g1 M11 8.2V19`,
+  evolve: `s p2 M12 12.4Q4 0.6 2 5Q0.6 12.4 8 14Q3 15.6 5 20Q8 23.6 12 16.6Q16 23.6 19 20Q21 15.6 16 14Q23.4 12.4 22 5Q20 0.6 12 12.4Z
+f p1 o 5.6 7.6 1.5 2.1 -30
+f p1 o 18.4 7.6 1.5 2.1 30
+l1.2 M12 9.6V19.4M12 9.6L10.4 6.4M12 9.6L13.6 6.4`,
+  transform: `s.9 t2 M1.6 6.2L7.8 1.4V4H21.6V8.4H7.8V11Z
+s.9 o1 M22.4 17.8L16.2 13V15.6H2.4V20H16.2V22.6Z`,
+  swift: `s y2 M2 3H8.5L14 12L8.5 21H2L7 12Z
+s w M11 3H17L22.5 12L17 21H11L16 12Z`,
+  pierce: `s b2 M9 1.6H15.2V22.4H9Z
+t2.6 s1 M3.4 12H16
+s r2 M14.8 6L22.6 12L14.8 18Z`,
+  protected: `s b2 M12 1.8L21 5V12Q20.5 18.8 12 22.3Q3.5 18.8 3 12V5Z
+f #c9ecff M12 4.2L5 6.7V12L12 12Z
+f b3 M12 12H19Q18.6 17.3 12 20Z
+l.7 M12 3V21M4 12H20`,
+  // a half-closed eye: a gentle upper lid, a deep lower lid, only the bottom of the circle showing
+  // (the owner's design, 2 Dec 2026)
+  peek: `s w M1.6 8.6Q12 3.4 22.4 8.6Q12 26 1.6 8.6Z
+s.7 b2 M7 6.8A5 5.6 0 0 0 17 6.8Q12 5.4 7 6.8Z
+f k M9.8 6.4A2.2 2.9 0 0 0 14.2 6.4Z
+l1.1 M1.6 8.6Q12 3.4 22.4 8.6`,
+};
+// A skill's symbol as HTML, for the skill's entry in DATA.skills. Every place that shows one calls this.
+function skillIconHTML(sk) {
+  return sk && SKILL_ART[sk.id] ? skillPic(sk.id) : `<span class="skill-char">${esc(sk && !/^svg:/.test(sk.icon) ? sk.icon : "•")}</span>`;
+}
+
 const pieceArt = ([w, h, pen, recipe]) => drawArt(recipe, w, h, { pen, dusk: 0 });
-if (typeof document !== "undefined") for (const [k, v] of Object.entries(PIECES)) document.documentElement.style.setProperty(`--art-${k}`, `url("data:image/svg+xml,${encodeURIComponent(pieceArt(v))}")`);
+const skillArt = id => pieceArt([24, 24, 0.8, SKILL_ART[id]]);
+if (typeof document !== "undefined") {
+  const put = (name, svg) => document.documentElement.style.setProperty(name, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  for (const k in PIECES) put(`--art-${k}`, pieceArt(PIECES[k]));
+  for (const id in SKILL_ART) put(`--skill-${id}`, skillArt(id));
+}

@@ -466,7 +466,9 @@ all the capabilities; adding another rule means restating all of them again, nev
   (it only looks: keep the card on top or put it on the bottom, no draw)
   (`triggerPeek()` in `js/engine.js`), so a new Peek card needs only the word in its Skills column,
   no Effect (2 Dec 2026).
-- A skill symbol can be a small picture (`svg:<name>` in IconKey) when no text character has the shape, like Peek's half-closed eye (the owner's design, 2 Dec 2026). All symbols go through `skillIconHTML()` (`js/data.js`), so a new place that shows a skill symbol must use it, or it prints the words "svg:eye".
+- Every skill has a drawn symbol (`SKILL_ART` in `js/art-pieces.js`, 23 Dec 2026), filed by SkillID so
+  the owner's card sheet didn't have to change. IconKey is only the fallback for a skill nobody has
+  drawn yet. All symbols go through `skillIconHTML()` or `skillPic()`.
 - Two players on one device pass the device before and after blocking, not only between turns, so
   neither sees the other's hand (29 Nov 2026).
 
@@ -562,4 +564,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 93): the table pieces in line art (`js/art-pieces.js`).
+Last checked: 2026-12-23 (PR 94): the skill symbols (`SKILL_ART`) and the menu's shards (`js/storm.js`).

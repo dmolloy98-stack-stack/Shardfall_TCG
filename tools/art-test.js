@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -37,5 +37,13 @@ ok('every table piece can be drawn', !badPiece.length, badPiece.join(', '));
 const css = ['style.css', 'skins.css'].map(f => fs.readFileSync(path.join(dir, 'css', f), 'utf8')).join('\n');
 const noPiece = [...new Set([...css.matchAll(/var\(--art-(\w+)\)/g)].map(m => m[1]))].filter(k => !PIECES[k]);
 ok('the style sheet only uses pieces that exist', !noPiece.length, noPiece.join(', '));
+// The skill symbols (SKILL_ART in js/art-pieces.js). A skill without one shows its IconKey character.
+const skillIds = col('skills.csv', 'SkillID');
+const badSkill = Object.keys(SKILL_ART).filter(k => { try { return /NaN|undefined/.test(skillArt(k)); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
+ok('every skill symbol can be drawn', !badSkill.length, badSkill.join(', '));
+const strayArt = Object.keys(SKILL_ART).filter(k => !skillIds.includes(k));
+ok('every skill symbol belongs to a skill', !strayArt.length, strayArt.join(', '));
+const plain = skillIds.filter(k => !SKILL_ART[k]);
+console.log(plain.length ? `Skills still to draw: ${plain.join(', ')}` : `All ${skillIds.length} skills have a drawn symbol`);
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

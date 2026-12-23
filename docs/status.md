@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 93: **Update 93** (2026-12-23): The health shard, mana crystals and turn crystal are redrawn to match the cards: bold ink lines and flat colours. So are the big shard and its cracks, the Protected shell, the card backs, the +1 coin, the attack and health symbols and the buttons. The deck is a stack of cards now, and the graveyard is a headstone with the count on it. A hurt character's heart turns red and cracks. On small phones, the +1 coin no longer sticks out of its box.
+Update 94: **Update 94** (2026-12-23): The falling shards behind the menu are redrawn in the same bold ink style as the cards. Every skill has its own small picture now, in color. You see it on cards, in the Almanac, in the guide and when a skill triggers. The menu runs smoother.
+
+**Update 93** (2026-12-23): The health shard, mana crystals and turn crystal are redrawn to match the cards: bold ink lines and flat colours. So are the big shard and its cracks, the Protected shell, the card backs, the +1 coin, the attack and health symbols and the buttons. The deck is a stack of cards now, and the graveyard is a headstone with the count on it. A hurt character's heart turns red and cracks. On small phones, the +1 coin no longer sticks out of its box.
 
 **Update 92** (2026-12-23): A new board, Two Worlds: each half of the table is the home of that player's champion, with light coming through the crack between them. The Simplistic has its perfect village, The Man Ape his throne and hoard, IP Man his courtyard, Boss Level its locked gate, and Soul Shepard its resting hill. The empty places on the backline are small dots now, so the cards stand out. The earlier boards are still in Settings.
-
-**Update 91** (2026-12-23): Every card has its own picture now, in bold line art. Pictures move when a card does something: they draw themselves when a card enters, strike when it attacks, and flinch when it is hit. Open a card to see it come alive. The five champions are special: their picture fills the whole card.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

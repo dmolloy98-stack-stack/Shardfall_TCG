@@ -1,25 +1,37 @@
 // The main menu background. Loaded after js/ui.js; showScreen() starts and stops it.
 
 // ---------------------------------------------------------------------------
-// Menu background: crystal shards falling like meteors through a night sky.
+// Menu background: crystal shards falling like meteors through a night sky, drawn like the cards
+// (js/art-kit.js): flat facets, a dark ink line and one white glint, over flat bands of night.
 // Each shard spins and tumbles; nearer ones are bigger, faster and leave a trail.
 // ---------------------------------------------------------------------------
 const storm = (() => {
   const cv = $("#storm"), ctx = cv.getContext("2d");
-  // Shard colors: [light core, deep edge, glow rgb]. Later each faction could get its own.
-  const PALETTE = [
-    ["#ffffff", "#bcd8ff", "190,220,255"],
-    ["#eef6ff", "#3b82f6", "90,150,255"],
-    ["#e6f1ff", "#6ba3ff", "120,170,255"],
-    ["#ffffff", "#d3e6ff", "210,230,255"],
-  ];
-  // Outline of a crystal shard (unit size): a long, uneven hexagon with a sharp tip.
-  const SHAPE = [[0, -1.7], [0.55, -0.55], [0.45, 0.85], [0, 1.25], [-0.5, 0.75], [-0.58, -0.6]];
+  const INK = "#17142b", NIGHT = [11, 17, 44];
+  // The sky's bands, top to bottom: where each starts (share of the height) and its colour.
+  const BANDS = [[0, "#080c1e"], [0.2, "#0b112c"], [0.44, "#0f1838"], [0.68, "#142045"], [0.88, "#1a2952"]];
+  // Shard colours: mostly the game's ice blue, now and then a violet, teal or pink one.
+  const PALETTE = ["#7fb2ff", "#7fb2ff", "#a9cbff", "#5c8df0", "#a78bfa", "#a78bfa", "#4fd0dc", "#f07ab0"];
+  // Outline of a crystal shard (unit size): a long, uneven hexagon with a sharp tip, and the point
+  // inside it where its facets meet.
+  const SHAPE = [[0, -1.7], [0.6, -0.6], [0.47, 0.85], [0, 1.3], [-0.52, 0.75], [-0.62, -0.65]], HEART = [0.06, -0.25];
+  // The facets by corner (6 is the heart) and how much white (+) or ink (-) each gets, lit from the left.
+  const FACETS = [[[0, 5, 6], 0.68], [[0, 1, 6], 0.34], [[5, 4, 6], 0.16], [[1, 2, 6], -0.12], [[4, 3, 6], -0.16], [[2, 3, 6], -0.34]];
   const DIR = { x: -0.34, y: 0.94 };   // falling down and slightly to the left
   let raf = 0, last = 0, w = 0, h = 0, shards = [], stars = [], nextStar = 3;
   const motionOff = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let reduce = motionOff;   // still: reduced motion, or Heavy effects turned off in Settings
 
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const css = c => `rgb(${c.join()})`;
+  // A shard's paints: far ones fade into the night, so they stay behind the words.
+  function paints(hex, z) {
+    const far = 0.52 * (1 - z), base = rgb(hex), ink = rgb(INK), dusk = c => css(mix(c, NIGHT, far));
+    const lit = FACETS.map(([, k]) => dusk(k > 0 ? mix(base, [255, 255, 255], k) : mix(base, ink, -k)));
+    return { lit, turned: [1, 0, 3, 2, 5, 4].map(i => lit[i]), glint: dusk([255, 255, 255]), ink: css(mix(ink, NIGHT, far * 0.5)), rim: dusk(mix(base, [255, 255, 255], 0.55)),
+      trail: css(mix(base, NIGHT, 0.86 - z * 0.12)), core: css(mix(base, NIGHT, 0.72 - z * 0.2)) };
+  }
   function shard(anywhere, big) {
     const z = big ? 1 : Math.random() ** 1.6;                 // depth: most shards are far away
     return {
@@ -30,71 +42,69 @@ const storm = (() => {
       speed: big ? 760 : 70 + z * 330,
       rot: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * (1 + z * 3),
       flip: Math.random() * Math.PI * 2, flipSpeed: 1 + Math.random() * 3,
-      colors: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      paint: paints(PALETTE[Math.floor(Math.random() * PALETTE.length)], z),
     };
   }
   function size() {
     w = innerWidth; h = innerHeight;
     cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio;
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.lineJoin = ctx.lineCap = "round";
     const n = Math.min(55, Math.round((w * h) / 16000));
     shards = Array.from({ length: n }, () => shard(true));
-    stars = Array.from({ length: Math.round((w * h) / 9000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + 0.2, t: Math.random() * 6 }));
+    // small stars twinkle; one in nine is a bigger four-pointed one
+    stars = Array.from({ length: Math.round((w * h) / 11000) }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h * 0.9, r: i % 9 ? Math.random() * 1 + 0.5 : 3 + Math.random() * 3, t: Math.random() * 6 }));
   }
 
   function sky(t) {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#04060f"); g.addColorStop(0.55, "#0a1226"); g.addColorStop(1, "#0b1026");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    // a faint violet glow over the horizon where the shards land
-    const rg = ctx.createRadialGradient(w / 2, h * 1.1, 10, w / 2, h * 1.1, h * 0.8);
-    rg.addColorStop(0, "rgba(90,140,255,0.22)"); rg.addColorStop(1, "rgba(90,140,255,0)");
-    ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+    BANDS.forEach(([top, color], i) => {
+      ctx.fillStyle = color;
+      if (!i) return ctx.fillRect(0, 0, w, h);
+      // each band's edge is a long, slow wave, like the land on the Two Worlds board
+      const y = top * h, up = h * 0.035 * (i % 2 ? 1 : -1);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.bezierCurveTo(w * 0.3, y - up * 2, w * 0.62, y + up * 2, w, y - up); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+    });
+    ctx.fillStyle = "#dfe9ff";
     for (const s of stars) {
-      ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t * 1.3 + s.t);
-      ctx.fillStyle = "#e6f0ff";
-      ctx.fillRect(s.x, s.y, s.r, s.r);
+      ctx.globalAlpha = 0.4 + 0.3 * Math.sin(t * 1.3 + s.t);
+      if (s.r < 2) { ctx.fillRect(s.x, s.y, s.r * 1.4, s.r * 1.4); continue; }
+      const r = s.r, q = r * 0.24;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y - r); ctx.lineTo(s.x + q, s.y - q); ctx.lineTo(s.x + r, s.y); ctx.lineTo(s.x + q, s.y + q);
+      ctx.lineTo(s.x, s.y + r); ctx.lineTo(s.x - q, s.y + q); ctx.lineTo(s.x - r, s.y); ctx.lineTo(s.x - q, s.y - q); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
 
+  // A long flat wedge from the shard back up the way it came.
+  function wedge(s, len, half, color) {
+    const nx = -DIR.y * half, ny = DIR.x * half;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(s.x + nx, s.y + ny); ctx.lineTo(s.x - DIR.x * len, s.y - DIR.y * len); ctx.lineTo(s.x - nx, s.y - ny); ctx.fill();
+  }
   function drawShard(s) {
-    const [core, edge, glow] = s.colors;
-    const a = 0.35 + s.z * 0.65;                              // far shards are dimmer
-    ctx.globalCompositeOperation = "lighter";
+    const p = s.paint, turn = Math.cos(s.flip), c = Math.cos(s.rot) * s.size, d = Math.sin(s.rot) * s.size;
     if (s.z > 0.3) {
-      // the meteor trail, pointing back up the way it came
       const len = s.size * 5 + s.speed * 0.22;
-      const tx = s.x - DIR.x * len, ty = s.y - DIR.y * len;
-      const tg = ctx.createLinearGradient(s.x, s.y, tx, ty);
-      tg.addColorStop(0, `rgba(${glow},${0.55 * a})`); tg.addColorStop(1, `rgba(${glow},0)`);
-      ctx.strokeStyle = tg; ctx.lineWidth = s.size * 0.7; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
+      wedge(s, len, s.size * 0.44, p.trail); wedge(s, len * 0.62, s.size * 0.22, p.core);
     }
-    // soft glow around the crystal
-    const gr = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 2.6);
-    gr.addColorStop(0, `rgba(${glow},${0.35 * a})`); gr.addColorStop(1, `rgba(${glow},0)`);
-    ctx.fillStyle = gr; ctx.fillRect(s.x - s.size * 3, s.y - s.size * 3, s.size * 6, s.size * 6);
-    ctx.globalCompositeOperation = "source-over";
-
-    // the crystal itself, tumbling: squashing it sideways makes it look like it turns in 3D
-    ctx.save();
-    ctx.translate(s.x, s.y); ctx.rotate(s.rot);
-    const turn = Math.cos(s.flip);
-    ctx.scale(s.size * (0.25 + 0.75 * Math.abs(turn)), s.size);
-    ctx.globalAlpha = a;
-    const fg = ctx.createLinearGradient(-0.6, -1.7, 0.6, 1.3);
-    fg.addColorStop(0, turn > 0 ? core : edge); fg.addColorStop(0.5, "#ffffff"); fg.addColorStop(1, turn > 0 ? edge : core);
-    ctx.fillStyle = fg;
-    ctx.beginPath(); SHAPE.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.closePath(); ctx.fill();
-    // facets
-    ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 0.06;
-    ctx.beginPath(); ctx.moveTo(0, -1.7); ctx.lineTo(0.1 * turn, 0.2); ctx.lineTo(0, 1.25);
-    ctx.moveTo(0.55, -0.55); ctx.lineTo(0.1 * turn, 0.2); ctx.lineTo(-0.58, -0.6); ctx.stroke();
-    ctx.strokeStyle = `rgba(${glow},0.9)`; ctx.lineWidth = 0.08;
-    ctx.beginPath(); SHAPE.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.closePath(); ctx.stroke();
-    ctx.restore();
-    ctx.globalAlpha = 1;
+    // Tumbling: squashing it sideways makes it look like it turns in 3D. Its corners are worked out
+    // here, so the ink line keeps one thickness all round.
+    const slim = 0.3 + 0.7 * Math.abs(turn), at = ([x, y]) => [s.x + x * slim * c - y * d, s.y + x * slim * d + y * c];
+    const pts = [...SHAPE, HEART].map(at), path = ids => { ctx.beginPath(); ids.forEach((k, i) => (i ? ctx.lineTo(...pts[k]) : ctx.moveTo(...pts[k]))); };
+    const edge = [0, 1, 2, 3, 4, 5], ink = Math.max(1, s.size * 0.15), fills = turn > 0 ? p.lit : p.turned;
+    if (s.z > 0.12) { path(edge); ctx.closePath(); ctx.strokeStyle = p.rim; ctx.lineWidth = ink + Math.max(1.6, s.size * 0.14); ctx.stroke(); }
+    FACETS.forEach(([ids], i) => { path(ids); ctx.fillStyle = fills[i]; ctx.fill(); });
+    ctx.strokeStyle = p.ink;
+    if (s.size > 9) {
+      ctx.lineWidth = ink * 0.45;
+      path([5, 6, 1]); ctx.moveTo(...pts[6]); ctx.lineTo(...pts[3]); ctx.stroke();
+    }
+    path(edge); ctx.closePath(); ctx.lineWidth = ink; ctx.stroke();
+    if (s.size > 13 && slim > 0.55) {   // the glint, on the side the light comes from
+      const g = turn > 0 ? 1 : -1;
+      ctx.strokeStyle = p.glint; ctx.lineWidth = ink * 0.62;
+      ctx.beginPath(); ctx.moveTo(...at([-0.4 * g, -0.42])); ctx.lineTo(...at([-0.36 * g, 0.18])); ctx.stroke();
+    }
   }
 
   function frame(t) {

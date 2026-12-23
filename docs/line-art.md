@@ -83,6 +83,10 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 - **Small pictures** (`PIECES`: the card back, the headstone, swords, hearts, mana gem, coin, hourglass)
   are recipes like the cards'. Each becomes a name the style sheet can use: `back` is `var(--art-back)`.
   `tools/art-test.js` checks that every name the style sheet asks for exists.
+- **The skill symbols** (`SKILL_ART`, by SkillID) are recipes too, 24 x 24. `skillIconHTML(skill)` shows
+  one; `skillPic("rush")` puts one inside a sentence. Keep them readable at 9 pixels. A skill with no
+  drawing shows the character from its IconKey, so a new skill from the sheet always works.
+- **The menu's falling shards** (`js/storm.js`) are drawn on a canvas in the same style.
 - Buttons, the phase bar and badges are plain style rules: an ink border (`--line`), a flat colour and a
   thin pale rim. A new kind of button only sets `--btn` and `--btn-rim`.
 
