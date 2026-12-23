@@ -564,4 +564,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 94): the skill symbols (`SKILL_ART`) and the menu's shards (`js/storm.js`).
+Last checked: 2026-12-23 (PR 96): the opening story's pictures (`js/art-intro.js`) and the tutorial's Trainer (`runTrainer()` waits for a fight to end).

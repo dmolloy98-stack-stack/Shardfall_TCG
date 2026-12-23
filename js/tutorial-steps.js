@@ -27,12 +27,12 @@ const TUT_STEPS = [
     title: "Reading a card",
     wide: true,
     text: () => `${anatomyHTML(cardById("simple_bowman"))}
-      <p>Most cards are <b>characters</b>, who fight for you. The three numbers at the bottom are their stats. Tap any card during a game to read its full ability text.</p>`,
+      <p>Most cards are <b>characters</b>, who fight for you. The two numbers at the bottom are their stats: Attack and Health. Tap any card during a game to read its full ability text.</p>`,
     next: true,
   },
   {
     title: "Mana",
-    text: "Playing a card costs <b>mana</b>: the number in the orange diamond in the card's corner.<br><br>Your mana is the row of crystals: lit ones can be spent. You have <b>1</b> right now. Each turn your crystals refill, and you get <b>1 more</b> than the turn before.",
+    text: "Playing a card costs <b>mana</b>: the number in the gold diamond in the card's corner.<br><br>Your mana is the row of crystals: lit ones can be spent. You have <b>1</b> right now. Each turn your crystals refill, and you get <b>1 more</b> than the turn before.",
     target: () => [$('.mana[data-player="0"]'), handEl("farmerA")], next: true,
   },
   {
@@ -243,7 +243,7 @@ const TUT_STEPS = [
   },
   {
     title: "Cards work together",
-    text: "This is where cards combine. <b>Simplify</b> turns a character's stats into 1 / 1 / 1. Play Simplify, then tap the <b>Breathing Wall</b>.",
+    text: "This is where cards combine. <b>Simplify</b> turns a character's stats into 1 Attack and 1 Health. Play Simplify, then tap the <b>Breathing Wall</b>.",
     target: () => (S.pending ? [fieldEl("wall")] : [handEl("simplify"), fieldEl("wall")]),
     allow: (name, x) => (name === "playCard" && x === tid("simplify")) || (name === "chooseTarget" && targetUid(x) === tid("wall")),
     done: () => !S.pending && tcard("wall")?.currentHealth === 1,

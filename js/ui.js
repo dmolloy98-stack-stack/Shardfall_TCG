@@ -224,7 +224,7 @@ const U = {
   phone: false,          // a phone held sideways: the table is cropped to fit
   dock: null,            // where the tutorial's coach box sits beside the table, or null
   // The table's moments, for effects (js/board.js, js/board-marks.js, js/fx.js, js/table-effects.js)
-  crackAt: [0, 0],       // per player: when a big hit last cracked their life crystal
+  crackAt: [-1e9, -1e9],       // per player: when a big hit last cracked their life crystal
   hist: [], recentLog: [],   // the turn history, and log lines just written (for it)
   clash: null,           // the fight going on now: { at, swift, n, uids }
   lastAttacker: null, lastTarget: null, lungeWind: 0,   // the last attack: who, at whom, its wind-up

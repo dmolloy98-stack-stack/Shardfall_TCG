@@ -209,7 +209,8 @@ their own story or coaching, then hand over to the same engine.
 | Who controls each player (the person here, the computer, a friend far away) | `seatControl()`, `isHere()` and `viewIdx()` in `js/ui.js`; ask `isHere(p)`, never "is it not the computer?" |
 | A new world's look | the SymbolKey, Entrance and Death columns of `data/factions.csv` (only a brand-new symbol, entrance or death needs code: `GLYPHS` in `js/cards.js`, `.enter-…` in `css/style.css`, `DEATHS` in `js/table-effects.js`) |
 | Tokens (cards made during play, like Master Rat's Turtles) | `data/tokens.csv` (same columns as `data/cards.csv`) |
-| Intro wording | `js/intro.js` |
+| Intro wording | `js/intro.js` (`INTRO_PANELS`) |
+| Intro pictures | `INTRO_ART` in `js/art-intro.js`; how they enter and move: "intro" in `css/style.css` |
 | Tutorial steps | `js/tutorial-steps.js` (`TUT_STEPS`); the Trainer and coach box are `js/tutorial.js` |
 | Campaign order and story | the `stage` and words of each champion's `campaign` entry in `js/champions.js`; the campaign screens are `js/campaign.js` |
 | Deck-building rules | `js/decks.js` and `data/game_rules.csv` |

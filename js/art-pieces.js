@@ -4,10 +4,9 @@
 
 // ---------------------------------------------------------------------------
 // The crystal. One drawing (#crystal in index.html) serves every crystal; css/style.css ("crystals")
-// gives each its colour with --c. Its outline is kept here for the opening story's windows (js/intro.js).
+// gives each its colour with --c.
 // ---------------------------------------------------------------------------
 const CRYSTAL = "M20 1 L36 14 L32 38 L20 47 L8 38 L4 14 Z";
-const CRYSTAL_FACETS = "M4 14 L20 20 L36 14 M20 20 L20 47 M8 38 L20 20 L32 38";
 const CRACKS = ["M20 1 L16 10 L22 15 L18 21", "M36 14 L28 19 L31 26 L25 30", "M5 21 L13 26 L9 33 L16 38", "M22 30 L28 36 L22 41 L25 47"];
 function crystalSVG(cls, cracks = 0) {
   if (cls.endsWith("locked")) return `<svg class="crystal ${cls}" viewBox="0 0 40 48" aria-hidden="true"><path d="${CRYSTAL}"/></svg>`;   // mana not earned yet

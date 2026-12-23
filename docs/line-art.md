@@ -90,6 +90,12 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 - Buttons, the phase bar and badges are plain style rules: an ink border (`--line`), a flat colour and a
   thin pale rim. A new kind of button only sets `--btn` and `--btn-rim`.
 
+## The opening story
+
+`js/art-intro.js` has one 320 x 200 scene for each line of the intro (`js/intro.js` names it with `art`)
+and the shards over the title. It reuses the worlds' own parts, so a villager's house there is the house
+on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in their own colours.
+
 ## Other art styles, as something to unlock (planned)
 
 The owner wants other styles to be unlockable (23 Dec 2026; see "What a higher level unlocks" in

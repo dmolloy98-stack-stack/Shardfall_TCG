@@ -62,11 +62,13 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **The opening story is told in line-art pictures** (owner's request), one scene for each
+  line, instead of stained-glass windows. The pen draws each one, then its parts move gently.
 - 23 Dec 2026: **The health shard and the other table pieces match the cards' line art** (owner's
   request). The crystals, the big shard and the cracks it leaves, the Protected shell, card backs, the
   deck and graveyard, the +1 coin, the attack and health symbols, gems and badges, the phase bar and
   the buttons. Colours keep their meaning: health green, orange, red; players blue and pink; attack
-  red. The opening story's windows stay stained glass on purpose.
+  red. (The opening story followed the same day.)
 - 23 Dec 2026: **The menu's falling shards and the skill symbols match too** (owner's request). The
   sky is flat bands of night; the shards are mostly ice blue, with some violet, teal and pink. Each
   skill has a small coloured picture. Claude chose the pictures. Most follow the old character's

@@ -141,7 +141,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Where | Clue | What it hints at |
 |---|---|---|
 | Cards, The Simplistic's tribes | It is Program and Villager. Program is the tribe of Boss Level, Glitch, Spam Bot, Data Collector, Server Farm and Digital Girlfriend, and no other Simple card has it | Boss Level made the Simple world. Nothing in the game says so |
-| Intro, first window ("each one was whole") | One green glass pane in the second ring is already cracked, before the worlds collide | Something was broken before the collision. Green is the Zombie color, which points suspicion their way |
+| Intro, first picture ("each one was whole") | One of the five worlds, the green one with the graves, is already cracked, before the worlds collide | Something was broken before the collision. Green is the Zombie color, which points suspicion their way |
 | Pictures: Soul Shepard's card and its home on the board (23 Dec 2026; confirmed by the owner) | The lost souls wear something from every world: a straw hat, monkey ears, a headband, square pixels | Same clue as the campaign's: the Zombies gather everyone's fallen, and are victims too |
 | Pictures: the Simple cards (23 Dec 2026; confirmed by the owner) | Nearly every villager has exactly the same face, The Simplistic included | Same clue as its repeated lines: made, not born |
 | Pictures: The Simplistic's card and its home (23 Dec 2026; confirmed by the owner) | A hole in the sky it smiles in front of, and a tear in its field sewn up with a patch | It insists everything is fine. It looks away from the damage |
@@ -181,12 +181,16 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 
 ## The intro (cold open)
 
-- About 20 seconds of still stained-glass panels with on-screen text, before the main
+- About 20 seconds of pictures in the cards' line art with on-screen text (23 Dec 2026; stained glass
+  before that), before the main
   menu, **every time the game opens**, with a Skip button. Tap to move on.
 - First-time players are then offered the tutorial.
 - Watch it again: Settings → Watch the intro. To open the game without it, use a link
   ending in `#menu`.
 - The text lives in `js/intro.js` (`INTRO_PANELS`). It is a placeholder to be rewritten.
+- The pictures (`js/art-intro.js`): five whole worlds; two of them colliding; five hands, one from each
+  world, reaching for the same shard; a lone zombie with everyone pointing at it; two Shardkeepers
+  calling up a crystal made whole from the five worlds' colours.
 
 ## The campaign
 
