@@ -65,6 +65,7 @@ function showDetail(c, ctx = {}) {
     <div class="detail-text">
       <div><h2 id="modal-title">${esc(c.name)}</h2><p class="sub">${esc(c.type)} · ${esc(c.rarity)} · ${esc(fractureLabel(c))} · ${c.manaCost} mana${spellKind}</p>${kindsLine(c)}</div>
       ${ability ? `<p class="ability">${esc(ability)}</p>` : ""}
+      ${c.signatureOf ? `<p class="sub">★ ${esc(T("detail_signature", { champion: DATA.cardsById[c.signatureOf].name }))}</p>` : ""}
       ${loreHTML(c)}
       ${skillRows(c)}
       ${extra}

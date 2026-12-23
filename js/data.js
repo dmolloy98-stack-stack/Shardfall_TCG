@@ -88,11 +88,25 @@ function readEvents(text) {
 // Champion abilities (data/champion_abilities.csv): the wording shown to players. What each one does is in js/rules-champions.js.
 function readChampionAbilities(text) {
   const out = {};
-  for (const r of csvTable(text, "champion_abilities", ["ChampionID", "AbilityName", "Now", "LevelUpWhen", "Then", "Goal", "Counts", "StartingHealth"])) {
-    out[r.ChampionID] = { id: r.ChampionID, name: r.AbilityName, now: r.Now || "", when: r.LevelUpWhen || "", then: r.Then || "", goal: Number(r.Goal) || 0, counts: r.Counts || "", startingHealth: Number(r.StartingHealth) || 0 };   // 0: the usual starting health
+  for (const r of csvTable(text, "champion_abilities", ["ChampionID", "AbilityName", "Now", "LevelUpWhen", "Then", "Goal", "Counts", "StartingHealth", "SignatureCard"])) {
+    out[r.ChampionID] = { id: r.ChampionID, name: r.AbilityName, now: r.Now || "", when: r.LevelUpWhen || "", then: r.Then || "", goal: Number(r.Goal) || 0, counts: r.Counts || "", startingHealth: Number(r.StartingHealth) || 0, signature: r.SignatureCard || "" };   // 0: the usual starting health
   }
   return out;
 }
+// Signature cards: the card each champion lists in SignatureCard can go only in a deck that holds that
+// champion. The card is marked with the champion's CardID (signatureOf); strayCards() finds the ones
+// in a deck (a list of CardIDs) whose champion isn't there.
+function linkSignatures(abilities, cardsById) {
+  for (const a of Object.values(abilities)) {
+    if (!a.signature) continue;
+    const card = cardsById[a.signature];
+    if (!card) throw new Error(`data/champion_abilities.csv, champion ${a.id}: the SignatureCard "${a.signature}" is not a CardID in data/cards.csv.`);
+    if (card.signatureOf) throw new Error(`data/champion_abilities.csv, champion ${a.id}: ${a.signature} is already the signature card of ${card.signatureOf}.`);
+    card.signatureOf = a.id;
+  }
+  return abilities;
+}
+const strayCards = (ids, cardsById) => ids.filter(id => cardsById[id]?.signatureOf && !ids.includes(cardsById[id].signatureOf));
 // Home shards (data/home_shards.csv): how a player's maximum mana grows. The first row is the default.
 // {from}, {chance} and {draw} in a Description are filled in from the same row, so the words always
 // match the numbers. What the numbers do is growMana() in js/rules-turns.js.
@@ -238,6 +252,7 @@ function readDecks(text, cardsById, rules, warnings) {
     }
     const champions = deck.cards.filter(e => cardsById[e.cardId].rarity === "Unknown").length;
     if (rules.max_unknown_kinds != null && champions > rules.max_unknown_kinds) warnings.push(`data/decks.csv, deck ${id}: it has ${champions} different champions (Unknown cards); the limit is ${rules.max_unknown_kinds}.`);
+    for (const s of strayCards(deck.cards.map(e => e.cardId), cardsById)) warnings.push(`data/decks.csv, deck ${id}: ${s} is a signature card, so the deck also needs its champion, ${cardsById[s].signatureOf}.`);
     decks[id] = deck;
     deckOrder.push(id);
   }
@@ -250,6 +265,7 @@ function buildData(CSV) {
   const uiText = readUiText(CSV.ui_text);
   const kinds = { ...readSkills(CSV.skills), ...readRarities(CSV.rarities), factions: readFactions(CSV.factions) };
   const cards = readCards(CSV.cards, kinds);
+  const championAbilities = linkSignatures(readChampionAbilities(CSV.champion_abilities), cards.cardsById);
   // Tokens (data/tokens.csv): cards made during play, read and checked like cards but kept apart.
   const tokens = readCards(CSV.tokens || "", kinds, "tokens");
   for (const t of tokens.cardList) {
@@ -260,7 +276,7 @@ function buildData(CSV) {
   return {
     warnings,
     whatsNew, version: whatsNew[0] ? `Update ${whatsNew[0].update}` : "",
-    rules, phases: readPhases(CSV.phases), uiText, ...readEvents(CSV.events), championAbilities: readChampionAbilities(CSV.champion_abilities),
+    rules, phases: readPhases(CSV.phases), uiText, ...readEvents(CSV.events), championAbilities,
     ...kinds, ...cards, ...readDecks(CSV.decks, cards.cardsById, rules, warnings),
     tokensById: tokens.cardsById, tokenList: tokens.cardList,
     trophies: readTrophies(CSV.trophies), mastery: readMastery(CSV.mastery), aiStyles: readAiStyles(CSV.ai_styles), ...readHomeShards(CSV.home_shards),

@@ -16,13 +16,6 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
-- **Signature cards: five samples to review** (22 Dec, from the Spellslingers study). The owner wants
-  one signature card for each champion: a card that helps that champion's ability and that only a
-  deck with that champion can use. (Spellslingers had three each; one is enough for Shardfall.) The
-  samples are Draft rows 130 to 134 in the card sheet: Early Harvest (The Simplistic), Call the
-  Cousins (The Man Ape), Come and Spar (IP Man), Continue? (Boss Level) and Funeral Procession (Soul
-  Shepard). All five work with today's ability words. Once he approves them, build the rule that
-  ties a card to a champion (deck builder, deck check, deck codes, Almanac), then bring them in.
 
 ## Still to do from earlier rounds
 
@@ -59,12 +52,12 @@ once they are settled.
   - The opponent sees a face-down card, but not its name or its cost.
   - The opponent deals with it by baiting it with a cheap card, or with a card that removes Plots.
   - Plot is its own card type, next to Spell.
+  - **The mana stays hidden too.** When you place a Plot, the opponent's view of your mana stays the
+    same until your next turn, so they can't work out the cost.
+  - A face-down Plot counts toward the backline limit of 10.
   - How it works in Play a Friend is for later.
-- **Still open for the owner:**
-  - **The mana.** The opponent can see your mana go down when you place a Plot, so they could work
-    out its cost. The owner saw this problem. Claude's suggestion: on the opponent's side your
-    crystals don't change until your next turn.
-  - Does a face-down Plot count toward the backline limit of 10? (Suggestion: yes.)
+- **Nothing is left to decide about the rule itself.** Before building, the owner designs the Plot
+  cards, the deck and the champion.
 - **Notes for when this is built:** face-down cards must stay hidden in two-player mode on one
   device and in Play a Friend (`docs/online-play.md`). The computer opponent needs to learn to
   place and play around Plots. The champion's art is the owner's (art is outside Claude's scope).

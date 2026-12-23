@@ -45,6 +45,14 @@ setup_hotseat_shard,Player 1's home shard for {deck},Menu
 setup_hotseat_opp_shard,Player 2's home shard for {deck},Menu
 builder_starting_health,starting health,Deck builder
 champ_starting_health,Starting health,Almanac
+champ_signature,Signature card,Almanac
+champ_signature_text,"{card} ({cost} mana): {ability}",Almanac
+detail_signature,Signature card: only a deck with {champion} can use it.,Card details
+builder_signature,Only a deck with {champion} can use {card}. Add {champion} first.,Deck builder
+builder_needs,Needs {champion} in the deck,Deck builder
+builder_fix,Needs a fix,Deck builder
+deck_stray,"{card} only works in a deck with {champion}. Add {champion}, or take {card} out.",Deck builder
+deck_tap_edit,Tap Edit to fix it.,Deck builder
 settings_title,Settings,Settings
 on,On,Settings
 off,Off,Settings
