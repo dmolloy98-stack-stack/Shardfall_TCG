@@ -9,7 +9,7 @@
 // a tile to build a new one.
 const SETUP_MODES = {
   ai: { title: "door_quick", deck: "setup_ai_deck", opp: "setup_ai_opp", start: "menu_start_match" },
-  hotseat: { title: "door_two", deck: "setup_hotseat_deck", opp: "setup_hotseat_opp", start: "menu_start_match" },
+  hotseat: { title: "door_two", deck: "setup_hotseat_deck", opp: "setup_hotseat_opp", shard: "setup_hotseat_shard", start: "menu_start_match" },
   campaign: { title: "setup_campaign_title", deck: "setup_ai_deck", opp: null, start: "setup_campaign_start" },
   decks: { title: "menu_my_decks", deck: "setup_decks_deck", opp: null, start: null },   // TextIDs in data/ui_text.csv
 };
@@ -56,6 +56,18 @@ function renderSetup() {
     $("#opp-list").innerHTML = opp("random", "Random", `<span class="opp-random" aria-hidden="true">?</span>`, "#d9a64c")
       + choices.map(id => opp(id, DATA.decks[id].name, medal(DATA.decks[id].faction), DATA.factions[DATA.decks[id].faction]?.color || "#888")).join("");
   }
+  // The home shard for your deck, and (two players, once player 2 has picked a deck) for theirs. The
+  // computer always brings the default one.
+  const shards = (deckId, player2) => DATA.homeShardOrder.map(id => {
+    const h = DATA.homeShards[id];
+    return `<button type="button" class="shard-tile" data-homeshard="${id}" data-for="${esc(deckId)}"${player2 ? " data-player2" : ""} aria-pressed="${id === homeShardFor(deckId, player2)}"><strong>${esc(h.name)}</strong><span>${esc(h.desc)}</span></button>`;
+  }).join("");
+  $("#shard-label").textContent = T(mode.shard || "setup_shard", { deck: DATA.decks[U.deckId].name });
+  $("#shard-list").innerHTML = shards(U.deckId, false);
+  const theirs = U.setupMode === "hotseat" && U.oppDeckId !== "random" ? U.oppDeckId : null;
+  $("#opp-shard-block").hidden = !theirs;
+  $("#opp-shard-label").textContent = theirs ? T("setup_hotseat_opp_shard", { deck: DATA.decks[theirs].name }) : "";
+  $("#opp-shard-list").innerHTML = theirs ? shards(theirs, true) : "";
   const problem = mode.start && U.setupMode !== "decks" ? deckProblem(U.deckId) : null;
   $("#deck-problem").hidden = !problem;
   $("#deck-problem").textContent = problem || "";
@@ -95,6 +107,8 @@ $("#menu").addEventListener("click", e => {
   if (deck) { U.deckId = deck.dataset.deck; PREFS.set("deck", U.deckId); renderMenu(); return; }
   const opp = t.closest("[data-opp]");                // the other side's deck
   if (opp) { U.oppDeckId = opp.dataset.opp; PREFS.set("opp", U.oppDeckId); renderMenu(); return; }
+  const shard = t.closest("[data-homeshard]");         // the home shard for a deck
+  if (shard) { setHomeShard(shard.dataset.for, shard.dataset.homeshard, "player2" in shard.dataset); renderMenu(); return; }
   const btn = t.closest("button[id]");
   if (btn && MENU_BUTTONS[btn.id]) MENU_BUTTONS[btn.id]();
 });
@@ -117,7 +131,7 @@ $("#alm-back").addEventListener("click", () => showScreen(U.almanacReturn === "g
 // champion's "guide" entry in js/champions.js.
 // Fills {goal}, {health}, {phase2} and {final} in a champion's Almanac notes.
 function champGuideText(id, text) {
-  const h = RULES.startingHealth;
+  const h = startingHealthOf(id);
   const vars = { goal: DATA.championAbilities[id]?.goal, health: h, phase2: Math.floor(h * 2 / 3), final: Math.floor(h / 3) };
   return text.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 }
@@ -146,6 +160,7 @@ function championsHTML() {
         <h2>${esc(info.name)}</h2>
         <p class="sub">${esc(card.name)} · ${esc(groupLabel(card.group))} deck</p>
         <dl class="champ-facts">
+          <dt>${esc(T("champ_starting_health"))}</dt><dd>${startingHealthOf(id)}</dd>
           <dt>${grows ? "What it does" : "At the start"}</dt><dd>${esc(info.now)}</dd>
           ${grows ? "" : `<dt>Levels up when</dt><dd>${esc(info.when)}</dd><dt>After leveling up</dt><dd>${esc(info.then)}</dd>`}
         </dl>

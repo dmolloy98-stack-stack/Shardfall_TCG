@@ -65,7 +65,7 @@ const CHAMPIONS = {
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
-      notes: ["Nothing happens until it levels up.", "It levels up at the start of the turn when you have {goal} mana crystals. That is the same turn for every match, so you can plan for it.", "After that, every Simple character you have gets the bonus, and so does every Simple character you play later."],
+      notes: ["Nothing happens until it levels up.", "It levels up at the start of the turn when you have {goal} mana crystals. That is your turn {goal} with the Steady Shard, so you can plan for it. The Restless Shard can hold it back.", "After that, every Simple character you have gets the bonus, and so does every Simple character you play later."],
       status: ["Lv 1 · 4/{goal} max mana", "Lv 2 · Leveled up"],
       pairs: [{ caption: "When you reach {goal} mana crystals: every Simple character gets +1 Attack and +1 Health.", pick: c => c.id === "simple_farmer", change: { attack: 1, health: 1 } }],
     },

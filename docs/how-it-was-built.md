@@ -116,6 +116,12 @@ New matches write `events: true` or `false` into `S.setup`; a recording made bef
 `events` and had them, so replays go through `replaySetup()`, which fills in the old default. When on,
 an event lasts two rounds (`event_length`), one turn for each player.
 
+**Home shards roll the match's dice only when they gamble.** How maximum mana grows is a row of
+`data/home_shards.csv`, picked for each deck and kept in `S.setup.homeShards`, so a match replays with
+the same shards. A shard with no Chance never calls `rand()`: matches without the Restless Shard keep
+the luck they had before home shards existed. A shard never gives a card into a full hand or from an
+empty deck, where the gift would burn the card or lose the match. (22 Dec 2026)
+
 **The computer's look-ahead must not learn secrets.** It tries moves on a copy of the game. The
 counter window never opens on a copy, because that would let the computer learn whether you hold
 a counter spell.
@@ -416,6 +422,10 @@ all the capabilities; adding another rule means restating all of them again, nev
 - Claude merges a pull request once GitHub's tests pass (Nov 2026).
 - Random events (mini shard falls) are not part of normal play: campaign, Play vs Computer and Two
   players have none. They wait for a later "shake-up" mode. The big shard fall stays (27 Nov 2026).
+- Going second is made up for in three ways: the first player skips a draw, and the second starts
+  with an extra card and a one-time mana token. Starting health belongs to the champion, so a
+  champion can be balanced without touching a card (`startingHealthOf()`; ask it, never
+  `RULES.startingHealth`, for a real player). (22 Dec 2026)
 - Champion leveling means the champions' passive abilities (`CHAMPION_RULES`) level up; a champion
   card never transforms into another version, so no "levelled card" state is needed (27 Nov 2026).
 - Combat is attack-and-block, like Magic and Legends of Runeterra (29 Nov 2026): attackers all go
@@ -437,6 +447,11 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **Win rates that flatter themselves.** Two ways, both on 22 Dec 2026. Seeds that sit close together
+  and repeat between pairings made `tools/winrates.js` say the first player won 59% when fresh games
+  said 52%; it now gives every game its own spread-out seed. And champion health tuned and then
+  measured on the same matches looked like 47-53%, but fresh matches gave 46-57%. Tune on one set of
+  seeds, then quote numbers only from a set that wasn't used for tuning.
 - **The order fights happen in is a rule, not a look.** Overwhelm, and abilities that go off when a
   character dies, can give a different result in another order. Fight suspense wanted "the biggest
   fight last"; it gives the biggest fight the longest pause instead and keeps the declared order
@@ -518,4 +533,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (PR 87): nothing to add (card stories only).
+Last checked: 2026-12-22 (PR 88): home shards, champion health and going second added.

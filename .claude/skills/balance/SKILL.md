@@ -19,7 +19,7 @@ node tools/winrates.js 50 --pairs    # also every pairing
 ```
 
 It plays every starter deck against every other with the computer on both sides
-(`tools/selftest.js`, same seeds every time) and prints each deck's win rate, the first player's
+(`tools/selftest.js`, the same well-spread seeds every time) and prints each deck's win rate, the first player's
 win rate and the average game length. Each game per pairing adds about 13 seconds, so 50 per
 pairing (~1,250 games) takes about 11 minutes: start it with `run_in_background` and keep working.
 
@@ -28,7 +28,7 @@ pairing (~1,250 games) takes about 11 minutes: start it with `run_in_background`
 To compare the old rules with your uncommitted change, run the old version from a side copy:
 
 ```bash
-SP=<scratchpad>; git worktree add -q $SP/before HEAD && cp tools/winrates.js $SP/before/tools/
+SP=<scratchpad>; git worktree add -q $SP/before HEAD && cp tools/winrates.js tools/selftest.js $SP/before/tools/
 (cd $SP/before && node tools/winrates.js 20 > $SP/wr_before.txt 2>&1 &)
 (node tools/winrates.js 20 > $SP/wr_after.txt 2>&1 &)
 ```
@@ -41,15 +41,19 @@ both, and report them side by side.
 
 - Every starter deck about 45–58%. The owner is **fine with some starters being stronger**:
   they are a baseline, and custom decks are the real test. Don't over-tune.
-- First player wins about 54% (the second player has a one-time +1 mana token to offset it).
+- First player wins about 52% (since 22 Dec 2026 the second player starts with an extra card, on top of
+  the one-time +1 mana token). The owner is fine with the second player being slightly ahead.
+- To even out starter decks, try the champions' starting health first (StartingHealth in
+  `data/champion_abilities.csv`, about 22 to 28): one health is worth about 2 points of win rate.
 - A match lasts about 14–15 turns (both players' turns counted). The owner wanted matches
-  "longer, but not dragging"; health is 25.
+  "longer, but not dragging"; health is 25 without a champion.
 
 ## How to run a balance change
 
 1. **Measure before** with the same game count you'll use after.
 2. Make the change.
-3. **Measure after**. Report both in a small table in plain words ("Monkey went from 41% to
+3. **Measure after**, on matches that weren't used to pick the numbers (more games per pairing brings
+   new ones). Numbers tuned and tested on the same matches look better than they are. Report both in a small table in plain words ("Monkey went from 41% to
    47%"). Mention the game count, since small runs swing by ±5%.
 4. Only the owner decides card and rule changes. When results suggest a fix, offer 2–3
    options with numbers, recommend one, wait.

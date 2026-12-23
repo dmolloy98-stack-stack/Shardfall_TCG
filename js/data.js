@@ -4,7 +4,7 @@
 // see data/README.md for what each column means. This script loads them, checks them,
 // and then starts the game scripts.
 
-const DATA_FILES = ["game_rules", "phases", "ui_text", "skills", "rarities", "factions", "cards", "decks", "events", "champion_abilities", "whats_new", "trophies", "mastery", "ai_styles", "tokens"];
+const DATA_FILES = ["game_rules", "phases", "ui_text", "skills", "rarities", "factions", "cards", "decks", "events", "champion_abilities", "whats_new", "trophies", "mastery", "ai_styles", "tokens", "home_shards"];
 const GAME_SCRIPTS = ["js/saves.js", "js/engine.js", "js/rules-combat.js", "js/rules-turns.js", "js/rules-play.js", "js/rules-champions.js", "js/rules-events.js", "js/rules-shard.js", "js/effects.js", "js/ai.js", "js/dom.js", "js/tutorial.js", "js/tutorial-steps.js", "js/help.js", "js/guide.js", "js/decks.js", "js/fx.js", "js/previews.js", "js/motion.js", "js/intro.js", "js/cards.js", "js/ui.js", "js/board.js", "js/board-marks.js", "js/battle.js", "js/input.js", "js/table-effects.js", "js/suspense.js", "js/panels.js", "js/menu.js", "js/storm.js", "js/champions.js", "js/campaign.js", "js/progress.js", "js/boot.js"];
 let DATA = null;
 
@@ -88,10 +88,25 @@ function readEvents(text) {
 // Champion abilities (data/champion_abilities.csv): the wording shown to players. What each one does is in js/rules-champions.js.
 function readChampionAbilities(text) {
   const out = {};
-  for (const r of csvTable(text, "champion_abilities", ["ChampionID", "AbilityName", "Now", "LevelUpWhen", "Then", "Goal", "Counts"])) {
-    out[r.ChampionID] = { id: r.ChampionID, name: r.AbilityName, now: r.Now || "", when: r.LevelUpWhen || "", then: r.Then || "", goal: Number(r.Goal) || 0, counts: r.Counts || "" };
+  for (const r of csvTable(text, "champion_abilities", ["ChampionID", "AbilityName", "Now", "LevelUpWhen", "Then", "Goal", "Counts", "StartingHealth"])) {
+    out[r.ChampionID] = { id: r.ChampionID, name: r.AbilityName, now: r.Now || "", when: r.LevelUpWhen || "", then: r.Then || "", goal: Number(r.Goal) || 0, counts: r.Counts || "", startingHealth: Number(r.StartingHealth) || 0 };   // 0: the usual starting health
   }
   return out;
+}
+// Home shards (data/home_shards.csv): how a player's maximum mana grows. The first row is the default.
+// {from}, {chance} and {draw} in a Description are filled in from the same row, so the words always
+// match the numbers. What the numbers do is growMana() in js/rules-turns.js.
+function readHomeShards(text) {
+  const homeShards = {}, homeShardOrder = [];
+  for (const r of csvTable(text, "home_shards", ["ShardID", "Name", "Description", "FromTurn", "Chance", "Draw"])) {
+    const h = { id: r.ShardID, name: r.Name, from: Number(r.FromTurn) || 1, chance: Number(r.Chance) || 0, draw: Number(r.Draw) || 0 };
+    if (h.chance < 0 || h.chance > 100) throw new Error(`data/home_shards.csv, shard ${h.id}: the Chance must be from 0 to 100, not "${r.Chance}".`);
+    h.desc = (r.Description || "").replace(/\{(\w+)\}/g, (m, k) => h[k] ?? m);
+    homeShards[h.id] = h;
+    homeShardOrder.push(h.id);
+  }
+  if (!homeShardOrder.length) throw new Error("data/home_shards.csv: it needs at least one home shard; the first row is the default.");
+  return { homeShards, homeShardOrder };
 }
 // A skill's symbol as HTML. Most are a text character from IconKey in data/skills.csv; an IconKey
 // of "svg:<name>" draws a small picture from SKILL_SVGS instead, for a shape no character has
@@ -248,7 +263,7 @@ function buildData(CSV) {
     rules, phases: readPhases(CSV.phases), uiText, ...readEvents(CSV.events), championAbilities: readChampionAbilities(CSV.champion_abilities),
     ...kinds, ...cards, ...readDecks(CSV.decks, cards.cardsById, rules, warnings),
     tokensById: tokens.cardsById, tokenList: tokens.cardList,
-    trophies: readTrophies(CSV.trophies), mastery: readMastery(CSV.mastery), aiStyles: readAiStyles(CSV.ai_styles),
+    trophies: readTrophies(CSV.trophies), mastery: readMastery(CSV.mastery), aiStyles: readAiStyles(CSV.ai_styles), ...readHomeShards(CSV.home_shards),
     text: (id, fallback) => uiText[id] ?? fallback ?? id,
   };
 }

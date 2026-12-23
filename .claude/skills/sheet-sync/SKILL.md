@@ -30,7 +30,7 @@ The game files are the master copy: if cards change in code, update the sheet to
 - **Mirror tabs (for the owner to read):** Game rules → `data/game_rules.csv`, Champion abilities →
   `data/champion_abilities.csv`, Random events → `data/events.csv`, Trophies → `data/trophies.csv`,
   Deck mastery → `data/mastery.csv`, Computer styles → `data/ai_styles.csv`, Tokens →
-  `data/tokens.csv`. Same columns, same rows
+  `data/tokens.csv`, Home shards → `data/home_shards.csv`. Same columns, same rows
   in the same order. Whenever one of those files changes, rewrite its whole tab with one
   `update_values` call (header row included). The owner asks for changes to them in words; they
   have no Status column.

@@ -20,6 +20,7 @@ const SAVE_KEYS = {
   // Choices and settings.
   deck: "the deck picked on the menu",
   opp: "the opponent deck picked on the menu",
+  homeShards: "the home shard picked for each deck",
   hints: "Settings: beginner hints",
   showLog: "Settings: battle log on the table",
   aiSpeed: "Settings: computer speed",

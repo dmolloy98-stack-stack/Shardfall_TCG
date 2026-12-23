@@ -5,6 +5,29 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Going second, champion health and home shards (22 Dec), built
+
+From the Magic Spellslingers study (Drive doc "Shardfall – Magic Spellslingers game study"). The owner
+went through its eight ideas and picked three to build now:
+- **The player who goes second starts with 7 cards** instead of 6. He is fine with the second player
+  being slightly ahead.
+- **Each champion has its own starting health** (StartingHealth in `data/champion_abilities.csv`); a
+  deck with no champion stays at 25. The numbers can be tweaked later. The study's
+  numbers were measured before Update 86 rebuilt the starter decks, and no longer fit (Fighter had gone
+  from weakest to one of the strongest), so the owner picked re-tuned ones the same day: The Simplistic
+  26, The Man Ape 22, Soul Shepard 28, IP Man 23, Boss Level 27. In 2,000
+  fresh computer games: Zombie 57%, Monkey 52%, Fighter 49%, Simple 47%, Digital 46% (with 25 each it
+  was 42-62%), and the first player wins 52%. (The owner was first told 47-53%. That came from the same
+  matches the numbers were tuned on, which flattered them.)
+- **A home shard for each deck**, like Spellslingers' lands: the Steady Shard (today's mana, the
+  default) and the Restless Shard (a 30% chance each turn of a card instead of mana growth). Two to
+  start with; he thinks there could be three standard ones, and isn't sure worlds or champions need
+  their own. The Restless Shard starts at a player's turn 6, because in tests an earlier start was a
+  bad trade (Simple lost 16 points of win rate from turn 4). The computer always brings the Steady Shard.
+
+The rest went to `docs/todo.md`: signature cards (samples to review), and Plot, Case Files, poison
+and borrowed shards as deck ideas.
+
 ## Stories for the 15 new cards (22 Dec), built
 
 Claude drafted one line for each card and the owner approved all 15 as written. Two hide a clue

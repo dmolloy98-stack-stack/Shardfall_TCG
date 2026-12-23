@@ -40,6 +40,11 @@ setup_hotseat_opp,Player 2's deck,Menu
 setup_campaign_title,Your deck for the Campaign,Menu
 setup_campaign_start,Back to the Campaign,Menu
 setup_decks_deck,Your decks,Menu
+setup_shard,Home shard for {deck},Menu
+setup_hotseat_shard,Player 1's home shard for {deck},Menu
+setup_hotseat_opp_shard,Player 2's home shard for {deck},Menu
+builder_starting_health,starting health,Deck builder
+champ_starting_health,Starting health,Almanac
 settings_title,Settings,Settings
 on,On,Settings
 off,Off,Settings
@@ -158,6 +163,7 @@ sr_tired,"Tired: it attacked, so it can't block until its next turn",Board
 sr_ready,Ready to attack,Board
 sr_can_block,Can block,Board
 banner_attacked,Block the attack!,Board
+banner_home_shard,"{turn} · {shard}: a card, not mana",Board
 target_redirect,an enemy character or player to take the {amount} damage instead,Board
 target_strike,an enemy character to take {damage} damage (an ability: not an attack),Board
 target_data_transfer,one of your characters to lose a Level (you gain {heal} HP),Board

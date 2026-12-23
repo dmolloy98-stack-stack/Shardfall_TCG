@@ -29,10 +29,10 @@ New players have three kinds of help:
 
 The short version:
 
-- Each player starts with 25 health and 6 cards from a 35-card deck. Reduce the other player to 0 health to win. Drawing from an empty deck loses.
+- Each player starts with 6 cards from a 35-card deck (7 for the player who goes second) and 25 health, or their champion's own starting health. Reduce the other player to 0 health to win. Drawing from an empty deck loses.
 - A hand holds at most 8 cards. A card drawn or returned to a full hand goes to the graveyard instead.
 - A spell that needs a target is only paid for once you pick the target, so cancelling leaves it in your hand.
-- **Draw → Setup → Battle → End.** Your maximum mana grows by 1 each turn, with no cap. The player who goes first skips their first draw; the player who goes second gets a one-time **+1** mana token beside their mana, usable on any of their turns.
+- **Draw → Setup → Battle → End.** Your maximum mana grows by 1 each turn, with no cap (your home shard, picked with your deck, can change that). The player who goes first skips their first draw; the player who goes second starts with an extra card and gets a one-time **+1** mana token beside their mana, usable on any of their turns.
 - **Setup:** drag cards from your hand onto the table, or tap a card and press Play.
 - **Battle:** tap the characters you want to attack with, then press Attack (or All attack). They all go for the other player, who chooses blockers: tap one of your characters, then the attacker it should stop. A blocked attacker fights its blocker; both hit at the same time, unless one has **Swift** (»): it strikes first. Attacking tires a character, so it can't block on the other player's next turn.
 - Tap or right-click any card to read it. Escape or right-click cancels a choice.
@@ -52,9 +52,10 @@ All cards, decks, skills and balance numbers are CSV files in the [`data/`](data
 | [`data/whats_new.csv`](data/whats_new.csv) | The "What's new" list: one row per update, newest first; the top row is the version shown on the menu |
 | [`data/events.csv`](data/events.csv) | The random events: their names and descriptions (what they do is in `js/rules-events.js`) |
 | [`data/trophies.csv`](data/trophies.csv), [`data/mastery.csv`](data/mastery.csv) | Trophy names, wording and goal numbers; each deck's five mastery titles (the points are `mastery_*` rows in `game_rules.csv`) |
+| [`data/home_shards.csv`](data/home_shards.csv) | The home shards: how a player's maximum mana grows (the first row is the default) |
 | [`data/tokens.csv`](data/tokens.csv) | Tokens: cards made during play (Master Rat's Turtles), same columns as cards.csv |
 | [`data/ai_styles.csv`](data/ai_styles.csv) | How the computer plays each fracture's deck: how much it values attacking, its own characters and cards in hand |
-| [`data/champion_abilities.csv`](data/champion_abilities.csv) | The champions' abilities: names, what they do, when they level up (the rules are in `js/engine.js`) |
+| [`data/champion_abilities.csv`](data/champion_abilities.csv) | The champions' abilities: names, what they do, when they level up, and each champion's starting health (the rules are in `js/engine.js`) |
 | [`data/rarities.csv`](data/rarities.csv), [`data/factions.csv`](data/factions.csv) | Colors, symbols, equipment attach costs |
 | [`data/phases.csv`](data/phases.csv), [`data/ui_text.csv`](data/ui_text.csv) | Phase names, on-screen instructions, button labels |
 
@@ -141,6 +142,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/kinds-test.js` | Checks the fracture, tribe and class rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
 | `tools/linked-test.js` | Checks the cards that set each other off (Simple Baker, Packet Sniffer...) and the bridge cards between two worlds, and that they can't loop forever: `node tools/linked-test.js .` |
 | `tools/events-test.js` | Checks the random events: `node tools/events-test.js .` |
+| `tools/start-test.js` | Checks how a match starts and how mana grows: each champion's own health, the second player's extra card, and the home shards (their chance, and that they replay the same): `node tools/start-test.js .` |
 | `tools/champions-test.js` | Checks the champion abilities: `node tools/champions-test.js .` |
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
 | `tools/protected-test.js` | Checks the Protected rule and the Pierce and Protected skills: `node tools/protected-test.js .` |
@@ -164,7 +166,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 
 ## The starter decks
 
-Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 43–55% of their games (1,000 games, 22 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip and the second player's mana token, the first player wins about 60% of games.
+Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 46–57% of their games (2,000 games, 22 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip, and the second player's extra card and mana token, the first player wins about half of the games.
 
 | Deck | Style | Cards costing 0–2 / 3–4 / 5+ | Characters |
 |---|---|---|---|

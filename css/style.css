@@ -180,6 +180,15 @@ button { font: inherit; color: inherit; }
 .setup-head { display: flex; align-items: center; gap: 14px; }
 .setup-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 2rem; }
 .opp-list { display: flex; flex-wrap: wrap; gap: 10px; }
+/* The home shard for a deck: one tile per row of data/home_shards.csv */
+.shard-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.shard-tile { appearance: none; font: inherit; text-align: left; color: var(--parchment); cursor: pointer; min-width: 0; min-height: 44px;
+  display: grid; align-content: start; gap: 4px; padding: 10px 14px 12px; border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); }
+.shard-tile:hover { background: rgba(255, 255, 255, 0.07); }
+.shard-tile[aria-pressed="true"] { border-color: #a78bfa; background: rgba(167, 139, 250, 0.12); }
+.shard-tile strong { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
+.shard-tile span { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
 .opp-tile { appearance: none; font: inherit; color: var(--parchment); cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px;
   border-radius: 99px; border: 2px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03); }
 .opp-tile .medal, .opp-random { width: 30px; height: 30px; }

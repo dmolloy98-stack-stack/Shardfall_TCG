@@ -41,7 +41,7 @@
 
   <h2 id="win">1. How to win</h2>
   <ul>
-    <li>Both players start with <b><span data-rule="starting_player_health">25</span> health</b>. Bring the other player's health to <b>0</b> and you win.</li>
+    <li>Bring the other player's health to <b>0</b> and you win. Each player starts with <b><span data-rule="starting_player_health">25</span> health</b>, or with their champion's own amount: <span data-fill="championHealth">each champion has its own</span>.</li>
     <li>You lose if you have to draw a card when your deck is empty. This is rare.</li>
     <li>If a card that hits everyone (like Fire Storm) brings both players to 0 at the same moment, the match is a <b>draw</b>.</li>
   </ul>
@@ -105,8 +105,10 @@
   <ul>
     <li>Your mana shows as a <b>row of crystals</b> beside your health. Lit crystals can be spent this turn.</li>
     <li>Mana is what you spend to play cards. At the start of every turn your mana <b>refills</b>, and your maximum grows by <b><span data-rule="mana_growth_per_turn">1</span></b>. So you have 1 mana on your first turn, 2 on your second, and so on.</li>
+    <li><b>Your home shard</b> decides how your maximum mana grows. Pick one under your deck before a match; the game remembers it for each deck. The computer always brings the first one.
+      <ul data-fill="homeShards"><li>Steady Shard and Restless Shard</li></ul></li>
     <li>Mana you don't spend is lost at the end of the turn, so try to use it.</li>
-    <li>Going first is an advantage, so the first player <b>skips their first Draw</b>, and the second player gets a one-time <b>+1</b> token next to their mana. Tap it on any of your turns for 1 extra mana that turn.</li>
+    <li>Going first is an advantage, so the first player <b>skips their first Draw</b>, and the second player starts with <b><span data-rule="second_player_extra_cards">1</span> more card</b> and gets a one-time <b>+1</b> token next to their mana. Tap it on any of your turns for 1 extra mana that turn.</li>
   </ul>
 
   <h3>Shard falls</h3>
@@ -215,6 +217,7 @@
   <h2 id="words">11. Words to know</h2>
   <dl class="words">
     <dt>Mana</dt><dd>What you spend to play cards. It refills every turn.</dd>
+    <dt>Home shard</dt><dd>What you bring to a match along with your deck. It decides how your maximum mana grows.</dd>
     <dt>Hand</dt><dd>The cards you hold. Only you can see them. A hand holds up to <span data-rule="max_hand_size">8</span> cards; a card drawn into a full hand goes to the graveyard.</dd>
     <dt>Deck</dt><dd>Your face-down pile. You draw from it.</dd>
     <dt>Table</dt><dd>Where played characters, areas and equipment sit. Also called the field or battlefield.</dd>

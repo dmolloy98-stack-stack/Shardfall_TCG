@@ -10,10 +10,14 @@
 // match, the change did not alter how the game plays.
 // SELFTEST_DECK=<DeckID> plays only the games where that deck goes first (tools/winrates.js uses it
 // to play the decks side by side); each game is still the same game.
+// SELFTEST_SPREAD=1 gives every game its own seed, spread over all possible seeds. tools/winrates.js
+// uses it: the usual seeds sit close together and repeat between pairings, which is fine for finding
+// broken rules and for the fingerprints, but gives misleading win rates.
 const fs=require('fs');const dir=process.argv[2];const mode=process.argv[3]||'ai';const N=+process.argv[4]||6;
 eval(require(require('path').join(__dirname, 'rules-code'))(dir, ['champions', 'ai']) + `
 const decks=DATA.deckOrder.filter(id=>DATA.decks[id].isPlayable);
 let seedR=1; const rnd=()=>{seedR=(seedR*16807)%2147483647;return (seedR-1)/2147483646;}; const pick=a=>a[Math.floor(rnd()*a.length)];
+const SPREAD=${process.env.SELFTEST_SPREAD==='1'};
 const problems={}; const note=(k,d)=>{ (problems[k]=problems[k]||[]).length<3 && problems[k].push(d); problems[k].n=(problems[k].n||0)+1; };
 function check(tag){
   for(const p of S.players){
@@ -42,7 +46,7 @@ function replayCheck(tag){
 }
 if("${mode}"==="ai"){
   for(const a of decks)for(const b of decks)for(let g=0;g<${N};g++){ if(${JSON.stringify(process.env.SELFTEST_DECK||'')}&&a!==${JSON.stringify(process.env.SELFTEST_DECK||'')}) continue;
-    const seed=1000+g*7+decks.indexOf(a)*100+decks.indexOf(b)*10;
+    const seed=SPREAD?Math.imul(1+(g*decks.length+decks.indexOf(a))*decks.length+decks.indexOf(b),2654435761)>>>0:1000+g*7+decks.indexOf(a)*100+decks.indexOf(b)*10;
     const fullLog=[]; listeners=[]; onGameEvent((t,d)=>{ if(t==="log") fullLog.push(d.msg); });
     newGame({deckId:a,opponentDeckId:b,mode:'ai',seed}); S.players[0].isAI=true;
     let steps=0; try{ while(!S.over&&steps<6000){aiStep();steps++;check(a+" v "+b+" seed "+seed);} }catch(e){ note("CRASH "+e.message,a+" v "+b+" seed "+seed+" "+(e.stack||"").split("\\n")[1]); }

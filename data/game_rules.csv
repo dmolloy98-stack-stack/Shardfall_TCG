@@ -1,6 +1,7 @@
 RuleID,Value,ValueType,Description
-starting_player_health,25,number,Initial health for each player
+starting_player_health,25,number,"Initial health for each player whose deck has no champion (each champion has its own, StartingHealth in champion_abilities.csv)"
 starting_hand_size,6,number,Cards drawn at the beginning of a game
+second_player_extra_cards,1,number,"Extra cards in the opening hand of the player who goes second, to make up for going second"
 mana_growth_per_turn,1,number,Mana maximum gained at the start of each turn
 max_field_backline,10,number,Most areas and stored equipment together on one side's backline
 min_deck_size,35,number,Smallest legal deck

@@ -98,17 +98,18 @@ const base = c => { const r = rawStats(c); return { a: r.a, h: r.h }; };
   const x = put(p, lvl.id);
   ok('Boss Phases: Level Up keeps the usual cap of 3', levelCap(x) === 3);
   ok('Boss Phases: starts in phase 1', p.champ.level === 1 && rawStats(x).a === lvl.attack);
-  dealDamageToPlayer(p, p.maxHealth - 17);   // 17 health: still phase 1
-  ok('Boss Phases: 17 of 25 health is still phase 1', p.champ.level === 1, 'health ' + p.health);
-  dealDamageToPlayer(p, 1);                  // 16
-  ok('Boss Phases: 16 of 25 is PHASE 2', p.champ.level === 2);
+  const two = Math.floor(p.maxHealth * 2 / 3), last = Math.floor(p.maxHealth / 3);   // the phases follow Boss Level's own starting health
+  dealDamageToPlayer(p, p.maxHealth - two - 1);
+  ok('Boss Phases: just above 2/3 of its health is still phase 1', p.champ.level === 1, 'health ' + p.health);
+  dealDamageToPlayer(p, 1);
+  ok('Boss Phases: 2/3 of its health is PHASE 2', p.champ.level === 2);
   ok('Boss Phases: PHASE 2 gives no Attack yet', rawStats(x).a === lvl.attack);
   S.active = 0; S.phase = PHASE.DRAW; const h0 = p.hand.length; doDraw();
   ok('Boss Phases: PHASE 2 draws 2 cards', p.hand.length === h0 + 2, (p.hand.length - h0) + ' drawn');
   healPlayer(p, 5);
-  ok('Boss Phases: healing does not go back a phase', p.champ.level === 2 && p.health === 21);
-  dealDamageToPlayer(p, 13);                 // 8
-  ok('Boss Phases: 8 of 25 is FINAL PHASE', p.champ.level === 3);
+  ok('Boss Phases: healing does not go back a phase', p.champ.level === 2 && p.health === two + 5);
+  dealDamageToPlayer(p, p.health - last);
+  ok('Boss Phases: 1/3 of its health is FINAL PHASE', p.champ.level === 3);
   ok('Boss Phases: FINAL PHASE gives every character +1 Attack and +1 Health', rawStats(x).a === lvl.attack + 1 && rawStats(x).h === lvl.health + 1, rawStats(x).a + '/' + rawStats(x).h);
   const other = put(q, lvl.id);
   ok("Boss Phases: the opponent's characters get nothing", rawStats(other).a === lvl.attack);
