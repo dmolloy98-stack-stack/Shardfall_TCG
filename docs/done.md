@@ -21,8 +21,9 @@ Shepard). None of the stories hides a clue.
   Fighter 2 Black Belt Student, Bo Staff, Bite the Ear. Digital Hacker, Packet Sniffer, Gymfluencer,
   Pro Gamer. They were among the cards that helped their deck least in 1,500 games.
 - All five together, in 2,000 fresh games: Monkey 57%, Zombie 56%, Simple 50%, Fighter 45%, Digital 42%,
-  and the first player wins 51%. Digital is still the weakest; one more starting health for Boss Level
-  would be worth about 2 points.
+  and the first player wins 51%. Digital was the weakest, so the owner raised Boss Level's starting
+  health from 27 to **29** the same night and asked for no new test games. (These win rates are from
+  before that. By the usual rule of thumb, 2 health is worth about 4 points.)
 - The computer now knows that maximum mana is worth something. Before, it never played Early Harvest.
 
 The same day the owner settled the last two questions about **Plot** (see `docs/todo.md`): the

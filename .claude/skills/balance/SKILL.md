@@ -44,7 +44,7 @@ both, and report them side by side.
 - First player wins about 52% (since 22 Dec 2026 the second player starts with an extra card, on top of
   the one-time +1 mana token). The owner is fine with the second player being slightly ahead.
 - To even out starter decks, try the champions' starting health first (StartingHealth in
-  `data/champion_abilities.csv`, about 22 to 28): one health is worth about 2 points of win rate.
+  `data/champion_abilities.csv`, about 22 to 29): one health is worth about 2 points of win rate.
 - A match lasts about 14–15 turns (both players' turns counted). The owner wanted matches
   "longer, but not dragging"; health is 25 without a champion.
 

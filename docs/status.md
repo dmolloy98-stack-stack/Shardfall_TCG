@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 89: **Update 89** (2026-12-22): Five new cards: every champion now has a signature card that helps its ability. The Simplistic has Early Harvest, The Man Ape has Call the Cousins, IP Man has Come and Spar, Boss Level has Continue? and Soul Shepard has Funeral Procession. Only a deck with that champion can use its signature card. You can see them in the Almanac, on the Champions tab. Each starter deck now has 4 copies of its champion's signature card, in place of 4 other cards. Decks you built yourself are not changed.
+Update 90: **Update 90** (2026-12-22): Boss Level now starts with 29 health instead of 27. Its Phase 2 starts at 19 health or less; its Final Phase still starts at 9 or less.
+
+**Update 89** (2026-12-22): Five new cards: every champion now has a signature card that helps its ability. The Simplistic has Early Harvest, The Man Ape has Call the Cousins, IP Man has Come and Spar, Boss Level has Continue? and Soul Shepard has Funeral Procession. Only a deck with that champion can use its signature card. You can see them in the Almanac, on the Champions tab. Each starter deck now has 4 copies of its champion's signature card, in place of 4 other cards. Decks you built yourself are not changed.
 
 **Update 88** (2026-12-22): Pick a home shard for each deck, under the deck on the menu. It decides how your mana grows. The Steady Shard works as before. The Restless Shard is a gamble: from your turn 6 on, each turn has a 30% chance to give you a card instead of more mana. The player who goes second now starts with 7 cards instead of 6, so going second is no longer a disadvantage. Each champion now has its own starting health: Soul Shepard 28, Boss Level 27, The Simplistic 26, IP Man 23 and The Man Ape 22. A deck with no champion still starts with 25.
-
-**Update 87** (2026-12-22): The 15 newest cards now have their stories. Play a card once to unlock its story in the Almanac.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -42,7 +42,7 @@ Average game: 13.1 turns (both players' turns counted)
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **359597945**, random games (rand 300) **-1378900576**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **343493348**, random games (rand 300) **-1889200275**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code

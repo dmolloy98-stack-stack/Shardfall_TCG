@@ -543,4 +543,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-22 (PR 89): signature cards and the computer's value for maximum mana added.
+Last checked: 2026-12-22 (PR 90): nothing to add (Boss Level's starting health only).
