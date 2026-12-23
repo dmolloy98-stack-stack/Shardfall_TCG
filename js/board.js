@@ -202,12 +202,12 @@ function manaHTML(p, side) {
 // Board skins change only how the table looks, never the layout or the rules.
 // Two Worlds is the main board; the others can be picked in Settings.
 const SKINS = [
-  { id: "worlds", name: "Two Worlds", desc: "Each half is that champion's home, with light pouring through the crack between them" },
-  { id: "crystal", name: "Shattered Crystal", desc: "Dark crystal slabs split by glowing cracks, light leaking through" },
-  { id: "glass", name: "Stained Glass", desc: "A shattered window: lead lines, jewel light, shards still falling" },
-  { id: "altar", name: "Crystal Altar", desc: "A glowing stone altar under the falling shards" },
-  { id: "battlefield", name: "Shattered Battlefield", desc: "Floating islands over a shard rift, each side styled after its deck" },
-  { id: "warmap", name: "War Map", desc: "An inked battle map by candlelight" },
+  { id: "worlds", name: "Two Worlds", desc: "Each half is that champion's home, with light coming through the crack between them" },
+  { id: "crystal", name: "Shattered Crystal", desc: "Slabs of night crystal, light leaking up through the cracks" },
+  { id: "glass", name: "Stained Glass", desc: "A broken window of jewel glass, put back together with lead" },
+  { id: "altar", name: "Crystal Altar", desc: "A stone floor with a ring of light, candles and a shard on its stand" },
+  { id: "battlefield", name: "Shattered Battlefield", desc: "Two floating islands, each the land of its deck's world" },
+  { id: "warmap", name: "War Map", desc: "Ink on old paper: hills, woods, a river and the road to the enemy" },
 ];
 function setSkin(id) {
   if (!SKINS.some(k => k.id === id)) return;
@@ -215,16 +215,17 @@ function setSkin(id) {
   PREFS.set("board", id);
   PREFS.set("looks", 4);   // see startSkin() in js/ui.js
 }
-// Two Worlds: the home behind each half (js/art-boards.js). It is set on the stage, not in the board's
-// HTML, and only when a champion or the player on this side changes, so redraws never repaint it.
+// The picture behind each half: on Two Worlds the home of its champion (js/art-boards.js), on the other
+// boards that board's own (js/art-skins.js). It is set on the stage, not in the board's HTML, and only
+// when it changes, so redraws never repaint it.
 function setLands(them, me) {
-  const st = $("#stage"), home = (p, near) => boardLand(p.champ?.id || p.champion, p.faction, near);
+  const st = $("#stage"), home = (p, near) => (U.skin === "worlds" ? boardLand(p.champ?.id || p.champion, p.faction, near) : skinLand(U.skin, p.faction, near));
   const now = { "--land-top": home(them, false), "--land-bottom": home(me, true), "--fc-top": DATA.factions[them.faction]?.color || "#9cc2ff", "--fc-bottom": DATA.factions[me.faction]?.color || "#9cc2ff" };
   for (const [k, v] of Object.entries(now)) if (st.__lands?.[k] !== v) st.style.setProperty(k, v);
   st.__lands = now;
 }
 function skinButtons(attr) {
-  return SKINS.map(k => `<button type="button" class="skin-tile" ${attr}="${k.id}" aria-pressed="${k.id === U.skin}"><span class="skin-preview skin-${k.id}"></span><strong>${esc(k.name)}</strong><span>${esc(k.desc)}</span></button>`).join("");
+  return SKINS.map(k => `<button type="button" class="skin-tile" ${attr}="${k.id}" aria-pressed="${k.id === U.skin}"><span class="skin-preview" style="background-image:${esc(k.id === "worlds" ? boardLand("the_simplistic", "Simple", true) : skinLand(k.id, "Undead", true))}"></span><strong>${esc(k.name)}</strong><span>${esc(k.desc)}</span></button>`).join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -273,7 +274,7 @@ function render() {
   $("#stage").classList.toggle("tense", isTense());
   const me = S.players[viewIdx()], them = S.players[1 - viewIdx()];
   const human = humanTurn();
-  if (U.skin === "worlds") setLands(them, me);
+  setLands(them, me);
   // The scenery behind the table; each board skin styles these pieces its own way.
   let h = `<div class="scene"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="side top" data-faction="${esc(them.faction)}" style="${sideStyle(them)}"></div><div class="side bottom" data-faction="${esc(me.faction)}" style="${sideStyle(me)}"></div>

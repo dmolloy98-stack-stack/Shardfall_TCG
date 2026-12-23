@@ -53,10 +53,10 @@ function banner(text) {
 // A burst of little star sparkles at a point on the board.
 function sparkle(x, y, n = 14) {
   if (REDUCED_MOTION) return;
-  const colors = ["#ffffff", "#d9c8ff", "#a78bfa", "#ffd27a"];
+  const kinds = ["white", "violet", "gold"];
   for (let k = 0; k < n; k++) {
     const a = (k / n) * Math.PI * 2 + Math.random() * 0.5, r = 50 + Math.random() * 60;
-    fxDiv("spark", `left:${x}px;top:${y}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;--c:${colors[k % colors.length]};--s:${0.6 + Math.random() * 0.9}`, 900);
+    fxDiv("spark", `left:${x}px;top:${y}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;--s:${0.6 + Math.random() * 0.9};background-image:var(--art-spark-${kinds[k % 3]})`, 900);
   }
 }
 
@@ -108,7 +108,8 @@ function slashAway(src) {  // Mortal: cut in two by a clean strike
 }
 function shatterFrom(src, group) {
   const death = DEATHS[DATA.factions[group]?.death];
-  if (death) { death(src); sparkle(src.offsetLeft + FIELD_W / 2, src.offsetTop + FIELD_H / 2, 6); return; }
+  worldBits(src.offsetLeft + FIELD_W / 2, src.offsetTop + FIELD_H / 2, group, 7, 1.2);
+  if (death) { death(src); return; }
   const x = src.offsetLeft, y = src.offsetTop, cx = FIELD_W / 2, cy = FIELD_H / 2;
   const ring = [[0, 0], [45, 0], [95, 0], [95, 50], [95, 95], [95, 135], [50, 135], [0, 135], [0, 85], [0, 40]].map(([x, y]) => [x * FIELD_W / 95, y * FIELD_H / 135]);
   ring.forEach((p, k) => {
@@ -137,7 +138,8 @@ function turnHandover(player) {
   el.style.setProperty("--pc", PLAYER_COLORS[player]);
   el.innerHTML = crystalSVG("fall-crystal");
   $("#fx-layer").appendChild(el);
-  setTimeout(() => { el.remove(); land(); sparkle(70, 400, 12); }, 650);
+  const at = { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight };
+  setTimeout(() => { el.remove(); land(); sparkle(at.x, at.y, 12); }, 650);
 }
 // The words that float up from a character. The rules send which one ({ uid, say: "evolve" }, with
 // numbers like n when it has them); the words are "float_<say>" rows in data/ui_text.csv, and the
@@ -189,10 +191,10 @@ onGameEvent((type, d) => {
     const clash = U.clash && now - U.clash.at < 30 ? U.clash : null;
     const wait = delay + (clash?.swift != null && !REDUCED_MOTION ? clash.n++ * SWIFT_GAP : 0);
     U.blowWait = { uid: d.uid, wait };   // when this blow lands, for the health count-down (js/suspense.js)
-    const tier = feelTier(d.amount);
+    const tier = feelTier(d.amount), world = strikerWorld(d.uid);
     later(wait, () => {
       damageNumber(p.x + (Math.random() - 0.5) * 30, p.y, d.amount, overkill);
-      impactAt(p.x, p.y, d.amount);
+      impactAt(p.x, p.y, d.amount, world);
       U.hits.set(d.uid, performance.now());
       flashCard(d.uid, "hit");
       hitStop(clash ? clash.uids : [d.uid], tier.stop);
@@ -207,8 +209,10 @@ onGameEvent((type, d) => {
     countDamage(d.player, d.amount);
     creditFight(null, d.amount);
     if (U.stats) U.stats.low[d.player] = Math.min(U.stats.low[d.player], S.players[d.player].health / S.players[d.player].maxHealth);
-    const tier = feelTier(d.amount);
+    const tier = feelTier(d.amount), world = strikerWorld(null);
     later(delay, () => {
+      const at = lifeCenter(d.player);
+      impactAt(at.x, at.y, d.amount, world);
       damageNumber(p.x + (Math.random() - 0.5) * 120, p.y - 10, d.amount, 0);
       crystalChips(d.player, 6 + Math.min(10, d.amount * 2));
       addTrauma(tier.trauma + 0.12);   // a hit to a player is felt a little more than one to a card
@@ -221,7 +225,7 @@ onGameEvent((type, d) => {
     floatText(p.x, p.y + (sideOf(d.player) === "top" ? 70 : -70), `Hand full: ${d.card.name} burns`, "#ff9a6b", true);
   } else if (type === "playerHeal") {
     const p = plateCenter(d.player);
-    floatText(p.x, p.y - 10, `+${d.amount}`, "#7be08f");
+    floatText(p.x, p.y - 10, `♥ +${d.amount}`, "#9df2a8");
   } else if (type === "text") {
     const p = charCenter(d.uid);
     const f = d.say ? FLOATS[d.say] || {} : {};
@@ -260,11 +264,11 @@ onGameEvent((type, d) => {
     U.shardFellAt = now;
     later(250, () => { addTrauma(0.95); impactAt(L.shard.x, L.shard.y, 12); sparkle(L.shard.x, L.shard.y, 30); });
   } else if (type === "shardHit") {
-    const tier = feelTier(d.amount);
+    const tier = feelTier(d.amount), world = strikerWorld(null);
     later(delay, () => {
       U.shardHitAt = performance.now();
       damageNumber(L.shard.x + (Math.random() - 0.5) * 30, L.shard.y - 20, d.amount, 0);
-      impactAt(L.shard.x, L.shard.y, d.amount);
+      impactAt(L.shard.x, L.shard.y, d.amount, world);
       addTrauma(tier.trauma);
       const el = document.querySelector(".shard-rock");
       if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
@@ -298,6 +302,7 @@ onGameEvent((type, d) => {
     }
     if (isHere(active()) && !matchRule("curtain")) yourTurnMoment();
   } else if (type === "play") {
+    U.castCard = d.card; U.castAt = now;   // whose colours a blow it deals has (strikerWorld, js/fx.js)
     histAdd({ kind: d.card.type === "Spell" ? "cast" : "play", id: d.card.id, player: d.player }, now);   // the turn history
     if (U.stats) U.stats.played[d.player]++;
     if (d.card.manaCost >= SHOWCASE_COST && !REDUCED_MOTION) { setTimeout(() => showcase(d.card, d.player), 0); return; }

@@ -40,7 +40,8 @@ Find them first: `grep -rnI "\bOldName\b" --exclude-dir=.git --exclude-dir=phone
 | `data/decks.csv` | Faction column of each starter |
 | `data/ai_styles.csv` | the Fracture column (how that world's deck plays) |
 | `js/champions.js` | each champion's Almanac examples in its `guide` (`c.group === "…"`); a campaign stage takes its world from the champion card's Fracture |
-| `css/skins.css` | `.skin-battlefield .side[data-faction="…"]` board colours |
+| `js/art-boards.js` | `WORLD_LANDS`: the world's land on the boards |
+| `js/art-pieces.js`, `js/fx.js` | `PIECE_BANG` and `WORLD_BITS`: its burst and what flies off when it hits |
 | `js/rules-champions.js` (and any rules file) | any rule naming it (`inGroup(c, "…")`; today the one use is The Simplistic's bonus) |
 | `tools/*-test.js` | tests that pick cards by `c.group` |
 | `guide.html`, `README.md`, `data/README.md`, `docs/code-map.md` | player and builder docs |
@@ -67,7 +68,7 @@ tribes in `data/tokens.csv` (Master Rat's turtles); `tools/kinds-test.js`; the g
 
 Needs, besides cards: a `factions.csv` row (name, colour, symbol, description, order, entrance and
 death; it can reuse an existing symbol, entrance and death, so no code is needed), a
-`data/ai_styles.csv` row, a battlefield board colour, and a starter deck. Ask the owner for the name,
+`data/ai_styles.csv` row, its land on the board, and a starter deck. Ask the owner for the name,
 colour and feel; Claude proposes the animations. Only a brand-new medallion symbol (`EMBLEM_ART` in
 `js/art-badges.js`, by SymbolKey), entrance (`.enter-<name>` in `css/style.css`) or death style
 (`DEATHS` in `js/table-effects.js`) needs code.

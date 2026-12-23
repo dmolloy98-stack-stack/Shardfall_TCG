@@ -26,35 +26,35 @@ function shardCta() {
   const text = !a ? T("shard_cta_pick") : x.at === "shard" ? T("shard_cta_undo", { name: a.name }) : T("shard_cta_send", { name: a.name });
   return `<div class="shard-cta${a ? " on" : ""}" style="left:${L.shard.x - (L.phone ? 48 : 110)}px;${L.phone ? `bottom:${L.h - L.shard.y + 68}px` : `top:${L.shard.y - 104}px`}" aria-hidden="true">${esc(text)}</div>`;
 }
-// The cracks in the table: drawn once per match from the match seed, so they don't jump around.
+// The cracks in the table: long splits that run to a point, inked like everything else on the table, with
+// light inside. Drawn once per match from the match seed, so they don't jump around.
 function scarPaths() {
   if (U.scar?.game === S) return U.scar.paths;
   let seed = (S.seed % 2147483646) + 1;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const paths = [];
-  const crack = (x, y, ang, len, width, depth) => {
-    let d = `M${x.toFixed(0)} ${y.toFixed(0)}`, walked = 0;
-    while (walked < len && x > -20 && x < L.w + 20 && y > -20 && y < L.h + 20) {
-      ang += (rnd() - 0.5) * 0.9;
-      const step = 30 + rnd() * 50;
-      x += Math.cos(ang) * step; y += Math.sin(ang) * step * 0.8; walked += step;
-      d += ` L${x.toFixed(0)} ${y.toFixed(0)}`;
-      if (depth < 2 && rnd() < 0.22) crack(x, y, ang + (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.6), len * 0.35, width * 0.6, depth + 1);
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, paths = [];
+  // walks away from x,y in short straight steps, then comes back down the other side: a thin blade
+  const crack = (x, y, ang, steps, wide, fork) => {
+    const left = [], right = [];
+    for (let i = 0; i <= steps; i++) {
+      const w = wide * (1 - i / steps), nx = -Math.sin(ang) * w, ny = Math.cos(ang) * w;
+      left.push(`${(x + nx).toFixed(0)} ${(y + ny).toFixed(0)}`); right.unshift(`${(x - nx).toFixed(0)} ${(y - ny).toFixed(0)}`);
+      if (fork && i > 1 && i < steps - 1 && rnd() < 0.4) crack(x, y, ang + (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5), 3, w * 0.8, false);
+      ang += (rnd() - 0.5) * 1.1;
+      const step = CARD_H * (0.28 + rnd() * 0.3);
+      x += Math.cos(ang) * step; y += Math.sin(ang) * step * 0.85;
     }
-    paths.push({ d, w: width.toFixed(1), k: paths.length });
+    paths.push(`M${left.join("L")}L${right.join("L")}Z`);
   };
-  for (let i = 0; i < 11; i++) crack(L.shard.x, L.shard.y, (i / 11) * Math.PI * 2 + rnd() * 0.4, 700 + rnd() * 700, 3.2, 0);
+  for (let i = 0; i < 9; i++) crack(L.shard.x, L.shard.y, (i / 9) * Math.PI * 2 + rnd() * 0.4, 7 + Math.floor(rnd() * 4), 5.5, true);
   U.scar = { game: S, paths };
   return paths;
 }
 function scarHTML() {
   if (!S.shardFell) return "";
-  const age = performance.now() - (U.shardFellAt || 0);
-  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${L.w} ${L.h}" style="--age:-${Math.min(age, 2200).toFixed(0)}ms" aria-hidden="true">
-    <defs><linearGradient id="scar-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${L.w}" y2="${L.h}"><stop offset="0" stop-color="#b45cff"/><stop offset="0.45" stop-color="#4fb8ff"/><stop offset="1" stop-color="#4dffa6"/></linearGradient>
-    <radialGradient id="scar-glow" cx="${L.shard.x / L.w}" cy="${L.shard.y / L.h}" r="0.75"><stop offset="0" stop-color="#9a6bff" stop-opacity="0.32"/><stop offset="0.5" stop-color="#3fa0ff" stop-opacity="0.12"/><stop offset="1" stop-color="#3dffa0" stop-opacity="0.04"/></radialGradient></defs>
-    <rect class="scar-tint" width="${L.w}" height="${L.h}" fill="url(#scar-glow)"/>
-    ${scarPaths().map(p => `<path class="scar-ink" d="${p.d}" pathLength="1" style="stroke-width:${(+p.w + 4).toFixed(1)};--k:${p.k}"/><path class="scar-line" d="${p.d}" pathLength="1" style="stroke-width:${p.w};--k:${p.k}"/>`).join("")}</svg>`;
+  const age = performance.now() - (U.shardFellAt || 0), d = scarPaths().join(""), { x, y } = L.shard, r = CARD_H * 4.6;
+  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${L.w} ${L.h}" style="--age:-${Math.min(age, 2200).toFixed(0)}ms;transform-origin:${x}px ${y}px" aria-hidden="true">
+    <defs><radialGradient id="scar-grad" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${r.toFixed(0)}"><stop offset="0" stop-color="#e2b8ff"/><stop offset="0.35" stop-color="#b07bff"/><stop offset="0.65" stop-color="#5cb8ff"/><stop offset="1" stop-color="#5ff0b4"/></radialGradient></defs>
+    <path class="scar-ink" d="${d}"/><path class="scar-line" d="${d}"/></svg>`;
 }
 function showShard() {
   const sh = S.shard;
@@ -109,7 +109,7 @@ function wardBreak(i) {
   const at = lifeCenter(i);
   for (let k = 0; k < 14; k++) {
     const a = (k / 14) * Math.PI * 2, r = 40 + Math.random() * 50;
-    fxDiv("life-chip", `left:${at.x + Math.cos(a) * 26}px;top:${at.y + Math.sin(a) * 30}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r + 40}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${k % 2 ? "#dff6ff" : "#8fd8ff"};--s:${0.5 + Math.random() * 0.6}`, 900);
+    fxDiv("life-chip", `left:${at.x + Math.cos(a) * 26}px;top:${at.y + Math.sin(a) * 30}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r + 40}px;--r:${(Math.random() - 0.5) * 540}deg;background-image:var(--art-chip-blue);--s:${0.5 + Math.random() * 0.6}`, 900);
   }
 }
 

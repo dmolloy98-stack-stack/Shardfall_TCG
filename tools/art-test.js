@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -31,6 +31,12 @@ const strays = Object.keys(CHAMPION_LANDS).filter(c => !cards.has(c));
 ok('every home belongs to a champion', !strays.length, strays.join(', '));
 const homeless = [...col('champion_abilities.csv', 'ChampionID').filter(c => !CHAMPION_LANDS[c]), ...col('factions.csv', 'FactionID').filter(w => !WORLD_LANDS[w])];
 console.log(homeless.length ? `Still to draw for the board: ${homeless.join(', ')}` : 'Every champion and world has its land on the board');
+// The other boards (js/art-skins.js): two pictures for every board in the SKINS list of js/board.js.
+const boards = [...fs.readFileSync(path.join(dir, 'js/board.js'), 'utf8').match(/const SKINS = \[[\s\S]*?\];/)[0].matchAll(/id: "(\w+)"/g)].map(m => m[1]).filter(b => b !== 'worlds');
+const badBoard = boards.flatMap(b => [true, false].map(n => [b, n])).filter(([b, n]) => { try { const p = skinLand(b, 'Wild', n); return !p || /NaN|undefined/.test(decodeURIComponent(p)); } catch (e) { console.log(`  ${b}: ${e.message}`); return true; } });
+ok('every board in Settings can be drawn', boards.length > 0 && !badBoard.length, badBoard.join(' '));
+const quiet = col('factions.csv', 'FactionID').filter(w => !PIECES['bang-' + w]);
+console.log(quiet.length ? `Still to draw a burst for: ${quiet.join(', ')}` : 'Every world has its own burst when it hits');
 // The pieces of the table (js/art-pieces.js), and that the style sheet only asks for ones that exist.
 const badPiece = Object.keys(PIECES).filter(k => { try { return /NaN|undefined/.test(pieceArt(PIECES[k])); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
 ok('every table piece can be drawn', !badPiece.length, badPiece.join(', '));

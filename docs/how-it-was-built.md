@@ -279,9 +279,11 @@ all run against the version before the split. (Nov 2026)
 **One place for each list.** Every field of the screen state `U` is declared, with its starting
 value and a note, in the `U` object in `js/ui.js`; other files don't add fields with a first
 `U.x = …`. The table's fixed pieces (Menu, phase and Pass buttons, the other player's hand) take their
-places from `L` in the same file. The board skins are their own style sheet, `css/skins.css`, loaded
+places from `L` in `js/layout.js`. The boards are their own style sheet, `css/skins.css`, loaded
 right after `css/style.css` so the rules keep the order they had; the picture comparison has a scene
-for each skin to prove a move like this changes nothing. (27 Nov 2026)
+for each skin to prove a move like this changes nothing. (27 Nov 2026) Since 23 Dec
+2026 every board is built the same way: two still pictures (`--land-top`, `--land-bottom`) and a gap whose
+colours the board sets, so a board never needs its own shapes, animations or phone rules.
 
 **Deck codes are made of card ids.** A deck code is the deck's name and its `cardId*copies` list
 in base64, so a renamed or reworded card keeps working; a card that no longer exists, or copies over
@@ -583,4 +585,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 98): the figures, the end screens and the ink panels.
+Last checked: 2026-12-23 (PR 99): every board is two pictures and a gap; hits by world.
