@@ -122,6 +122,15 @@ when the data is read (`linkSignatures()`), and one function, `strayCards()`, an
 have a signature card without its champion?" for the starter decks' check, the deck builder and saved
 decks. The rule is about building a deck only: in a match a signature card is an ordinary card. (22 Dec 2026)
 
+**The board's scenery is a CSS background set on the stage, never part of the board's HTML.** The board
+describes itself again after every move, and the scenery region redraws whenever a player's mana
+changes. A home (`js/art-boards.js`) is about 12 KB, so `setLands()` writes it to `--land-top` and
+`--land-bottom` only when a champion or the player on this side changes. (23 Dec 2026)
+
+**A new main board moves only the players who were on the old one.** `startSkin()` gives Two Worlds to
+new players and to anyone still on Shattered Crystal, and leaves a board someone had picked alone.
+`looks` says which update a saved choice was made in; raise it when the main board changes. (23 Dec 2026)
+
 **Home shards roll the match's dice only when they gamble.** How maximum mana grows is a row of
 `data/home_shards.csv`, picked for each deck and kept in `S.setup.homeShards`, so a match replays with
 the same shards. A shard with no Chance never calls `rand()`: matches without the Restless Shard keep
@@ -548,4 +557,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 91): the card pictures (recipes, resting until a card acts, `<card-art>`).
+Last checked: 2026-12-23 (PR 92): the Two Worlds board (scenery on the stage, `startSkin()`).

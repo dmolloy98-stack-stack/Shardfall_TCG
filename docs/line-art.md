@@ -54,6 +54,25 @@ turn` (oval) or `b x y w h r` (box). `~x,y,turn,size` places a group. Colours ar
 Movements: `sw` sway, `bo` bob, `pu` swell, `fl` flicker, `gl` glitch, `dr` drift away, `bl` blink,
 `sp` turn, `st` strike when attacking (across, down, turn), `on` seen only during a strike.
 
+## The board: every champion's home
+
+`js/art-boards.js` draws the Two Worlds board in the same recipe language. Each champion has two
+pictures in `CHAMPION_LANDS`, keyed by its CardID:
+
+| Champion | Its home |
+|---|---|
+| The Simplistic | A perfectly matched village, with a stitched patch over a tear in the field; far off, the hole in the sky |
+| The Man Ape | A throne, torches and his hoard of shards and bananas; far off, a rock with his face |
+| IP Man | A courtyard with a wooden training partner, tea for two and a plum tree; far off, a moon gate |
+| Boss Level | A locked gate, spikes and a treasure chest; far off, a castle that smiles under its own health bar |
+| Soul Shepard | Stones for the fallen, a lantern on a crook and its flock; far off, a chapel under the moon |
+
+- `near` (720 x 253) is your side. Cards cover the middle, so the big things stand in the bottom
+  corners. `far` (720 x 153) is the other side; only its top right corner is always clear.
+- A deck with no champion gets its world's plain land (`WORLD_LANDS`). A new champion or world shows
+  its world's land, or the village, until its own is drawn; `tools/art-test.js` lists what is missing.
+- Scenery is a still picture, dimmed toward the night (`LAND_LOOK`) so the cards stand out.
+
 ## Other art styles, as something to unlock (planned)
 
 The owner wants other styles to be unlockable (23 Dec 2026; see "What a higher level unlocks" in

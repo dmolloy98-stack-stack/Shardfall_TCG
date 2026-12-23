@@ -27,8 +27,10 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
   else.
 - **Cards** are frosted crystal panes tinted by their fracture, with lead lines and a fine crack,
   like stained glass, around a bold line-art picture that moves when the card acts. Rarity is a frame and a small gem.
-- **Board:** Shattered Crystal by default (dark crystal slabs split by glowing seams). Other
-  boards in Settings: Stained Glass, Crystal Altar, Shattered Battlefield, War Map.
+- **Board:** Two Worlds by default: each half is the home of that player's champion, in the cards'
+  line art, with light coming through the crack between them. Other boards in Settings: Shattered
+  Crystal (the main board until 23 Dec 2026), Stained Glass, Crystal Altar, Shattered Battlefield,
+  War Map.
 - **Players:** blue (`#4cc9f0`) and pink (`#ff5d8f`). Health is a life crystal: green from 75%,
   orange down to 35%, then red and cracked, beating like a heart when low.
 - **Protected** (half damage): a shell of 24 pale-blue shards on the health gem that light one by
@@ -57,6 +59,10 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **The board is Two Worlds, tailored to each champion** (owner's pick of three; the
+  others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
+  is that player's champion's home. Mentioned as possible later steps, not decided: areas that change
+  the land, ground that cracks as health falls, and things in the corners to tap.
 - 23 Dec 2026: **The card pictures are bold line art** (owner's pick of three: thick ink over flat
   colour, thin pen on paper, glowing line). One style for every deck; other styles will be something
   to unlock. Champions are special: their picture fills the whole card. Inspiration: Stormbound's

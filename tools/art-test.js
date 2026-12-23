@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -22,5 +22,14 @@ const heavy = Object.keys(LINE_ART).filter(k => lineArt(k).length > 16000);
 ok('no picture is too heavy (16 KB)', !heavy.length, heavy.join(', '));
 const missing = [...cards].filter(k => !LINE_ART[k]);
 console.log(`${cards.size - missing.length} of ${cards.size} cards have a picture${missing.length ? '; still to draw: ' + missing.join(', ') : ''}`);
+// The Two Worlds board (js/art-boards.js): a home for each champion, a plain land for each world.
+const col = (f, name) => { const [head, ...rest] = rows(f), i = head.indexOf(name); return rest.map(r => r[i]); };
+const badLand = [...Object.keys(CHAMPION_LANDS).map(c => [c, null]), ...Object.keys(WORLD_LANDS).map(w => [null, w])]
+  .filter(([c, w]) => [true, false].some(near => { try { return /NaN|undefined/.test(boardLand(c, w, near)); } catch (e) { console.log(`  ${c || w}: ${e.message}`); return true; } }));
+ok('every home on the board can be drawn', !badLand.length, badLand.map(([c, w]) => c || w).join(', '));
+const strays = Object.keys(CHAMPION_LANDS).filter(c => !cards.has(c));
+ok('every home belongs to a champion', !strays.length, strays.join(', '));
+const homeless = [...col('champion_abilities.csv', 'ChampionID').filter(c => !CHAMPION_LANDS[c]), ...col('factions.csv', 'FactionID').filter(w => !WORLD_LANDS[w])];
+console.log(homeless.length ? `Still to draw for the board: ${homeless.join(', ')}` : 'Every champion and world has its land on the board');
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

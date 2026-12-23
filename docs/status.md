@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 91: **Update 91** (2026-12-23): Every card has its own picture now, in bold line art. Pictures move when a card does something: they draw themselves when a card enters, strike when it attacks, and flinch when it is hit. Open a card to see it come alive. The five champions are special: their picture fills the whole card.
+Update 92: **Update 92** (2026-12-23): A new board, Two Worlds: each half of the table is the home of that player's champion, with light coming through the crack between them. The Simplistic has its perfect village, The Man Ape his throne and hoard, IP Man his courtyard, Boss Level its locked gate, and Soul Shepard its resting hill. The empty places on the backline are small dots now, so the cards stand out. The earlier boards are still in Settings.
+
+**Update 91** (2026-12-23): Every card has its own picture now, in bold line art. Pictures move when a card does something: they draw themselves when a card enters, strike when it attacks, and flinch when it is hit. Open a card to see it come alive. The five champions are special: their picture fills the whole card.
 
 **Update 90** (2026-12-22): Boss Level now starts with 29 health instead of 27. Its Phase 2 starts at 19 health or less; its Final Phase still starts at 9 or less.
-
-**Update 89** (2026-12-22): Five new cards: every champion now has a signature card that helps its ability. The Simplistic has Early Harvest, The Man Ape has Call the Cousins, IP Man has Come and Spar, Boss Level has Continue? and Soul Shepard has Funeral Procession. Only a deck with that champion can use its signature card. You can see them in the Almanac, on the Champions tab. Each starter deck now has 4 copies of its champion's signature card, in place of 4 other cards. Decks you built yourself are not changed.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,7 +46,7 @@ Average game: 13.1 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 43 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
+- 44 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
 - 41 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
