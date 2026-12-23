@@ -49,8 +49,8 @@ Find them first: `grep -rnI "\bOldName\b" --exclude-dir=.git --exclude-dir=phone
 
 ## Every place a tribe name lives
 
-`data/cards.csv` Tribes column; `TAG_GLYPHS` in `js/cards.js` (a placeholder symbol; a missing one
-shows the first letter, which is fine until art); scripts using `hasTribe(c, "…")` in
+`data/cards.csv` Tribes column; `TAG_ART` in `js/art-badges.js` (its badge; a missing one
+shows the first letter until it is drawn); scripts using `hasTribe(c, "…")` in
 `js/effects.js`, `js/engine.js`, `js/progress.js` (trophies), `js/fx.js` (card reactions); token
 tribes in `data/tokens.csv` (Master Rat's turtles); `tools/kinds-test.js`; the guide's Tribe line;
 `data/README.md`; `docs/world.md`; the sheet's Cards column G and Lists tab.
@@ -58,8 +58,8 @@ tribes in `data/tokens.csv` (Master Rat's turtles); `tools/kinds-test.js`; the g
 ## Adding a new tribe to a world (e.g. Skeleton in Undead)
 
 1. The owner designs the cards (sheet rows marked Ready → `sheet-sync`).
-2. The tribe needs no code unless a card says "your Skeletons" (then `hasTribe`). Add a
-   `TAG_GLYPHS` placeholder only if a letter isn't clear enough.
+2. The tribe needs no code unless a card says "your Skeletons" (then `hasTribe`). Draw its
+   badge in `TAG_ART` (`js/art-badges.js`); `tools/art-test.js` lists the ones still missing.
 3. Cards that say Undead reach it automatically (it is in the Undead world).
 4. Update the lists above (guide, data README, world.md, Lists tab).
 
@@ -68,11 +68,15 @@ tribes in `data/tokens.csv` (Master Rat's turtles); `tools/kinds-test.js`; the g
 Needs, besides cards: a `factions.csv` row (name, colour, symbol, description, order, entrance and
 death; it can reuse an existing symbol, entrance and death, so no code is needed), a
 `data/ai_styles.csv` row, a battlefield board colour, and a starter deck. Ask the owner for the name,
-colour and feel; Claude proposes the animations. Only a brand-new medallion symbol (`GLYPHS` in
-`js/cards.js`, by SymbolKey), entrance (`.enter-<name>` in `css/style.css`) or death style
+colour and feel; Claude proposes the animations. Only a brand-new medallion symbol (`EMBLEM_ART` in
+`js/art-badges.js`, by SymbolKey), entrance (`.enter-<name>` in `css/style.css`) or death style
 (`DEATHS` in `js/table-effects.js`) needs code.
 
 ## Adding a new champion
+
+Pictures it needs (each falls back to something plain until drawn; `tools/art-test.js` lists them): its card
+(`js/art-champions.js`), its home on the board (`js/art-boards.js`), its figure in three moods
+(`js/art-figures.js`) and its world's campaign stop (`js/art-menu.js`).
 
 Needs: the card (Unknown rarity, its tribe), an ability (`data/champion_abilities.csv` +
 an entry in `CHAMPION_RULES` in `js/rules-champions.js`, which also holds its shard bonus), and one

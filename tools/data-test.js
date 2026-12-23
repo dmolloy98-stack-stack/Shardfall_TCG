@@ -16,12 +16,12 @@ try {
 }
 console.log('PASS every data file reads, and every card\'s Effect makes sense');
 // A world's look words (data/factions.csv) must name a look the screen code has: SymbolKey a medallion
-// in GLYPHS (js/cards.js), Entrance an .enter-<name> animation (css/style.css), Death a style in
+// in EMBLEM_ART (js/art-badges.js), Entrance an .enter-<name> animation (css/style.css), Death a style in
 // DEATHS (js/table-effects.js) or "shatter". A typo would quietly fall back to the plain look.
 {
   const path = require('path'), read = f => fs.readFileSync(path.join(dir, f), 'utf8');
   const keysOf = (text, name) => { const m = text.match(new RegExp('const ' + name + ' = \\{([^}]*)\\}')); return m ? [...m[1].matchAll(/(?:^|[{,\n])\s*"?([\w/]+)"?\s*:/g)].map(k => k[1]) : []; };
-  const glyphs = keysOf(read('js/cards.js'), 'GLYPHS'), deaths = [...keysOf(read('js/table-effects.js'), 'DEATHS'), 'shatter'];
+  const glyphs = keysOf(read('js/art-badges.js'), 'EMBLEM_ART'), deaths = [...keysOf(read('js/table-effects.js'), 'DEATHS'), 'shatter'];
   const css = read('css/style.css');
   let bad = 0;
   for (const f of Object.values(data.factions)) {

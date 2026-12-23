@@ -40,7 +40,14 @@ f ${deep} M32 38L20 20V47Z
 l.55 M4 14L20 20L36 14M20 20V47M8 38L20 20L32 38
 i.7 w M9 18L10.5 27
 l M20 1L36 14L32 38L20 47L8 38L4 14Z`;
+// A small loose shard, for things that fall or fly.
+const PIECE_CHIP = ([c, lit, dim]) => [20, 42, 1, `s ${c} M10 2L18 15L16 32L10 40L4 32L2 15Z
+f ${lit} M10 5L4.5 15L10.5 19Z
+f ${dim} M15.5 15.500L14 31L10 37L10.5 19Z
+l.5 M2 15L10.5 19L18 15M10.5 19L10 40`];
 const PIECES = {
+  "chip-blue": PIECE_CHIP(["b2", "b1", "b3"]), "chip-violet": PIECE_CHIP(["v1", "#e6dbff", "v2"]), "chip-pink": PIECE_CHIP(["p1", "#ffdbe8", "p2"]),
+  "chip-gold": PIECE_CHIP(["y2", "y1", "y3"]), "chip-green": PIECE_CHIP(["g2", "g1", "g3"]), "chip-red": PIECE_CHIP(["r2", "r1", "r3"]),
   // the back of a card: a shard on violet, the same for every world
   back: [95, 135, 1.25, `# v3
 f #5d4690 M0 0H58L0 82Z
@@ -85,6 +92,36 @@ i.9 w M5.8 11.5Q8 6.5 12.5 5`],
 f y2 M8 7.5H16Q15 10 12 11.5Q9 10 8 7.5ZM7.5 20Q8 16 12 15Q16 16 16.5 20Z
 l.9 M6.5 4Q6.5 9 11 12Q6.5 15 6.5 20M17.5 4Q17.5 9 13 12Q17.5 15 17.5 20
 t2.2 d2 M5 3.5H19M5 20.5H19`],
+  // small signs used in sentences and on buttons: inkText() below puts them where a sign is typed
+  trophy: [24, 24, 0.8, `t1.8 y2 M6 5.5Q1.8 5 3 9.500Q4.5 12.5 8 12M18 5.500Q22.2 5 21 9.500Q19.5 12.5 16 12
+s y2 M5.5 2.500H18.500Q18.5 14 12 16Q5.5 14 5.5 2.500Z
+s y3 M10.3 15.500H13.700V19H10.300Z
+s d2 M7 18.800H17V22.500H7Z
+i.9 w M8.5 5Q8.5 9 10 11.5`],
+  lock: [24, 24, 0.85, `t2.4 s1 M7.5 11V7Q7.5 2.8 12 2.800Q16.5 2.8 16.5 7V11
+s y2 b 3.5 10.5 17 11.5 2.5
+f k o 12 15.3 1.9
+f k M11.1 15.500h1.800v3.600h-1.800Z`],
+  bulb: [24, 24, 0.8, `s y2 M12 1.800Q20 1.8 20 9.300Q20 13.3 15.8 15.800V18H8.200V15.800Q4 13.3 4 9.300Q4 1.8 12 1.800Z
+i.9 w M7.5 8.500Q7.8 5.5 11 5
+s s2 b 8.2 17.5 7.6 4.8 1.5`],
+  scroll: [24, 24, 0.8, `s cr M5.5 4H18.500V20H5.500Z
+l.8 M8.5 9H15.500M8.5 12.200H15.500M8.5 15.400H12.5
+s d1 b 2.8 1.8 18.4 4.2 2
+s d1 b 2.8 18 18.4 4.2 2`],
+  skull: [24, 24, 0.85, `s w M12 1.800Q21.5 1.8 21.5 10.500Q21.5 15 17.8 16.800V21.800H6.200V16.800Q2.5 15 2.5 10.500Q2.5 1.8 12 1.800Z
+f k o 8.2 10.5 2.5 2.9
+f k o 15.8 10.5 2.5 2.9
+f k M12 13.200l1.5 2.700h-3Z
+l.9 M10 18.500V21.500M14 18.500V21.5`],
+  star: [24, 24, 0.8, `s y2 M12 1.800L15 8.800L22.5 9.400L16.8 14.300L18.6 21.700L12 17.700L5.4 21.700L7.2 14.300L1.5 9.400L9 8.800Z
+f y1 M12 5L10 10L5 10.500L10.5 13Z`],
+  check: [24, 24, 0.85, `t3.2 g1 M4 12.500L9.8 18L20 5.5`],
+  card: [24, 24, 0.8, `{ ~12,12,8
+s cr b -7 -9.5 14 19 2
+s.8 b2 M-4.5 -6.500H4.500V1H-4.500Z
+l.8 M-4 4.500H4
+}`],
 };
 
 // ---------------------------------------------------------------------------
@@ -146,6 +183,12 @@ l1.1 M1.6 8.6Q12 3.4 22.4 8.6`,
 function skillIconHTML(sk) {
   return sk && SKILL_ART[sk.id] ? skillPic(sk.id) : `<span class="skill-char">${esc(sk && !/^svg:/.test(sk.icon) ? sk.icon : "•")}</span>`;
 }
+
+// The signs typed in the game's words (data/ui_text.csv and the code), and the picture each one shows.
+const INK_SIGNS = { "⚔": "--art-attack", "♥": "--art-health", "🏆": "--art-trophy", "🔒": "--art-lock", "💡": "--art-bulb", "📜": "--art-scroll", "☠": "--art-skull", "🛡": "--skill-protected", "★": "--art-star", "✓": "--art-check", "✦": "--art-card", "✧": "--skill-flash", "◆": "--art-chip-violet" };
+const inkSign = name => `<i class="ico" style="background-image:var(${name})" aria-hidden="true"></i>`;
+// Words that already are safe HTML (esc), with every typed sign swapped for its picture.
+const inkText = html => html.replace(/([⚔♥☠★✓✦✧◆]|🏆|🔒|💡|📜|🛡)\uFE0F?/gu, (m, k) => inkSign(INK_SIGNS[k]));
 
 const pieceArt = ([w, h, pen, recipe]) => drawArt(recipe, w, h, { pen, dusk: 0 });
 const skillArt = id => pieceArt([24, 24, 0.8, SKILL_ART[id]]);

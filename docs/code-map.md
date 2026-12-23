@@ -162,7 +162,12 @@ their own story or coaching, then hand over to the same engine.
 | A new kind of card ability | `js/effects.js` |
 | A card's fracture, tribes or classes | the Fracture, Tribes and Classes columns of `data/cards.csv`; a bonus for a whole tribe or class is written like `allies.Student` in the Effect column |
 | A tribe family (none in use; Undead is now a fracture) | a `tribe_family_<Name>` row in `data/game_rules.csv`; `TRIBE_FAMILIES`, `hasTribe` and `tribesOf` in `js/engine.js`. Rules that name a kind of card (`rule: shepherd Undead`, `rule: sacrifice Monkey`) check it with `isKind` (fracture, then tribe, then class) |
-| The symbols for tribes and classes | `TAG_GLYPHS` in `js/cards.js` (placeholders, to be replaced by art) |
+| The badges for tribes and classes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
+| A champion's figure (end screen, campaign map, menu, deck tiles, speech bubbles) | `FIGURES` in `js/art-figures.js`, one drawing in three moods; `figureHTML(id, mood)` shows one |
+| The win, lose and draw screens | `endScreenHTML()` in `js/end-screen.js`; its words come from `js/progress.js` and `js/campaign.js` |
+| Pictures of the menu doors, campaign map, trophies, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
+| A small sign in the game's words (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) | type it in `data/ui_text.csv`; `inkText()` in `js/art-pieces.js` swaps it for its picture (`INK_SIGNS`) |
+| How windows, tiles, tabs and chips look | "ink panels" at the end of `css/style.css`: a kind of panel sets only `--face`, `--rim` and `--rim-w` |
 | A champion that bends a core rule | its `rule:` clause in the Effect column; the rule itself is in the rules files (`js/rules-combat.js`, `js/rules-play.js` and others; list: `RULE_WORDS` in `js/effects.js`) |
 | A skill's symbol | its recipe in `SKILL_ART`, by SkillID, in `js/art-pieces.js`; every place a skill symbol shows calls `skillIconHTML()` there, or `skillPic()` (`js/dom.js`) inside a sentence. A skill with no recipe shows its IconKey character |
 | The Peek skill (look at the top of your deck as it enters: keep it on top or put it on the bottom) | `triggerPeek()` in `js/engine.js`; `CHOICES.peek` in `js/rules-play.js`; the computer's answer `AI_CHOICES.peek` in `js/ai.js` |
@@ -207,7 +212,7 @@ their own story or coaching, then hand over to the same engine.
 | A new menu button | `index.html`, then one line in `MENU_BUTTONS` in `js/menu.js` (the menu has one click handler) |
 | A new kind of match (a shake-up mode, Play a Friend) | one row in `MATCH_TYPES` in `js/ui.js` (pass-the-device screen, counts toward progress, champion speech, tutorial-run), read through `matchRule()` |
 | Who controls each player (the person here, the computer, a friend far away) | `seatControl()`, `isHere()` and `viewIdx()` in `js/ui.js`; ask `isHere(p)`, never "is it not the computer?" |
-| A new world's look | the SymbolKey, Entrance and Death columns of `data/factions.csv` (only a brand-new symbol, entrance or death needs code: `GLYPHS` in `js/cards.js`, `.enter-…` in `css/style.css`, `DEATHS` in `js/table-effects.js`) |
+| A new world's look | the SymbolKey, Entrance and Death columns of `data/factions.csv` (only a brand-new symbol, entrance or death needs code: `EMBLEM_ART` in `js/art-badges.js`, `.enter-…` in `css/style.css`, `DEATHS` in `js/table-effects.js`) |
 | Tokens (cards made during play, like Master Rat's Turtles) | `data/tokens.csv` (same columns as `data/cards.csv`) |
 | Intro wording | `js/intro.js` (`INTRO_PANELS`) |
 | Intro pictures | `INTRO_ART` in `js/art-intro.js`; how they enter and move: "intro" in `css/style.css` |

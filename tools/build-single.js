@@ -43,6 +43,8 @@ swap(/<script>document\.write\('<link rel="stylesheet" href="css\/style\.css[^\n
 swap(/<script>document\.write\('<script src="js\/data\.js[^\n]*<\/script>/, `${shim}\n<script>\n${safe(dataJs)}\n</script>`);
 swap(/<script>document\.write\('<link rel="stylesheet" href="css\/skins\.css[^\n]*<\/script>/, `<style>\n${safe(read("css/skins.css"))}\n</style>`);
 swap(/<noscript><link rel="stylesheet" href="css\/style\.css"><link rel="stylesheet" href="css\/skins\.css"><\/noscript>\n/, "");
+// one file has no folder of pictures beside it: the icon goes in as text
+swap(/<link rel="icon" href="assets\/icons\/icon\.svg" type="image\/svg\+xml">\n<link rel="apple-touch-icon"[^>]*>/, `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(read("assets/icons/icon.svg"))}">`);
 if (pageOnly) {
   for (const tag of [/^<!doctype html>\n/i, /^<html[^>]*>\n/m, /^<head>\n/m, /^<meta charset[^>]*>\n/m,
     /^<meta name="viewport"[^>]*>\n/m, /^<\/head>\n/m, /^<body>\n/m, /^<\/body>\n/m, /^<\/html>\n?/m]) swap(tag, "");

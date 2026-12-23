@@ -20,17 +20,23 @@ function renderMenu() {
   if (U.menuView === "home") renderDoors(); else renderSetup();
 }
 
-// The three doors. The Campaign shows who is next; Quick Match shows your deck and its title.
+// The champion that leads a deck: the champion card in it, or null (the pictures then show a Shardkeeper).
+const deckLeader = d => d?.cards.find(c => CHAMPIONS[c.cardId])?.cardId || null;
+// A champion's face in a round frame of its world's colour.
+const leaderFace = (id, color) => `<span class="face-pic" style="--fc:${color}" aria-hidden="true">${figureHTML(id)}</span>`;
+// The three doors (pictures: js/art-menu.js). The Campaign shows who is next; Quick Match shows your
+// deck, its title and the deck you last picked for the computer.
 function renderDoors() {
   const cleared = campaignCleared(), total = CAMPAIGN.length;
   const next = CAMPAIGN[Math.min(cleared, total - 1)];
   const campChip = cleared >= total ? T("door_campaign_done") : T("door_campaign_next", { champion: champName(next.champion), cleared, total });
   const deck = DATA.decks[U.deckId], m = masteryOf(U.deckId);
-  const door = (sym, chip, title, text, go) => `<span class="door-sym" aria-hidden="true">${sym}</span>${chip ? `<span class="door-chip">${esc(chip)}</span>` : ""}<span class="door-title">${title}</span><span class="door-text">${text}</span><span class="btn door-go">${go}</span>`;
-  $("#btn-campaign").innerHTML = door("♛", campChip, esc(T("door_campaign")), esc(T("door_campaign_text")), esc(T(cleared ? "door_continue" : "door_begin")));
-  $("#door-quick").innerHTML = door("⚔", `${deck?.name || ""}${m.title ? ` · ★ ${m.title}` : ""}`, esc(T("door_quick")), esc(T("door_quick_text")), esc(T("door_play")));
+  const door = (art, chip, title, text, go) => `<span class="door-art" aria-hidden="true">${art}</span>${chip ? `<span class="door-chip">${chip}</span>` : ""}<span class="door-title">${esc(T(title))}</span><span class="door-text">${esc(T(text))}</span><span class="btn door-go">${esc(T(go))}</span>`;
+  const rival = DATA.decks[U.oppDeckId];
+  $("#btn-campaign").innerHTML = door(doorArt("campaign", CAMPAIGN.map(c => c.champion), cleared >= total ? null : next.champion), esc(campChip), "door_campaign", "door_campaign_text", cleared ? "door_continue" : "door_begin");
+  $("#door-quick").innerHTML = door(doorArt("quick", deckLeader(deck), rival ? deckLeader(rival) : null), `${esc(deck?.name || "")}${m.title ? ` · ${inkText("★")} ${esc(m.title)}` : ""}`, "door_quick", "door_quick_text", "door_play");
   $("#btn-version").textContent = DATA.version ? T("menu_version", { version: DATA.version }) : T("menu_whats_new");
-  $("#door-two").innerHTML = door("⇄", "", esc(T("door_two")), esc(T("door_two_text")), esc(T("door_play")));
+  $("#door-two").innerHTML = door(doorArt("two"), "", "door_two", "door_two_text", "door_play");
 }
 
 function renderSetup() {
@@ -40,7 +46,7 @@ function renderSetup() {
   const tile = id => {
     const d = DATA.decks[id];
     const edit = d.custom ? `<button type="button" class="deck-edit btn btn-small" data-edit="${id}" aria-label="Edit ${esc(d.name)}">Edit</button>` : "";
-    return `<div class="deck-slot"><button type="button" class="deck-tile${d.custom ? " custom" : ""}" data-deck="${id}" aria-pressed="${id === U.deckId}" style="--fc:${DATA.factions[d.faction]?.color || "#888"}">${medal(d.faction)}<strong>${esc(d.name)}</strong><span>${esc(d.description)}</span>${masteryLine(id)}</button>${edit}</div>`;
+    return `<div class="deck-slot"><button type="button" class="deck-tile${d.custom ? " custom" : ""}" data-deck="${id}" aria-pressed="${id === U.deckId}" style="--fc:${DATA.factions[d.faction]?.color || "#888"}"><span class="deck-pic" aria-hidden="true">${figureHTML(deckLeader(d))}</span><strong>${esc(d.name)}</strong><span>${esc(d.description)}</span>${masteryLine(id)}</button>${edit}</div>`;
   };
   const starters = DATA.deckOrder.filter(id => DATA.decks[id].isPlayable);
   const mine = Object.keys(DATA.decks).filter(id => DATA.decks[id].custom);
@@ -54,7 +60,7 @@ function renderSetup() {
     if (U.oppDeckId !== "random" && !choices.includes(U.oppDeckId)) U.oppDeckId = "random";
     const opp = (id, name, icon, fc) => `<button type="button" class="opp-tile" data-opp="${id}" aria-pressed="${U.oppDeckId === id}" style="--fc:${fc}">${icon}<span>${esc(name)}</span></button>`;
     $("#opp-list").innerHTML = opp("random", "Random", `<span class="opp-random" aria-hidden="true">?</span>`, "#d9a64c")
-      + choices.map(id => opp(id, DATA.decks[id].name, medal(DATA.decks[id].faction), DATA.factions[DATA.decks[id].faction]?.color || "#888")).join("");
+      + choices.map(id => opp(id, DATA.decks[id].name, leaderFace(deckLeader(DATA.decks[id]), DATA.factions[DATA.decks[id].faction]?.color || "#888"), DATA.factions[DATA.decks[id].faction]?.color || "#888")).join("");
   }
   // The home shard for your deck, and (two players, once player 2 has picked a deck) for theirs. The
   // computer always brings the default one.
@@ -169,7 +175,7 @@ function championsHTML() {
         <ul>${g.notes.map(n => `<li>${esc(fill(n))}</li>`).join("")}</ul>
         <h3>What you see in a match</h3>
         <p class="sub">Under your name, a line shows the ability${grows ? "" : ", its level"} and its progress. Tap it to read the ability.</p>
-        <div class="champ-status">${g.status.map((s, i) => `<span class="champ-line${i > 0 ? " lv2" : ""}">★ ${esc(info.name)} · ${esc(fill(s))}</span>`).join("")}</div>
+        <div class="champ-status">${g.status.map((s, i) => `<span class="champ-line${i > 0 ? " lv2" : ""}">${inkText("★")} ${esc(info.name)} · ${esc(fill(s))}</span>`).join("")}</div>
         <div class="champ-pairs">${g.pairs.map(pairHTML).join("")}</div>
       </div>
     </article>`;
@@ -219,7 +225,7 @@ function renderAlmanac() {
   const fitsKinds = c => (!U.almanacTribe || U.almanacTribe === "All" || hasTribe(c, U.almanacTribe)) && (!U.almanacClass || U.almanacClass === "All" || hasClass(c, U.almanacClass));
   const groups = [...Object.keys(DATA.factions), "N/A"];
   const want = U.almanacFilter;
-  let h = `<p class="lore-count">📜 Card stories found: <b>${loreCount()}</b> of ${DATA.cardList.filter(c => c.description).length}. Play a card to unlock its story; tap any card to read it.</p><div class="card-grid">`;
+  let h = `<p class="lore-count">${inkText("📜")} Card stories found: <b>${loreCount()}</b> of ${DATA.cardList.filter(c => c.description).length}. Play a card to unlock its story; tap any card to read it.</p><div class="card-grid">`;
   for (const g of groups) {
     if (want !== "All" && want !== g) continue;
     const cards = DATA.cardList.filter(c => (want === "All" ? c.group === g : inGroup(c, g)) && fitsKinds(c)).sort((a, b) => (DATA.rarities[a.rarity]?.order - DATA.rarities[b.rarity]?.order) || a.manaCost - b.manaCost);

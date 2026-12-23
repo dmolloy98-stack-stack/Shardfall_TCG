@@ -57,8 +57,8 @@ function renderHint() {
   if (!text && !note) { box.hidden = true; return; }
   box.hidden = false;
   if (note) box.innerHTML = `<p>${esc(T("hint_off_note"))}</p>`;
-  else if (!U.hintOpen) box.innerHTML = `<button type="button" class="hint-chip" data-hint="show" aria-label="${esc(T("hint_show_label"))}">${esc(T("hint_title"))}</button>`;
-  else box.innerHTML = `<div class="hint-head"><b>${esc(T("hint_title"))}</b><button type="button" class="hint-x" data-hint="hide" aria-label="${esc(T("hint_hide_label"))}">✕</button></div>
+  else if (!U.hintOpen) box.innerHTML = `<button type="button" class="hint-chip" data-hint="show" aria-label="${esc(T("hint_show_label"))}">${inkText(esc(T("hint_title")))}</button>`;
+  else box.innerHTML = `<div class="hint-head"><b>${inkText(esc(T("hint_title")))}</b><button type="button" class="hint-x" data-hint="hide" aria-label="${esc(T("hint_hide_label"))}">✕</button></div>
     <p>${esc(text)}</p><button type="button" class="hint-off" data-hint="off">${esc(T("hint_turn_off"))}</button>`;
   box.classList.toggle("collapsed", !note && !U.hintOpen);
 
@@ -97,14 +97,14 @@ function renderControls() {
   const btn = (act, cls = "") => {
     const b = board.querySelector(`[data-act="${act}"]`);
     if (!b) return "";
-    return `<button type="button" class="btn ${cls}" data-press="${act}" ${b.disabled ? "disabled" : ""}>${esc(b.textContent.trim())}</button>`;
+    return `<button type="button" class="btn ${cls}" data-press="${act}" ${b.disabled ? "disabled" : ""}>${b.innerHTML.trim()}</button>`;
   };
   let h = btn("menu", "btn-small");
   // Full screen hides the browser's bars, which gives the board noticeably more room.
   // Phones that can't do it (iPhone browsers) don't get the button.
   if (document.fullscreenEnabled && !document.fullscreenElement) h += `<button type="button" class="btn btn-small" data-press="fullscreen" aria-label="Full screen" title="Full screen">⛶</button>`;
   if (U.curtain) h = "";   // the pass-the-device screen has its own big button
-  else if (U.ended) h += btn("camp-next", "btn-primary") + btn("again", U.campaign ? "" : "btn-primary") + btn("camp-map") + btn("tomenu");
+  else if (U.ended) h += btn("camp-next", "btn-primary") + btn("again", "btn-primary") + btn("camp-map") + btn("tomenu");
   else {
     // the Battle buttons, beside the step buttons (the table's own copies are hidden)
     h += btn("faceall", "danger") + btn("attackgo", "danger") + btn("attackclear") + btn("blockdone", "btn-primary");
@@ -165,7 +165,7 @@ function renderSideInfo() {
 // A champion's ability on the phone's side panel: a short line; tap it for the details.
 function champSide(p) {
   const c = champInfo(p);
-  return c ? `<button type="button" class="si-champ${c.lit ? " lv2" : ""}" data-si="champ" data-player="${p.idx}">★ ${c.grows ? "" : "Lv " + c.ch.level + " · "}${esc(c.progress)}</button>` : "";
+  return c ? `<button type="button" class="si-champ${c.lit ? " lv2" : ""}" data-si="champ" data-player="${p.idx}">${inkText("★")} ${c.grows ? "" : "Lv " + c.ch.level + " · "}${esc(c.progress)}</button>` : "";
 }
 document.getElementById("sideinfo").addEventListener("click", e => {
   const gb = e.target.closest('[data-si="grave"]');

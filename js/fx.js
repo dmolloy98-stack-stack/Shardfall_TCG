@@ -309,9 +309,9 @@ function windUp(uid) {
   if (parts.length) {
     const lines = [`⚔ ${printed}`, ...parts.map(p => `${p.n > 0 ? "+" : "−"}${Math.abs(p.n)} ${p.label}`)];
     lines.forEach((text, i) => later(i * BONUS_STEP, () => {
-      fxDiv("bonus-pop", `left:${at.x + 70}px;top:${at.y + up * (10 + i * 22) - 10}px`, 1300).textContent = text;
+      fxDiv("bonus-pop", `left:${at.x + 70}px;top:${at.y + up * (10 + i * 22) - 10}px`, 1300).innerHTML = inkText(esc(text));
     }));
-    later(lines.length * BONUS_STEP, () => { fxDiv("bonus-pop total", `left:${at.x + 70}px;top:${at.y + up * (10 + lines.length * 22) - 10}px`, 1300).textContent = `= ⚔ ${total}`; });
+    later(lines.length * BONUS_STEP, () => { fxDiv("bonus-pop total", `left:${at.x + 70}px;top:${at.y + up * (10 + lines.length * 22) - 10}px`, 1300).innerHTML = inkText(`= ⚔ ${total}`); });
   }
   if (heavy) fxDiv("heavy-focus", `--x:${at.x}px;--y:${at.y}px;animation-duration:${wind + 350}ms`, wind + 400);
   fxBusy(wind + 700);

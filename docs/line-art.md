@@ -96,6 +96,21 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 and the shards over the title. It reuses the worlds' own parts, so a villager's house there is the house
 on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in their own colours.
 
+## The screens around a match
+
+- **The champions as figures** (`js/art-figures.js`): one small standing drawing each, 120 x 142, in three
+  moods: `idle`, `win` and `lose`. Each celebrates and loses in character: IP Man bows either way, The
+  Simplistic still smiles, Boss Level shows its own empty health bar. They are used on the end screens, the
+  campaign map, the menu, the deck tiles and the speech bubbles, so a new champion needs one. A deck with no
+  champion is led by a hooded Shardkeeper.
+- **The menu's doors, the campaign map, the trophies and the app icon** are in `js/art-menu.js`.
+- **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big
+  shapes: a badge is about 14 pixels wide on a table card.
+- **Signs typed in words** (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) are swapped for small pictures by `inkText()` in
+  `js/art-pieces.js`, so no phone shows its own emoji.
+- **Windows, tiles, tabs and banners** are style rules ("ink panels" in `css/style.css`): an ink line, one flat
+  colour with a pale corner, a thin pale rim.
+
 ## Other art styles, as something to unlock (planned)
 
 The owner wants other styles to be unlockable (23 Dec 2026; see "What a higher level unlocks" in

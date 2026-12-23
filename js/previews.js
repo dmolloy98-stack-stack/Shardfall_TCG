@@ -40,11 +40,11 @@ function fightPreview(aUid, tUid) {
 }
 function previewBadge(pv, face) {
   if (!pv) return "";
-  if (pv.lethal) return `<div class="fight-badge lethal${face ? " face" : ""}" title="This attack wins the match">☠ LETHAL</div>`;
+  if (pv.lethal) return `<div class="fight-badge lethal${face ? " face" : ""}" title="This attack wins the match">${inkText("☠")} LETHAL</div>`;
   if (face) return `<div class="fight-badge face">−${pv.dmg}${pv.aDies ? " · yours falls" : ""}</div>`;
   const [cls, text] = pv.tDies && !pv.aDies ? ["win", "Defeats it"] : pv.tDies ? ["trade", "Both fall"] : pv.aDies ? ["lose", "Yours falls"] : ["even", `−${pv.dmg} ♥`];
   const title = pv.first ? "Swift: your character strikes first" : pv.theirs ? "Swift: this enemy strikes first" : "Both strike at the same time";
-  return `<div class="fight-badge ${cls}" title="${title}">${pv.first ? "» " : ""}${text}</div>`;
+  return `<div class="fight-badge ${cls}" title="${title}">${pv.first ? "» " : ""}${inkText(text)}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -70,7 +70,7 @@ function targetPreview(ref) {
     return { text: `${da >= 0 ? "+" : "−"}${Math.abs(da)}/${dh >= 0 ? "+" : "−"}${Math.abs(dh)}`, harm: da + dh < 0 };
   });
 }
-const targetBadge = pv => (pv ? `<div class="fight-badge spell-pv ${pv.harm ? "harm" : "help"}">${esc(pv.text)}</div>` : "");
+const targetBadge = pv => (pv ? `<div class="fight-badge spell-pv ${pv.harm ? "harm" : "help"}">${inkText(esc(pv.text))}</div>` : "");
 
 // End-of-turn hint: a card that does something at the end of its owner's turn (or holds
 // equipment that does) wears a small hourglass (var(--art-hourglass)), which glows once that turn's Battle begins.
