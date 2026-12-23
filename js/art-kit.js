@@ -58,7 +58,7 @@ const artColor = c => {
 };
 // The movements a group can have, and the numbers each one takes (css/style.css plays them).
 const ART_MOVES = { sw: ["--sw"], bo: ["--bo"], st: ["--sx", "--sy", "--sr"], fl: [], gl: ["--gx"], dr: ["--dx", "--dy"], bl: [], sp: ["--sp"], on: [], pu: ["--pu"] };
-function artGroup(args, i) {
+function artGroup(args, i, still) {
   let origin = "", css = "", cls = "", place = "";
   for (const a of args.split(/\s+/).filter(Boolean)) {
     if (a[0] === "@") { const [x, y] = a.slice(1).split(","); origin = `transform-origin:${x}px ${y}px;`; continue; }
@@ -69,33 +69,40 @@ function artGroup(args, i) {
     cls += kind === "sp" && +n[0] % 360 ? " m-tu" : ` m-${kind}`;   // a full circle spins on; anything less turns and comes back
     vars.forEach((v, k) => { if (n[k]) css += `${v}:${n[k]}${/sw|sr|sp/.test(v) ? "deg" : v === "--pu" ? "" : "px"};`; });
   }
-  const open = cls || origin ? `<g class="m${cls}" style="${origin}${css}--i:${i}">` : "";
+  const open = !still && (cls || origin) ? `<g class="m${cls}" style="${origin}${css}--i:${i}">` : "";
   return { open: (place ? `<g transform="${place}">` : "") + open, close: (open ? "</g>" : "") + (place ? "</g>" : "") };
 }
-function drawArt(recipe, w, h) {
+// A picture that never moves, for scenery (js/art-boards.js), passes scenery: { pen, dusk }. Its lines
+// are pen times as thick, its colours fade toward the night by dusk (0 to 1), and it can be used as a
+// CSS background.
+const ART_NIGHT = [10, 14, 42];
+const artDusk = (hex, k) => "#" + [1, 3, 5].map((i, j) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + ART_NIGHT[j] * k).toString(16).padStart(2, "0")).join("");
+function drawArt(recipe, w, h, scenery) {
   const open = [];
   let out = "", n = 0, groups = 0, bg = "";
-  const path = (d, look, line) => { out += `<path ${line ? `class="n" pathLength="1" ` : ""}style="--d:${Math.min(n++ * 14, 480)}ms" d="${d}" ${look}/>`; };
-  const pen = k => `stroke-width="${artNum(ART_PEN * k)}"`;
+  const paint = c => (scenery ? artDusk(artColor(c), scenery.dusk) : artColor(c)), ink = paint("k");
+  const path = (d, look, line) => { out += scenery ? `<path d="${d}" ${look}/>` : `<path ${line ? `class="n" pathLength="1" ` : ""}style="--d:${Math.min(n++ * 14, 480)}ms" d="${d}" ${look}/>`; };
+  const pen = k => `stroke-width="${artNum(ART_PEN * k * (scenery ? scenery.pen : 1))}"`;
   for (const raw of recipe.split("\n")) {
     const line = raw.trim();
     if (!line || line.startsWith("//")) continue;
     if (line === "}") { out += open.pop(); continue; }
-    if (line[0] === "{") { const g = artGroup(line.slice(1), groups++); out += g.open; open.push(g.close); continue; }
-    if (line[0] === "#") { bg = artColor(line.slice(1).trim()); continue; }
+    if (line[0] === "{") { const g = artGroup(line.slice(1), groups++, scenery); out += g.open; open.push(g.close); continue; }
+    if (line[0] === "#") { bg = paint(line.slice(1).trim()); continue; }
     const [, op, k, rest] = line.match(/^([a-zA-Z])([\d.]*)\s+(.*)$/) || [];
     const width = k ? +k : 1;
-    if (op === "l") { path(artShape(rest), `fill="none" stroke="${ART_COLORS.k}" ${pen(width)}`, true); continue; }
-    const cut = rest?.indexOf(" "), color = artColor(rest.slice(0, cut)), d = artShape(rest.slice(cut + 1).trim());
+    if (op === "l") { path(artShape(rest), `fill="none" stroke="${ink}" ${pen(width)}`, true); continue; }
+    const cut = rest?.indexOf(" "), color = paint(rest.slice(0, cut)), d = artShape(rest.slice(cut + 1).trim());
     if (op === "f") path(d, `fill="${color}"`);
-    else if (op === "s") path(d, `fill="${color}" stroke="${ART_COLORS.k}" ${pen(width)}`, true);
+    else if (op === "s") path(d, `fill="${color}" stroke="${ink}" ${pen(width)}`, true);
     else if (op === "i") path(d, `fill="none" stroke="${color}" ${pen(width)}`, true);
     else if (op === "t" || op === "T") {
-      path(d, `fill="none" stroke="${ART_COLORS.k}" stroke-width="${artNum(width + ART_PEN * 2)}"${op === "T" ? ` stroke-linecap="butt"` : ""}`);
+      path(d, `fill="none" stroke="${ink}" stroke-width="${artNum(width + ART_PEN * 2 * (scenery ? scenery.pen : 1))}"${op === "T" ? ` stroke-linecap="butt"` : ""}`);
       path(d, `fill="none" stroke="${color}" stroke-width="${width}"`);
     } else throw new Error(`Line art: no step "${line}"`);
   }
   if (open.length) throw new Error("Line art: a { was never closed");
+  if (scenery) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H${w}V${h}H0Z" fill="${bg}"/>${out}</svg>`;
   return `<svg class="la" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${bg}">${out}</svg>`;
 }
 // The picture for an ArtKey, or null when it has no recipe.

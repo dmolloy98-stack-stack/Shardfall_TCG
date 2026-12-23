@@ -1676,9 +1676,9 @@ html.intro-on .menu-inner { visibility: hidden; }
 .event-pill .event-desc { font-size: 11px; color: rgba(242, 231, 207, 0.8); white-space: nowrap; }
 .event-pill.now { border-color: #ffe9aa; box-shadow: 0 0 14px rgba(255, 214, 130, 0.65); animation: event-glow 1.6s ease-in-out infinite alternate; }
 @keyframes event-glow { from { box-shadow: 0 0 6px rgba(255, 214, 130, 0.4); } to { box-shadow: 0 0 18px rgba(255, 214, 130, 0.85); } }
-.skin-crystal .event-pill { background: rgba(6, 10, 26, 0.88); border-color: rgba(var(--ice), 0.6); }
-.skin-crystal .event-pill .event-when { color: rgb(150, 195, 255); }
-.skin-crystal .event-pill.now { border-color: #fff; box-shadow: 0 0 14px rgba(var(--ice), 0.7); animation-name: event-glow-ice; }
+:is(.skin-worlds, .skin-crystal) .event-pill { background: rgba(6, 10, 26, 0.88); border-color: rgba(var(--ice), 0.6); }
+:is(.skin-worlds, .skin-crystal) .event-pill .event-when { color: rgb(150, 195, 255); }
+:is(.skin-worlds, .skin-crystal) .event-pill.now { border-color: #fff; box-shadow: 0 0 14px rgba(var(--ice), 0.7); animation-name: event-glow-ice; }
 @keyframes event-glow-ice { from { box-shadow: 0 0 6px rgba(var(--ice), 0.4); } to { box-shadow: 0 0 18px rgba(var(--ice), 0.9); } }
 @media (prefers-reduced-motion: reduce) { .event-pill.now { animation: none; } }
 

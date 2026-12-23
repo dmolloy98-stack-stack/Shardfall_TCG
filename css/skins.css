@@ -1,5 +1,5 @@
 /* Shardfall's board skins: how the table itself looks in each look chosen in Settings
-   (Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield, War Map). The cards,
+   (Two Worlds, Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield, War Map). The cards,
    buttons, panels and the skin picker are in css/style.css, which loads first: this file loads
    right after it (index.html, tools/build-single.js, sw.js), so its rules still win a tie, as they
    did when they sat in style.css. The two long images (the glass window and the crystal cracks)
@@ -300,3 +300,39 @@
 .skin-crystal .zone-label { color: rgba(var(--ice), 0.55); }
 .skin-preview.skin-crystal { background: var(--crystal-cracks) 0 0 / 100% 100% no-repeat, linear-gradient(#0b1024, #04050d); }
 @media (prefers-reduced-motion: reduce) { .skin-crystal .scene i, .skin-crystal .side::after { animation: none; } }
+
+/* ============================================================ skin: Two Worlds (the main board)
+   Each half of the table is the home of that player's champion, drawn in the cards' line art
+   (js/art-boards.js; setLands() in js/board.js puts the two pictures on the stage). The scenery is a
+   still picture. The lanes darken it a little so the cards stand out, and an empty backline place is
+   only a dot. */
+#stage.skin-worlds #board { background: #0a0e2a; }
+.skin-worlds .side { left: 0; right: 0; }
+.skin-worlds .side.top { height: 304px; background: var(--land-top) 0 0 / 100% 100%; }
+.skin-worlds .side.bottom { top: 430px; height: 504px; background: var(--land-bottom) 0 0 / 100% 100%; }
+/* Where the worlds were pushed together: a ragged gap, and the light coming through it (it starts
+   after the round and turn words, which sit on the gap). */
+.skin-worlds .rift {
+  top: 352px; height: 96px; background: #0b0f2c;
+  clip-path: polygon(0 12%, 5% 4%, 11% 16%, 18% 5%, 26% 15%, 34% 4%, 43% 14%, 52% 3%, 61% 15%, 70% 5%, 79% 16%, 88% 4%, 95% 14%, 100% 6%, 100% 90%, 94% 98%, 86% 86%, 77% 97%, 68% 87%, 59% 98%, 50% 86%, 41% 97%, 32% 88%, 23% 98%, 14% 87%, 6% 97%, 0 88%);
+}
+.skin-worlds .rift::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 34px;
+  background: linear-gradient(90deg, transparent 15%, color-mix(in srgb, var(--fc-top) 55%, #fff) 20%, #fff 40%, #fff 62%, color-mix(in srgb, var(--fc-bottom) 55%, #fff));
+  clip-path: polygon(0 46%, 4% 30%, 8% 58%, 13% 34%, 19% 62%, 25% 36%, 31% 56%, 37% 30%, 44% 60%, 50% 34%, 56% 58%, 62% 32%, 69% 62%, 75% 38%, 81% 60%, 87% 34%, 92% 56%, 96% 36%, 100% 50%, 96% 66%, 92% 82%, 87% 58%, 81% 86%, 75% 62%, 69% 88%, 62% 56%, 56% 84%, 50% 60%, 44% 86%, 37% 54%, 31% 82%, 25% 60%, 19% 88%, 13% 60%, 8% 84%, 4% 56%);
+}
+.skin-worlds .lane.front { background: rgba(8, 12, 36, 0.36); border-radius: 16px; }
+.skin-worlds .lane.back { background: rgba(8, 12, 36, 0.46); }
+.skin-worlds .slot { border: 0; background: radial-gradient(circle, rgba(var(--ice), 0.3) 0 3px, transparent 4px); }
+.skin-worlds .phase-step:not(.on) { background: #10163a; color: #b9c4e6; }
+.skin-worlds .bar { background: linear-gradient(#0a0f20, #05070f); border-color: rgba(var(--ice), 0.3); box-shadow: inset 0 0 0 1px rgba(var(--ice), 0.1); }
+.skin-worlds .zone-label { color: rgba(236, 243, 255, 0.72); text-shadow: 0 1px 3px #0a0e2a; }
+.skin-worlds .turn-info { text-shadow: 0 0 4px #0b0f2c, 0 0 4px #0b0f2c, 0 1px 2px #0b0f2c; }
+.skin-worlds .log { background: rgba(8, 11, 32, 0.86); }   /* the scenery must not show through its words */
+.skin-worlds .attach-cost { color: #fff3d2; text-shadow: 0 0 4px #0a0e2a, 0 0 4px #0a0e2a, 0 1px 2px #0a0e2a; }
+.skin-preview.skin-worlds {
+  background:
+    radial-gradient(circle 7px at 82% 20%, #ffe88a 95%, transparent),
+    linear-gradient(transparent 43%, #0b0f2c 43% 47%, #fff 47% 52%, #0b0f2c 52% 56%, transparent 56%),
+    linear-gradient(#2b2550 0 48%, #37784a 48% 78%, #2c5f40 78%);
+}

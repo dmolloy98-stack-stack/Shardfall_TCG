@@ -165,6 +165,13 @@ function morphInto(o, el) {
 // The screen state: everything the screen remembers that isn't the game itself (that is S). EVERY
 // field is listed here with its starting value, even ones only one file uses, so this is the one
 // place to see what U holds. Add a new field here, not with a first "U.x = ..." in another file.
+// The board look to start with. "looks" is the board update a saved choice was made in: 4 is Two Worlds
+// (23 Dec 2026), the main board since. Someone who had picked another board before that keeps it, but
+// the old main board (crystal) moves on to the new one.
+function startSkin() {
+  const looks = PREFS.get("looks"), board = PREFS.get("board");
+  return (looks === 4 && board) || (looks === 3 && board && board !== "crystal" ? board : "worlds");
+}
 const U = {
   screen: "menu",
   deckId: DATA.decks[PREFS.get("deck")] ? PREFS.get("deck") : DATA.deckOrder[0],   // a starter or a saved custom deck
@@ -183,7 +190,7 @@ const U = {
   almanacTab: "cards", almanacFilter: "All", almanacReturn: "menu", guideReturn: "menu",
   scale: 1,
   tutorial: null,        // the running tutorial (js/tutorial.js), if any
-  skin: PREFS.get("looks") === 3 ? PREFS.get("board", "crystal") : "crystal",   // board look: crystal, glass, altar, battlefield or warmap (chosen in Settings)
+  skin: startSkin(),     // board look (SKINS in js/board.js), chosen in Settings
   turnColor: null,       // player whose color the turn crystal shows (it changes when the falling shard lands)
   manaSeen: [], manaSpent: [],   // last mana shown per player, and crystals just spent
   lungeVec: new Map(),   // uid -> how far an attacker swoops toward its target
