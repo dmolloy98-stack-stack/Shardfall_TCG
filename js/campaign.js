@@ -13,18 +13,19 @@ const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven
 const campaignCleared = () => Math.max(0, Math.min(CAMPAIGN.length, PREFS.get("campaign", 0) || 0));
 const campaignDeck = faction => DATA.deckOrder.find(id => DATA.decks[id].isPlayable && DATA.decks[id].faction === faction);
 
+// The campaign map: a road through the champions' worlds, one stop each (pictures: js/art-menu.js).
 function showCampaign() {
   const cleared = campaignCleared();
   const deck = DATA.decks[U.deckId];
   const problem = deckProblem(U.deckId);
   const rows = CAMPAIGN.map((st, i) => {
     const state = i < cleared ? "cleared" : i === cleared ? "next" : "locked";
-    const label = { cleared: "✓ Beaten", next: "Next", locked: "🔒 Locked" }[state];
+    const label = { cleared: "Beaten", next: "Next", locked: "Locked" }[state];
     const play = state !== "locked" && !problem && campaignDeck(st.faction)
       ? `<button type="button" class="btn btn-small${state === "next" ? " btn-primary" : ""}" data-camp="${i}">${state === "cleared" ? "Replay" : "Fight"}</button>` : "";
-    return `<li class="camp-stage ${state}" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
-      ${medal(st.faction, "camp-medal")}
-      <div class="camp-who"><b>${i + 1}. ${esc(champName(st.champion))}</b><span>${esc(st.faction)} champion · ${label}</span></div>
+    return `<li class="camp-stop ${state}" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
+      <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, state)}${state === "next" ? "" : inkText(state === "cleared" ? "✓" : "🔒")}</div>
+      <b>${i + 1}. ${esc(champName(st.champion))}</b><span>${esc(st.faction)} champion · ${label}</span>
       ${play}</li>`;
   }).join("");
   const done = cleared >= CAMPAIGN.length
@@ -33,7 +34,7 @@ function showCampaign() {
     <p class="sub">Beat each champion in turn. Each one plays its own starter deck and starts with its champion in hand.</p>
     <p class="camp-deck">Your deck: <b>${esc(deck?.name || "none")}</b> <button type="button" class="btn btn-small" data-camp-deck>Change deck</button></p>
     ${problem ? `<p class="deck-problem">${esc(problem)}</p>` : ""}
-    <ol class="camp-list">${rows}</ol>${done}
+    <ol class="camp-map">${rows}</ol>${done}
     <div class="detail-actions">
       <button type="button" class="btn" data-camp-close>Close</button>
       ${cleared ? `<button type="button" class="btn btn-small camp-reset" data-camp-reset>Start over</button>` : ""}
@@ -45,14 +46,14 @@ function playCampaignMatch(i) {
   const st = CAMPAIGN[i];
   if (!st || i > campaignCleared()) return;
   openModal(`<div class="camp-intro" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
-      ${medal(st.faction, "camp-medal big")}
-      <p class="camp-step">Match ${i + 1} of ${CAMPAIGN.length}</p>
+      <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, "next")}</div>
+      <div><p class="camp-step">Match ${i + 1} of ${CAMPAIGN.length}</p>
       <h2 id="modal-title">${esc(champName(st.champion))}</h2>
       ${CHAMPIONS[st.champion] ? `<p class="camp-tag">${esc(CHAMPIONS[st.champion].tag)}</p>` : ""}
       <p class="camp-story">${esc(st.intro)}</p>
       ${st.scene ? `<p class="camp-scene">${esc(st.scene)}</p>` : ""}
       ${st.says ? `<p class="camp-says">“${esc(st.says)}”</p>` : ""}
-      <div class="detail-actions"><button type="button" class="btn btn-primary" data-camp-go="${i}">Begin</button><button type="button" class="btn" data-camp-back>Back</button></div>
+      <div class="detail-actions"><button type="button" class="btn btn-primary" data-camp-go="${i}">Begin</button><button type="button" class="btn" data-camp-back>Back</button></div></div>
     </div>`, { dismissable: true });
 }
 
@@ -136,7 +137,7 @@ function championSay(key, { force = false, once = false } = {}) {
   log(`${champName(who)}: "${line}"`);
   const p = plateCenter(1);
   const el = fxDiv("champ-say", `left:${p.x + L.say.x}px;top:${p.y + L.say.y}px`, 4200);
-  el.textContent = line;
+  el.innerHTML = `${leaderFace(who, DATA.factions[S.players[1].faction]?.color || "#888")}<span>${esc(line)}</span>`;
 }
 
 // The end screen: the champion remembers the match, naming your card that dealt the most damage.

@@ -5,23 +5,14 @@
 // ---------------------------------------------------------------------------
 // Faction medallions (port of drawFactionMedallion) and card art
 // ---------------------------------------------------------------------------
-// The medallion symbols, by the SymbolKey a world has in data/factions.csv ("none": cards from no
-// world). A new world picks one of these, or gets a new one here.
-const GLYPHS = {
-  sprout: '<path d="M12 20V10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="8.3" cy="8.6" rx="4" ry="2.1" transform="rotate(-25 8.3 8.6)" fill="currentColor"/><ellipse cx="15.6" cy="11.4" rx="4" ry="2.1" transform="rotate(20 15.6 11.4)" fill="currentColor"/>',
-  paw: '<circle cx="12" cy="14" r="3.6" fill="currentColor"/><circle cx="7.6" cy="10" r="2.3" fill="currentColor"/><circle cx="16.4" cy="10" r="2.3" fill="currentColor"/><circle cx="10.4" cy="6.6" r="1.8" fill="currentColor"/><circle cx="13.6" cy="6.6" r="1.8" fill="currentColor"/>',
-  skull: '<rect x="6.5" y="6" width="11" height="9.5" rx="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2.4" fill="var(--g-bg)"/><rect x="13" y="9" width="2" height="2.4" fill="var(--g-bg)"/><path d="M8.5 18h7M10 15.5v3M12 15.5v3M14 15.5v3" stroke="currentColor" stroke-width="1.4"/>',
-  swords: '<path d="M6 6l11 11M18 6L7 17M8.4 4.8l-3.4 3.4M15.6 4.8l3.4 3.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
-  chip: '<rect x="7.5" y="7.5" width="9" height="9" rx="1.2" fill="currentColor"/><rect x="10.3" y="10.3" width="3.4" height="3.4" fill="var(--g-bg)"/><path d="M10 4.5v3M14 4.5v3M10 16.5v3M14 16.5v3M4.5 10h3M4.5 14h3M16.5 10h3M16.5 14h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-  none: '<path d="M12 4l6 8-6 8-6-8z" fill="currentColor"/><path d="M12 4v16M6 12h12" stroke="var(--g-bg)" stroke-width="0.8"/>',
-};
-const glyphOf = group => GLYPHS[DATA.factions[group]?.symbol] || GLYPHS.none;
+// A world's emblem on a medallion of its colour (the drawings: js/art-badges.js). A new world picks one of
+// those emblems in data/factions.csv, or gets a new one there.
+const emblemOf = group => badgeArt(EMBLEM_ART, DATA.factions[group]?.symbol) || badgeArt(EMBLEM_ART, "none");
 function medal(group, cls = "medal") {
-  const color = DATA.factions[group]?.color || "#6c6255";
-  return `<svg class="${cls}" viewBox="0 0 24 24" style="--g-bg:${color}" aria-hidden="true"><circle cx="12" cy="12" r="10.8" fill="${color}" stroke="#17142b" stroke-width="2.2"/><g color="#f6ecd2">${glyphOf(group)}</g></svg>`;
+  return `<svg class="${cls} inked" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.8" fill="${DATA.factions[group]?.color || "#6c6255"}" stroke="#17142b" stroke-width="2.2"/>${emblemOf(group)}</svg>`;
 }
 function glyph(group) {
-  return `<svg viewBox="0 0 24 24" style="--g-bg:transparent" aria-hidden="true"><g color="#1a1226">${glyphOf(group)}</g></svg>`;
+  return `<svg class="inked" viewBox="0 0 24 24" aria-hidden="true">${emblemOf(group)}</svg>`;
 }
 
 // Optional painted art: assets/cards/<ArtKey>.png. Each key is probed once.
@@ -134,29 +125,11 @@ function cardFrame(rarity) {
 const groupLabel = group => (group === "N/A" ? T("fracture_none") : DATA.factions[group]?.name || group);
 const fractureLabel = c => groupsOf(c).map(groupLabel).join(" + ");
 
-// Tribes (species) and classes (jobs): plain placeholder symbols, to be replaced by art. Tribes sit
-// in round badges and classes in square ones. A name with no symbol shows its first letter.
-const TAG_GLYPHS = {
-  Human: '<circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M5 20c0-4.6 3-7 7-7s7 2.4 7 7z" fill="currentColor"/>',
-  Monkey: '<ellipse cx="12" cy="15.5" rx="4.6" ry="3.6" fill="currentColor"/><circle cx="6.3" cy="10.6" r="1.9" fill="currentColor"/><circle cx="10" cy="6.8" r="1.9" fill="currentColor"/><circle cx="14" cy="6.8" r="1.9" fill="currentColor"/><circle cx="17.7" cy="10.6" r="1.9" fill="currentColor"/>',
-  Undead: '<path d="M6.2 20V10.2a5.8 5.8 0 0 1 11.6 0V20z" fill="currentColor"/><path d="M11.2 8h1.6v7.5h-1.6zM9 10.2h6v1.6H9z" fill="var(--g-bg)"/><rect x="3" y="19.4" width="18" height="2" rx="1" fill="currentColor"/>',   // the family: any tribe that should be dead but is living (a gravestone)
-  Zombie: '<circle cx="12" cy="12" r="5.2" fill="currentColor"/><path d="M16.6 12.0L20.0 12.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20.6" cy="12.0" r="1.5" fill="currentColor"/><path d="M15.3 15.3L17.7 17.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="18.1" cy="18.1" r="1.5" fill="currentColor"/><path d="M12.0 16.6L12.0 20.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12.0" cy="20.6" r="1.5" fill="currentColor"/><path d="M8.7 15.3L6.3 17.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.9" cy="18.1" r="1.5" fill="currentColor"/><path d="M7.4 12.0L4.0 12.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="3.4" cy="12.0" r="1.5" fill="currentColor"/><path d="M8.7 8.7L6.3 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.9" cy="5.9" r="1.5" fill="currentColor"/><path d="M12.0 7.4L12.0 4.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12.0" cy="3.4" r="1.5" fill="currentColor"/><path d="M15.3 8.7L17.7 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="18.1" cy="5.9" r="1.5" fill="currentColor"/><circle cx="10.3" cy="10.6" r="1.2" fill="var(--g-bg)"/><circle cx="13.8" cy="13" r="1.5" fill="var(--g-bg)"/><circle cx="10.9" cy="14.2" r=".8" fill="var(--g-bg)"/>',   // a germ: the infection
-  Skeleton: '<path d="M12 2.8C7.6 2.8 4.8 5.7 4.8 9.6c0 2.3 1 3.9 2.6 4.8v1.8h9.2v-1.8c1.6-.9 2.6-2.5 2.6-4.8 0-3.9-2.8-6.8-7.2-6.8z" fill="currentColor"/><path d="M7.3 9.3l3.3.6-1.2 2.9zM16.7 9.3l-3.3.6 1.2 2.9zM12 12.4l-1.1 2h2.2z" fill="var(--g-bg)"/><rect x="7.6" y="17" width="8.8" height="4" rx="1.2" fill="currentColor"/><path d="M10 17v4M12 17v4M14 17v4" stroke="var(--g-bg)" stroke-width=".9"/>',   // a bony skull with its jaw
-  Program: '<path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>',
-  Plant: '<path d="M12 21V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12C7 12 5 8 5 4c5 0 7 3 7 8zM12 14c4 0 7-2.5 7-7-4.500 0-7 2.500-7 7z" fill="currentColor"/>',
-  Goblin: '<path d="M3 8l5 2.5h8L21 8l-2.600 6.500c-1 3.500-3.600 5.500-6.400 5.500s-5.400-2-6.400-5.500z" fill="currentColor"/><circle cx="9.500" cy="13" r="1.200" fill="var(--g-bg)"/><circle cx="14.500" cy="13" r="1.200" fill="var(--g-bg)"/>',
-  Warrior: '<path d="M12 2.500l2 3v9.500h-4V5.500z" fill="currentColor"/><path d="M6.500 15h11v2.200h-11zM11 17h2v4.500h-2z" fill="currentColor"/>',
-  Mage: '<path d="M12 3l2.400 6 6.100.6-4.700 4 1.500 6.100L12 16.700 6.700 19.700l1.500-6.100-4.700-4 6.100-.6z" fill="currentColor"/>',
-  Scout: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
-  Guardian: '<path d="M12 2.500l8 3v6.200c0 4.800-3.300 8.200-8 9.800-4.700-1.600-8-5-8-9.800V5.500z" fill="currentColor"/>',
-  Worker: '<path d="M14.500 3.500a5 5 0 0 0-4.300 7L3.500 17.200l3.300 3.300 6.700-6.700a5 5 0 0 0 7-4.300l-3 3-3-.8-.8-3z" fill="currentColor"/>',
-  Student: '<path d="M3 6.500c3-1 6-1 9 .8 3-1.800 6-1.800 9-.8v12c-3-1-6-1-9 .8-3-1.800-6-1.800-9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7.300V19" stroke="currentColor" stroke-width="1.800"/>',
-  Master: '<path d="M3.500 18.500L2.500 7l5.500 4.500L12 4.500l4 7L21.500 7l-1 11.500z" fill="currentColor"/>',
-  Fighter: '<rect x="5" y="9" width="14" height="10" rx="3" fill="currentColor"/><path d="M7.500 9V6.500M10.500 9V5M13.500 9V5M16.500 9V6.500" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>',
-};
+// Tribes (what a character is) sit in round badges and classes (what it does) in square ones, each with
+// its picture from js/art-badges.js. A name with no picture shows its first letter.
 function tagBadge(kind, name) {
-  const g = TAG_GLYPHS[name] || `<text x="12" y="16.500" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${esc(name[0] || "?")}</text>`;
-  return `<svg class="tag ${kind}" viewBox="0 0 24 24" style="--g-bg:#e9dcc0" role="img" aria-label="${kind}: ${esc(name)}"><title>${esc(name)}</title><g color="#3a2a1c">${g}</g></svg>`;
+  const g = badgeArt(TAG_ART, name) || `<text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#17142b">${esc(name[0] || "?")}</text>`;
+  return `<svg class="tag ${kind} inked" viewBox="0 0 24 24" role="img" aria-label="${kind}: ${esc(name)}"><title>${esc(name)}</title>${g}</svg>`;
 }
 const tagsHTML = c => (c.type === "Character" && (c.tribes?.length || c.classes?.length))
   ? `<div class="tags"><span>${(c.tribes || []).map(t => tagBadge("tribe", t)).join("")}</span><span>${(c.classes || []).map(k => tagBadge("class", k)).join("")}</span></div>` : "";

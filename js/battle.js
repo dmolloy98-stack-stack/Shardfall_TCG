@@ -217,18 +217,18 @@ function battleBandHTML(me, them) {
   const B = L.battleBtns, at = (x, w) => `left:${x}px;top:${B.y}px;width:${w}px;height:${B.h}px`;
   if (humanBlocking()) {
     const n = incomingDamage();
-    return `<button type="button" class="face-btn go block" data-act="blockdone" style="${at(B.x, B.w)}">✓ ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
+    return `<button type="button" class="face-btn go block" data-act="blockdone" style="${at(B.x, B.w)}">${inkText("✓")} ${esc(T(U.blocks.length ? "block_done" : "block_none"))} · ${esc(n > 0 ? T("block_take", { n }) : T("block_safe"))}</button>`;
   }
   if (!humanPlanning()) return null;
   const readyN = me.field.chars.filter(canAttack).length;
   if (!readyN) return null;
   if (U.plan.length) {
     const n = U.plan.length, dmg = plannedFace();
-    return `<button type="button" class="face-btn go" data-act="attackgo" style="${at(B.x, B.goW)}">${esc(T("attack_go", { n }))}${dmg ? ` · ${dmg}` : ""}</button>`
+    return `<button type="button" class="face-btn go" data-act="attackgo" style="${at(B.x, B.goW)}">${inkText(esc(T("attack_go", { n })))}${dmg ? ` · ${dmg}` : ""}</button>`
       + `<button type="button" class="face-btn clear" data-act="attackclear" style="${at(B.x + B.goW + 8, B.w - B.goW - 8)}">${esc(T("attack_clear"))}</button>`;
   }
   const lethal = lethalNow();
-  return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall" style="${at(B.x, B.w)}">${esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN }))}</button>`;
+  return `<button type="button" class="face-btn all${lethal ? " lethal" : ""}" data-act="faceall" style="${at(B.x, B.w)}">${inkText(esc(T(lethal ? "attack_all_lethal" : "attack_all", { name: them.name, n: readyN })))}</button>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -277,5 +277,5 @@ function battleStrip() {
   else if (humanTurn()) line = T("strip_attack_done");
   else line = T("strip_their_attack", { name: active().name });
   if (S.pending?.kind === "block" && !humanBlocking()) line = T("block_waiting", { name: thinkerName(them) });
-  return { color, html: `<div class="battle-strip ${color}" role="status"><b>${esc(head)}</b><span>${esc(line)}</span></div>` };
+  return { color, html: `<div class="battle-strip ${color}" role="status"><b>${inkText(esc(head))}</b><span>${esc(line)}</span></div>` };
 }

@@ -6,7 +6,7 @@
 // Effects
 // ---------------------------------------------------------------------------
 function floatText(x, y, text, color, small) {
-  fxDiv("float" + (small ? " small" : ""), `left:${x}px;top:${y}px;color:${color}`, 1250).textContent = text;
+  fxDiv("float" + (small ? " small" : ""), `left:${x}px;top:${y}px;color:${color}`, 1250).innerHTML = inkText(esc(text));
 }
 // Random events (see js/rules-events.js): a small card in the middle of the table
 // that says what is coming, how soon, and what it does. While it lasts (two rounds, one turn each)

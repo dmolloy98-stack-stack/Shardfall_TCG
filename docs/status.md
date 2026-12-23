@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 97: **Update 97** (2026-12-23): On a phone held sideways the table fills the whole screen and the cards are almost twice as big. Health, mana, deck and graveyard are in panels at the left. Tap the headstone to look inside a graveyard. The tutorial uses the bigger phone table too, and its Done blocking button is full size.
+Update 98: **Update 98** (2026-12-23): Winning and losing have their own scenes: your champion celebrates or takes the loss in its own way, at its own home. The Campaign is a map now, with each champion waiting in its own world. The menu doors, deck choice and all 16 trophies have pictures. Every tribe, class and world has a drawn badge, and the emoji are gone. The whole menu fits on one screen on a phone held sideways. Shardfall has an app icon for your home screen. Windows, tabs, tiles, banners and speech bubbles match the cards.
+
+**Update 97** (2026-12-23): On a phone held sideways the table fills the whole screen and the cards are almost twice as big. Health, mana, deck and graveyard are in panels at the left. Tap the headstone to look inside a graveyard. The tutorial uses the bigger phone table too, and its Done blocking button is full size.
 
 **Update 96** (2026-12-23): The opening story has new pictures in the same art style as the cards, one for each line, and they move. Fixed: the tutorial could stop for good after you blocked the Trainer's attack, depending on how fast you tapped. The tutorial and the guide say two numbers on a card, Attack and Health, and a gold diamond for the mana cost.
-
-**Update 94** (2026-12-23): The falling shards behind the menu are redrawn in the same bold ink style as the cards. Every skill has its own small picture now, in color. You see it on cards, in the Almanac, in the guide and when a skill triggers. The menu runs smoother.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,8 +46,8 @@ Average game: 13.1 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 47 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-pieces.js, art-intro.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
-- 41 tools in `tools/` (the README's file table lists them).
+- 51 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-badges.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, end-screen.js, boot.js.
+- 42 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)

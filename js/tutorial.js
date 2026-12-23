@@ -315,7 +315,7 @@ function anatomyHTML(c) {
     const lx = p.side === "L" ? 10.9 : 23.6, ly = p.y + 0.75;
     return `<path d="M${lx} ${ly} L${x} ${y}"/><circle cx="${x}" cy="${y}" r="0.28"/>`;
   }).join("");
-  const labels = parts.map(p => `<div class="anat-label ${p.side}" style="top:${p.y}em"><b>${p.t}</b><span>${p.d}</span></div>`).join("");
+  const labels = parts.map(p => `<div class="anat-label ${p.side}" style="top:${p.y}em"><b>${inkText(p.t)}</b><span>${p.d}</span></div>`).join("");
   return `<div class="anatomy"><div class="anat-card" style="left:${X0}em;top:${Y0}em">${cardHTML(c)}</div>
     <svg viewBox="0 0 35 15.8" aria-hidden="true">${lines}</svg>${labels}</div>`;
 }

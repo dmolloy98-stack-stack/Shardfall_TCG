@@ -62,6 +62,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **Everything gets the line-art style, to keep the game consistent** (owner). The win and lose
+  screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
+  deck choice, the trophies, an app icon, the tribe and class badges, and every window, tab and bubble.
+  Claude chose the pictures and the poses; the owner has not reviewed them yet.
+- 23 Dec 2026: **A phone held sideways gets a bigger table** (owner's pick, option A). Playing upright is on
+  hold.
 - 23 Dec 2026: **The opening story is told in line-art pictures** (owner's request), one scene for each
   line, instead of stained-glass windows. The pen draws each one, then its parts move gently.
 - 23 Dec 2026: **The health shard and the other table pieces match the cards' line art** (owner's

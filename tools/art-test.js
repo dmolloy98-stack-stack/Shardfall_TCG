@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -35,7 +35,7 @@ console.log(homeless.length ? `Still to draw for the board: ${homeless.join(', '
 const badPiece = Object.keys(PIECES).filter(k => { try { return /NaN|undefined/.test(pieceArt(PIECES[k])); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
 ok('every table piece can be drawn', !badPiece.length, badPiece.join(', '));
 const css = ['style.css', 'skins.css'].map(f => fs.readFileSync(path.join(dir, 'css', f), 'utf8')).join('\n');
-const noPiece = [...new Set([...css.matchAll(/var\(--art-(\w+)\)/g)].map(m => m[1]))].filter(k => !PIECES[k]);
+const noPiece = [...new Set([...css.matchAll(/var\(--art-([\w-]+)\)/g)].map(m => m[1]))].filter(k => !PIECES[k]);
 ok('the style sheet only uses pieces that exist', !noPiece.length, noPiece.join(', '));
 // The skill symbols (SKILL_ART in js/art-pieces.js). A skill without one shows its IconKey character.
 const skillIds = col('skills.csv', 'SkillID');
@@ -49,5 +49,23 @@ console.log(plain.length ? `Skills still to draw: ${plain.join(', ')}` : `All ${
 const wanted = [...fs.readFileSync(path.join(dir, 'js/intro.js'), 'utf8').matchAll(/art: "(\w+)"/g)].map(m => m[1]);
 const badScene = [...wanted, 'title'].filter(k => { try { return /NaN|undefined/.test(drawArt(INTRO_ART[k], 320, 200)); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
 ok('every picture of the opening story can be drawn', wanted.length > 0 && !badScene.length, badScene.join(', '));
+// The figures, doors, campaign stops, trophies, badges and typed signs (js/art-figures.js, js/art-menu.js, js/art-badges.js).
+const drawn = (name, list, make) => {
+  const bad = list.filter(k => { try { const r = make(k); return !r || /NaN|undefined/.test(r); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
+  ok(name, !bad.length, bad.join(', '));
+};
+const champs = col('champion_abilities.csv', 'ChampionID'), worlds = col('factions.csv', 'FactionID');
+drawn('every figure can be drawn in every mood', Object.keys(FIGURES).flatMap(f => ['idle', 'win', 'lose'].map(m => f + ' ' + m)), k => figureHTML(...k.split(' ')));
+drawn('every menu door can be drawn', Object.keys(DOOR_ART), k => doorArt(k, k === 'campaign' ? champs : champs[0], k === 'campaign' ? champs[1] : null));
+drawn('every stop on the campaign map can be drawn', Object.keys(STOP_ART), w => stopArt(w, champs[0], 'next'));
+drawn('every trophy, badge and emblem can be drawn', [...Object.keys(TROPHY_ART).map(k => 'trophy ' + k), ...Object.keys(TAG_ART).map(k => 'tag ' + k), ...Object.keys(EMBLEM_ART).map(k => 'emblem ' + k), 'icon'],
+  k => { const [kind, ...id] = k.split(' '), n = id.join(' '); return kind === 'icon' ? drawArt(APP_ICON, 120, 120) : kind === 'trophy' ? drawArt(TROPHY_ART[n], 64, 64) : badgeArt(kind === 'tag' ? TAG_ART : EMBLEM_ART, n); });
+const strayTrophies = Object.keys(TROPHY_ART).filter(k => !col('trophies.csv', 'TrophyID').includes(k));
+ok('every trophy picture belongs to a trophy', !strayTrophies.length, strayTrophies.join(', '));
+const noSign = Object.entries(INK_SIGNS).filter(([, v]) => !(v.startsWith('--art-') ? PIECES[v.slice(6)] : SKILL_ART[v.slice(8)])).map(([k]) => k);
+ok('every typed sign has its picture', !noSign.length, noSign.join(' '));
+const kinds = n => [...new Set(col('cards.csv', n).flatMap(v => v.split(/[;+,]/)).map(v => v.replace(/"/g, '').trim()).filter(v => v && v !== '---'))];
+const todo = [...champs.filter(c => !FIGURES[c]).map(c => c + ' (figure)'), ...worlds.filter(w => !STOP_ART[w]).map(w => w + ' (campaign stop)'), ...col('trophies.csv', 'TrophyID').filter(t => !TROPHY_ART[t]).map(t => t + ' (trophy)'), ...[...kinds('Tribes'), ...kinds('Classes')].filter(t => !TAG_ART[t]).map(t => t + ' (badge)')];
+console.log(todo.length ? `Still to draw: ${todo.join(', ')}` : 'Every champion, world, trophy, tribe and class has its picture');
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

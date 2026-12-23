@@ -41,7 +41,7 @@ function champInfo(p) {
 }
 function champLine(p) {
   const c = champInfo(p);
-  return c ? `<button type="button" class="champ-line${c.lit ? " lv2" : ""}" data-act="champ" data-player="${p.idx}" title="${esc(c.info.now)}">★ ${esc(c.label)} · ${esc(c.progress)}</button>` : "";
+  return c ? `<button type="button" class="champ-line${c.lit ? " lv2" : ""}" data-act="champ" data-player="${p.idx}" title="${esc(c.info.now)}">${inkText("★")} ${esc(c.label)} · ${esc(c.progress)}</button>` : "";
 }
 function showChampion(p) {
   const c = champInfo(p);
@@ -262,7 +262,7 @@ function curtainHTML() {
     : T("curtain_round", { deck: who.deckLabel ?? who.faction + " deck", round: S.round });
   const ev = kind === "turn" ? eventLine() : null;
   const go = kind === "block" ? T("curtain_block_go") : kind === "question" ? T("curtain_question_go") : kind === "back" ? T("curtain_back_go") : T("curtain_start");
-  return `<div class="curtain"><p>${esc(T("curtain_pass"))}</p><h2>${esc(who.name)}</h2><p>${esc(line)}</p>${ev ? `<p>${esc(ev.when)}: ${esc(ev.name)}. ${esc(ev.desc)}</p>` : ""}<button type="button" class="btn btn-primary" data-act="curtain">${esc(go)}</button></div>`;
+  return `<div class="curtain"><div class="curtain-pic" aria-hidden="true">${figureHTML(leaderOf(who))}</div><p>${esc(T("curtain_pass"))}</p><h2>${esc(who.name)}</h2><p>${esc(line)}</p>${ev ? `<p>${esc(ev.when)}: ${esc(ev.name)}. ${esc(ev.desc)}</p>` : ""}<button type="button" class="btn btn-primary" data-act="curtain">${esc(go)}</button></div>`;
 }
 
 function render() {
@@ -327,11 +327,7 @@ function render() {
   if (U.curtain) {
     h += curtainHTML();
   } else if (U.ended && !matchRule("coached")) {
-    const title = S.winner == null ? T("end_draw") : S.players.filter(isHere).length === 1 ? T(isHere(S.players[S.winner]) ? "end_victory" : "end_defeat") : T("end_wins", { name: S.players[S.winner].name });
-    const sub = S.winner == null ? T("end_both_fell") : T("end_wins_round", { name: S.players[S.winner].name, round: S.round });
-    const camp = U.campaign ? campaignEndHTML(S.winner === 0) : null;
-    const actions = camp ? camp.actions : `<button type="button" class="btn btn-primary" data-act="again">${esc(T("end_again"))}</button><button type="button" class="btn" data-act="tomenu">${esc(T("end_menu"))}</button>`;
-    h += `<div class="curtain endscreen"><h2>${esc(title)}</h2><p>${esc(sub)}</p>${camp ? camp.story : ""}${recallHTML()}${masteryHTML()}${newTrophiesHTML()}${newLoreHTML()}${endStatsHTML()}<div class="detail-actions">${actions}</div></div>`;
+    h += endScreenHTML();   // js/end-screen.js
   }
   renderRegions($("#board"), h);
   renderHand(me);
@@ -375,7 +371,7 @@ function histHTML() {
     if (!c) return "";
     const i = start + k;
     const fresh = now - e.t < 700 ? " fresh" : "";
-    return `<span class="hist-i ${sideOf(e.player)}${fresh}" data-act="hist" data-i="${i}" title="${esc(histTitle(e, c))}" style="--pc:${PLAYER_COLORS[e.player]}">${medal(c.group, "hist-medal")}<i>${HIST_KIND[e.kind].glyph}</i></span>`;
+    return `<span class="hist-i ${sideOf(e.player)}${fresh}" data-act="hist" data-i="${i}" title="${esc(histTitle(e, c))}" style="--pc:${PLAYER_COLORS[e.player]}">${medal(c.group, "hist-medal")}<i>${inkText(HIST_KIND[e.kind].glyph)}</i></span>`;
   }).join("");
 }
 function showHist(i) {
@@ -476,7 +472,7 @@ function renderPrompt() {
 // come from data/ui_text.csv and its number from the equipment's play clause.
 function bladeButton(c) {
   const blade = bladeOf(c), vars = { card: blade.name, damage: playAmount(blade, "damage") ?? "" };
-  return `<button type="button" class="blade-btn" data-act="blade" data-uid="${c.uid}" title="${esc(T("blade_tip", vars))}">${esc(T("blade_button", vars))}</button>`;
+  return `<button type="button" class="blade-btn" data-act="blade" data-uid="${c.uid}" title="${esc(T("blade_tip", vars))}">${inkText(esc(T("blade_button", vars)))}</button>`;
 }
 
 // The LETHAL button's question, asked once per game position rather than on every redraw.

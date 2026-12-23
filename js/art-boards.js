@@ -354,10 +354,11 @@ ${artRack(690, 76, 0.72)}`,
 
 const LAND_LOOK = { pen: 0.62, dusk: 0.38 };
 const landsMade = new Map();
-// The land for one half of the table, as a CSS background: the champion's home, or the world's.
-function boardLand(champion, world, near) {
+// The land for one half of the table, as a CSS background: the champion's home, or the world's. Another
+// screen can ask for it brighter or darker (look).
+function boardLand(champion, world, near, look = LAND_LOOK) {
   const land = CHAMPION_LANDS[champion] || WORLD_LANDS[world] || WORLD_LANDS.Simple, side = near ? "near" : "far";
-  const key = `${CHAMPION_LANDS[champion] ? champion : world} ${side}`;
-  if (!landsMade.has(key)) landsMade.set(key, `url("data:image/svg+xml,${encodeURIComponent(drawArt(land[side], 720, near ? 253 : 153, LAND_LOOK))}")`);
+  const key = `${CHAMPION_LANDS[champion] ? champion : world} ${side} ${look.dusk}`;
+  if (!landsMade.has(key)) landsMade.set(key, `url("data:image/svg+xml,${encodeURIComponent(drawArt(land[side], 720, near ? 253 : 153, look))}")`);
   return landsMade.get(key);
 }

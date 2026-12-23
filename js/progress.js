@@ -27,7 +27,7 @@ function masteryLine(deckId) {
   const m = masteryOf(deckId);
   const rec = recordText(deckId);
   const bar = `<i class="mbar"><b style="width:${(m.frac * 100).toFixed(0)}%"></b></i>`;
-  return `<em class="deck-mastery">${m.title ? `★ ${esc(m.title)}` : "No title yet"}${bar}<small>${m.next ? `${m.pts} / ${m.next}` : "Max level"}</small>${rec ? `<small class="deck-record">${rec}</small>` : ""}</em>`;
+  return `<em class="deck-mastery">${m.title ? `${inkText("★")} ${esc(m.title)}` : "No title yet"}${bar}<small>${m.next ? `${m.pts} / ${m.next}` : "Max level"}</small>${rec ? `<small class="deck-record">${rec}</small>` : ""}</em>`;
 }
 onGameEvent((type, d) => {
   if (type === "newGame") U.masteryGain = null;
@@ -55,7 +55,7 @@ function masteryHTML() {
   const name = DATA.decks[g.id]?.name || "Your deck";
   return `<div class="mastery-end${up ? " up" : ""}"><span>${esc(name)} mastery <b>+${g.gain}</b></span>
     <i class="mbar"><b style="--from:${(from * 100).toFixed(0)}%;--to:${(b.frac * 100).toFixed(0)}%"></b></i>
-    <small>${up ? `New title: <b>★ ${esc(b.title)}</b>` : b.title ? `★ ${esc(b.title)}` : "No title yet"}${b.next ? ` · ${b.pts} / ${b.next}` : " · Max level"}</small></div>`;
+    <small>${up ? `New title: <b>${inkText("★")} ${esc(b.title)}</b>` : b.title ? `${inkText("★")} ${esc(b.title)}` : "No title yet"}${b.next ? ` · ${b.pts} / ${b.next}` : " · Max level"}</small></div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -83,7 +83,7 @@ function newLoreHTML() {
   if (!ids.length) return "";
   const names = ids.slice(0, 3).map(id => DATA.cardsById[id]?.name).filter(Boolean);
   const more = ids.length > 3 ? ` and ${ids.length - 3} more` : "";
-  return `<button type="button" class="lore-new" data-act="lore-new">📜 New card ${ids.length === 1 ? "story" : "stories"}: ${esc(names.join(", "))}${more} · read</button>`;
+  return `<button type="button" class="lore-new" data-act="lore-new">${inkText("📜")} New card ${ids.length === 1 ? "story" : "stories"}: ${esc(names.join(", "))}${more} · read</button>`;
 }
 function showNewLore() {
   const ids = U.newLore || [];
@@ -160,7 +160,7 @@ function newTrophiesHTML() {
   const ids = U.newTrophies || [];
   if (!ids.length) return "";
   const names = ids.map(id => TROPHIES.find(t => t.id === id)?.name).filter(Boolean);
-  return `<button type="button" class="lore-new trophy-new" data-act="trophies">🏆 New ${names.length > 1 ? "trophies" : "trophy"}: ${esc(names.join(", "))}</button>`;
+  return `<button type="button" class="lore-new trophy-new" data-act="trophies">${inkText("🏆")} New ${names.length > 1 ? "trophies" : "trophy"}: ${esc(names.join(", "))}</button>`;
 }
 // The Trophy case.
 function showTrophies() {
@@ -170,7 +170,7 @@ function showTrophies() {
     <div class="trophy-grid">${TROPHIES.map(t => {
       const got = won[t.id];
       const prog = t.count && !got ? ` <small>${Math.min(counts[t.count] || 0, t.goal)} / ${t.goal}</small>` : "";
-      return `<div class="trophy${got ? " got" : ""}"><span class="trophy-cup" aria-hidden="true">🏆</span><b>${esc(t.name)}</b><span>${esc(t.how)}${prog}</span>${got ? `<em>Earned ${esc(got)}</em>` : `<em>Not earned yet</em>`}</div>`;
+      return `<div class="trophy${got ? " got" : ""}"><span class="trophy-pic" aria-hidden="true">${trophyArt(t)}</span><b>${esc(t.name)}</b><span>${esc(t.how)}${prog}</span>${got ? `<em>Earned ${esc(got)}</em>` : `<em>Not earned yet</em>`}</div>`;
     }).join("")}</div>
     <div class="detail-actions"><button type="button" class="btn btn-primary" data-close>Close</button></div>`);
 }

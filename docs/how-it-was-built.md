@@ -258,6 +258,15 @@ smaller job than the phone-only table of Nov 2026 (`docs/phone-table/`), and why
 never be written as a number in an effect. What the phone table leaves out (plates, piles, log,
 buttons) stays in the page, hidden, because the side panels read it and press it. (Dec 2026)
 
+**A champion is drawn once for every screen.** The end screen, the campaign map, the menu, the deck tiles
+and the speech bubbles all show the same figure (`js/art-figures.js`) in one of three moods. So a pose is
+never redrawn for a screen, and a new champion needs one drawing, not five. (Dec 2026)
+
+**No emoji in what players see.** Each phone draws its own emoji, which broke the look. Words may still hold a
+sign like ⚔ or 🏆 (it is easy to type in the word table), and `inkText()` swaps it for the game's picture as
+the words are put on the screen. A place that sets `textContent` shows the raw sign, so it must use
+`innerHTML = inkText(esc(...))`. (Dec 2026)
+
 **Phones decide many choices.** Tap targets are at least 44 pixels on screen. Looping effects are
 listed under "Heavy effects", which start off on touch screens, and everything rests ("dozes")
 after 20 seconds with nothing happening. These keep phones cool and the battery alive.
@@ -574,4 +583,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 97): the phone table (`js/layout.js`).
+Last checked: 2026-12-23 (PR 98): the figures, the end screens and the ink panels.

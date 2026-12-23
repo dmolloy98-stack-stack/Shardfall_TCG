@@ -77,7 +77,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `data/*.csv` | Cards, decks, skills and rules (see above) |
 | `js/data.js` | Loads and checks the CSV files, then starts the game |
 | `sw.js` | The offline helper: after one visit the browser keeps a copy of the game, so it starts with no internet and doesn't wait long on a slow connection. Its file list comes from `js/data.js` by itself |
-| `manifest.webmanifest` | Lets a phone add Shardfall to its home screen as a full-screen app (it has no app icon yet: that's art) |
+| `manifest.webmanifest` | Lets a phone add Shardfall to its home screen as a full-screen app with the icon in `assets/icons/` |
 | `js/saves.js` | Everything saved in the browser: the list of saved items, the save version and its upgrade steps, and the save code (Settings → Save code) that copies progress to another device. Loaded first |
 | `js/rules-combat.js` | Damage, death and combat: picking attackers, blocking, fights, Protected, Swift, who wins |
 | `js/rules-turns.js` | Players and decks, starting a match (`newGame`, the campaign champion), turns and phases |
@@ -92,6 +92,9 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-*.js` | The picture recipes: one file per world, plus Unbound and the champions |
 | `js/art-boards.js` | The champions' homes: the scenery of the Two Worlds board |
 | `js/art-intro.js` | The opening story's pictures |
+| `js/art-figures.js` | The champions as little figures, ready, celebrating or taking a loss |
+| `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies and the app icon |
+| `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
 | `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
 | `js/cards.js` | How a card is drawn: frames, badges, names |
 | `js/dom.js` | Small page helpers every screen file uses (`$`, `byId`, `esc`, `tapConfirmed`), loaded before them |
@@ -115,6 +118,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/intro.js` | The cold open before the main menu: its words, and playing it |
 | `js/campaign.js` | The campaign: one match against each faction's champion, with its story text, saved progress and the champions' speech bubbles (in normal matches too, as the champion of the computer's deck) |
 | `js/progress.js` | Progress earned in matches: deck mastery points and titles, each deck's record, card stories, trophies, and the end screen's numbers and badges |
+| `js/end-screen.js` | The win, lose and draw screens |
 | `docs/code-map.md` | How the files fit together: diagrams of the big picture, one move's path and the screens, plus where to change things |
 | `docs/play-numbers.md` | A plan for anonymous play numbers (not built, nothing collected): what could be counted, the owner's decisions, a draft privacy note |
 | `docs/real-phones.md` | How to check the game on real phones (a free device cloud for open-source projects) and a checklist of what to look at |
@@ -153,6 +157,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
 | `tools/protected-test.js` | Checks the Protected rule and the Pierce and Protected skills: `node tools/protected-test.js .` |
 | `tools/shard-test.js` | Checks the big shard fall: when it lands, attacking it, who claims it and each champion's shard bonus: `node tools/shard-test.js .` |
+| `tools/make-icon.js` | Turns the app icon's drawing (`APP_ICON` in `js/art-menu.js`) into the files in `assets/icons/`: `node tools/make-icon.js` |
 | `tools/make-glass.js` | Redraws the stained-glass window behind the Stained Glass board into `css/skins.css`: `node tools/make-glass.js` |
 | `tools/make-crystal.js` | Redraws the long glowing cracks across the Shattered Crystal board into `css/skins.css`: `node tools/make-crystal.js` |
 | `tools/screen-test.js` | Automatic screen tests: a test browser clicks and drags through the menu, Settings, the Almanac, a match, the campaign, the tutorial and the deck builder, at desktop and phone size: `node tools/screen-test.js`. GitHub runs it on every pull request |

@@ -7,6 +7,8 @@ function fillGuide(root, data) {
     const v = data.rules[el.dataset.rule];
     if (v != null) el.textContent = v;
   });
+  // the signs typed in the guide (⚔ and ♥) become the pictures on the cards
+  root.querySelectorAll("li b, li").forEach(el => { if (/[⚔♥]/.test(el.innerHTML)) el.innerHTML = inkText(el.innerHTML); });
   const skills = root.querySelector("[data-fill=skills]");
   if (skills) {
     skills.innerHTML = data.skillOrder.map(name => {
