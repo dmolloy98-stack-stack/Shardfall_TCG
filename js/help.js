@@ -70,13 +70,12 @@ function renderHint() {
   box.classList.toggle("narrow", gutter >= 120 && gutter < 200);
   box.style.maxHeight = wr.height - 16 + "px";
   if (U.phone) {
-    // between the two players' health panels at the left
+    // between the two players' panels at the left
     const opp = document.querySelector("#sideinfo .si-player.opp"), me = document.querySelector("#sideinfo .si-player.me");
-    const w = Math.min(gutter - 12, 220);
-    const top = opp ? opp.getBoundingClientRect().bottom + 8 : wr.top + 8;
-    const bottom = me ? me.getBoundingClientRect().top - 8 : wr.bottom - 8;
+    const top = opp ? opp.getBoundingClientRect().bottom + 6 : wr.top + 8;
+    const bottom = me ? me.getBoundingClientRect().top - 6 : wr.bottom - 8;
     box.classList.add("narrow");
-    Object.assign(box.style, { left: wr.left + (gutter - w) / 2 + "px", width: w + "px", top: top + "px", bottom: "", maxHeight: Math.max(40, bottom - top) + "px" });
+    Object.assign(box.style, { left: wr.left + U.pane.left.x + "px", width: U.pane.left.w + "px", top: top + "px", bottom: "", maxHeight: Math.max(40, bottom - top) + "px" });
   } else if (gutter >= 120) {
     const w = Math.min(gutter - 12, U.small ? 220 : 300);
     Object.assign(box.style, { left: wr.left + (gutter - w) / 2 + "px", width: w + "px", top: "", bottom: "" });
@@ -88,18 +87,12 @@ function renderHint() {
 }
 
 // ---------------------------------------------------------------------------
-// Phone controls: on a small screen the board's buttons are only a few pixels
-// tall, so the main ones are repeated at full size in the space beside the board.
-// Each one presses the matching board button, so the rules stay in one place.
+// Phone controls: on a phone held sideways the buttons are a column at the right edge, in thumb's
+// reach. Each one presses the matching board button (hidden there), so the rules stay in one place.
 // ---------------------------------------------------------------------------
 function renderControls() {
   const bar = document.getElementById("controls");
-  // measure the screen only when the side buttons might show (measuring forces a full layout)
-  const can = U.screen === "game" && S && U.small && !U.tutorial;
-  const sr = can ? document.getElementById("stage").getBoundingClientRect() : null;
-  const wr = can ? document.getElementById("stage-wrap").getBoundingClientRect() : null;
-  const gutter = can ? wr.right - sr.right : 0;
-  if (!can || gutter < 88) { bar.hidden = true; document.getElementById("stage").classList.remove("side-controls"); return; }
+  if (U.screen !== "game" || !S || !U.phone || U.tutorial) { bar.hidden = true; return; }
   const board = document.getElementById("board");
   const btn = (act, cls = "") => {
     const b = board.querySelector(`[data-act="${act}"]`);
@@ -109,22 +102,21 @@ function renderControls() {
   let h = btn("menu", "btn-small");
   // Full screen hides the browser's bars, which gives the board noticeably more room.
   // Phones that can't do it (iPhone browsers) don't get the button.
-  if (document.fullscreenEnabled && !document.fullscreenElement) h += `<button type="button" class="btn btn-small" data-press="fullscreen">⛶ Full screen</button>`;
-  if (U.curtain) h += btn("curtain", "btn-primary");
+  if (document.fullscreenEnabled && !document.fullscreenElement) h += `<button type="button" class="btn btn-small" data-press="fullscreen" aria-label="Full screen" title="Full screen">⛶</button>`;
+  if (U.curtain) h = "";   // the pass-the-device screen has its own big button
   else if (U.ended) h += btn("camp-next", "btn-primary") + btn("again", U.campaign ? "" : "btn-primary") + btn("camp-map") + btn("tomenu");
   else {
     // the Battle buttons, beside the step buttons (the table's own copies are hidden)
     h += btn("faceall", "danger") + btn("attackgo", "danger") + btn("attackclear") + btn("blockdone", "btn-primary");
-    if (U.armed || U.selected || (S.pending?.kind === "target" && !S.pending.required && isHere(S.players[S.pending.owner]))) h += `<button type="button" class="btn" data-press="cancel">Cancel</button>`;
+    if (U.armed || (U.selected && !U.plan.length) || (S.pending?.kind === "target" && !S.pending.required && isHere(S.players[S.pending.owner]))) h += `<button type="button" class="btn" data-press="cancel">Cancel</button>`;
     h += btn("phase", S.phase === PHASE.DRAW ? "btn-primary" : "");
     if (S.phase !== PHASE.END) h += btn("pass");
   }
   bar.hidden = false;
   bar.innerHTML = h;
-  document.getElementById("stage").classList.add("side-controls");   // the table's own copies are hidden
-  // A slim column against the screen edge, so the buttons stay out of the board's way.
-  const w = Math.max(80, Math.min(gutter - 12, 118));
-  Object.assign(bar.style, { left: wr.right - w - Math.min(8, (gutter - w) / 2) + "px", width: w + "px", top: wr.top + 6 + "px", height: wr.height - 12 + "px" });
+  bar.classList.toggle("two-up", h.includes("fullscreen"));   // Menu and Full screen share the top line
+  const wr = document.getElementById("stage-wrap").getBoundingClientRect(), pane = U.pane.right;
+  Object.assign(bar.style, { left: wr.left + pane.x + "px", width: pane.w + "px", top: wr.top + 6 + "px", height: wr.height - 12 + "px" });
 }
 document.getElementById("controls").addEventListener("click", e => {
   const b = e.target.closest("[data-press]");
@@ -142,33 +134,33 @@ function goFullscreen() {
 }
 document.addEventListener("fullscreenchange", () => setTimeout(onResize, 100));
 
-// On a phone held sideways the table's top and bottom strips are cut off (fitStage), so
-// each player's health, mana and hand size are shown at the left of the table instead.
-// Tapping a player's panel taps their health crystal on the table (to target them).
+// On a phone held sideways the table is only the cards (phoneLayout, js/layout.js), so each player's
+// health, mana, hand, deck and graveyard are in a panel at the left. Tapping a panel taps that
+// player's health crystal on the table (to target them); tapping the headstone opens the graveyard.
 function renderSideInfo() {
   const box = document.getElementById("sideinfo");
-  if (U.screen !== "game" || !S || !U.phone) { box.hidden = true; return; }
-  const sr = document.getElementById("stage").getBoundingClientRect();
+  if (U.screen !== "game" || !S || !U.phone || U.curtain || U.ended) { box.hidden = true; return; }
   const wr = document.getElementById("stage-wrap").getBoundingClientRect();
-  const gutter = sr.left - wr.left;
   const board = document.getElementById("board");
   const panel = (p, cls) => {
     const plate = board.querySelector(`.plate[data-player="${p.idx}"]`);
-    const state = ["targetable", "attackable", "danger", "critical"].filter(k => plate?.classList.contains(k)).join(" ");
+    const state = ["targetable", "attackable", "danger", "critical", "thinking"].filter(k => plate?.classList.contains(k)).join(" ");
     const tier = lifeTier(p).cls;
     const token = cls === "me" ? board.querySelector('[data-act="token"]') : null;
     const tokenBtn = token ? `<button type="button" class="mana-token si-token" data-si="token" ${token.disabled ? "disabled" : ""} title="${esc(token.title)}">+1</button>` : "";
-    return `<div class="si-player ${cls} ${state}" data-player="${p.idx}" style="--pc:${PLAYER_COLORS[p.idx]}" role="button" tabindex="0" aria-label="${esc(p.name)}: ${p.health} health, ${p.mana} of ${p.manaMax} mana, ${p.hand.length} cards in hand">
-      <div class="si-life${crackFlash(p.idx) ? " crack-flash" : ""}">${crystalSVG("life-crystal " + tier, Math.min(4, (tier === "low" ? 2 : 0) + (crackFlash(p.idx) ? 2 : 0)))}<b>${Math.max(0, p.health)}</b></div>
+    const grave = Math.max(0, p.grave.length - (MOTION.flying[p.idx] || 0));
+    return `<div class="si-player ${cls} ${state}" data-player="${p.idx}" style="--pc:${PLAYER_COLORS[p.idx]}">
+      <div class="si-life${crackFlash(p.idx) ? " crack-flash" : ""}" role="button" tabindex="0" aria-label="${esc(p.name)}: ${p.health} health, ${p.mana} of ${p.manaMax} mana, ${p.hand.length} cards in hand">${crystalSVG("life-crystal " + tier, Math.min(4, (tier === "low" ? 2 : 0) + (crackFlash(p.idx) ? 2 : 0)))}${plate?.querySelector(".ward")?.outerHTML || ""}<b>${Math.max(0, p.health)}</b></div>
       <div class="si-text"><span class="si-name">${esc(p.name)}</span>${hpBarHTML(p)}
-        <span class="si-mana">${crystalSVG("mana-crystal lit")}<b>${p.mana}</b>/${p.manaMax}${tokenBtn}</span>
-        <span class="si-hand">Hand ${p.hand.length} · Deck ${p.deck.length}</span>${champSide(p)}</div>
+        <span class="si-mana">${crystalSVG("mana-crystal lit")}<b>${p.mana}</b>/${p.manaMax}${tokenBtn}</span></div>
+      <div class="si-piles"><span class="si-hand" title="Cards in hand"><i></i>${p.hand.length}</span><span class="si-deck" title="Cards left in the deck"><i></i>${p.deck.length}</span><button type="button" class="si-grave" data-si="grave" data-player="${p.idx}" aria-label="${esc(p.name)}'s graveyard: ${grave} cards"><i></i>${grave}</button></div>
+      ${champSide(p)}
     </div>`;
   };
   box.innerHTML = panel(S.players[1 - viewIdx()], "opp") + panel(S.players[viewIdx()], "me");
   box.hidden = false;
-  const w = Math.max(96, Math.min(gutter - 10, 200));
-  Object.assign(box.style, { left: wr.left + Math.max(4, (gutter - w) / 2) + "px", width: w + "px", top: wr.top + 6 + "px", height: wr.height - 12 + "px" });
+  const pane = { ...U.pane.left, low: U.pane.low };
+  Object.assign(box.style, { left: wr.left + pane.x + "px", width: pane.w + "px", top: wr.top + 5 + "px", height: wr.height - 10 - pane.low + "px" });
 }
 // A champion's ability on the phone's side panel: a short line; tap it for the details.
 function champSide(p) {
@@ -176,6 +168,8 @@ function champSide(p) {
   return c ? `<button type="button" class="si-champ${c.lit ? " lv2" : ""}" data-si="champ" data-player="${p.idx}">★ ${c.grows ? "" : "Lv " + c.ch.level + " · "}${esc(c.progress)}</button>` : "";
 }
 document.getElementById("sideinfo").addEventListener("click", e => {
+  const gb = e.target.closest('[data-si="grave"]');
+  if (gb) { e.stopPropagation(); showGrave(S.players[Number(gb.dataset.player)]); return; }
   const cb = e.target.closest('[data-si="champ"]');
   if (cb) { e.stopPropagation(); showChampion(S.players[Number(cb.dataset.player)]); return; }
   if (e.target.closest('[data-si="token"]')) { document.querySelector('#board [data-act="token"]')?.click(); return; }

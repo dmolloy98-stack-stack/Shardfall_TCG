@@ -1,34 +1,13 @@
 // Shardfall interface core: the screen state U, fast redraws, actions, screens and phone layout.
 // The table's drawing is js/board.js, input js/input.js (menu: js/menu.js, storm.js).
-// The board is a fixed 1440x1000 stage (the LÖVE virtual size) scaled to the window.
+// How the table fits the screen, and its phone layout, are in js/layout.js.
 //
 // Short names used in the interface code (js/engine.js lists the rules ones: S, p, c, pd, fx):
 //   U    what the screen is showing: current screen, selected attacker, timers, settings
-//   L    where things sit on the 1440x1000 board, in board pixels
+//   L    where things sit on the table, in table units (js/layout.js)
 //   $    finds one element on the page, like $("#board")
 //   act  runs a player's move through the rules, saves an undo step, redraws the board
 
-// A card in the hand is CARD_W x CARD_H. Characters on the table are drawn bigger (FIELD_W x
-// FIELD_H) and the back row (areas, equipment, deck and graveyard) smaller (BACK_W x BACK_H), so
-// the fighters are what the eye goes to.
-const W = 1440, H = 1000, CARD_W = 95, CARD_H = 135, FIELD_W = 114, FIELD_H = 162, BACK_W = 72, BACK_H = 102;
-const L = {
-  top:    { chars: 186, backline: 74 },
-  bottom: { chars: 452, backline: 624 },
-  backX: 214, deckX: 30, graveX: 112, slot: 80, charStep: 126, frontW: 1140,
-  handY: 770,
-  midX: 720,                                   // the middle of the table, left to right
-  // Fixed pieces drawn by render() (js/board.js): where each sits, and its size
-  menuBtn:  { x: 16, y: 11, w: 110, h: 44 },   // ☰ Menu
-  phaseBtn: { x: 1220, y: 372, w: 200, h: 56 },  // Draw card / To battle → / …
-  passBtn:  { x: 1240, y: 942, w: 180, h: 48 },  // Pass turn
-  oppHand:  { x: 960, y: 7 },                    // the other player's cards, face down
-  turnInfoY: 372,                                // "Round n · whose turn"
-  // The Battle buttons (All attack / Attack + Clear / Done blocking) sit in the bottom bar, just
-  // left of Pass turn, outside the table (the owner's playtest, 2 Dec 2026: in the middle they were
-  // too small). Attack and Clear share the space: Attack is goW wide, Clear takes the rest.
-  battleBtns: { x: 860, y: 942, w: 370, h: 48, goW: 250 },
-};
 // ---------------------------------------------------------------------------
 // Seats: who controls each player. Ask these, never "is it not the computer?": in Play a Friend
 // the other player is a person, but not at this screen.
@@ -338,7 +317,7 @@ function autoFlow() {
   else if (S.phase === PHASE.BATTLE && !p.field.chars.some(c => canAttack(c) || canUseBlade(c)) && !p.hand.some(c => canPlay(c, p))) {
     U.flowTimer = setTimeout(() => {
       if (!humanTurn() || S.phase !== PHASE.BATTLE || S.pending) return;
-      floatText(720, 345, "Nothing can attack: Battle skipped", "#cfd8ff", true);
+      floatText(L.midX, L.mid.y - 85, "Nothing can attack: Battle skipped", "#cfd8ff", true);
       act(() => move("next"));
     }, 650);
   }
@@ -421,68 +400,5 @@ window.addEventListener("popstate", () => {
   showScreen("menu");
 });
 
-// On phones the board is shrunk a lot, so the space around it is put to use: the
-// tutorial coach gets its own panel beside the board (or under it, held upright),
-// and normal games get large buttons at the side (see renderControls).
-// The table covers the part of the page actually on screen (the visual viewport). Phone
-// browsers can show less than the whole page: when it was zoomed in on the menu, or for a
-// moment after rotating. Sizing to the whole page then pushed half the board off screen.
-function fitGameToScreen() {
-  const vv = window.visualViewport;
-  if (!vv) return;
-  Object.assign($("#game").style, {
-    top: vv.offsetTop + "px", left: vv.offsetLeft + "px", right: "auto", bottom: "auto",
-    width: vv.width + "px", height: vv.height + "px", minHeight: "0",
-  });
-}
-
-function fitStage() {
-  fitGameToScreen();
-  const wrap = $("#stage-wrap");
-  const w = wrap.clientWidth, h = wrap.clientHeight;
-  U.small = Math.min(w / W, h / H) < 0.62;
-  U.dock = null;
-  let bw = w, bh = h;
-  if (U.tutorial && U.small) {
-    if (w > h) {
-      const pw = Math.round(Math.min(400, Math.max(260, w - (h * W) / H)));
-      U.dock = { x: w - pw, y: 0, w: pw, h };
-      bw = w - pw;
-    } else {
-      const ph = Math.round(Math.max(h * 0.45, h - (w * H) / W));
-      U.dock = { x: 0, y: h - ph, w, h: ph };
-      bh = h - ph;
-    }
-  }
-  U.scale = Math.min(bw / W, bh / H);
-  // Phone held sideways: the strips along the top and bottom of the table (health, mana,
-  // Menu, Pass turn) are cut off, so the rest of the table can be drawn bigger. Health and
-  // mana move into the space at the left (renderSideInfo) and the buttons to the right.
-  let cropTop = 0, cropH = H;
-  U.phone = false;
-  if (U.small && !U.tutorial && w > h) {
-    const s = Math.min(w / W, h / PHONE_CROP.h);
-    if ((w - W * s) / 2 >= 100) { U.phone = true; U.scale = s; cropTop = PHONE_CROP.top; cropH = PHONE_CROP.h; }
-  }
-  $("#stage").classList.toggle("small", U.small);
-  $("#stage-wrap").classList.toggle("phone", U.phone);
-  // How big 44 screen pixels (a comfortable thumb) is in the table's own units. The board is
-  // shrunk to fit a phone, so its little buttons borrow this for an invisible bigger tap area.
-  document.documentElement.style.setProperty("--tap", (44 / U.scale).toFixed(1) + "px");
-  $("#stage").style.transform = `translate(${(bw - W * U.scale) / 2}px, ${(bh - cropH * U.scale) / 2 - cropTop * U.scale}px) scale(${U.scale})`;
-}
-// Phones resize the page when the browser bars slide in and out, and on rotation.
-function onResize() {
-  if (U.screen !== "game") return;
-  const was = U.small;
-  fitStage();
-  if (U.small !== was && S) render();   // the hand and the cards are drawn differently on a phone
-  else renderOverlays();
-}
-window.addEventListener("resize", onResize);
-window.visualViewport?.addEventListener("resize", onResize);
-window.visualViewport?.addEventListener("scroll", onResize);
-// Some phones report the new size a moment after they finish rotating.
-window.addEventListener("orientationchange", () => { onResize(); setTimeout(onResize, 300); setTimeout(onResize, 800); });
 // iPhone browsers allow pinch zoom even when the page asks not to; block it on the table.
 document.addEventListener("gesturestart", e => { if (U.screen === "game") e.preventDefault(); });

@@ -365,7 +365,8 @@ means "not now"; the owner may pick it up later.
 - **Painted art:** the owner's (see "Painted art with ComfyUI" above). The cards' line art is Claude's.
 - **Campaign gifts** (a reward after each campaign win): on hold (Nov 2026).
 - **Challenges** (special goals for a match): on hold (Nov 2026).
-- **Phone-only table layout:** discontinued; the current phone layout is good enough. Kept as a reference in `docs/phone-table/`.
+- **Phone-only table layout:** discontinued (Nov 2026). The bigger sideways phone table of 23 Dec 2026 (`js/layout.js`) does its job with the same drawing. Kept as a reference in `docs/phone-table/`.
+- **Playing with the phone upright**, like Stormbound: on hold since 23 Dec 2026 (the owner picked the bigger sideways table first). A mock-up worked: cards 86 pixels wide, four to a row before they overlap.
 - **Card-sheet "card lab" and other early tools** (options 2 and 3 when the data moved to CSV files): on hold since the start; the My Decks builder exists now.
 - **Champion cards leveling up** (a Legends of Runeterra style change of the card itself): turned down 27 Nov; the passive abilities level up instead (see "Champion leveling" above).
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.

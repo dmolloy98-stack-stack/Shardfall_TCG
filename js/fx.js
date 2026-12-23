@@ -29,17 +29,17 @@ aimEl.id = "aim";
 aimEl.setAttribute("viewBox", "0 0 1440 1000");
 aimEl.innerHTML = `<path class="aim-glow"/><path class="aim-line"/><g class="aim-reticle"><circle r="22"/><circle r="6"/><path d="M-34 0h10M24 0h10M0 -34v10M0 24v10"/></g>`;
 document.getElementById("stage").insertBefore(aimEl, document.getElementById("fx-layer"));
-const AIM_TARGETS = ".field-card.attackable, .field-card.targetable, .plate.attackable, .plate.targetable, .small-card.targetable, .face-btn, .shard-rock.attackable";
+const AIM_TARGETS = ".field-card.attackable, .field-card.targetable, .plate.attackable, .plate.targetable, .si-player.attackable, .si-player.targetable, .small-card.targetable, .face-btn, .shard-rock.attackable";
 
 function aimSource() {
   if (!S || U.screen !== "game" || !humanTurn()) return null;
   if (U.selected && findChar(U.selected)) return charCenter(U.selected);
   const pd = S.pending;
-  if (pd?.kind === "target" && isHere(S.players[pd.owner])) return { x: 720, y: 760 };
+  if (pd?.kind === "target" && isHere(S.players[pd.owner])) return { x: L.midX, y: L.hand.y - 10 };
   return null;
 }
 function centerOf(el) {
-  if (el.classList.contains("plate")) return plateCenter(Number(el.dataset.player));
+  if (el.matches(".plate, .si-player")) return plateCenter(Number(el.dataset.player));
   return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 };
 }
 function drawAim() {
@@ -137,12 +137,11 @@ function impactAt(x, y, amount) {
   fxDiv("impact-ring", `left:${x}px;top:${y}px;--s:${feelTier(amount).ring}`, 500);
 }
 // Bits of the life crystal fly off when a player is hit.
-const LIFE_CRYSTAL = idx => (U.phone ? plateCenter(idx) : sideOf(idx) === "top" ? { x: 554, y: 33 } : { x: 554, y: 967 });
 const TIER_COLORS = { healthy: ["#e3ffe8", "#3fd26b"], hurt: ["#fff0d6", "#ff9a2e"], low: ["#ffe0e0", "#ff3b3b"] };
 function crystalChips(idx, n, spread = 1) {
   if (REDUCED_MOTION) return;
   const colors = TIER_COLORS[lifeTier(S.players[idx]).cls];
-  const at = LIFE_CRYSTAL(idx), up = sideOf(idx) === "top" ? 1 : -1;
+  const at = lifeCenter(idx), up = sideOf(idx) === "top" ? 1 : -1;
   for (let k = 0; k < n; k++) {
     const a = (Math.random() - 0.5) * Math.PI * spread, r = 60 + Math.random() * 90 * spread;
     fxDiv("life-chip", `left:${at.x}px;top:${at.y}px;--dx:${Math.sin(a) * r}px;--dy:${up * Math.cos(a) * r}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${colors[k % 2]};--s:${0.6 + Math.random() * 0.8}`, 900);
@@ -188,7 +187,7 @@ function showcase(card, player) {
     dim.remove();
     const field = isChar && document.querySelector(`.field-card[data-uid="${card.uid}"]`);
     if (field) {
-      const tx = field.offsetLeft + FIELD_W / 2 - 720, ty = field.offsetTop + FIELD_H / 2 - 430;
+      const tx = field.offsetLeft + FIELD_W / 2 - L.mid.x, ty = field.offsetTop + FIELD_H / 2 - L.mid.y;
       box.animate([{ transform: "translate(-50%, -50%) scale(1)" }, { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.545)` }], { duration: 260, easing: "cubic-bezier(.6,0,.9,.5)", fill: "forwards" });
       later(260, () => {
         box.remove();
@@ -202,9 +201,9 @@ function showcase(card, player) {
       });
     } else {
       box.classList.add("burst");
-      shockwave(720, 430);
+      shockwave(L.mid.x, L.mid.y);
       shakeBy(card.type === "Spell" ? 8 : 5);
-      sparkle(720, 430, 26);
+      sparkle(L.mid.x, L.mid.y, 26);
       later(350, () => box.remove());
       if (isChar) { U.arriving.delete(card.uid); render(); }
     }
@@ -258,7 +257,7 @@ function finale(winner) {
   setTimeout(() => anims.forEach(a => { a.playbackRate = 1; }), 700);
   const losers = winner == null ? [0, 1] : [1 - winner];
   later(450 + (U.lungeWind || 0), () => {
-    for (const i of losers) { crystalChips(i, 28, 2); const at = LIFE_CRYSTAL(i); shockwave(at.x, at.y); }
+    for (const i of losers) { crystalChips(i, 28, 2); const at = lifeCenter(i); shockwave(at.x, at.y); }
     fxDiv("final-flash", "", 900);
     shakeBy(16);
   });
@@ -327,7 +326,7 @@ function windUp(uid) {
 const AIM_MS = 520;
 function aimSpot(ref) {
   if (ref == null) return null;
-  if (ref === "shard") return SHARD_AT;
+  if (ref === "shard") return { ...L.shard };
   if (typeof ref === "object" && ref.isPlayer) return plateCenter(ref.idx);
   const el = document.querySelector(`#board .field-card[data-uid="${ref}"], #board .small-card[data-uid="${ref}"]`);
   if (el) return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2, el };
@@ -339,11 +338,11 @@ function aiAim(aim) {
   if (!to) return 0;
   if (!from) {   // a spell from its hidden hand: the arrow starts from the hand at the top
     const box = document.querySelector("#board .opp-hand");
-    from = box ? { x: box.offsetLeft + box.offsetWidth / 2, y: box.offsetTop + 40 } : { x: 720, y: 60 };
+    from = box ? { x: box.offsetLeft + box.offsetWidth / 2, y: box.offsetTop + 40 } : { x: L.midX, y: 60 };
   }
   from.el?.classList.add("ai-aiming");
   (to.el || document.querySelector(`#board .plate[data-player="${aim.to?.idx}"]`))?.classList.add("ai-aimed");
-  const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><marker id="ai-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5b4a"/></marker></defs>
+  const svg = `<svg width="${L.w}" height="${L.h}" viewBox="0 0 ${L.w} ${L.h}"><defs><marker id="ai-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5b4a"/></marker></defs>
     <path d="M${from.x} ${from.y} Q${(from.x + to.x) / 2 + (to.y - from.y) * 0.12} ${(from.y + to.y) / 2 - 40} ${to.x} ${to.y}" marker-end="url(#ai-head)"/></svg>`;
   const ms = Math.round(AIM_MS * AI_SPEEDS[U.aiSpeed].k);
   fxDiv(aim.ability ? "ai-aim ability" : "ai-aim", "", ms + 60).innerHTML = svg;   // an ability aims in gold, an attack in red

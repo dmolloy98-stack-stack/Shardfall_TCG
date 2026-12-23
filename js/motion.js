@@ -22,8 +22,6 @@ const MOTION = {
   life: [null, null],   // health shown on each crystal while it counts
 };
 
-// Where a player's deck and graveyard piles sit (centres).
-const pileAt = (idx, which) => ({ x: (which === "grave" ? L.graveX : L.deckX) + BACK_W / 2, y: L[sideOf(idx)].backline + BACK_H / 2, w: BACK_W });
 const eased = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);   // close to MOVE_EASE
 
 // Every card on screen now: uid -> { el, x, y, w, kind }
@@ -142,11 +140,11 @@ function toGrave(card, idx, was) {
   MOTION.flying[idx]++;
   const land = () => { MOTION.flying[idx] = Math.max(0, MOTION.flying[idx] - 1); showGraveCounts(idx); };
   if (spell && !big) {
-    const mid = { x: 720, y: 400, w: 150 };
+    const mid = { x: L.mid.x, y: L.mid.y - 30, w: 150 };
     fxBusy(MOVE_MS + 750 + MOVE_MS);
     ghostFly(card, from, mid, { hold: 750, then: grave, onLand: land });
   } else if (spell) {
-    later(1150, () => ghostFly(card, { x: 720, y: 430, w: 60 }, grave, { onLand: land }));
+    later(1150, () => ghostFly(card, { ...L.mid, w: 60 }, grave, { onLand: land }));
   } else {
     const wait = was && was.kind === "field" ? 380 : 0;
     later(wait, () => ghostFly(fromDeck ? null : card, from, grave, { onLand: land, fade: was?.kind === "field" }));

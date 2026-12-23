@@ -52,8 +52,8 @@ builds it, tests it, and explains it.
 - Keep the story bible, `docs/world.md`, current. It holds the hidden-story spoilers and the
   clue log. Add every new clue there, and keep clues subtle.
 - A discontinued idea stays as a reference, clearly marked, rather than being erased. The
-  phone-only table (`docs/phone-table/`) is one: the owner decided the current phone layout
-  is good enough.
+  phone-only table (`docs/phone-table/`) is one: the bigger phone table in `js/layout.js` took
+  its place.
 - Commit messages end with the two attribution lines the session gives (Co-Authored-By and
   Claude-Session). Don't put model names anywhere else in the repository.
 

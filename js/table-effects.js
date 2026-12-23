@@ -29,7 +29,13 @@ function eventLine() {
 function eventPill() {
   const e = eventLine();
   if (!e) return "";
-  return `<div class="event-pill${e.now ? " now" : ""}${e.big ? " big" : ""}" role="status"><span class="event-when">${esc(e.when)}</span><b>${esc(e.name)}</b><span class="event-desc">${esc(e.desc)}</span></div>`;
+  return `<div class="event-pill${e.now ? " now" : ""}${e.big ? " big" : ""}" ${L.phone ? `role="button" tabindex="0" data-act="event"` : `role="status"`}><span class="event-when">${esc(e.when)}</span><b>${esc(e.name)}</b><span class="event-desc">${esc(e.desc)}</span></div>`;
+}
+
+// A phone's small card has no room for what the event does: tap it to read that.
+function showEvent() {
+  const e = eventLine();
+  if (e) openModal(`<h2 id="modal-title">${esc(e.name)}</h2><p class="sub">${esc(e.when)}</p><p>${esc(e.desc)}.</p><div class="detail-actions" style="margin-top:16px"><button type="button" class="btn btn-small" data-close>Close</button></div>`);
 }
 
 function banner(text) {
@@ -229,7 +235,7 @@ onGameEvent((type, d) => {
     if (hf) histAdd({ kind: d.target === "shard" ? "shard" : "attack", id: hf.c.id, player: hf.p.idx }, now);
     // the attacker swoops most of the way to its target and springs back
     const from = charCenter(d.uid);
-    const to = d.target === "shard" ? SHARD_AT : d.target != null ? charCenter(d.target) : plateCenter(d.player);
+    const to = d.target === "shard" ? L.shard : d.target != null ? charCenter(d.target) : plateCenter(d.player);
     const wind = now - U.rushAt < 50 ? 0 : windUp(d.uid);   // a lone strong or boosted attacker winds up first
     U.lunges.set(d.uid, now);
     U.lungeVec.set(d.uid, { dx: (to.x - from.x) * 0.72, dy: (to.y - from.y) * 0.72, wind });
@@ -249,16 +255,16 @@ onGameEvent((type, d) => {
   } else if (type === "champLevel") {
     const who = S.players[d.player], info = DATA.championAbilities[d.id];
     banner(`${info.name}: LEVEL UP`);
-    floatText(sideOf(d.player) === "bottom" ? 720 : 720, sideOf(d.player) === "bottom" ? 900 : 120, "CHAMPION LEVEL UP", "#ffd27a");
+    floatText(L.midX, L.words[sideOf(d.player)], "CHAMPION LEVEL UP", "#ffd27a");
   } else if (type === "shardFall") {
     U.shardFellAt = now;
-    later(250, () => { addTrauma(0.95); impactAt(SHARD_AT.x, SHARD_AT.y, 12); sparkle(SHARD_AT.x, SHARD_AT.y, 30); });
+    later(250, () => { addTrauma(0.95); impactAt(L.shard.x, L.shard.y, 12); sparkle(L.shard.x, L.shard.y, 30); });
   } else if (type === "shardHit") {
     const tier = feelTier(d.amount);
     later(delay, () => {
       U.shardHitAt = performance.now();
-      damageNumber(SHARD_AT.x + (Math.random() - 0.5) * 30, SHARD_AT.y - 20, d.amount, 0);
-      impactAt(SHARD_AT.x, SHARD_AT.y, d.amount);
+      damageNumber(L.shard.x + (Math.random() - 0.5) * 30, L.shard.y - 20, d.amount, 0);
+      impactAt(L.shard.x, L.shard.y, d.amount);
       addTrauma(tier.trauma);
       const el = document.querySelector(".shard-rock");
       if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
@@ -267,16 +273,16 @@ onGameEvent((type, d) => {
     const who = S.players[d.player];
     later(delay + 120, () => {
       addTrauma(0.85);
-      for (let k = 0; k < 3; k++) sparkle(SHARD_AT.x + (k - 1) * 30, SHARD_AT.y + (k - 1) * 20, 22);
-      impactAt(SHARD_AT.x, SHARD_AT.y, 14);
+      for (let k = 0; k < 3; k++) sparkle(L.shard.x + (k - 1) * 30, L.shard.y + (k - 1) * 20, 22);
+      impactAt(L.shard.x, L.shard.y, 14);
       banner(`${who.name} claims the big shard`);
       callout(`${d.drawn ? `+${d.drawn} card${d.drawn > 1 ? "s" : ""}` : "No card"}${d.extra ? " · " + d.extra : ""}`);
     });
   } else if (type === "champPhase") {
     banner(`Boss Level: ${BOSS_PHASES[d.phase]}`);
-    floatText(720, sideOf(d.player) === "bottom" ? 900 : 120, BOSS_PHASES[d.phase], "#ff8a5e");
+    floatText(L.midX, L.words[sideOf(d.player)], BOSS_PHASES[d.phase], "#ff8a5e");
   } else if (type === "manaToken") {
-    floatText(sideOf(d.player) === "bottom" ? 223 : 1203, sideOf(d.player) === "bottom" ? 470 : 250, "+1 MANA", "#ffd27a", true);
+    floatText(L.mana[sideOf(d.player)].x, L.mana[sideOf(d.player)].y, "+1 MANA", "#ffd27a", true);
   } else if (type === "homeShard") {
     U.homeShardGift = { player: d.player, name: DATA.homeShards[d.id].name, at: now };   // the turn banner says it, below
   } else if (type === "turn") {
@@ -299,12 +305,12 @@ onGameEvent((type, d) => {
     setTimeout(() => {
       const el = document.querySelector(`#board [data-uid="${d.card.uid}"]`);
       const side = sideOf(d.player);
-      const at = el ? { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 } : { x: 720, y: L[side].chars + FIELD_H / 2 };
+      const at = el ? { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 } : { x: L.midX, y: L[side].chars + FIELD_H / 2 };
       sparkle(at.x, at.y, d.card.type === "Spell" ? 22 : 14);
     }, 0);
   } else if (type === "countered") {
     banner(`${d.by.name}: ${d.card.name} is countered`);
-    sparkle(720, 430, 22);
+    sparkle(L.mid.x, L.mid.y, 22);
   } else if (type === "death") {
     shatter(d.uid, delay, d.group);
     reactToDeath(d.uid, delay);

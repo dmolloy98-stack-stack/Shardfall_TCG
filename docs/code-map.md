@@ -171,7 +171,7 @@ their own story or coaching, then hand over to the same engine.
 | How the game plays: turns, phases, combat, winning | turns and phases `js/rules-turns.js`; attacking (`declareAttack`), blocking (`chooseBlocks`), fights (`resolveAttacker`, `fight`, `shareBlow`; one at a time on a screen: `fightStep`, paced by `paceFights()` in `js/battle.js`), damage and winning `js/rules-combat.js`; playing cards and choices `js/rules-play.js`; the core `js/engine.js` |
 | How smart the computer is, or how each world's deck plays | `js/ai.js` (`PLAN_DEPTH`; attacks `aiPlanAttack()`, blocks `aiChooseBlocks()`, danger of a counter-attack `threatAgainst()`); each world's style is `data/ai_styles.csv` |
 | What a champion says, or how the computer plays it | `js/champions.js` (`CHAMPIONS`, keyed by the champion card's CardID); the speech bubbles are in `js/campaign.js` |
-| Layout, phone layout | `js/ui.js` (the screen state `U`, screens, phone layout); what is drawn on the table is `js/board.js` (special pieces: `js/board-marks.js`), taps and drags `js/input.js`; picking attackers and blockers before they are sent, and their badges, `js/battle.js` |
+| Layout, phone layout | `js/layout.js` (where everything sits, `L`; the phone table, `phoneLayout()`; fitting the screen, `fitStage()`); `js/ui.js` (the screen state `U`, screens); what is drawn on the table is `js/board.js` (special pieces: `js/board-marks.js`), taps and drags `js/input.js`; picking attackers and blockers before they are sent, and their badges, `js/battle.js` |
 | A card's picture | its recipe in `js/art-<world>.js` (`js/art-champions.js` for champions), the kit in `js/art-kit.js`, the movements in `css/style.css` ("card pictures"); how to: `docs/line-art.md` |
 | How a card looks (frames, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
 | Pop-up windows: card details, game menu, choices, full log, Settings | `js/panels.js` (`openModal()`, `showDetail()`, `showSettings()`) |
@@ -181,7 +181,7 @@ their own story or coaching, then hand over to the same engine.
 | The falling-shards menu background | `js/storm.js` |
 | Animations and feedback | `js/fx.js` and `css/style.css`; the words that float up from a character are `float_…` rows in `data/ui_text.csv`, their colours `FLOATS` in `js/table-effects.js` |
 | Cards moving between deck, hand, table and graveyard; health counting | `js/motion.js` (`motionAfterRender()`, called at the end of `render()`) |
-| Where things sit on the table, and card sizes | `L`, `FIELD_W`, `BACK_W` at the top of `js/ui.js` |
+| Where things sit on the table, and card sizes | `L` (`DESK`, `SMALL` or `phoneLayout()`), `FIELD_W`, `BACK_W`, `charX()`, `handPos()`, `plateCenter()` in `js/layout.js` |
 | Spots that light up while you drag a card | `setPlacing()` in `js/input.js` (stage classes `placing-…` in `css/style.css`) |
 | Health bar and big hits (white chunk, red screen edges, fresh cracks) | `hpBarHTML()`, `bigHit()`, `BIG_HIT` in `js/board.js`; the chunk drains in `js/motion.js` |
 | The computer aims before it acts | `aiDecide()` in `js/ai.js` picks the move without making it (`aiStep()` is decide-and-do); `scheduleAI()` in `js/ui.js` shows `aiAim()` (`js/fx.js`) first |
@@ -202,7 +202,7 @@ their own story or coaching, then hand over to the same engine.
 | Battle log panel, computer speed | `logPanelHTML()`, `showLog()` in `js/board.js`, `AI_SPEEDS` in `js/ui.js`; both are in Settings |
 | Colours and sizes | `css/style.css`; the board skins are `css/skins.css` (loaded right after it) |
 | Deck codes (a deck as one line of text, to share) | `deckCode()`, `readDeckCode()` and the window `showDeckCode()` in `js/decks.js`; its buttons are `data-dc` in the window's click handler in `js/panels.js`; words are the `deckcode_…` rows in `data/ui_text.csv` |
-| Where the table's fixed buttons sit (Menu, phase, Pass turn, the other hand) | `L` in `js/ui.js` (with `boxStyle()`), used by `render()` in `js/board.js` |
+| Where the table's fixed buttons sit (Menu, phase, Pass turn, the other hand) | `L` in `js/layout.js` (with `boxStyle()` in `js/ui.js`), used by `render()` in `js/board.js` |
 | The screen state `U` (everything the screen remembers) | declared in full, with notes, in `js/ui.js` |
 | A new menu button | `index.html`, then one line in `MENU_BUTTONS` in `js/menu.js` (the menu has one click handler) |
 | A new kind of match (a shake-up mode, Play a Friend) | one row in `MATCH_TYPES` in `js/ui.js` (pass-the-device screen, counts toward progress, champion speech, tutorial-run), read through `matchRule()` |

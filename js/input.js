@@ -19,13 +19,6 @@ function handDown(e) {
   el.classList.add("held");   // the card lifts toward you as soon as you touch it
   el.setPointerCapture?.(e.pointerId);
 }
-// Where a card being dragged can go: the frontline for characters, the backline for
-// areas and equipment, anywhere on the table for spells.
-function dropZone(c) {
-  if (c.type === "Character") return { left: 720 - L.frontW / 2 - 12, top: L.bottom.chars - 8, width: L.frontW + 24, height: FIELD_H + 16 };
-  if (c.type === "Spell") return { left: 24, top: 70, width: 1392, height: 650 };
-  return { left: L.backX - 8, top: L.bottom.backline - 8, width: RULES.maxBackline * L.slot + 6, height: BACK_H + 16 };
-}
 // While a card is dragged, the spots it can go light up: the border of your front row for a
 // character, your empty back-row slots for an area or equipment (and your characters, which
 // equipment can also go on). They are stage classes, so a redraw mid-drag keeps them.
@@ -56,7 +49,7 @@ function handMove(e) {
     if (c.type === "Spell") {   // a spell can be let go of anywhere on the table
       drag.hint = document.createElement("div");
       drag.hint.className = "drop-hint spell";
-      for (const [k, v] of Object.entries(dropZone(c))) drag.hint.style[k] = v + "px";
+      for (const [k, v] of Object.entries(L.spell)) drag.hint.style[k] = v + "px";
       $("#stage").appendChild(drag.hint);
     } else setPlacing(c);   // the spots it can go light up
     drag.last = pt;
@@ -69,7 +62,7 @@ function handMove(e) {
     drag.last = pt;
     drag.ghost.style.transform = `scale(1.12) rotate(${drag.tilt.toFixed(1)}deg)`;
     // back over the hand, letting go puts the card back
-    const back = pt.y >= 740;
+    const back = pt.y >= L.hand.line;
     drag.ghost.classList.toggle("invalid", back);
     drag.hint?.classList.toggle("off", back);
     $("#stage").classList.toggle("placing-off", back);
@@ -91,12 +84,11 @@ function handUp(e) {
   const charEl = under?.closest('.field-card[data-side="bottom"]');
   const c = d.card;
   if (c.type === "Equipment") {
-    const inEquipRow = pt.x >= L.backX - 10 && pt.x <= L.backX + RULES.maxBackline * L.slot && pt.y >= L.bottom.backline - 10 && pt.y <= L.bottom.backline + BACK_H + 10;
     if (charEl) act(() => move("play", c.uid, { target: { uid: Number(charEl.dataset.uid) } }));
-    else if (inEquipRow) act(() => move("play", c.uid, { toField: true }));
-    else if (pt.y < 740 && active().field.chars.length) { U.armed = { uid: c.uid, from: "hand" }; render(); }
+    else if (inBackRow(pt)) act(() => move("play", c.uid, { toField: true }));
+    else if (pt.y < L.hand.line && active().field.chars.length) { U.armed = { uid: c.uid, from: "hand" }; render(); }
     else render();
-  } else if (pt.y < 740) act(() => move("play", c.uid));
+  } else if (pt.y < L.hand.line) act(() => move("play", c.uid));
   else render();
 }
 
@@ -143,6 +135,7 @@ $("#board").addEventListener("click", e => {
   if (a === "char") return clickChar(uid);
   if (a === "token") { if (human) act(() => move("token")); return; }
   if (a === "grave") return showGrave(S.players[Number(el.dataset.player)]);
+  if (a === "event") return showEvent();
   if (a === "champ") return showChampion(S.players[Number(el.dataset.player)]);
   if (a === "shard") {
     if (!(humanPlanning() && planShard())) showShard();
@@ -268,9 +261,9 @@ addEventListener("pointerup", e => {
   const d = dragAtk; dragAtk = null;
   if (!d.moved) return;
   U.dragAttackAt = performance.now();   // the click that follows this release is ignored
-  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.field-card.attackable, .plate, .face-btn, .shard-rock');
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.field-card.attackable, .plate, .si-player, .face-btn, .shard-rock');
   if (!over) { render(); return; }
-  const top = over.classList.contains("plate") ? Number(over.dataset.player) !== S.active : true;
+  const top = over.matches(".plate, .si-player") ? Number(over.dataset.player) !== S.active : true;
   if (!top) { render(); return; }
   planDrop(d.uid, over.classList.contains("shard-rock") ? "shard" : over.classList.contains("field-card") ? "char" : "player", Number(over.dataset.uid));
 });

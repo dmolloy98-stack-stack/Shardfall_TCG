@@ -10,36 +10,7 @@ const sideOf = idx => (idx === viewIdx() ? "bottom" : "top");
 const humanTurn = () => S && !S.over && isHere(active()) && !U.curtain;
 // A target choice the person here has to make, which can come up on the other player's turn (IP Man).
 const humanTarget = () => S && !S.over && !U.curtain && S.pending?.kind === "target" && isHere(S.players[S.pending.owner]);
-// Characters are spaced out evenly and squeeze together when there are many (there is no limit).
-function charStep(n) { return Math.min(L.charStep, (L.frontW - FIELD_W) / Math.max(1, n - 1)); }
-function charX(i, n) { const step = charStep(n); return L.midX - ((n - 1) * step + FIELD_W) / 2 + i * step; }
-// On a small screen the hand is drawn bigger, since it has the room.
-const PHONE_HAND = { w: 124, h: 176, font: 13, y: 722 };
-function handPos(i, n) {
-  const cw = U.small ? PHONE_HAND.w : CARD_W;
-  const spacing = Math.min(U.small ? 150 : 105, (U.small ? 1280 : 800) / Math.max(1, n));
-  const x = W / 2 - cw / 2 - ((n - 1) * spacing) / 2 + i * spacing;
-  const d = x + cw / 2 - W / 2;
-  return { x, y: (U.small ? PHONE_HAND.y : L.handY) + Math.abs(d) * (U.small ? 0.03 : 0.05), rot: d * 0.0007 };
-}
-// Center of a character on the stage, for floating numbers.
-function charCenter(uid) {
-  for (const p of S.players) {
-    const i = p.field.chars.findIndex(c => c.uid === uid);
-    if (i >= 0) return { x: charX(i, p.field.chars.length) + FIELD_W / 2, y: L[sideOf(p.idx)].chars + FIELD_H / 2 };
-  }
-  const el = document.querySelector(`.field-card[data-uid="${uid}"]`);
-  if (el) return { x: el.offsetLeft + FIELD_W / 2, y: el.offsetTop + FIELD_H / 2 };
-  return { x: W / 2, y: H / 2 };
-}
-// The part of the table a phone held sideways shows: everything but the top and bottom strips.
-const PHONE_CROP = { top: 66, h: 868 };
-function plateCenter(idx) {
-  // On a phone the players' health sits beside the table, so effects aimed at a player
-  // land at the table's left edge, next to it.
-  if (U.phone) return sideOf(idx) === "top" ? { x: 90, y: PHONE_CROP.top + 50 } : { x: 90, y: PHONE_CROP.top + PHONE_CROP.h - 50 };
-  return sideOf(idx) === "top" ? { x: 570, y: 40 } : { x: 570, y: 960 };
-}
+// Where cards and players sit (charX, handPos, plateCenter, ...): js/layout.js.
 
 // Each player has a color; the turn crystal glows in the color of whoever's turn it is.
 const PLAYER_COLORS = ["#4cc9f0", "#ff5d8f"];
@@ -142,9 +113,10 @@ function fieldHTML(p, side) {
 
   // support row: areas and stored equipment together, in the order they were placed
   const support = [...p.field.areas, ...p.field.equips].sort((a, b) => (a.placed ?? 0) - (b.placed ?? 0));
-  for (let i = 0; i < RULES.maxBackline; i++) {
+  const slots = L.phone ? Math.min(support.length + 1, RULES.maxBackline) : RULES.maxBackline;   // a phone shows only the next free place, and only while you drag a card there
+  for (let i = 0; i < slots; i++) {
     const c = support[i];
-    const x = L.backX + i * L.slot;
+    const x = backX(i, c ? support.length : support.length + 1);
     if (!c) { h += `<div class="slot" data-side="${side}" style="left:${x}px;top:${y.backline}px"></div>`; continue; }
     if (c.type === "Area") {
       const tgt = humanPending && pd.kind === "target" && pd.targetType === "area";
@@ -152,7 +124,7 @@ function fieldHTML(p, side) {
       h += `<div class="small-card${tgt ? " targetable" : ""}${usable ? " activatable" : ""}" data-act="area" data-uid="${c.uid}" style="left:${x}px;top:${y.backline}px">${cardHTML(c)}${eotBadge(c, p.idx)}</div>`;
     } else {
       const armed = U.armed?.uid === c.uid;
-      h += `<div class="small-card${armed ? " armed" : ""}" data-act="equip" data-uid="${c.uid}" data-player="${p.idx}" style="left:${x}px;top:${y.backline}px">${cardHTML(c)}${side === "bottom" ? `<div class="attach-cost">Attach: ${equipCost(c, p, null, true)} mana</div>` : ""}</div>`;
+      h += `<div class="small-card${armed ? " armed" : ""}" data-act="equip" data-uid="${c.uid}" data-player="${p.idx}" style="left:${x}px;top:${y.backline}px">${cardHTML(c)}${side === "bottom" ? `<div class="attach-cost">${L.phone ? "" : "Attach: "}${equipCost(c, p, null, true)} mana</div>` : ""}</div>`;
     }
   }
   h += `<div class="zone-label back-label" style="left:${L.backX - 22}px;top:${y.backline}px;height:${BACK_H}px" title="Areas and equipment">${esc(BACKLINE())}</div>`;
@@ -199,7 +171,7 @@ function fieldHTML(p, side) {
     const said = c.tired ? "sr_tired" : cls.includes("ready") ? (blocking ? "sr_can_block" : "sr_ready") : "";
     const state = said ? `<span class="sr-only">${esc(T(said))}</span>` : "";
     const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
-    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
+    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n, side)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
 }

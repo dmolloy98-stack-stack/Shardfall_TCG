@@ -31,6 +31,7 @@ On each one, check:
 - [ ] Attacking works (tap your character, then the enemy).
 - [ ] The computer's turn plays out and comes back to you.
 - [ ] Settings opens; Heavy effects on and off both look right.
+- [ ] The whole hand is on the screen, the notch covers nothing you tap, and cards can be dragged.
 - [ ] Turning the phone upright shows the "turn sideways" message, and back again works.
 - [ ] After one visit: switch the phone to aeroplane mode and reload. The game should still open.
 - [ ] The text is readable without zooming.
