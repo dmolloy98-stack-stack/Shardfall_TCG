@@ -1556,11 +1556,28 @@ html.intro-on .menu-inner { visibility: hidden; }
   .camp-stop b { align-self: end; margin: 0; } .camp-stop > span { grid-column: 2; align-self: start; } .camp-stop .btn { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
   .camp-stop + .camp-stop::before { right: auto; left: 40px; top: -12px; width: 30px; rotate: 90deg; }
 }
-@media (max-height: 520px) and (orientation: landscape) { .camp-map { margin: 8px 0; gap: 0 20px; } .camp-stop:nth-child(even) { margin-top: 0; } .camp-stop + .camp-stop::before { rotate: 0deg; width: 24px; } }
+/* A phone held sideways: the whole map and its Fight button fit without scrolling. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal-box:has(.camp-map) { padding: 14px 20px; }
+  .modal-box:has(.camp-map) .sub { display: none; }
+  .camp-deck { position: absolute; top: 14px; right: 20px; margin: 0; }
+  .camp-map { margin: 12px 0 0; gap: 0 20px; }
+  .camp-stop:nth-child(even) { margin-top: 0; }
+  .camp-stop .stop-pic { width: min(100%, 23vh); }
+  .camp-stop + .camp-stop::before { rotate: 0deg; top: 10vh; right: calc(50% + 12vh); width: calc(100% + 20px - 24vh); }
+  .modal-box:has(.camp-map) .detail-actions { margin-top: 4px; }
+}
 .camp-done { color: var(--brass); font-style: italic; }
 .camp-reset { margin-left: auto; }
 .camp-intro { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; align-items: center; text-align: center; }
 @media (max-width: 640px) { .camp-intro { grid-template-columns: 1fr; justify-items: center; } .camp-intro .stop-pic { width: 200px; } }
+@media (max-height: 520px) and (orientation: landscape) {   /* ...and its Begin button too */
+  .modal-box:has(.camp-intro) { padding: 14px 20px; }
+  .camp-intro { grid-template-columns: minmax(0, 52vh) minmax(0, 1fr); gap: 18px; }
+  .camp-intro .stop-pic { width: 100%; }
+  .camp-intro :is(.camp-story, .camp-scene, .camp-says) { margin: 5px auto; line-height: 1.35; }
+  .camp-intro .detail-actions { margin-top: 4px; position: sticky; bottom: -15px; padding: 4px 0 15px; background: #161a42; }   /* always in sight on the smallest phones */
+}
 .camp-step { margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8em; }
 .camp-story { font-style: italic; line-height: 1.45; margin: 12px auto 16px; max-width: 34em; }
 .camp-story.end { margin: 4px auto 10px; max-width: 30em; }

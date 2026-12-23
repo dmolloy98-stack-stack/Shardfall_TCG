@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 99: **Update 99** (2026-12-23): Hits land with a comic burst, and each world throws its own things: bananas, bones, petals, turnips, cubes. The five older boards (Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield and War Map) are redrawn to match the cards. The big shard cracks the table with inked splits. How to play has new pictures.
+Update 100: **Update 100** (2026-12-23): On a phone held sideways, the campaign map and its Fight button fit on the screen without scrolling.
+
+**Update 99** (2026-12-23): Hits land with a comic burst, and each world throws its own things: bananas, bones, petals, turnips, cubes. The five older boards (Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield and War Map) are redrawn to match the cards. The big shard cracks the table with inked splits. How to play has new pictures.
 
 **Update 98** (2026-12-23): Winning and losing have their own scenes: your champion celebrates or takes the loss in its own way, at its own home. The Campaign is a map now, with each champion waiting in its own world. The menu doors, deck choice and all 16 trophies have pictures. Every tribe, class and world has a drawn badge, and the emoji are gone. The whole menu fits on one screen on a phone held sideways. Shardfall has an app icon for your home screen. Windows, tabs, tiles, banners and speech bubbles match the cards.
-
-**Update 97** (2026-12-23): On a phone held sideways the table fills the whole screen and the cards are almost twice as big. Health, mana, deck and graveyard are in panels at the left. Tap the headstone to look inside a graveyard. The tutorial uses the bigger phone table too, and its Done blocking button is full size.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

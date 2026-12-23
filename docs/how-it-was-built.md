@@ -585,4 +585,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 99): every board is two pictures and a gap; hits by world.
+Last checked: 2026-12-23 (PR 100): the campaign map fits a sideways phone.

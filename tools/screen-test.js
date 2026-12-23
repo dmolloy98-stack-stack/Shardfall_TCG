@@ -688,6 +688,17 @@ const PHONE_TESTS = [
   ['phone: the menu fits the screen sideways', async ({ pg }) => {
     expect(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the menu is wider than the screen');
   }],
+  ["phone: the campaign map's Fight button and the story window's Begin button show without scrolling", async ({ pg }) => {
+    const shows = sel => pg.evaluate(sel => { const b = document.querySelector(sel).getBoundingClientRect(), m = document.querySelector('.modal-box').getBoundingClientRect(); return b.height > 0 && b.bottom <= m.bottom; }, sel);
+    for (const [width, height] of [[844, 390], [956, 370], [667, 331]]) {
+      await pg.setViewportSize({ width, height });
+      await pg.evaluate(() => { PREFS.set('campaign', 2); showCampaign(); });
+      expect(await shows('[data-camp="2"]'), `Fight is out of sight at ${width} x ${height}`);
+      await pg.evaluate(() => playCampaignMatch(2));
+      expect(await shows('[data-camp-go]'), `Begin is out of sight at ${width} x ${height}`);
+      await pg.evaluate(() => closeModal());
+    }
+  }],
   ['phone: a match starts and the table fits', async ({ pg }) => {
     await quickMatch(pg);
     const b = await pg.locator('#stage').boundingBox();
