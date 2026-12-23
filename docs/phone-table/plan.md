@@ -2,7 +2,8 @@
 
 Status: **DISCONTINUED. Kept for reference only; not in the game and not being built.**
 On 11 November 2026 the owner decided the current phone layout is good enough. The demo page
-on claude.ai was deleted. This page and `prototype.js` stay in case the idea is revived. If it
+on claude.ai was deleted. On 23 December 2026 the owner picked a bigger sideways phone table, built
+as a second layout of the same drawing (`phoneLayout()` in `js/layout.js`), not from this plan. This page and `prototype.js` stay in case the idea is revived. If it
 is, the prototype proved it works, and the plan below says how it would be built.
 
 ![The prototype on an 844×390 phone](prototype-844x390.png)

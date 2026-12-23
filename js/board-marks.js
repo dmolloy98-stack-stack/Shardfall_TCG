@@ -7,8 +7,7 @@
 
 // The big shard (js/rules-shard.js): a tall crystal in the middle band, left of
 // the phases, glowing purple, blue and green. It cracks more as it loses health. When it lands, the
-// table cracks open from that spot and stays cracked, glowing, for the rest of the match.
-const SHARD_AT = { x: 365, y: 398 };
+// table cracks open from that spot (L.shard, js/layout.js) and stays cracked, glowing, for the rest of the match.
 function shardHTML(human) {
   const sh = S.shard;
   if (!sh) return "";
@@ -16,7 +15,7 @@ function shardHTML(human) {
   const landing = now - (U.shardFellAt || 0) < 1300, hit = now - (U.shardHitAt || 0) < 400;
   const attackable = humanPlanning() && !!aimedPlan() && !!S.shard;   // js/battle.js, as planShard() reads it
   return `<button type="button" class="shard-rock${attackable ? " attackable" : ""}${landing ? " landing" : ""}${hit ? " hit" : ""}" data-act="shard"
-    style="left:${SHARD_AT.x - 40}px;top:${SHARD_AT.y - 66}px;--age:-${landing ? (now - U.shardFellAt).toFixed(0) : 0}ms" aria-label="The big shard: ${sh.health} of ${sh.max} health. Break it to claim it.">
+    style="left:${L.shard.x - 40}px;top:${L.shard.y - 66}px;--age:-${landing ? (now - U.shardFellAt).toFixed(0) : 0}ms" aria-label="The big shard: ${sh.health} of ${sh.max} health. Break it to claim it.">
     ${bigShardSVG(cracks)}
     <b class="sr-hp">${sh.health}</b></button>${shardCta()}`;
 }
@@ -25,7 +24,7 @@ function shardCta() {
   if (!humanPlanning() || !active().field.chars.some(canAttack)) return "";
   const x = aimedPlan(), a = x && findChar(x.uid)?.c;
   const text = !a ? T("shard_cta_pick") : x.at === "shard" ? T("shard_cta_undo", { name: a.name }) : T("shard_cta_send", { name: a.name });
-  return `<div class="shard-cta${a ? " on" : ""}" style="left:${SHARD_AT.x - 110}px;top:${SHARD_AT.y - 104}px" aria-hidden="true">${esc(text)}</div>`;
+  return `<div class="shard-cta${a ? " on" : ""}" style="left:${L.shard.x - (L.phone ? 48 : 110)}px;${L.phone ? `bottom:${L.h - L.shard.y + 68}px` : `top:${L.shard.y - 104}px`}" aria-hidden="true">${esc(text)}</div>`;
 }
 // The cracks in the table: drawn once per match from the match seed, so they don't jump around.
 function scarPaths() {
@@ -35,7 +34,7 @@ function scarPaths() {
   const paths = [];
   const crack = (x, y, ang, len, width, depth) => {
     let d = `M${x.toFixed(0)} ${y.toFixed(0)}`, walked = 0;
-    while (walked < len && x > -20 && x < W + 20 && y > -20 && y < H + 20) {
+    while (walked < len && x > -20 && x < L.w + 20 && y > -20 && y < L.h + 20) {
       ang += (rnd() - 0.5) * 0.9;
       const step = 30 + rnd() * 50;
       x += Math.cos(ang) * step; y += Math.sin(ang) * step * 0.8; walked += step;
@@ -44,17 +43,17 @@ function scarPaths() {
     }
     paths.push({ d, w: width.toFixed(1), k: paths.length });
   };
-  for (let i = 0; i < 11; i++) crack(SHARD_AT.x, SHARD_AT.y, (i / 11) * Math.PI * 2 + rnd() * 0.4, 700 + rnd() * 700, 3.2, 0);
+  for (let i = 0; i < 11; i++) crack(L.shard.x, L.shard.y, (i / 11) * Math.PI * 2 + rnd() * 0.4, 700 + rnd() * 700, 3.2, 0);
   U.scar = { game: S, paths };
   return paths;
 }
 function scarHTML() {
   if (!S.shardFell) return "";
   const age = performance.now() - (U.shardFellAt || 0);
-  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${W} ${H}" style="--age:-${Math.min(age, 2200).toFixed(0)}ms" aria-hidden="true">
-    <defs><linearGradient id="scar-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="#b45cff"/><stop offset="0.45" stop-color="#4fb8ff"/><stop offset="1" stop-color="#4dffa6"/></linearGradient>
-    <radialGradient id="scar-glow" cx="${SHARD_AT.x / W}" cy="${SHARD_AT.y / H}" r="0.75"><stop offset="0" stop-color="#9a6bff" stop-opacity="0.32"/><stop offset="0.5" stop-color="#3fa0ff" stop-opacity="0.12"/><stop offset="1" stop-color="#3dffa0" stop-opacity="0.04"/></radialGradient></defs>
-    <rect class="scar-tint" width="${W}" height="${H}" fill="url(#scar-glow)"/>
+  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${L.w} ${L.h}" style="--age:-${Math.min(age, 2200).toFixed(0)}ms" aria-hidden="true">
+    <defs><linearGradient id="scar-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${L.w}" y2="${L.h}"><stop offset="0" stop-color="#b45cff"/><stop offset="0.45" stop-color="#4fb8ff"/><stop offset="1" stop-color="#4dffa6"/></linearGradient>
+    <radialGradient id="scar-glow" cx="${L.shard.x / L.w}" cy="${L.shard.y / L.h}" r="0.75"><stop offset="0" stop-color="#9a6bff" stop-opacity="0.32"/><stop offset="0.5" stop-color="#3fa0ff" stop-opacity="0.12"/><stop offset="1" stop-color="#3dffa0" stop-opacity="0.04"/></radialGradient></defs>
+    <rect class="scar-tint" width="${L.w}" height="${L.h}" fill="url(#scar-glow)"/>
     ${scarPaths().map(p => `<path class="scar-ink" d="${p.d}" pathLength="1" style="stroke-width:${(+p.w + 4).toFixed(1)};--k:${p.k}"/><path class="scar-line" d="${p.d}" pathLength="1" style="stroke-width:${p.w};--k:${p.k}"/>`).join("")}</svg>`;
 }
 function showShard() {
@@ -102,14 +101,12 @@ function wardHTML(p) {
 function wardHit(i) {
   wardState.hitAt[i] = performance.now();
   wardState.hits[i] = (wardState.hits[i] || 0) + 1;
-  const el = document.querySelector(`.plate[data-player="${i}"] .life`);
-  const old = el?.querySelector(".ward");
-  if (old) old.outerHTML = wardHTML(S.players[i]);
+  for (const old of document.querySelectorAll(`.plate[data-player="${i}"] .ward, .si-player[data-player="${i}"] .ward`)) old.outerHTML = wardHTML(S.players[i]);
 }
 // The shell breaks: its shards fall away from the gem.
 function wardBreak(i) {
   if (REDUCED_MOTION || !S) return;
-  const at = LIFE_CRYSTAL(i);
+  const at = lifeCenter(i);
   for (let k = 0; k < 14; k++) {
     const a = (k / 14) * Math.PI * 2, r = 40 + Math.random() * 50;
     fxDiv("life-chip", `left:${at.x + Math.cos(a) * 26}px;top:${at.y + Math.sin(a) * 30}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r + 40}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${k % 2 ? "#dff6ff" : "#8fd8ff"};--s:${0.5 + Math.random() * 0.6}`, 900);

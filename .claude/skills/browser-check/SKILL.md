@@ -27,7 +27,7 @@ plays a computer-vs-computer match to round 4, saves `desk-menu.png`, `desk-tabl
 
 It also runs the **"can you read it?" check** (`tools/readability.js`) on the menu and the table:
 - **small text:** board text under 10 px as designed (the board is 1440x1000 and shrinks to fit;
-  `boardScale` says how much, 0.38 on a landscape iPhone), other text under 9 px on screen;
+  `boardScale` says how much, about 0.7 on a landscape iPhone, whose table has its own layout), other text under 9 px on screen;
 - **overlapping text:** the words of two separate pieces drawn on top of each other;
 - **cut off:** text past the screen's edge that can't be scrolled to.
 Decorations (`aria-hidden`), passing effects and moving pieces are left out. Hand cards are

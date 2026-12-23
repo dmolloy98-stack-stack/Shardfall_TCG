@@ -44,6 +44,36 @@ async function centre(pg, selector) {
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
 }
 
+// Does what each lesson of the tutorial asks, all the way to the end, as a player would.
+async function everyLesson(pg) {
+  await pg.evaluate(() => document.querySelector('#btn-tutorial').click());
+  await pg.waitForFunction(() => U.tutorial && S);
+  let step = -1, since = Date.now();
+  for (;;) {
+    const now = await pg.evaluate(() => {
+      const st = tutStep(), mid = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      const els = (st.target?.() || []).filter(e => e && e.getBoundingClientRect), first = els[0];
+      const onto = els.find(e => e.classList.contains('field-card')) || document.querySelector('#board');
+      return { i: TUT.i, button: !!document.querySelector('[data-coach="do"]'), final: !!st.final, next: !!st.next, modal: !document.getElementById('modal').hidden,
+        at: first && mid(first.getBoundingClientRect()), hand: !!first?.classList.contains('hand-card'),
+        onto: mid(onto.getBoundingClientRect()), low: document.querySelector('#board').getBoundingClientRect().height * 0.12 };
+    });
+    if (now.final) break;
+    if (now.i !== step) { step = now.i; since = Date.now(); }
+    expect(Date.now() - since < 25000, `the lesson is stuck at step ${step}`);
+    if (now.modal) await pg.keyboard.press('Escape');
+    else if (now.next) await pg.evaluate(() => tutNext());
+    else if (now.button) await pg.click('[data-coach="do"]').catch(() => {});   // a phone: the step's button is in the coach's panel
+    else if (now.hand) {
+      const to = { x: now.onto.x, y: now.onto.y + (await pg.evaluate(() => tutStep().target().some(e => e?.classList?.contains('field-card'))) ? 0 : now.low) };
+      await pg.mouse.move(now.at.x, now.at.y); await pg.mouse.down();
+      await pg.mouse.move((now.at.x + to.x) / 2, (now.at.y + to.y) / 2, { steps: 4 }); await pg.mouse.move(to.x, to.y, { steps: 4 }); await pg.mouse.up();
+    } else if (now.at) await pg.mouse.click(now.at.x, now.at.y);
+    await pg.waitForTimeout(450);
+  }
+  expect(await pg.evaluate(() => S.over), 'the lesson ended before the match did');
+}
+
 const TESTS = [
   ['menu: opens with the three doors and the version line', async ({ pg }) => {
     for (const id of ['#btn-campaign', '#door-quick', '#door-two', '#btn-version']) expect(await pg.isVisible(id), `${id} is not shown`);
@@ -530,33 +560,7 @@ const TESTS = [
     await pg.waitForFunction(() => window.__moved, null, { timeout: 5000 });
   }],
   // The whole lesson, with the mouse, always doing what the coach points at.
-  ['tutorial: every lesson can be done, all the way to "You won!"', async ({ pg }) => {
-    await pg.click('#btn-tutorial');
-    await pg.waitForFunction(() => U.tutorial && S);
-    let step = -1, since = Date.now();
-    for (;;) {
-      const now = await pg.evaluate(() => {
-        const st = tutStep(), mid = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-        const els = (st.target?.() || []).filter(e => e && e.getBoundingClientRect), first = els[0];
-        const onto = els.find(e => e.classList.contains('field-card')) || document.querySelector('#board');
-        return { i: TUT.i, final: !!st.final, next: !!st.next, modal: !document.getElementById('modal').hidden,
-          at: first && mid(first.getBoundingClientRect()), hand: !!first?.classList.contains('hand-card'),
-          onto: mid(onto.getBoundingClientRect()), low: document.querySelector('#board').getBoundingClientRect().height * 0.12 };
-      });
-      if (now.final) break;
-      if (now.i !== step) { step = now.i; since = Date.now(); }
-      expect(Date.now() - since < 25000, `the lesson is stuck at step ${step}`);
-      if (now.modal) await pg.keyboard.press('Escape');
-      else if (now.next) await pg.evaluate(() => tutNext());
-      else if (now.hand) {
-        const to = { x: now.onto.x, y: now.onto.y + (await pg.evaluate(() => tutStep().target().some(e => e?.classList?.contains('field-card'))) ? 0 : now.low) };
-        await pg.mouse.move(now.at.x, now.at.y); await pg.mouse.down();
-        await pg.mouse.move((now.at.x + to.x) / 2, (now.at.y + to.y) / 2, { steps: 4 }); await pg.mouse.move(to.x, to.y, { steps: 4 }); await pg.mouse.up();
-      } else if (now.at) await pg.mouse.click(now.at.x, now.at.y);
-      await pg.waitForTimeout(450);
-    }
-    expect(await pg.evaluate(() => S.over), 'the lesson ended before the match did');
-  }],
+  ['tutorial: every lesson can be done, all the way to "You won!"', async ({ pg }) => { await everyLesson(pg); }],
   ['deck builder: make a deck, add a card and save it', async ({ pg }) => {
     await pg.click('#btn-decks');
     await pg.click('[data-create]');
@@ -680,6 +684,7 @@ const TESTS = [
 ];
 
 const PHONE_TESTS = [
+  ['phone: every lesson of the tutorial can be done, all the way to "You won!"', async ({ pg }) => { await everyLesson(pg); }],
   ['phone: the menu fits the screen sideways', async ({ pg }) => {
     expect(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the menu is wider than the screen');
   }],
@@ -709,18 +714,91 @@ const PHONE_TESTS = [
     });
     expect(!miss.length, 'a tap just outside these misses them: ' + miss.join(', '));
   }],
-  ['phone: the GRAVE pile can be tapped a thumb-width to its left (not only its 29 px), without taking taps from the backline on its right', async ({ pg }) => {
+  ['phone: the cards are big, the whole hand is on the screen, and nothing covers the characters', async ({ pg }) => {
     await quickMatch(pg);
-    const r = await pg.evaluate(() => {
-      const el = document.querySelector('#board .pile.grave[data-player="0"]');
-      const b = el.getBoundingClientRect();
-      const at = (x, y) => { const h = document.elementFromPoint(x, y); return !!h && el.contains(h); };
-      const my = b.top + b.height / 2;
-      return { width: b.width, left: at(b.left - (44 - b.width) + 1, my), right: at(b.right + 3, my) };
+    const r = await pg.evaluate(async () => {
+      const put = (p, id, n) => { for (let i = 0; i < n; i++) p.field.chars.push(Object.assign(cardById(id), { owner: p.idx, equipped: [] })); };
+      put(S.players[0], 'gorilla', 5); put(S.players[1], 'chimp', 5); S.shardFell = true; S.shard = { health: 7, max: 10 }; render();
+      await new Promise(res => setTimeout(res, 700));
+      const box = q => [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect());
+      const cards = box('.field-card .card'), hand = box('.hand-card'), side = box('.si-player, #controls .btn');
+      const hits = (a, b) => a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+      return { w: Math.min(...cards.map(c => c.width)), hw: Math.min(...hand.map(c => c.width)), low: Math.max(...hand.map(c => c.bottom)) - innerHeight, high: Math.min(...cards.map(c => c.top)),
+        covered: [...cards, ...hand].filter(c => side.some(s => hits(c, s))).length, small: side.filter(s => s.height < 34).length, wide: document.querySelector('#stage').getBoundingClientRect().width - innerWidth };
     });
-    expect(r.left, 'a tap 44 px wide from the right edge of the GRAVE pile misses it (it is only ' + Math.round(r.width) + ' px wide)');
-    expect(!r.right, 'the GRAVE pile now catches taps on the backline slot to its right');
-    await pg.tap('#board .pile.grave[data-player="0"]', { position: { x: -5, y: 10 }, force: true }).catch(() => {});
+    expect(r.w >= 70, `the characters are only ${r.w.toFixed(0)} px wide`);
+    expect(r.hw >= 70, `the hand cards are only ${r.hw.toFixed(0)} px wide`);
+    expect(r.low < 12 && r.high > -4, `cards run off the screen (hand ${r.low.toFixed(0)} px below it, table ${r.high.toFixed(0)} px from the top)`);
+    expect(!r.covered, `${r.covered} cards are under the side panels or buttons`);
+    expect(!r.small, 'a side button is too small for a thumb');
+    expect(Math.abs(r.wide) < 2, 'the table does not fill the width of the screen');
+  }],
+  ['phone: a character, an area and equipment can be dragged onto the table', async ({ pg }) => {
+    await quickMatch(pg);
+    const ids = await pg.evaluate(() => {
+      const p = S.players[0]; p.mana = p.manaMax = 10; p.hand = ['simple_farmer', 'jungle', 'sword', 'bow'].map(id => Object.assign(cardById(id), { owner: 0 })); render();
+      return p.hand.map(c => c.uid);
+    });
+    const drag = async (uid, x, y) => {
+      await pg.waitForTimeout(600);
+      const b = await pg.locator(`.hand-card[data-uid="${uid}"]`).boundingBox();
+      await pg.mouse.move(b.x + b.width / 2, b.y + 40); await pg.mouse.down(); await pg.mouse.move(x, y, { steps: 6 }); await pg.mouse.up();
+    };
+    const row = await pg.evaluate(() => { const r = $('#stage').getBoundingClientRect(); return { mid: r.left + L.midX * U.scale, left: r.left + (L.x0 + 30) * U.scale, y: r.top + (L.bottom.chars + 80) * U.scale }; });
+    await drag(ids[0], row.mid, row.y);
+    await drag(ids[1], row.mid + 90, row.y);
+    await drag(ids[2], row.left, row.y);          // the left end of your row: kept in the back row
+    await pg.waitForTimeout(500);
+    const f = await pg.locator('.field-card[data-side="bottom"]').first().boundingBox();
+    await drag(ids[3], f.x + f.width / 2, f.y + f.height / 2);   // onto the character: attached
+    const r = await pg.evaluate(() => { const f = S.players[0].field; return { chars: f.chars.map(c => c.id), areas: f.areas.map(c => c.id), equips: f.equips.map(c => c.id), on: f.chars[0]?.equipped.map(c => c.id) }; });
+    expect(r.chars.includes('simple_farmer'), 'the character did not land');
+    expect(r.areas.includes('jungle'), 'the area did not land');
+    expect(r.equips.includes('sword'), 'equipment let go at the left end of the row was not kept in the back row');
+    expect(r.on?.includes('bow'), 'equipment let go on a character was not attached');
+  }],
+  ["phone: damage can be aimed at the other player's panel, and the headstone opens the graveyard", async ({ pg }) => {
+    await quickMatch(pg);
+    // Simple Wizard: 2 damage to a player or a character
+    const before = await pg.evaluate(() => {
+      const p = S.players[0], c = Object.assign(cardById('simple_wizard'), { owner: 0 });
+      p.mana = p.manaMax = 10; p.hand = [c]; render(); act(() => move('play', c.uid)); render();
+      return S.players[1].health;
+    });
+    expect(await pg.evaluate(() => S.pending?.kind === 'target' && document.querySelector('.si-player.opp').classList.contains('targetable')), "the other player's panel does not glow as a target");
+    await pg.tap('.si-player.opp .si-life');
+    await pg.waitForTimeout(300);
+    expect(await pg.evaluate(() => S.players[1].health) === before - 2, "tapping the other player's panel did not hit them");
+    const g = await pg.evaluate(() => { const r = document.querySelector('.si-player.me .si-grave').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y - 6 }; });
+    await pg.touchscreen.tap(g.x, g.y);   // a little above it: a thumb-sized area
+    expect(await modalOpen(pg), 'tapping the headstone did not open the graveyard');
+  }],
+  ["phone: an attacker can be dragged onto the other player's panel", async ({ pg }) => {
+    await quickMatch(pg);
+    const uid = await pg.evaluate(() => {
+      const c = Object.assign(cardById('simple_swordsman'), { owner: 0, equipped: [], round: 0 }); S.players[0].field.chars = [c]; S.players[1].field.chars = []; S.round = 5; S.phase = PHASE.BATTLE; render();
+      return canAttack(c) ? c.uid : 0;
+    });
+    expect(uid, 'the test character cannot attack');
+    await pg.waitForTimeout(600);
+    const mid = q => pg.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, q);
+    const a = await mid(`.field-card[data-uid="${uid}"]`), b = await mid('.si-player.opp .si-life');
+    await pg.mouse.move(a.x, a.y); await pg.mouse.down(); await pg.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 4 }); await pg.mouse.move(b.x, b.y, { steps: 4 });
+    expect(await pg.evaluate(() => AIM.on && !!AIM.over), 'the aiming arrow does not snap to the panel');
+    await pg.mouse.up(); await pg.waitForTimeout(150);
+    expect(await pg.evaluate(u => U.plan.some(x => x.uid === u && x.at !== 'shard'), uid), 'letting go on the panel did not add the attack');
+  }],
+  ['phone: turning the phone redraws the table for the new shape, and back', async ({ pg }) => {
+    await quickMatch(pg);
+    const at = () => pg.evaluate(() => ({ phone: !!L.phone, fits: $('#stage').getBoundingClientRect().right <= innerWidth + 1, x: document.querySelector('.hand-card').getBoundingClientRect().x }));
+    const a = await at(), vp = pg.viewportSize();
+    await pg.setViewportSize({ width: vp.height, height: vp.width }); await pg.waitForTimeout(500);
+    const b = await at();
+    await pg.setViewportSize(vp); await pg.waitForTimeout(900);
+    const c = await at();
+    expect(a.phone && !b.phone && c.phone, 'the phone table did not come and go with the turn');
+    expect(a.fits && b.fits && c.fits, 'the table goes off the screen after a turn');
+    expect(Math.abs(a.x - c.x) < 2, 'the hand is not back where it was');
   }],
   ['phone: the Close button in a card window can be hit just above and below its edge (thumb-sized area)', async ({ pg }) => {
     await quickMatch(pg);

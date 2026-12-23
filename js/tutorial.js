@@ -62,15 +62,17 @@ const onField = key => !!findChar(TUT.ids[key]);
 const handEl = key => $(`.hand-card[data-uid="${tid(key)}"]`);
 const fieldEl = key => $(`.field-card[data-uid="${tid(key)}"]`);
 const actEl = act => $(`[data-act="${act}"]`);
-const plateEl = idx => $(`.plate[data-player="${idx}"]`);
-const graveEl = idx => $(`.pile.grave[data-player="${idx}"]`);
+// On a phone the health, mana and graveyard are in the panels at the left (renderSideInfo, js/help.js).
+const plateEl = idx => $(`${U.phone ? ".si-player" : ".plate"}[data-player="${idx}"]`);
+const manaEl = idx => $(U.phone ? `.si-player[data-player="${idx}"] .si-mana` : `.mana[data-player="${idx}"]`);
+const graveEl = idx => $(`${U.phone ? ".si-grave" : ".pile.grave"}[data-player="${idx}"]`);
 const selectedEl = () => $(".field-card.selected");
-// A rectangle given in stage coordinates (the 1440x1000 board), as a screen rectangle.
+// A rectangle given in table units (js/layout.js), as a screen rectangle.
 function stageRect(x, y, w, h) {
   const r = $("#stage").getBoundingClientRect();
   return new DOMRect(r.left + x * U.scale, r.top + y * U.scale, w * U.scale, h * U.scale);
 }
-const yourTable = () => stageRect(300, L.bottom.chars - 6, 840, FIELD_H + 12);
+const yourTable = () => { const { left, right } = frontRow("bottom"), w = Math.min(840, right - left); return stageRect((left + right - w) / 2, L.bottom.chars - 6, w, FIELD_H + 12); };
 const targetUid = t => (t && typeof t === "object" ? t.uid : t);
 
 // The lessons themselves (TUT_STEPS) are in js/tutorial-steps.js, loaded right after this file.
@@ -161,8 +163,8 @@ function renderCoach() {
   const dim = !st.opp && !st.final;
 
   const progress = Math.round((TUT_STEPS.indexOf(st) / (TUT_STEPS.length - 1)) * 100);
-  // On phones the board's buttons are tiny, so the step's button is repeated here at full size.
-  const boardBtn = U.dock && !st.opp && (st.target?.() || []).find(x => x instanceof Element && ["phase", "face"].includes(x.dataset.act));
+  // On phones the table has no buttons of its own here, so the step's button is in the coach's panel.
+  const boardBtn = U.dock && (!st.opp || humanBlocking()) && (st.target?.() || []).find(x => x instanceof Element && ["phase", "attackgo", "blockdone"].includes(x.dataset.act));
   const doBtn = boardBtn && !boardBtn.disabled ? `<button type="button" class="btn btn-primary" data-coach="do" data-do="${boardBtn.dataset.act}">${esc(boardBtn.textContent.trim())}</button>` : "";
   let foot = "";
   if (st.final) {

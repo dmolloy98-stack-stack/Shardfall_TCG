@@ -249,8 +249,16 @@ didn't change are skipped, and unchanged pieces are kept. So a value that change
 timer, a random number) must never go into the HTML, or that region redraws on every frame and
 phones heat up.
 
-**Phones decide many choices.** The table is a fixed 1440x1000 board scaled to the screen, so the
-layout is the same everywhere. Tap targets are at least 44 pixels on screen. Looping effects are
+**One table, laid out twice.** On a computer the table is 1440x1000, scaled to the screen. On a phone
+held sideways that made a character 44 pixels wide, with a third of the screen empty (the owner, 23
+Dec 2026: "the screen is still pretty small when playing"). So `phoneLayout()` in `js/layout.js` places
+the same pieces for the phone's own size, about twice as big. It is not a second drawing: `render()`,
+the effects and the taps are shared, and every position comes from `L`. That is why it was a much
+smaller job than the phone-only table of Nov 2026 (`docs/phone-table/`), and why a position must
+never be written as a number in an effect. What the phone table leaves out (plates, piles, log,
+buttons) stays in the page, hidden, because the side panels read it and press it. (Dec 2026)
+
+**Phones decide many choices.** Tap targets are at least 44 pixels on screen. Looping effects are
 listed under "Heavy effects", which start off on touch screens, and everything rests ("dozes")
 after 20 seconds with nothing happening. These keep phones cool and the battery alive.
 
@@ -309,10 +317,11 @@ once. The badges (how a block ends, the damage still coming) are worked out on a
 like the other previews. (Nov 2026)
 
 **The Battle buttons sit beside Pass turn.** All attack, Attack with n and Clear, and Done blocking are
-drawn in the bottom bar, left of Pass turn (`L.battleBtns` in `js/ui.js`), not in the middle of the
-table, where they were too small to hit (the owner, 2 Dec 2026). On a phone with room beside the
-board they are repeated full size in the side column (`renderControls()` in `js/help.js`) and the
-table's copies are hidden, like the step and Pass buttons. A new Battle button needs both.
+drawn in the bottom bar, left of Pass turn (`L.battleBtns` in `js/layout.js`), not in the middle of the
+table, where they were too small to hit (the owner, 2 Dec 2026). On a phone held sideways they are
+in the side column (`renderControls()` in `js/help.js`) and the table's copies are hidden, like the
+step and Pass buttons. A new Battle button needs both, and a place in the tutorial coach's list of
+buttons (`boardBtn` in `js/tutorial.js`), which has no side column.
 
 **The browser's Back button is handled by `trackBackButton()` in `js/ui.js`.** The game is one page,
 so Back (and a phone's back swipe) used to leave it and lose the match. Any screen but the menu now
@@ -441,7 +450,8 @@ all the capabilities; adding another rule means restating all of them again, nev
   card's HTML holds only a marker (`<card-art>`), because full pictures in it slowed every redraw.
   `morphInto()` compares with `withoutArt()`, or an unchanged card would be rebuilt. Sound and
   painted art are still the owner's.
-- The current phone layout is good enough; the phone-only table is kept as a reference only.
+- The phone table is the sideways one that fills the screen, picked 23 Dec 2026 (option A). Playing
+  upright, like Stormbound (option B), is on hold. The phone-only table of Nov 2026 is a reference only.
 - Play a Friend will use Firebase; the counter window will always pause briefly online when the
   other player has spare mana, so the pause gives nothing away (21 Nov 2026).
 - Claude merges a pull request once GitHub's tests pass (Nov 2026).
@@ -564,4 +574,4 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ---
 
-Last checked: 2026-12-23 (PR 96): the opening story's pictures (`js/art-intro.js`) and the tutorial's Trainer (`runTrainer()` waits for a fight to end).
+Last checked: 2026-12-23 (PR 97): the phone table (`js/layout.js`).

@@ -135,7 +135,7 @@ function championSay(key, { force = false, once = false } = {}) {
   const line = lines[Math.floor(Math.random() * lines.length)];
   log(`${champName(who)}: "${line}"`);
   const p = plateCenter(1);
-  const el = fxDiv("champ-say", `left:${p.x + 185}px;top:${p.y + 40}px`, 4200);
+  const el = fxDiv("champ-say", `left:${p.x + L.say.x}px;top:${p.y + L.say.y}px`, 4200);
   el.textContent = line;
 }
 

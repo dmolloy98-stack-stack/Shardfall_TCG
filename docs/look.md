@@ -47,7 +47,7 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
 
 ## Rules every new look keeps
 
-- Readable at phone size (the board shrinks to about 0.38 on a landscape iPhone): text, numbers
+- Readable at phone size (the phone table is drawn at about 0.7, so a character is about 80 pixels wide): text, numbers
   and tap targets come first, decoration second.
 - A looping effect goes on the Heavy effects list; nothing must make phones run hot.
 - A clue stays subtle, and is logged in `docs/world.md` once chosen.

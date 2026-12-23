@@ -32,8 +32,8 @@ const TUT_STEPS = [
   },
   {
     title: "Mana",
-    text: "Playing a card costs <b>mana</b>: the number in the gold diamond in the card's corner.<br><br>Your mana is the row of crystals: lit ones can be spent. You have <b>1</b> right now. Each turn your crystals refill, and you get <b>1 more</b> than the turn before.",
-    target: () => [$('.mana[data-player="0"]'), handEl("farmerA")], next: true,
+    text: () => `Playing a card costs <b>mana</b>: the number in the gold diamond in the card's corner.<br><br>${U.phone ? "Your mana is the number beside the blue crystal." : "Your mana is the row of crystals: lit ones can be spent."} You have <b>1</b> right now. Each turn your crystals refill, and you get <b>1 more</b> than the turn before.`,
+    target: () => [manaEl(0), handEl("farmerA")], next: true,
   },
   {
     title: "The four steps of a turn",
@@ -85,7 +85,7 @@ const TUT_STEPS = [
   },
   {
     text: "The Trainer played <b>Patched Husk</b>: Attack 0, Health 1.<br><br>It also used its <b>+1</b> token. The player who goes second gets 1 extra mana, once per game, to make up for going second.",
-    target: () => [fieldEl("husk"), $('.mana[data-player="1"]')], next: true,
+    target: () => [fieldEl("husk"), manaEl(1)], next: true,
   },
   {
     title: "Draw",

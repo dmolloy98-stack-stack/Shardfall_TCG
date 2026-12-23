@@ -68,7 +68,7 @@ added, split or renamed, or the flow between them changes.
 6. **Dozing** (`html.doze` after 20 s idle, `wake()`): looping CSS animations pause by
    themselves; a JavaScript loop (`requestAnimationFrame`) must stop on doze and restart on
    `wake()`.
-7. **Phones:** the stage is a fixed 1440x1000 board scaled to the window. Tap targets of at least
+7. **Phones:** the table has two layouts (`js/layout.js`); take every position from `L`, never a number. Tap targets of at least
    44 px on screen, readable text at phone size, nothing hidden behind iPhone notches
    (`env(safe-area-inset-*)`). Phones start with Heavy effects off.
 8. **Reduced motion:** respect `prefers-reduced-motion` for anything big that moves.
