@@ -5,6 +5,30 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Signature cards (22 Dec), built
+
+From the Magic Spellslingers study (idea 6): each champion has one card that helps its ability and
+that only a deck with that champion can use. (Spellslingers had three each; the owner wanted one.) He
+approved the five samples and their stories: **Early Harvest** (The Simplistic), **Call the Cousins**
+(The Man Ape), **Come and Spar** (IP Man), **Continue?** (Boss Level) and **Funeral Procession** (Soul
+Shepard). None of the stories hides a clue.
+- A deck can hold 4 copies, like other cards (the owner's pick, over 2 like a champion).
+- Each starter deck has 4 copies. The owner asked whether that is too much, so it was tested, 320
+  games for each version: fine for four of them, but at 2 mana Call the Cousins took Monkey from 51%
+  to 73% (68% with only 2 copies, and still 67% at 3 mana). He picked **4 mana**, which gives 54%.
+- Taken out to make room: Simple 2 Helm, Nope for One, Simple Barkeep. Monkey Ape, Banana, Arboreal
+  Intelligence, Smart Monkey. Zombie Infection, Village Gravedigger, Sneaky Skinbag, Plaguemancer.
+  Fighter 2 Black Belt Student, Bo Staff, Bite the Ear. Digital Hacker, Packet Sniffer, Gymfluencer,
+  Pro Gamer. They were among the cards that helped their deck least in 1,500 games.
+- All five together, in 2,000 fresh games: Monkey 57%, Zombie 56%, Simple 50%, Fighter 45%, Digital 42%,
+  and the first player wins 51%. Digital is still the weakest; one more starting health for Boss Level
+  would be worth about 2 points.
+- The computer now knows that maximum mana is worth something. Before, it never played Early Harvest.
+
+The same day the owner settled the last two questions about **Plot** (see `docs/todo.md`): the
+opponent's view of your mana stays the same until your next turn, and a face-down Plot counts toward
+the backline limit.
+
 ## Going second, champion health and home shards (22 Dec), built
 
 From the Magic Spellslingers study (Drive doc "Shardfall – Magic Spellslingers game study"). The owner
