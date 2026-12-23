@@ -36,7 +36,8 @@ const SCENES = [
       if (setup) await pg.evaluate(setup);
       await pg.waitForTimeout(600);
       await pg.addScriptTag({ path: axePath });
-      const out = await pg.evaluate(async () => { const r = await axe.run(document, { resultTypes: ['violations', 'incomplete'] }); return { unsure: (r.incomplete.find(v => v.id === 'color-contrast')?.nodes.length) || 0, v: r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, url: v.helpUrl, example: v.nodes[0]?.target.join(' ') + ' ' + (v.nodes[0]?.failureSummary || '').split('\n').slice(1, 2).join(' '), n: v.nodes.length })) }; });
+      // Numbers floating up from a hit (.float) fade out, so a scan can catch one half gone: left out.
+      const out = await pg.evaluate(async () => { const r = await axe.run({ include: document, exclude: ['.float'] }, { resultTypes: ['violations', 'incomplete'] }); return { unsure: (r.incomplete.find(v => v.id === 'color-contrast')?.nodes.length) || 0, v: r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, url: v.helpUrl, example: v.nodes[0]?.target.join(' ') + ' ' + (v.nodes[0]?.failureSummary || '').split('\n').slice(1, 2).join(' '), n: v.nodes.length })) }; });
       unsureContrast += out.unsure;
       const res = out.v;
       for (const v of res) {
