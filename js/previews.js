@@ -73,11 +73,11 @@ function targetPreview(ref) {
 const targetBadge = pv => (pv ? `<div class="fight-badge spell-pv ${pv.harm ? "harm" : "help"}">${esc(pv.text)}</div>` : "");
 
 // End-of-turn hint: a card that does something at the end of its owner's turn (or holds
-// equipment that does) wears a small hourglass, which glows once that turn's Battle begins.
+// equipment that does) wears a small hourglass (var(--art-hourglass)), which glows once that turn's Battle begins.
 const endsTurn = c => !!(CARD_FX[c.id]?.endTurn || (c.equipped || []).some(e => CARD_FX[e.id]?.endTurn));
 function eotBadge(c, owner) {
   if (!endsTurn(c)) return "";
   const what = [c, ...(c.equipped || [])].filter(x => CARD_FX[x.id]?.endTurn).map(x => `${x.name}: ${x.ability || ""}`).join("  ");
   const soon = owner === S.active && S.phase >= PHASE.BATTLE && !S.over;
-  return `<div class="eot-badge${soon ? " soon" : ""}" title="At the end of its owner's turn. ${esc(what)}">⏳</div>`;
+  return `<div class="eot-badge${soon ? " soon" : ""}" title="At the end of its owner's turn. ${esc(what)}"></div>`;
 }

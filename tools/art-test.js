@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -31,5 +31,11 @@ const strays = Object.keys(CHAMPION_LANDS).filter(c => !cards.has(c));
 ok('every home belongs to a champion', !strays.length, strays.join(', '));
 const homeless = [...col('champion_abilities.csv', 'ChampionID').filter(c => !CHAMPION_LANDS[c]), ...col('factions.csv', 'FactionID').filter(w => !WORLD_LANDS[w])];
 console.log(homeless.length ? `Still to draw for the board: ${homeless.join(', ')}` : 'Every champion and world has its land on the board');
+// The pieces of the table (js/art-pieces.js), and that the style sheet only asks for ones that exist.
+const badPiece = Object.keys(PIECES).filter(k => { try { return /NaN|undefined/.test(pieceArt(PIECES[k])); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
+ok('every table piece can be drawn', !badPiece.length, badPiece.join(', '));
+const css = ['style.css', 'skins.css'].map(f => fs.readFileSync(path.join(dir, 'css', f), 'utf8')).join('\n');
+const noPiece = [...new Set([...css.matchAll(/var\(--art-(\w+)\)/g)].map(m => m[1]))].filter(k => !PIECES[k]);
+ok('the style sheet only uses pieces that exist', !noPiece.length, noPiece.join(', '));
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

@@ -73,6 +73,19 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
   its world's land, or the village, until its own is drawn; `tools/art-test.js` lists what is missing.
 - Scenery is a still picture, dimmed toward the night (`LAND_LOOK`) so the cards stand out.
 
+## The pieces on the table
+
+`js/art-pieces.js` draws everything that lies on the table, so it matches the cards:
+
+- **Every crystal** (health, mana, the turn) is one drawing, `#crystal` in `index.html`. The style sheet
+  ("crystals" in `css/style.css`) gives each its colour with `--c`, so a new colour needs no new drawing.
+- **The big shard** is `bigShardSVG(cracks)`.
+- **Small pictures** (`PIECES`: the card back, the headstone, swords, hearts, mana gem, coin, hourglass)
+  are recipes like the cards'. Each becomes a name the style sheet can use: `back` is `var(--art-back)`.
+  `tools/art-test.js` checks that every name the style sheet asks for exists.
+- Buttons, the phase bar and badges are plain style rules: an ink border (`--line`), a flat colour and a
+  thin pale rim. A new kind of button only sets `--btn` and `--btn-rim`.
+
 ## Other art styles, as something to unlock (planned)
 
 The owner wants other styles to be unlockable (23 Dec 2026; see "What a higher level unlocks" in

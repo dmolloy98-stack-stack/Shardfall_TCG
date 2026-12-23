@@ -44,14 +44,6 @@ function plateCenter(idx) {
 // Each player has a color; the turn crystal glows in the color of whoever's turn it is.
 const PLAYER_COLORS = ["#4cc9f0", "#ff5d8f"];
 
-// A crystal shard drawn in SVG, used for mana, health and the turn crystal.
-const CRYSTAL = "M20 1 L36 14 L32 38 L20 47 L8 38 L4 14 Z";
-const CRYSTAL_FACETS = "M4 14 L20 20 L36 14 M20 20 L20 47 M8 38 L20 20 L32 38";
-const CRACKS = ["M20 2 L17 10 L21 15 L18 19", "M35 15 L28 19 L30 25 L26 28", "M6 22 L13 26 L10 33 L15 37", "M22 30 L27 35 L23 41 L26 46"];
-function crystalSVG(cls, cracks = 0) {
-  return `<svg class="${cls}" viewBox="0 0 40 48" aria-hidden="true"><path class="c-body" d="${CRYSTAL}"/><path class="c-shine" d="${CRYSTAL}"/><path class="c-facet" d="${CRYSTAL_FACETS}"/>${CRACKS.slice(0, cracks).map(d => `<path class="c-crack" d="${d}"/>`).join("")}</svg>`;
-}
-
 // ---------------------------------------------------------------------------
 // Board rendering
 // ---------------------------------------------------------------------------

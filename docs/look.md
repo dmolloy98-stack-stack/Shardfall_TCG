@@ -14,6 +14,8 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
   *Adventure Time*. Tone and painted glow: *Arcane* (owner pointed to both).
 - **Everything is a shard.** Cards, mana, health and the turn marker are crystal shapes; the
   world shattered, and the look shows it: cracks, glass, light leaking through.
+- **Ink ties it together** (23 Dec 2026). Whatever is drawn on the table wears the same dark ink line
+  (`--line` `#17142b`) over a few flat colours, with one white glint. No soft blur, no smooth fades.
 - **Magic, not machine,** on the surface. Hints of the hidden story (the break was digital, Boss
   Level's "level up") may hide inside the look, but only where a player who looks closely would
   find them, never where they would confuse play. See `docs/world.md` for the clue log.
@@ -28,7 +30,8 @@ yet, so anything not marked "owner" is Claude's reading of the game as it is.
 - **Cards** are frosted crystal panes tinted by their fracture, with lead lines and a fine crack,
   like stained glass, around a bold line-art picture that moves when the card acts. Rarity is a frame and a small gem.
 - **Board:** Two Worlds by default: each half is the home of that player's champion, in the cards'
-  line art, with light coming through the crack between them. Other boards in Settings: Shattered
+  line art, with light coming through the crack between them. The pieces on it (crystals, piles, card
+  backs, buttons) are drawn the same way. Other boards in Settings: Shattered
   Crystal (the main board until 23 Dec 2026), Stained Glass, Crystal Altar, Shattered Battlefield,
   War Map.
 - **Players:** blue (`#4cc9f0`) and pink (`#ff5d8f`). Health is a life crystal: green from 75%,
@@ -59,6 +62,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 23 Dec 2026: **The health shard and the other table pieces match the cards' line art** (owner's
+  request). The crystals, the big shard and the cracks it leaves, the Protected shell, card backs, the
+  deck and graveyard, the +1 coin, the attack and health symbols, gems and badges, the phase bar and
+  the buttons. Colours keep their meaning: health green, orange, red; players blue and pink; attack
+  red. Not redrawn yet: the falling shards behind the main menu, the opening story's glass windows
+  (stained glass on purpose) and the skill symbols.
 - 23 Dec 2026: **The board is Two Worlds, tailored to each champion** (owner's pick of three; the
   others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
   is that player's champion's home. Mentioned as possible later steps, not decided: areas that change
