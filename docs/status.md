@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 94: **Update 94** (2026-12-23): The falling shards behind the menu are redrawn in the same bold ink style as the cards. Every skill has its own small picture now, in color. You see it on cards, in the Almanac, in the guide and when a skill triggers. The menu runs smoother.
+Update 96: **Update 96** (2026-12-23): The opening story has new pictures in the same art style as the cards, one for each line, and they move. Fixed: the tutorial could stop for good after you blocked the Trainer's attack, depending on how fast you tapped. The tutorial and the guide say two numbers on a card, Attack and Health, and a gold diamond for the mana cost.
+
+**Update 94** (2026-12-23): The falling shards behind the menu are redrawn in the same bold ink style as the cards. Every skill has its own small picture now, in color. You see it on cards, in the Almanac, in the guide and when a skill triggers. The menu runs smoother.
 
 **Update 93** (2026-12-23): The health shard, mana crystals and turn crystal are redrawn to match the cards: bold ink lines and flat colours. So are the big shard and its cracks, the Protected shell, the card backs, the +1 coin, the attack and health symbols and the buttons. The deck is a stack of cards now, and the graveyard is a headstone with the count on it. A hurt character's heart turns red and cracks. On small phones, the +1 coin no longer sticks out of its box.
-
-**Update 92** (2026-12-23): A new board, Two Worlds: each half of the table is the home of that player's champion, with light coming through the crack between them. The Simplistic has its perfect village, The Man Ape his throne and hoard, IP Man his courtyard, Boss Level its locked gate, and Soul Shepard its resting hill. The empty places on the backline are small dots now, so the cards stand out. The earlier boards are still in Settings.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,7 +46,7 @@ Average game: 13.1 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 45 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-pieces.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
+- 46 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-pieces.js, art-intro.js, cards.js, ui.js, board.js, board-marks.js, battle.js, input.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, boot.js.
 - 41 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 

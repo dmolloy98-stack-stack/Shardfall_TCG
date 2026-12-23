@@ -9,7 +9,7 @@ const TUT = {
   i: 0,            // current step
   ids: {},         // uid of each scripted card, by key
   oppTimer: null,
-  nudgeAt: 0,      // time of the last refused move, to shake the coach box
+  nudgeAt: -1e9,      // time of the last refused move, to shake the coach box
 };
 
 const TUT_TRAINER_HEALTH = 3;
@@ -133,7 +133,7 @@ function runTrainer(k) {
     if (!TUT.on || tutStep() !== st) return;
     // Pause while the player is reading a card or looking at another screen.
     if (U.screen !== "game" || !$("#modal").hidden) { runTrainer(k); return; }
-    if (S.pending?.owner === 0) { runTrainer(k); return; }   // wait while you choose blockers
+    if (S.pending?.owner === 0 || S.combat) { runTrainer(k); return; }   // wait while you choose blockers, and until the fight has played out
     st.opp[k]();
     render();
     if (k + 1 < st.opp.length) runTrainer(k + 1);

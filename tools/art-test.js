@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt };')();
+const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -45,5 +45,9 @@ const strayArt = Object.keys(SKILL_ART).filter(k => !skillIds.includes(k));
 ok('every skill symbol belongs to a skill', !strayArt.length, strayArt.join(', '));
 const plain = skillIds.filter(k => !SKILL_ART[k]);
 console.log(plain.length ? `Skills still to draw: ${plain.join(', ')}` : `All ${skillIds.length} skills have a drawn symbol`);
+// The opening story (js/art-intro.js): a picture for every line in js/intro.js.
+const wanted = [...fs.readFileSync(path.join(dir, 'js/intro.js'), 'utf8').matchAll(/art: "(\w+)"/g)].map(m => m[1]);
+const badScene = [...wanted, 'title'].filter(k => { try { return /NaN|undefined/.test(drawArt(INTRO_ART[k], 320, 200)); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
+ok('every picture of the opening story can be drawn', wanted.length > 0 && !badScene.length, badScene.join(', '));
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

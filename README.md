@@ -19,7 +19,7 @@ New players have three kinds of help:
 - **How to play guide** ([`guide.html`](guide.html)): an illustrated page with annotated screenshots of the table, a labelled card, turns, playing cards, battle and how cards work together, plus a skills glossary and beginner words. It's the same page the in-game "How to play" button opens, and it can be shared on its own: `https://dmolloy98-stack-stack.github.io/Shardfall_TCG/guide.html`.
 - **Beginner hints**: during a game, a small panel says what you can do right now. Hide it with ✕, turn it off with "Turn off hints", or switch it back on in Settings (main menu or ☰ Menu). The choice is remembered on that device.
 
-**The intro:** every time the game opens, a 20-second cold open of stained-glass panels tells how the Shardfall began (tap to go on, **Skip** to leave). First-time visitors are then offered the tutorial. Watch it again from Settings, or skip it with a link ending in `#menu`. The story, tone, champions and hidden clues are collected in [`docs/world.md`](docs/world.md).
+**The intro:** every time the game opens, a 20-second cold open in pictures tells how the Shardfall began (tap to go on, **Skip** to leave). First-time visitors are then offered the tutorial. Watch it again from Settings, or skip it with a link ending in `#menu`. The story, tone, champions and hidden clues are collected in [`docs/world.md`](docs/world.md).
 
 **Campaign** (main menu): five matches in a row against the computer, one for each fracture's champion: The Simplistic, The Man Ape, IP Man, Boss Level and finally Soul Shepard. Each champion plays its faction's starter deck and starts with its champion card in hand. A short story card comes before each match and after each win. Beating a champion unlocks the next one; progress is saved in the browser on that device, and **Start over** locks them again. You play the deck chosen on the main menu.
 
@@ -91,6 +91,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-kit.js` | Turns a card's picture recipe into line art (see `docs/line-art.md`) |
 | `js/art-*.js` | The picture recipes: one file per world, plus Unbound and the champions |
 | `js/art-boards.js` | The champions' homes: the scenery of the Two Worlds board |
+| `js/art-intro.js` | The opening story's pictures |
 | `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
 | `js/cards.js` | How a card is drawn: frames, badges, names |
 | `js/dom.js` | Small page helpers every screen file uses (`$`, `byId`, `esc`, `tapConfirmed`), loaded before them |
@@ -110,7 +111,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/tutorial-steps.js` | The tutorial's lessons, one entry per step |
 | `js/help.js` | Beginner hints, the first-visit welcome, the in-game guide screen |
 | `js/decks.js` | The deck builder, saved custom decks and its walkthrough |
-| `js/intro.js` | The stained-glass cold open before the main menu |
+| `js/intro.js` | The cold open before the main menu: its words, and playing it |
 | `js/campaign.js` | The campaign: one match against each faction's champion, with its story text, saved progress and the champions' speech bubbles (in normal matches too, as the champion of the computer's deck) |
 | `js/progress.js` | Progress earned in matches: deck mastery points and titles, each deck's record, card stories, trophies, and the end screen's numbers and badges |
 | `docs/code-map.md` | How the files fit together: diagrams of the big picture, one move's path and the screens, plus where to change things |

@@ -513,6 +513,50 @@ const TESTS = [
     await pg.waitForFunction(() => U.tutorial && S);
     expect(await pg.evaluate(() => S.setup.scripted), 'the lesson is not marked as scripted');
   }],
+  ['tutorial: the Trainer waits until a fight has played out before its next move', async ({ pg }) => {
+    // Moving on during a fight is refused, and then the lesson waited forever (Dec 2026).
+    await pg.click('#btn-tutorial');
+    await pg.waitForFunction(() => U.tutorial && S);
+    await pg.evaluate(() => {
+      TUT.i = TUT_STEPS.findIndex(s => s.opp);
+      TUT_STEPS[TUT.i].opp = [() => { window.__moved = true; }];
+      U.fightTimer = -1;   // the fight stays unfinished for as long as this test wants
+      S.combat = { attackers: [], blocks: [], next: 0 };
+      runTrainer(0);
+    });
+    await pg.waitForTimeout(2200);
+    expect(await pg.evaluate(() => !window.__moved), 'the Trainer moved on while a fight was still going');
+    await pg.evaluate(() => { S.combat = null; });
+    await pg.waitForFunction(() => window.__moved, null, { timeout: 5000 });
+  }],
+  // The whole lesson, with the mouse, always doing what the coach points at.
+  ['tutorial: every lesson can be done, all the way to "You won!"', async ({ pg }) => {
+    await pg.click('#btn-tutorial');
+    await pg.waitForFunction(() => U.tutorial && S);
+    let step = -1, since = Date.now();
+    for (;;) {
+      const now = await pg.evaluate(() => {
+        const st = tutStep(), mid = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        const els = (st.target?.() || []).filter(e => e && e.getBoundingClientRect), first = els[0];
+        const onto = els.find(e => e.classList.contains('field-card')) || document.querySelector('#board');
+        return { i: TUT.i, final: !!st.final, next: !!st.next, modal: !document.getElementById('modal').hidden,
+          at: first && mid(first.getBoundingClientRect()), hand: !!first?.classList.contains('hand-card'),
+          onto: mid(onto.getBoundingClientRect()), low: document.querySelector('#board').getBoundingClientRect().height * 0.12 };
+      });
+      if (now.final) break;
+      if (now.i !== step) { step = now.i; since = Date.now(); }
+      expect(Date.now() - since < 25000, `the lesson is stuck at step ${step}`);
+      if (now.modal) await pg.keyboard.press('Escape');
+      else if (now.next) await pg.evaluate(() => tutNext());
+      else if (now.hand) {
+        const to = { x: now.onto.x, y: now.onto.y + (await pg.evaluate(() => tutStep().target().some(e => e?.classList?.contains('field-card'))) ? 0 : now.low) };
+        await pg.mouse.move(now.at.x, now.at.y); await pg.mouse.down();
+        await pg.mouse.move((now.at.x + to.x) / 2, (now.at.y + to.y) / 2, { steps: 4 }); await pg.mouse.move(to.x, to.y, { steps: 4 }); await pg.mouse.up();
+      } else if (now.at) await pg.mouse.click(now.at.x, now.at.y);
+      await pg.waitForTimeout(450);
+    }
+    expect(await pg.evaluate(() => S.over), 'the lesson ended before the match did');
+  }],
   ['deck builder: make a deck, add a card and save it', async ({ pg }) => {
     await pg.click('#btn-decks');
     await pg.click('[data-create]');
