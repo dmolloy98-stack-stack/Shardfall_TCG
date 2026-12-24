@@ -176,6 +176,7 @@ onGameEvent((type, d) => {
   const now = performance.now();
   // A blow lands when the attacker reaches its target, a moment after the lunge starts.
   const delay = now - U.lungeAt < 80 && !REDUCED_MOTION ? 190 + (U.lungeWind || 0) : 0;   // after the swoop (and any wind-up, js/fx.js)
+  const word = popAttacksOn() ? delay : 0;   // a figure takes longer to arrive, so on the pop-up table the words wait for the blow too
   if (type === "log") {
     U.logAt.set(d.msg, now);
     if (U.logAt.size > 200) U.logAt.delete(U.logAt.keys().next().value);
@@ -229,12 +230,12 @@ onGameEvent((type, d) => {
     floatText(p.x, p.y + (sideOf(d.player) === "top" ? 70 : -70), `Hand full: ${d.card.name} burns`, "#ff9a6b", true);
   } else if (type === "playerHeal") {
     const p = plateCenter(d.player);
-    floatText(p.x, p.y - 10, `♥ +${d.amount}`, "#9df2a8");
+    later(word, () => floatText(p.x, p.y - 10, `♥ +${d.amount}`, "#9df2a8"));
   } else if (type === "text") {
     const p = charCenter(d.uid);
     const f = d.say ? FLOATS[d.say] || {} : {};
     const text = d.say ? T("float_" + d.say, d) : d.text, color = d.say ? f.color : d.color;
-    const wait = f.afterBlow ? delay + SWIFT_GAP : 0;   // "» NO REPLY" (Swift won the fight untouched) shows once the blow has landed
+    const wait = f.afterBlow ? delay + SWIFT_GAP : word;   // "» NO REPLY" (Swift won the fight untouched) shows once the blow has landed
     later(wait, () => { floatText(p.x, p.y - 40, text, color, true); if (f.skill) skillSpotlight(d.uid, f.skill); });
   } else if (type === "enter") {
     U.spawn.set(d.uid, { cost: Math.min(7, Math.max(1, d.cost)), t: now, faction: findChar(d.uid)?.c.group });
@@ -255,8 +256,8 @@ onGameEvent((type, d) => {
   } else if (type === "ability") {
     // an ability aimed at a card says so: a gold label on its target, and a banner when it hurts an
     // enemy character (Kenshi's Blade), so it never looks like an attack
-    if (d.target != null) { const p = charCenter(d.target); floatText(p.x, p.y - 70, T("ability_label", { name: d.name }), "#ffd27a", true); }
-    if (d.harm) banner(T("ability_banner", { name: d.name }));
+    if (d.target != null) { const p = charCenter(d.target); later(word, () => floatText(p.x, p.y - 70, T("ability_label", { name: d.name }), "#ffd27a", true)); }
+    if (d.harm) later(word, () => banner(T("ability_banner", { name: d.name })));
   } else if (type === "blocksChosen") {
     // several attackers swoop in one rush, without wind-ups
     if (d.attackers > 1) U.rushAt = now;

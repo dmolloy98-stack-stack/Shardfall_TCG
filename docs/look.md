@@ -89,6 +89,13 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
   is that player's champion's home. Mentioned as possible later steps, not decided: areas that change
   the land, ground that cracks as health falls, and things in the corners to tap.
+- 24 Dec 2026: **A pop-up table, as a switch** (owner's idea, from the card game in *Adventure Time*; option
+  1 of three: pop-up figures, 3D champions only, everything in 3D). The table tilts back and characters stand
+  up off their cards like paper cut-outs. Owner's choices: characters always face the player; it starts as a
+  switch, off; no limit on characters, so past five a side the waiting ones lie down; each world has its own
+  attack, and each champion its own. Claude drafted the moves and their names (Everything Is Fine, Troop Slam,
+  The Flock, A Hundred Fists, Critical Hit), the white paper edge and the cut-off of five, and chose when a
+  champion's whole attack plays: its first of the match, and any finishing blow; otherwise a quick version.
 - 23 Dec 2026: **The card pictures are bold line art** (owner's pick of three: thick ink over flat
   colour, thin pen on paper, glowing line). One style for every deck; other styles will be something
   to unlock. Champions are special: their picture fills the whole card. Inspiration: Stormbound's

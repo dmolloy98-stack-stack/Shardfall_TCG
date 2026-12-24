@@ -54,6 +54,15 @@ turn` (oval) or `b x y w h r` (box). `~x,y,turn,size` places a group. Colours ar
 Movements: `sw` sway, `bo` bob, `pu` swell, `fl` flicker, `gl` glitch, `dr` drift away, `bl` blink,
 `sp` turn, `st` strike when attacking (across, down, turn), `on` seen only during a strike.
 
+## Standing up on the pop-up table
+
+On the pop-up table (Settings) a character stands up off its card. Its picture has to say where the
+background ends: put the line `// figure` just above the first step that draws the character, and draw
+nothing of the background after it. The line itself draws nothing. A picture cut at the waist rises out of the
+card; a whole figure stands on it. Champions use their standing figure (`js/art-figures.js`) instead, but
+their card's picture still needs the line, so the card can show the empty background. A card without the line
+lies flat; `tools/art-test.js` lists it.
+
 ## The board: every champion's home
 
 `js/art-boards.js` draws the Two Worlds board in the same recipe language. Each champion has two

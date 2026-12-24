@@ -37,6 +37,17 @@ async function quickMatch(pg, deck = 'simple_starter', opp = 'monkey_starter') {
   await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
   await pg.waitForTimeout(1600);   // the "Your turn" banner
 }
+// Puts these characters (CardIDs) on the table, ready to attack, in your Battle step. Their abilities are left out.
+async function popCrowd(pg, mine, theirs) {
+  await pg.evaluate(([mine, theirs]) => {
+    U.autoFlow = false; clearTimeout(U.flowTimer);
+    [mine, theirs].forEach((ids, i) => {
+      const p = S.players[i]; p.field.chars.length = 0;
+      for (const id of ids) { const c = newCard(DATA.cardsById[id]); c.owner = i; c.effect = ''; c.currentHealth = c.health; p.field.chars.push(c); c.hasAttacked = false; }
+    });
+    S.phase = PHASE.BATTLE; render();
+  }, [mine, theirs]);
+}
 // The centre of an element on screen.
 async function centre(pg, selector) {
   const b = await pg.locator(selector).first().boundingBox();
@@ -281,6 +292,39 @@ const TESTS = [
     await pg.click('[data-act="attackgo"]', { force: true });
     await pg.waitForTimeout(900);
     expect(await pg.evaluate(() => S.players[1].health) < before, 'the other player took no damage');
+  }],
+  ['pop-up table: the switch in Settings stands the characters up, and off puts the flat table back', async ({ pg }) => {
+    await quickMatch(pg);
+    await popCrowd(pg, ['simple_swordsman', 'chimp'], ['hungry_corpse']);
+    expect(await pg.evaluate(() => !document.querySelector('.pop-fig')), 'figures stand on the flat table');
+    const flip = async () => { await pg.evaluate(() => showSettings()); await pg.click('[data-set="popup"]'); await pg.evaluate(() => closeModal()); };
+    await flip();
+    expect(await pg.evaluate(() => PREFS.get('popup') === true && document.querySelectorAll('.field-card.stands .pop-fig card-art svg').length) === 3, 'not every character stood up');
+    await flip();
+    expect(await pg.evaluate(() => !document.querySelector('.pop-fig, .card.pop, .pop-prop')), 'the flat table still has figures');
+  }],
+  ['pop-up table: past five a side the waiting characters lie down, and one you pick stands up', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.popup = true; });
+    await popCrowd(pg, ['chimp', 'fat_monkey', 'the_man_ape', 'gorilla', 'baboon', 'orangutan', 'ape', 'primate', 'chimp', 'smart_monkey', 'chimp', 'baby_monkey'], ['hungry_corpse']);
+    const standing = () => pg.evaluate(() => [...document.querySelectorAll('.field-card[data-side="bottom"].stands')].map(e => findChar(+e.dataset.uid).c.id));
+    expect((await standing()).join() === 'the_man_ape', 'standing: ' + await standing());
+    const rows = await pg.evaluate(() => new Set([...document.querySelectorAll('.field-card[data-side="bottom"]')].map(e => Math.round(e.offsetTop / 40))).size);
+    expect(rows > 1, 'a crowd did not sit in two rows');
+    await pg.click('.field-card[data-side="bottom"][data-uid="' + await pg.evaluate(() => S.players[0].field.chars[1].uid) + '"] .name', { force: true });
+    expect((await standing()).includes('fat_monkey'), 'the picked attacker did not stand up');
+  }],
+  ['pop-up table: champions and a swarm attack, and every figure is back on its card afterwards', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.popup = true; });
+    await popCrowd(pg, ['the_simplistic', 'the_man_ape', 'soul_shepard', 'ip_man', 'boss_level', 'chimp', 'hungry_corpse', 'shaolin_warrior', 'speedrunner', 'simple_farmer'], []);
+    await pg.evaluate(() => { S.players[1].health = S.players[1].maxHealth = 99; window.__out = new Set(); new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(e => e.classList?.contains('actor') && __out.add(e.dataset.uid)))).observe(document.getElementById('fx-layer'), { childList: true }); });
+    await pg.click('[data-act="faceall"]', { force: true });
+    await pg.waitForFunction(() => !S.combat && !POP_ACTORS.size && !U.fightTimer, null, { timeout: 40000 });
+    await pg.waitForTimeout(700);
+    const r = await pg.evaluate(() => ({ out: __out.size, left: document.querySelectorAll('.actor, .field-card.away').length, health: S.players[1].health }));
+    expect(r.out === 10, `${r.out} of 10 figures went out to attack`);
+    expect(!r.left && r.health < 99, 'figures left behind, or no damage: ' + JSON.stringify(r));
   }],
   ['match: Escape while dragging an attacker cancels it, and letting go picks nothing', async ({ pg }) => {
     await quickMatch(pg);

@@ -25,7 +25,7 @@ function popHops(A, at, ms, p, q, n, high) {
 }
 // The parts of the picture that strike do (the sword swings, the paw swipes), timed so they land at `hit`.
 const popStrike = (A, hit) => later(Math.max(0, hit - 190), () => { A.el.classList.remove("strike"); void A.el.offsetWidth; A.el.classList.add("strike"); });
-const popMood = (A, mood) => { A.fig.innerHTML = artTag(`${A.c.artKey}__${mood}`); };
+const popMood = (A, mood) => { const key = `${A.c.artKey}__${mood}`; A.fig.innerHTML = artTag(key); A.fig.style.setProperty("--pp", figureImage(key, "paper")); };
 // A paper thing beside the actor (feet at 0, 0), for ms.
 function popThing(A, html, w, h, ms, css = "") {
   const e = document.createElement("div");
@@ -230,8 +230,11 @@ function popAttack(d, wind) {
   const el = A.el = document.createElement("div");
   el.className = `actor${isChampionCard(c) ? " big" : ""}`; el.dataset.uid = c.uid;
   el.style.cssText = `left:${from.x}px;top:${from.y}px;--k:${from.k}`;
-  el.innerHTML = `<div class="pop-shade">${artTag(c.artKey + "__shade")}</div><div class="lift"><div class="pop-fig">${artTag(c.artKey + "__fig")}</div></div>`;
+  // in a rush each figure is one ready picture: many moving drawings at once are too much for a phone
+  const rush = performance.now() - U.rushAt < 50;
+  el.innerHTML = `${popShadeHTML(c.artKey)}<div class="lift">${rush ? `<div class="pop-fig"></div>` : popFigHTML(c.artKey)}</div>`;
   A.lift = el.querySelector(".lift"); A.fig = el.querySelector(".pop-fig");
+  if (rush) A.fig.style.setProperty("--pp", figureImage(c.artKey, "whole"));
   const hit = wind + goer.hit + POP_TOUCH, stay = hit + (own ? 420 : 170), end = stay + 900;
   POP_ACTORS.set(c.uid, A);
   U.popAway.set(c.uid, performance.now() + end);
@@ -243,7 +246,10 @@ function popAttack(d, wind) {
   if (wind) later(wind, start); else start();
   // Then home again, or it falls where it struck. The board shows its own figure once it is back.
   let done = false;
-  const finish = () => { if (done) return; done = true; el.remove(); if (POP_ACTORS.get(c.uid) === A) { POP_ACTORS.delete(c.uid); U.popAway.delete(c.uid); } for (const uid of [c.uid, ...(d.blockers || [])]) U.popHold.delete(uid); if (U.screen === "game" && S) render(); };
+  const finish = () => { if (done) return; done = true; el.remove(); if (POP_ACTORS.get(c.uid) === A) { POP_ACTORS.delete(c.uid); U.popAway.delete(c.uid); } for (const uid of [c.uid, ...(d.blockers || [])]) U.popHold.delete(uid);
+    // its own figure shows again at once; the table is redrawn when the last one out is home
+    document.querySelector(`.field-card[data-uid="${c.uid}"]`)?.classList.remove("away");
+    if (!POP_ACTORS.size && U.screen === "game" && S) render(); };
   later(stay, () => {
     if (A.dies) { popPlay(A.fig, 0, 420, [{ rotate: "0deg", opacity: 1 }, { rotate: `${side * 84}deg`, opacity: 1, offset: 0.75 }, { rotate: `${side * 84}deg`, opacity: 0 }], "ease-in"); later(420, finish); return; }
     later(move.back(A, T0) + 20, finish);

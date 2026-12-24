@@ -2316,9 +2316,23 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
    lean toward the middle of the table. Copies of a card (js/table-effects.js) keep the look, because it
    hangs on the card (.card.pop), not on the table. */
 .popup .field-card { width: 114px; height: 162px; }
+:where(.popup .field-card.stands) { z-index: 1; }   /* a standing character and its badges show over the cards lying beside it */
 .card.pop { position: absolute; left: 50%; bottom: 0; margin-left: -4.75em; }
 :is(.field-card, .shard-hold, .death-fall) > .card.pop { font-size: calc(12px * var(--k, 1)); }
 .card.pop .shape { transform: skewX(var(--sk, 0deg)) perspective(52em) rotateX(43deg); transform-origin: 50% 100%; }
+/* The glow around a tilted card is a box shadow in the state's colour, --gc, not the filter the flat table
+   uses (--glow): with the tilt, that filter was most of the cost of a mass attack on a phone. */
+.card.pop .shape { filter: none; }
+.card.pop .shape::before { content: ""; position: absolute; inset: 0; border-radius: 0.8em; box-shadow: 0 0.45em 0.5em rgba(0, 0, 0, 0.5), 0 0 0 2.5px var(--gc, transparent), 0 0 11px 3px var(--gc, transparent); }
+.popup .field-card.ready .card { --gc: rgba(99, 224, 138, 0.9); }
+.popup .field-card.selected .card { --gc: var(--brass); }
+.popup .field-card.targetable .card { --gc: var(--target); }
+.popup .field-card:is(.attackable, .attacking) .card { --gc: var(--danger); }
+.popup .field-card.blocking .card, .popup .field-card.attacking.blocked .card { --gc: #8fc7ff; }
+.popup .field-card.pulled .card { --gc: #ffd27a; }
+.popup .field-card.selected:is(.blocking, .attacking) .card { --gc: var(--brass); }
+.popup .field-card:is(.ai-aiming, .ai-aimed) .card { --gc: #ff5b4a; }
+.popup.placing-equip .field-card[data-side="bottom"] .card { --gc: var(--glow-play); }
 .card.pop .art { top: 0.55em; height: 7.6em; }
 .card.pop .medal { left: 0.75em; top: 0.75em; }
 .card.pop .medal.second { left: 1.95em; top: 1.9em; }
@@ -2353,8 +2367,12 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 /* The figure: its feet on the card, just above the numbers. */
 .pop-fig, .pop-shade { position: absolute; left: 50%; bottom: calc(52px * var(--k, 1)); width: calc(132px * var(--k, 1)); height: calc(111px * var(--k, 1)); margin-left: calc(-66px * var(--k, 1)); transform-origin: 50% 100%; pointer-events: none; }
 .big > :is(.pop-fig, .pop-shade) { width: calc(134px * var(--k, 1)); height: calc(158px * var(--k, 1)); margin-left: calc(-67px * var(--k, 1)); }
-:is(.pop-fig, .pop-shade) svg.la { display: block; width: 100%; height: 100%; overflow: visible; background: none !important; clip-path: inset(-30% -30% 0 -30%); }
-.big > :is(.pop-fig, .pop-shade) svg.la { clip-path: none; }
+/* the paper edge and the shadow are ready pictures, a little bigger than the drawing's box (ART_BLEED in js/art-kit.js) */
+.pop-fig card-art { position: relative; }
+.pop-fig card-art::before, .pop-fig:empty::before, .pop-shade::before { content: ""; position: absolute; left: -10%; width: 120%; bottom: 0; height: 113.9%; background: var(--pp) 0 0 / 100% 100% no-repeat; }
+.big :is(.pop-fig card-art, .pop-fig:empty, .pop-shade)::before { height: 109.9%; }
+.pop-fig svg.la { position: relative; display: block; width: 100%; height: 100%; overflow: visible; background: none !important; clip-path: inset(-30% -30% 0 -30%); }
+.big .pop-fig svg.la { clip-path: none; }
 .pop-shade { opacity: 0.32; transform: skewX(-32deg) scaleY(0.5); }
 .pop-chip { position: absolute; left: 50%; bottom: calc(150px * var(--k, 1)); transform: translateX(-50%); display: flex; gap: 5px; padding: 1px 8px; border-radius: 9px; background: rgba(23, 20, 43, 0.9); color: #ffd25e; font: 800 13px/1.3 var(--font-body); white-space: nowrap; pointer-events: none; }
 .big > .pop-chip { bottom: calc(206px * var(--k, 1)); }
@@ -2362,13 +2380,13 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 #stage.phone :is(.big, .actor.big) :is(.pop-fig, .pop-shade) { width: 104px; height: 122px; margin-left: -52px; }
 #stage.phone .pop-chip { bottom: calc(143px * var(--k, 1)); }
 .popup .field-card .rune-ring { left: 0.5px; top: 18px; scale: calc(1.2 * var(--k, 1)); transform: skewX(var(--sk, 0deg)) perspective(520px) rotateX(43deg); transform-origin: 50% 100%; z-index: 0; }
-.pop-skills { position: absolute; right: calc(-5px * var(--k, 1)); bottom: calc(54px * var(--k, 1)); display: flex; flex-direction: column-reverse; gap: 2px; pointer-events: none; }
+.pop-skills { position: absolute; z-index: 2; right: calc(-5px * var(--k, 1)); bottom: calc(54px * var(--k, 1)); display: flex; flex-direction: column-reverse; gap: 2px; pointer-events: none; }
 .pop-skills .skill-ico { display: block; width: calc(21px * var(--k, 1)); height: calc(21px * var(--k, 1)); margin: 0; padding: 2px; box-sizing: border-box; border-radius: 50%; background-color: #1c2756; box-shadow: 0 0 0 1.5px var(--line), 0 0 0 2.5px #dfe7ff; }
 .pop-chip i { font-style: normal; color: #9fe0ff; }
 .field-card.away > :is(.pop-fig, .pop-shade, .pop-chip, .pop-skills) { visibility: hidden; }
 
 /* It pops up: the figure folds up off the card with a bounce. Then what happens to a card happens to it. */
-.pop-fig card-art { transform-origin: 50% 100%; animation: pop-up 0.62s var(--la-spring) var(--pd, 0ms) backwards; }   /* on the picture inside, so a hit on the figure never replays it */
+.pop-fig card-art { transform-origin: 50% 100%; animation: pop-up 0.62s var(--la-spring) var(--pd, 0ms) backwards, pop-sway 3.8s ease-in-out calc(var(--d, 0s) * -1) infinite; }   /* on the picture inside, so a hit on the figure never replays it */
 @keyframes pop-up { from { transform: scaleY(0.06); opacity: 0; } 12% { opacity: 1; } }
 .pop-shade { animation: la-fade 0.4s var(--pd, 0ms) backwards; }
 :is(.actor, .shard-hold, .death-fall, .pop-folding) :is(.pop-fig card-art, .pop-shade) { animation: none; }
@@ -2376,11 +2394,10 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 .pop-folding .pop-fig { animation: pop-fold 0.25s ease-in both; }
 @keyframes pop-fold { to { transform: scaleY(0.06); opacity: 0.4; } }
 /* Standing about, a figure sways a little. Off with Heavy effects off (phones start that way). */
-.field-card.stands .pop-fig svg.la { transform-origin: 50% 100%; animation: pop-sway 3.8s ease-in-out calc(var(--d, 0s) * -1) infinite; }
-@keyframes pop-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg) scaleY(1.015); } }
-html.light-fx .field-card.stands .pop-fig svg.la { animation: none !important; }
+@keyframes pop-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+html.light-fx .field-card.stands .pop-fig card-art { animation: pop-up 0.62s var(--la-spring) var(--pd, 0ms) backwards !important; }
 .popup :where(.field-card) .card { animation: none; }   /* the card itself lies still */
-:is(.pop-fig, .pop-shade) .la path { animation: none !important; }
+.pop-fig .la path { animation: none !important; }
 .field-card:is(.spent, .tired) .pop-fig { filter: brightness(0.62) saturate(0.7); }
 .field-card.hit .pop-fig { animation: hit 0.45s; }
 .field-card.step-in .pop-fig { animation: step-in 0.5s ease-out; }
@@ -2405,7 +2422,6 @@ html.light-fx .field-card.brink .pop-fig { animation: none !important; }
 .actor .lift.dig { clip-path: inset(-400px -400px 0 -400px); }
 .actor :is(.pop-fig, .pop-shade) { left: 0; bottom: 0; }
 .actor.big :is(.pop-fig, .pop-shade) { width: calc(134px * var(--k, 1)); height: calc(158px * var(--k, 1)); margin-left: calc(-67px * var(--k, 1)); }
-.actor.big :is(.pop-fig, .pop-shade) svg.la { clip-path: none; }
 .actor.strike .la .m-st { animation: la-strike 0.45s; }
 .actor.strike .la .m-on { animation: la-show 0.45s; }
 .pop-thing { position: absolute; transform-origin: 50% 100%; z-index: 3; }
@@ -2431,7 +2447,8 @@ html.light-fx .field-card.brink .pop-fig { animation: none !important; }
 .fall-pixel > .pop-fig { animation: fall-pixel 0.7s steps(1) forwards; }
 @keyframes fall-pixel { 0% { translate: 0; } 15% { translate: -12px 0; opacity: 0.8; } 30% { translate: 16px 0; opacity: 1; } 45% { translate: -20px 0; opacity: 0.6; } 60% { translate: 10px 0; opacity: 0.9; } 75% { translate: -26px 0; opacity: 0.3; } to { opacity: 0; } }
 .fall-tumble > .pop-fig { animation: death-tumble 0.9s cubic-bezier(0.3, -0.3, 0.7, 1) forwards; --dx: 130px; --r: 540deg; }
-@media (prefers-reduced-motion: reduce) { .pop-fig card-art, .field-card.stands .pop-fig svg.la, .pop-shade, .pop-prop, .pop-prop.folded, .popup .field-card.brink .pop-fig { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pop-fig card-art, html.light-fx .field-card.stands .pop-fig card-art, .pop-shade, .pop-prop, .pop-prop.folded, .popup .field-card.brink .pop-fig { animation: none; } }
 /* Areas and equipment lie on the tilted table too. */
 .popup .small-card .shape { transform: perspective(52em) rotateX(30deg); transform-origin: 50% 100%; }
 .popup .field-card .brink-cracks { inset: auto 0 0; width: 100%; height: 162px; transform: skewX(var(--sk, 0deg)) perspective(620px) rotateX(43deg) scale(var(--k, 1)); transform-origin: 50% 100%; }
+.popup .field-card .eot-badge { top: auto; bottom: calc(100px * var(--k, 1)); left: 6px; }

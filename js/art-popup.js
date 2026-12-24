@@ -56,7 +56,7 @@ const popThingsMade = new Map();
 function popDrawn(key, recipe, box, edge) {
   if (!popThingsMade.has(key)) {
     const svg = drawArt(recipe, 100, 100).replace('viewBox="0 0 100 100"', `viewBox="${box}"`).replace(/ class="[^"]*"/g, ""), open = svg.match(/^<svg[^>]*>/)[0];
-    popThingsMade.set(key, open.replace(/ style="[^"]*"/, "") + artFlat(svg, PAPER, edge, true) + svg.slice(open.length));
+    popThingsMade.set(key, open.replace(/ style="[^"]*"/, "") + artFlat(svg, PAPER, edge) + svg.slice(open.length));
   }
   return popThingsMade.get(key);
 }

@@ -35,12 +35,16 @@ function popLook(c, n, spot) {
   if (stillOn(U.popAway, c.uid)) cls.push("away");
   return { cls, card: up ? "up" : "flat", html: up ? popFigure(c) : "" };
 }
+// A figure's shadow, and the figure itself: its paper edge is an image, its picture is drawn, so its parts can move.
+const popDelay = late => (late ? `;--pd:${late}ms` : "");
+const popShadeHTML = (key, late) => `<div class="pop-shade" aria-hidden="true" style="--pp:${figureVar(key, "shade")}${popDelay(late)}"></div>`;
+const popFigHTML = (key, late) => `<div class="pop-fig" aria-hidden="true" style="--pp:${figureVar(key, "paper")}${popDelay(late)}">${artTag(key + "__fig")}</div>`;
 function popFigure(c) {
   const levels = levelPips(c), gear = c.equipped?.length;
   const chip = levels || gear ? `<div class="pop-chip">${levels ? `<span title="${levels.title}">${levels.stars}</span>` : ""}${gear ? `<i title="Equipped">●${gear}</i>` : ""}</div>` : "";
   const skills = c.skills?.length ? `<div class="pop-skills" aria-hidden="true">${c.skills.map(k => skillIconHTML(DATA.skills[k])).join("")}</div>` : "";
   const late = U.popLate.get(c.uid);   // a card just played lands first, then its character pops up
-  return `<div class="pop-shade" aria-hidden="true">${artTag(c.artKey + "__shade")}</div><div class="pop-fig" aria-hidden="true"${late ? ` style="--pd:${late}ms"` : ""}>${artTag(c.artKey + "__fig")}</div>${skills}${chip}`;
+  return `${popShadeHTML(c.artKey, late)}${popFigHTML(c.artKey, late)}${skills}${chip}`;
 }
 onGameEvent((type, d) => {
   if (type !== "enter" || !U.popup) return;
@@ -54,7 +58,7 @@ function popAfterRender() {
     const down = [...U.popUp].filter(uid => !now.has(uid) && !POP_ACTORS.has(uid)).map(uid => document.querySelector(`#board .field-card[data-uid="${uid}"]`)).filter(Boolean);
     for (const el of down.slice(0, 8)) {
       const c = findChar(+el.dataset.uid)?.c;
-      if (c) fxDiv("pop-folding", `left:${el.offsetLeft}px;top:${el.offsetTop}px;${popVarsOf(el)}`, 260).innerHTML = `<div class="pop-fig">${artTag(c.artKey + "__fig")}</div>`;
+      if (c) fxDiv("pop-folding", `left:${el.offsetLeft}px;top:${el.offsetTop}px;${popVarsOf(el)}`, 260).innerHTML = popFigHTML(c.artKey);
     }
   }
   U.popUp = now;

@@ -72,12 +72,16 @@ death; it can reuse an existing symbol, entrance and death, so no code is needed
 colour and feel; Claude proposes the animations. Only a brand-new medallion symbol (`EMBLEM_ART` in
 `js/art-badges.js`, by SymbolKey), entrance (`.enter-<name>` in `css/style.css`) or death style
 (`DEATHS` in `js/table-effects.js`) needs code.
+On the pop-up table a new world attacks like Simple until it has its own move (`WORLD_MOVES` in
+`js/popup-attacks.js`) and has no standing scenery until it is drawn (`POP_SCENERY` in `js/art-popup.js`).
 
 ## Adding a new champion
 
 Pictures it needs (each falls back to something plain until drawn; `tools/art-test.js` lists them): its card
 (`js/art-champions.js`), its home on the board (`js/art-boards.js`), its figure in three moods
 (`js/art-figures.js`) and its world's campaign stop (`js/art-menu.js`).
+On the pop-up table it attacks like the rest of its world until it has its own move (`CHAMPION_MOVES` in
+`js/popup-attacks.js`, and its name in an `attack_<CardID>` row of `data/ui_text.csv`). Ask the owner for the idea.
 
 Needs: the card (Unknown rarity, its tribe), an ability (`data/champion_abilities.csv` +
 an entry in `CHAMPION_RULES` in `js/rules-champions.js`, which also holds its shard bonus), and one
