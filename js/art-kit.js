@@ -17,6 +17,7 @@
 //   t7 gn M0 0L10 10       a tube 7 wide with an outline (arms, legs, ropes); T7 leaves its ends open
 //   a number after f/s/l/i makes the pen thinner or thicker: l.6, s1.3
 //   { @60,90 sw4 st-6,2,15 ... }  a group that moves: turning point, then its movements
+//   // figure             not drawn: from here on is the character, which can stand up on the pop-up table
 // Shapes can be a path (M...), o x y rx ry turn (oval) or b x y w h r (box). The box is 120 x 101;
 // champions fill the whole card and draw in 120 x 170.
 
@@ -105,8 +106,55 @@ function drawArt(recipe, w, h, scenery) {
   if (scenery) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round">${bg ? `<path d="M0 0H${w}V${h}H0Z" fill="${bg}"/>` : ""}${out}</svg>`;
   return `<svg class="la" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${bg}">${out}</svg>`;
 }
-// The picture for an ArtKey, or null when it has no recipe.
+// The pop-up table (js/popup.js) takes a character's picture apart. A key with a part on the end asks for one:
+//   smart_monkey__land   what is behind the character (the lines above "// figure")
+//   smart_monkey__fig    the character cut out; a champion is its standing figure (js/art-figures.js)
+//   the_man_ape__win     a champion's figure in another mood (win, lose)
+const FIGURE_MARK = "// figure\n", PAPER = "#fff8e6", SHADE = "#05060f";
+const isMood = part => part === "win" || part === "lose";
+function artPart(key, part) {
+  const recipe = LINE_ART[key], full = LINE_ART_FULL.has(key), at = recipe ? `\n${recipe}`.indexOf(`\n${FIGURE_MARK}`) : -1;
+  if (part === "land") return at < 0 ? null : drawArt(recipe.slice(0, at), 120, full ? 170 : 101);
+  if (full) return FIGURES[key] ? figureHTML(key, isMood(part) ? part : "idle").replace("la figure", "la") : null;
+  return at < 0 ? null : drawArt(recipe.slice(at), 120, 101);
+}
+// The same drawing in one colour, its lines fatter: a paper edge under the character, or its shadow.
+function artFlat(svg, color, grow) {
+  return svg.replace(/^<svg[^>]*>|<\/svg>$/g, "").replace(/<path ([^>]*)\/>/g, (m, a) => {
+    const w = +(a.match(/stroke-width="([\d.]+)"/) || [0, 0])[1], d = a.match(/ d="[^"]*"/)[0];
+    return `<path${d} fill="${/fill="none"/.test(a) ? "none" : color}" stroke="${color}" stroke-width="${artNum(w + grow)}"/>`;
+  });
+}
+// A figure's paper edge ("paper"), its shadow ("shade"), or edge and picture together ("whole"), as a
+// CSS image: one ready picture instead of sixty shapes, which a phone moves far more easily. It
+// reaches past the drawing's box by ART_BLEED, so the edge is never cut off.
+const ART_BLEED = { side: 12, top: 14 };
+const figureImages = new Map();
+function figureImage(key, look) {
+  const name = `${look}-${key}`;
+  if (figureImages.has(name)) return figureImages.get(name);
+  const svg = key.includes("__") ? lineArt(key) : lineArt(key + "__fig"), h = LINE_ART_FULL.has(key.split("__")[0]) ? 142 : 101, { side, top } = ART_BLEED;
+  const flat = artFlat(svg, look === "shade" ? SHADE : PAPER, look === "shade" ? 2 : 7), inner = svg.replace(/^<svg[^>]*>|<\/svg>$/g, "");
+  const css = `path{stroke-linecap:round;stroke-linejoin:round}path[stroke-linecap=butt]{stroke-linecap:butt}.m-on{opacity:0}`;
+  const pic = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-side} ${-top} ${120 + side * 2} ${h + top}"><style>${css}</style>${flat}${look === "whole" ? inner : ""}</svg>`;
+  figureImages.set(name, `url("data:image/svg+xml,${encodeURIComponent(pic)}")`);
+  return figureImages.get(name);
+}
+// The same image for the board's HTML, which must stay short (it is written again on every redraw): kept
+// in a CSS variable, whose name goes in the HTML. Setting one restyles the whole page, so a figure that
+// is on its way somewhere is given its image directly instead (js/popup-attacks.js).
+const figureVars = new Set();
+function figureVar(key, look) {
+  const name = `--${look}-${key}`;
+  if (!figureVars.has(name)) { figureVars.add(name); document.documentElement.style.setProperty(name, figureImage(key, look)); }
+  return `var(${name})`;
+}
+// The picture for an ArtKey (or a part of one), or null when it has no recipe.
 function lineArt(key) {
+  if (key.includes("__")) {
+    if (!lineArtMade.has(key)) lineArtMade.set(key, artPart(...key.split("__")));
+    return lineArtMade.get(key);
+  }
   if (!LINE_ART[key]) return null;
   if (!lineArtMade.has(key)) lineArtMade.set(key, LINE_ART_FULL.has(key) ? drawArt(LINE_ART[key], 120, 170) : drawArt(LINE_ART[key], 120, 101));
   return lineArtMade.get(key);

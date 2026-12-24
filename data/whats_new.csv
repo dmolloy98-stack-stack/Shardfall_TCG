@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+104,2026-12-24,"New in Settings: the pop-up table. The table tilts back and characters stand up off their cards.|On it, each world attacks in its own way, and each champion has its own big attack.|A swarm nobody blocks charges together."
 103,2026-12-23,"The welcome, your champion's ability and the big shard's rules have pictures.|On a phone held sideways, their Close button is always in sight."
 102,2026-12-23,"Your champion jumps in when it levels up, and holds up the shard when you claim it. You can now read what the shard gave you.|The computer's aiming arrow is drawn like the rest of the game.|The home shards have pictures.|Sharing the game's link shows a picture of all five champions."
 101,2026-12-23,"Two champions win in a new way: The Simplistic gives you a thumbs up, and Soul Shepard grins."

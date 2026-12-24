@@ -89,6 +89,12 @@ function charX(i, n, side) {
   const step = Math.min(L.charStep, (right - left - FIELD_W) / Math.max(1, n - 1)), w = (n - 1) * step + FIELD_W;
   return Math.max(left, Math.min(right - w, L.midX - w / 2)) + i * step;
 }
+// Where character i of a side's row sits: its box (x, y), and how big its card is drawn (k). One row,
+// unless the pop-up table is crowded: then two (js/popup.js).
+function charSpot(i, chars, side) {
+  const n = chars.length;
+  return popTwoRows(n, side) ? popSpot(i, chars, side) : { x: charX(i, n, side), y: L[side].chars, k: 1 };
+}
 function handPos(i, n) {
   const { w, y, gap, room, bend, turn } = L.hand;
   const step = Math.min(gap, room / Math.max(1, n)), d = (i - (n - 1) / 2) * step;   // from the middle of the hand
@@ -98,7 +104,7 @@ function handPos(i, n) {
 function charCenter(uid) {
   for (const p of S.players) {
     const i = p.field.chars.findIndex(c => c.uid === uid), side = sideOf(p.idx);
-    if (i >= 0) return { x: charX(i, p.field.chars.length, side) + FIELD_W / 2, y: L[side].chars + FIELD_H / 2 };
+    if (i >= 0) { const at = charSpot(i, p.field.chars, side); return { x: at.x + FIELD_W / 2, y: at.y + FIELD_H / 2 }; }
   }
   const el = document.querySelector(`.field-card[data-uid="${uid}"]`);
   if (el) return { x: el.offsetLeft + FIELD_W / 2, y: el.offsetTop + FIELD_H / 2 };

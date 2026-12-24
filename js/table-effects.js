@@ -70,9 +70,12 @@ function shatter(uid, delay = 0, group = null) {
     const hold = document.createElement("div");
     hold.className = "shard-hold";
     hold.innerHTML = src.innerHTML;
-    hold.style.cssText = `left:${src.offsetLeft}px;top:${src.offsetTop}px`;
+    const vars = popVarsOf(src);
+    hold.style.cssText = `left:${src.offsetLeft}px;top:${src.offsetTop}px;${vars}`;
+    if (src.classList.contains("big")) hold.classList.add("big");
+    if (src.classList.contains("away")) hold.classList.add("away");
     $("#fx-layer").appendChild(hold);
-    const card = { offsetLeft: src.offsetLeft, offsetTop: src.offsetTop, innerHTML: src.innerHTML };
+    const card = { offsetLeft: src.offsetLeft, offsetTop: src.offsetTop, innerHTML: src.innerHTML, vars, cls: hold.className.replace("shard-hold", "") };
     setTimeout(() => { hold.remove(); shatterFrom(card, group); }, delay);
     return;
   }
@@ -109,6 +112,7 @@ function slashAway(src) {  // Mortal: cut in two by a clean strike
 function shatterFrom(src, group) {
   const death = DEATHS[DATA.factions[group]?.death];
   worldBits(src.offsetLeft + FIELD_W / 2, src.offsetTop + FIELD_H / 2, group, 7, 1.2);
+  if (U.popup) { popDeath(src, group); return; }
   if (death) { death(src); return; }
   const x = src.offsetLeft, y = src.offsetTop, cx = FIELD_W / 2, cy = FIELD_H / 2;
   const ring = [[0, 0], [45, 0], [95, 0], [95, 50], [95, 95], [95, 135], [50, 135], [0, 135], [0, 85], [0, 40]].map(([x, y]) => [x * FIELD_W / 95, y * FIELD_H / 135]);
@@ -172,6 +176,7 @@ onGameEvent((type, d) => {
   const now = performance.now();
   // A blow lands when the attacker reaches its target, a moment after the lunge starts.
   const delay = now - U.lungeAt < 80 && !REDUCED_MOTION ? 190 + (U.lungeWind || 0) : 0;   // after the swoop (and any wind-up, js/fx.js)
+  const word = popAttacksOn() ? delay : 0;   // a figure takes longer to arrive, so on the pop-up table the words wait for the blow too
   if (type === "log") {
     U.logAt.set(d.msg, now);
     if (U.logAt.size > 200) U.logAt.delete(U.logAt.keys().next().value);
@@ -183,7 +188,7 @@ onGameEvent((type, d) => {
     // A fight is about to resolve. With Swift, the first blow lands, then the reply a beat later.
     U.clash = { at: now, swift: d.swift, n: 0, uids: [d.attacker, d.target] };
   } else if (type === "charDamage") {
-    const p = charCenter(d.uid);
+    const p = popHitSpot(d.uid) ?? charCenter(d.uid);   // an attacker out on the pop-up table is hit where it stands
     const f = findChar(d.uid);
     const overkill = f ? -rawStats(f.c).h : 0;
     if (f) countDamage(f.p.idx, d.amount);
@@ -225,12 +230,12 @@ onGameEvent((type, d) => {
     floatText(p.x, p.y + (sideOf(d.player) === "top" ? 70 : -70), `Hand full: ${d.card.name} burns`, "#ff9a6b", true);
   } else if (type === "playerHeal") {
     const p = plateCenter(d.player);
-    floatText(p.x, p.y - 10, `♥ +${d.amount}`, "#9df2a8");
+    later(word, () => floatText(p.x, p.y - 10, `♥ +${d.amount}`, "#9df2a8"));
   } else if (type === "text") {
     const p = charCenter(d.uid);
     const f = d.say ? FLOATS[d.say] || {} : {};
     const text = d.say ? T("float_" + d.say, d) : d.text, color = d.say ? f.color : d.color;
-    const wait = f.afterBlow ? delay + SWIFT_GAP : 0;   // "» NO REPLY" (Swift won the fight untouched) shows once the blow has landed
+    const wait = f.afterBlow ? delay + SWIFT_GAP : word;   // "» NO REPLY" (Swift won the fight untouched) shows once the blow has landed
     later(wait, () => { floatText(p.x, p.y - 40, text, color, true); if (f.skill) skillSpotlight(d.uid, f.skill); });
   } else if (type === "enter") {
     U.spawn.set(d.uid, { cost: Math.min(7, Math.max(1, d.cost)), t: now, faction: findChar(d.uid)?.c.group });
@@ -240,15 +245,19 @@ onGameEvent((type, d) => {
     // the attacker swoops most of the way to its target and springs back
     const from = charCenter(d.uid);
     const to = d.target === "shard" ? L.shard : d.target != null ? charCenter(d.target) : plateCenter(d.player);
-    const wind = now - U.rushAt < 50 ? 0 : windUp(d.uid);   // a lone strong or boosted attacker winds up first
-    U.lunges.set(d.uid, now);
-    U.lungeVec.set(d.uid, { dx: (to.x - from.x) * 0.72, dy: (to.y - from.y) * 0.72, wind });
+    let wind = now - U.rushAt < 50 ? 0 : windUp(d.uid);   // a lone strong or boosted attacker winds up first
+    const pop = popAttacksOn() ? popAttack(d, wind) : 0;   // on the pop-up table the figure goes, not the card
+    if (pop) wind = pop - 190;   // everything the blow sets off waits 190 ms more than the wind-up (delay, above)
+    else {
+      U.lunges.set(d.uid, now);
+      U.lungeVec.set(d.uid, { dx: (to.x - from.x) * 0.72, dy: (to.y - from.y) * 0.72, wind });
+    }
     U.lungeAt = now; U.lungeWind = wind; U.lastAttacker = d.uid; U.lastTarget = typeof d.target === "number" ? d.target : null;
   } else if (type === "ability") {
     // an ability aimed at a card says so: a gold label on its target, and a banner when it hurts an
     // enemy character (Kenshi's Blade), so it never looks like an attack
-    if (d.target != null) { const p = charCenter(d.target); floatText(p.x, p.y - 70, T("ability_label", { name: d.name }), "#ffd27a", true); }
-    if (d.harm) banner(T("ability_banner", { name: d.name }));
+    if (d.target != null) { const p = charCenter(d.target); later(word, () => floatText(p.x, p.y - 70, T("ability_label", { name: d.name }), "#ffd27a", true)); }
+    if (d.harm) later(word, () => banner(T("ability_banner", { name: d.name })));
   } else if (type === "blocksChosen") {
     // several attackers swoop in one rush, without wind-ups
     if (d.attackers > 1) U.rushAt = now;

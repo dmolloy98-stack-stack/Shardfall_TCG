@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt };')();
+const { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -22,6 +22,17 @@ const heavy = Object.keys(LINE_ART).filter(k => lineArt(k).length > 16000);
 ok('no picture is too heavy (16 KB)', !heavy.length, heavy.join(', '));
 const missing = [...cards].filter(k => !LINE_ART[k]);
 console.log(`${cards.size - missing.length} of ${cards.size} cards have a picture${missing.length ? '; still to draw: ' + missing.join(', ') : ''}`);
+// The pop-up table (js/popup.js): each character's picture says where the character starts ("// figure"), so
+// it can stand up off its card. A new card without the line is only listed: it lies flat until it has one.
+{
+  const [head, ...rest] = rows('cards.csv'), chars = rest.filter(r => r[head.indexOf('Type')] === 'Character').map(r => r[head.indexOf('ArtKey')]).filter(k => LINE_ART[k]);
+  const lying = chars.filter(k => (LINE_ART_FULL.has(k) ? !FIGURES[k] : !LINE_ART[k].includes(FIGURE_MARK)));
+  const bad = chars.filter(k => !lying.includes(k)).filter(k => { try { return [lineArt(k + '__land'), lineArt(k + '__fig'), ...['paper', 'shade', 'whole'].map(l => decodeURIComponent(figureImage(k, l)))].some(s => !s || /NaN|undefined/.test(s)); } catch (e) { console.log(`  ${k}: ${e.message}`); return true; } });
+  ok('every character that can stand up can be drawn standing', chars.length > lying.length && !bad.length, bad.join(', '));
+  console.log(lying.length ? `No "// figure" line yet, so these lie flat on the pop-up table: ${lying.join(', ')}` : `All ${chars.length} characters can stand up on the pop-up table`);
+  const props = Object.keys(POP_SCENERY).flatMap(w => POP_SCENERY[w].map((_, i) => [w, i]));
+  ok("the pop-up table's scenery and the things champions throw can be drawn", props.every(([w, i]) => !/NaN|undefined/.test(decodeURIComponent(popProp(w, i)))) && [POP_THINGS.turnip(), ...[0, 1, 2].map(POP_THINGS.soul)].every(s => !/NaN|undefined/.test(s)));
+}
 // The Two Worlds board (js/art-boards.js): a home for each champion, a plain land for each world.
 const col = (f, name) => { const [head, ...rest] = rows(f), i = head.indexOf(name); return rest.map(r => r[i]); };
 const badLand = [...Object.keys(CHAMPION_LANDS).map(c => [c, null]), ...Object.keys(WORLD_LANDS).map(w => [null, w])]

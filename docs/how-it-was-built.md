@@ -347,6 +347,18 @@ Escape outside a match is each screen's own Back button (`js/input.js`). The Rul
 game menu was missed at first (15 Dec): it dropped Back to the main menu with the match still alive but
 unreachable, so any screen opened from the in-match menu (`almanacReturn`/`guideReturn` = `"game"`) needs its own line in `popstate`. (Dec 2026)
 
+**The pop-up table isn't in 3D, and moves nothing.** Every arrow, flight, drag and damage number uses the
+flat table's positions, so a really tilted table would have needed all of them rewritten. Instead each
+character keeps its box: the card is drawn lying back at the foot of it and the figure stands in the rest.
+Only a crowd changes places (two rows), and it does so through `charSpot()` in `js/layout.js`, which
+everything asks. Keep it that way: ask `charSpot()`, never a number. (24 Dec 2026)
+
+**A figure that attacks is a copy.** The board can be redrawn at any moment, so the figure that crosses the
+table is a copy in the effects layer (`js/popup-attacks.js`), and the real one is hidden until the copy is
+home. The fight is already decided when it sets off; `U.lungeWind` holds back the number, the burst and the
+fall until the copy arrives, the same way a wind-up does on the flat table. A new move needs only its
+time to the blow (`hit`) and its animations. (24 Dec 2026)
+
 ## Saving and loading
 
 **Everything saved is listed in one place.** `SAVE_KEYS` in `js/saves.js` lists every item kept in
@@ -492,6 +504,8 @@ all the capabilities; adding another rule means restating all of them again, nev
   drawn yet. All symbols go through `skillIconHTML()` or `skillPic()`.
 - Two players on one device pass the device before and after blocking, not only between turns, so
   neither sees the other's hand (29 Nov 2026).
+- 24 Dec 2026: there is no limit on characters on the table, now or later: Monkeys and future decks live by
+  the swarm. Anything that draws the table must cope with a crowd.
 
 ## Traps already fallen into
 
@@ -586,6 +600,20 @@ all the capabilities; adding another rule means restating all of them again, nev
   reacts to something, check that what it causes can't lead back to what it reacts to, and try two
   copies of it together.
 
+**Slow glows on tilted cards.** On the pop-up table a mass attack on a slowed phone first ran at 10 to 12
+frames a second. The `drop-shadow` filter around each tilted card cost the most. They use a `box-shadow` in
+the state's colour (`--gc`) instead, and with that and ready-made figure pictures the same attack runs at
+about the flat table's speed or better. Measure before guessing: the drawings looked like the main cause,
+and weren't. (24 Dec 2026)
+
+**Setting a CSS variable on the whole page during an animation.** It makes the browser work out the style of
+everything again. Pictures the board names once can live there (`figureVar`); a moving figure is handed its
+picture directly. (24 Dec 2026)
+
+**An animation that plays again after a hit.** When a class such as `hit` swaps an element's animation and
+goes away, the element's first animation starts over. The pop-up is on the picture inside the figure, and what
+happens to the figure is on the figure. (24 Dec 2026)
+
 ---
 
-Last checked: 2026-12-23 (PR 103): pictures in windows; nothing here changed.
+Last checked: 2026-12-24 (PR 104): the pop-up table (two entries under The screen, three traps).

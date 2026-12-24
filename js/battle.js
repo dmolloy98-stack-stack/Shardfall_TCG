@@ -238,10 +238,19 @@ function battleBandHTML(me, them) {
 // each blow and its damage number can be seen before the next. Rechecked after every redraw, for
 // both players and the tutorial; the computer waits (scheduleAI) until the attack is over.
 const FIGHT_GAP = 950;   // ms between one fight and the next (a little more after a wind-up)
+// On the pop-up table a run of attackers nobody blocks charges together, a moment apart, so a swarm
+// feels like one. A champion's attack is its own moment. The fights are the same, in the same order.
+const RUSH_GAP = 130;
+function popRush() {
+  const cb = S.combat, x = cb.attackers[cb.next], prev = cb.attackers[cb.next - 1];
+  const joins = y => { const c = y && findCard(y.uid); return !!c && !isChampionCard(c) && !cb.blocks.some(([, au]) => au === y.uid); };
+  return popAttacksOn() && cb.attackers.length > 2 && joins(x) && joins(prev);
+}
 function paceFights() {
   if (!S?.combat?.blocks || S.pending || S.over || U.fightTimer || U.screen !== "game" || U.curtain) return;   // two on one device: the fights wait until the attacker is back
   const first = S.combat.next === 0;
-  const wait = Math.max(first ? 450 : FIGHT_GAP, (U.busyUntil || 0) - performance.now());
+  const rush = !first && popRush();
+  const wait = rush ? RUSH_GAP : Math.max(first ? 450 : FIGHT_GAP, (U.busyUntil || 0) - performance.now());
   const game = S;
   const ok = () => S === game && S.combat?.blocks && !S.pending && !S.over && !U.curtain;
   U.fightTimer = setTimeout(() => {
@@ -252,6 +261,7 @@ function paceFights() {
     const go = () => {
       clearTimeout(U.fightTimer); U.fightTimer = null; U.beatSkip = null;
       if (!ok()) return;
+      if (rush) U.rushAt = performance.now();   // no wind-ups in a rush
       move("fight");
       afterAction();
     };

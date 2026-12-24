@@ -65,7 +65,7 @@ function nextFightOutcome() {
   const uids = [x.uid, ...blockers];
   return previewRun(() => {
     fightStep();
-    return { x, blockers, someoneDies: uids.some(u => !findChar(u)), wins: S.over && S.winner === S.active };
+    return { x, blockers, someoneDies: uids.some(u => !findChar(u)), kills: blockers.some(u => !findChar(u)), wins: S.over && S.winner === S.active };
   });
 }
 // The attacker with the most Attack, when several attack: its fight gets a standoff too.
@@ -81,6 +81,7 @@ function isBiggestFight(x) {
 function fightBeat() {
   if (U.screen !== "game" || !S.combat?.blocks) return 0;
   const o = nextFightOutcome();
+  U.nextFight = o && { uid: o.x.uid, kills: o.kills || o.wins };   // a champion's finishing blow gets its whole show (js/popup-attacks.js)
   if (!o) return 0;
   const k = beatScale();
   if (o.wins) { matchPoint(o, k); return Math.round(SUSPENSE.matchPoint * k); }

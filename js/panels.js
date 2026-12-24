@@ -120,6 +120,7 @@ function chooseClick(t) {
 const SWITCHES = [
   { set: "hints", key: "hints", words: "settings_hints", flip: () => setHints(!U.hints) },
   { set: "log", key: "showLog", words: "settings_log", state: on => T(on ? "shown" : "hidden"), after: () => { if (U.screen === "game") render(); } },
+  { set: "popup", key: "popup", words: "settings_popup", tip: "settings_popup_tip", after: () => { if (U.screen === "game") render(); } },
   { set: "fx", key: "heavyFx", words: "settings_fx", tip: "settings_fx_tip", after: () => { applyHeavyFx(); if (U.screen === "menu") { storm.stop(); storm.start(); } } },
   { set: "flow", key: "autoFlow", words: "settings_flow", tip: "settings_flow_tip" },
   { set: "passcheck", key: "passCheck", words: "settings_passcheck", tip: "settings_passcheck_tip" },

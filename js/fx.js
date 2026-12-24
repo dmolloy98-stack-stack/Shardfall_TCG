@@ -116,9 +116,9 @@ function hitStop(uids, ms) {
   const id = ++hitStopId;
   for (const uid of uids) {
     if (uid == null) continue;
-    const el = document.querySelector(`.field-card[data-uid="${uid}"]`);
-    if (!el) continue;
-    const anims = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
+    const els = [...document.querySelectorAll(`.field-card[data-uid="${uid}"], .actor[data-uid="${uid}"]`)];   // .actor: js/popup-attacks.js
+    if (!els.length) continue;
+    const anims = els.flatMap(el => (el.getAnimations ? el.getAnimations({ subtree: true }) : []));
     anims.forEach(a => a.pause());
     HITSTOP.set(uid, id);
     // only the newest freeze on a card lets it go, so two quick hits don't cut each other short
@@ -270,7 +270,7 @@ function finale(winner) {
     setTimeout(() => { st0.classList.remove("final-blow"); U.finalHero = null; }, 1600);
   });
   // slow motion on the winning blow, then the loser's life crystal shatters
-  const anims = document.getAnimations?.() || [];
+  const anims = (document.getAnimations?.() || []).filter(a => !a.effect?.target?.closest?.(".actor, .pop-thing, .pop-beam"));   // the pop-up table's attack keeps its time
   anims.forEach(a => { a.playbackRate = 0.3; });
   setTimeout(() => anims.forEach(a => { a.playbackRate = 1; }), 700);
   const losers = winner == null ? [0, 1] : [1 - winner];

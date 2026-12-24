@@ -182,6 +182,8 @@ their own story or coaching, then hand over to the same engine.
 | How a card looks (frames, badges, name fitting) | `cardHTML()` and the rest of `js/cards.js` |
 | Pop-up windows: card details, game menu, choices, full log, Settings | `js/panels.js` (`openModal()`, `showDetail()`, `showSettings()`) |
 | Deaths, hits and other table reactions to game events | `js/table-effects.js` (`DEATHS`; which one a world uses is its Death column in `data/factions.csv`) |
+| The pop-up table: who stands up and who lies down (`popStands`, `POP_ROOM`), the two rows of a crowd (`popSpot`, asked through `charSpot()` in `js/layout.js`), the scenery's places | `js/popup.js`; the looks are "the pop-up table" at the end of `css/style.css`. A character's picture is taken apart by `artPart()` and `figureImage()` in `js/art-kit.js` at its `// figure` line |
+| How a world or a champion attacks on the pop-up table | `WORLD_MOVES`, `CHAMPION_MOVES` in `js/popup-attacks.js`; the names that float up are the `attack_…` rows of `data/ui_text.csv`; what they throw is `POP_THINGS`, and the standing scenery `POP_SCENERY`, in `js/art-popup.js`. A swarm's shared charge is `popRush()` in `js/battle.js` |
 | Fight suspense: the block reveal, the pause before a fight that matters (standoff, match point), health counting down, "on the brink" cracks, bracing for a big attack | `js/suspense.js` (`SUSPENSE` holds the timings). `paceFights()` in `js/battle.js` asks `fightBeat()` before each fight and waits that long (a tap skips it); `js/board.js` asks `brinkOf()`; `cardHTML()` in `js/cards.js` adds back `drainHold()` until a blow lands. Looks only: no rules |
 | The main menu, deck choice or Almanac | `js/menu.js` |
 | The falling-shards menu background | `js/storm.js` |

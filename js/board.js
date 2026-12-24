@@ -153,6 +153,8 @@ function fieldHTML(p, side) {
     const brink = brinkOf(c);   // one blow from dying (js/suspense.js)
     if (brink) cls.push("brink");
     let vars = `--d:${((c.uid * 0.37) % 3).toFixed(2)}s`;
+    const spot = charSpot(i, p.field.chars, side), pop = popLook(c, n, spot);   // pop: null on the flat table
+    if (pop) { cls.push(...pop.cls); vars += popVars(spot); }
     const lv = U.lungeVec.get(c.uid);
     if (recent(U.lunges, c.uid, 450 + (lv?.wind || 0))) {
       const v = lv || { dx: 0, dy: side === "bottom" ? -34 : 34 };
@@ -172,7 +174,7 @@ function fieldHTML(p, side) {
     const said = c.tired ? "sr_tired" : cls.includes("ready") ? (blocking ? "sr_can_block" : "sr_ready") : "";
     const state = said ? `<span class="sr-only">${esc(T(said))}</span>` : "";
     const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
-    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${charX(i, n, side)}px;top:${y.chars}px;${vars}">${cardHTML(c, { field: true })}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
+    h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${spot.x}px;top:${spot.y}px;${vars}">${cardHTML(c, { field: true, pop: pop?.card })}${pop?.html ?? ""}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
 }
@@ -273,6 +275,7 @@ function render() {
   tidyBattlePicks();   // js/battle.js
   for (const k of SKINS) $("#stage").classList.toggle("skin-" + k.id, k.id === U.skin);
   $("#stage").classList.toggle("tense", isTense());
+  $("#stage").classList.toggle("popup", U.popup);   // the pop-up table (js/popup.js)
   const me = S.players[viewIdx()], them = S.players[1 - viewIdx()];
   const human = humanTurn();
   setLands(them, me);
@@ -284,6 +287,7 @@ function render() {
     h += `<div class="lane back" data-side="${side}" style="left:${L.backX - 26}px;top:${L[side].backline - 6}px;width:${RULES.maxBackline * L.slot + 26}px;height:${BACK_H + 12}px"></div>`;
     h += `<div class="lane front" data-side="${side}" style="left:${L.midX - L.frontW / 2 - 12}px;top:${L[side].chars - 8}px;width:${L.frontW + 24}px;height:${FIELD_H + 16}px"></div>`;
   }
+  h += popSceneryHTML(them, "top") + popSceneryHTML(me, "bottom");   // the pop-up table's standing scenery
   h += `<div class="bar top"></div><div class="bar bottom"></div>`;
   h += `<button type="button" class="btn stage-btn" data-act="menu" style="${boxStyle(L.menuBtn)}" aria-label="Game menu">☰ Menu</button>`;
   h += RG("players") + plateHTML(them, "top") + plateHTML(me, "bottom");
@@ -337,6 +341,7 @@ function render() {
   renderOverlays();
   drawAim();
   motionAfterRender();   // cards glide to their new places (js/motion.js)
+  popAfterRender();   // js/popup.js
   autoFlow();
   paceFights();   // js/battle.js
 }
