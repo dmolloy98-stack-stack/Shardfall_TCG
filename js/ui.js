@@ -187,6 +187,14 @@ const U = {
   // the always-on looping effects (Settings). Phones and tablets start with them off: they make
   // a phone redraw the screen all the time, which warms it up. A player's own choice is kept.
   heavyFx: PREFS.get("heavyFx", !matchMedia("(pointer: coarse)").matches),
+  popup: PREFS.get("popup", false),        // the pop-up table (Settings; js/popup.js)
+  popHold: new Map(),    // pop-up table: uid -> until when a character stays standing (it is in a fight)
+  popAway: new Map(),    // pop-up table: uid -> until when its figure is off attacking (js/popup-attacks.js)
+  popShown: new Set(),   // pop-up table: champions whose whole attack was already shown this match
+  nextFight: null,       // the fight about to be played: { uid, kills } (js/suspense.js)
+  popLate: new Map(),    // pop-up table: uid -> ms a card just played waits before its character pops up
+  popPeek: null,         // pop-up table: the uid the pointer is over, on a crowded side
+  popUp: new Set(),      // pop-up table: who stood at the last redraw
   aiSpeed: PREFS.get("aiSpeed", "normal"), // how fast the computer plays: slow, normal or fast (Settings)
   logAt: new Map(),      // log line -> when it was written, so new lines light up
   myTurnAt: 0,           // when your turn began, for the "your turn" moment
@@ -260,6 +268,7 @@ function resetMatchScreen() {
   clearTimeout(U.aiTimer); clearTimeout(U.fightTimer);
   Object.assign(U, { fightTimer: null, beatSkip: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
+  U.popHold.clear(); U.popAway.clear(); U.popUp.clear(); U.popLate.clear(); U.popPeek = null;
 }
 
 // Who is taking its turn, as a sentence starts: "The computer", or a champion's or the Trainer's name.

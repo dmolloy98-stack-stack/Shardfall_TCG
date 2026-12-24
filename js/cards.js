@@ -157,10 +157,21 @@ const nameFit = n => {
   return `;--nw:${w.toFixed(3)}`;
 };
 
+// Level Up progress on the table: stars for the levels gained. Null for a card that doesn't level.
+function levelPips(c) {
+  const lv = c.levelUpCount || 0;
+  if (c.type !== "Character" || !(lv > 0 || hasSkill(c, "Level Up"))) return null;
+  const cap = levelCap(c);
+  return cap === Infinity ? { title: `Level ${lv}`, stars: `Lv ${lv}` }
+    : { title: `Level ${lv} of ${cap}`, stars: `${"★".repeat(Math.min(lv, cap))}${"☆".repeat(Math.max(0, cap - lv))}` };
+}
+
+// opts: field (a character on the table: its stats now), costOverride, and pop on the pop-up table
+// ("flat": lying on the tilted table, "up": the same, its character standing on it, js/popup.js).
 function cardHTML(c, opts = {}) {
   const edge = DATA.rarities[c.rarity]?.color || "#8f97a3";
   const fc = DATA.factions[c.group]?.color || "#7a6d5c";
-  const drawn = LINE_ART[c.artKey] ? artTag(c.artKey) : "";   // drawn in code (js/art-kit.js)
+  const drawn = LINE_ART[c.artKey] ? artTag(opts.pop === "up" ? c.artKey + "__land" : c.artKey) : "";   // drawn in code (js/art-kit.js)
   const art = drawn ? null : artFor(c.artKey);   // no drawing yet: a painted picture, or the fracture's symbol
   const skills = (c.skills || []).map(s => `<span>${skillIconHTML(DATA.skills[s])}${esc(s)}</span>`).join("");
   const skillLen = (c.skills || []).reduce((n, s) => n + s.length + 2, 0);   // letters: a long list takes two smaller lines on the phone
@@ -178,13 +189,10 @@ function cardHTML(c, opts = {}) {
   const cost = opts.costOverride ?? c.manaCost;
   // Level Up progress on the table: stars for levels gained, and a glow that grows with them.
   const lv = opts.field && c.type === "Character" ? c.levelUpCount || 0 : 0;
-  const levels = opts.field && c.type === "Character" && (lv > 0 || hasSkill(c, "Level Up"));
-  const cap = levels ? levelCap(c) : 0;
-  const pips = !levels ? "" : cap === Infinity
-    ? `<div class="level-pips" title="Level ${lv}">Lv ${lv}</div>`
-    : `<div class="level-pips" title="Level ${lv} of ${cap}">${"★".repeat(Math.min(lv, cap))}${"☆".repeat(Math.max(0, cap - lv))}</div>`;
+  const levels = opts.field ? levelPips(c) : null;
+  const pips = levels ? `<div class="level-pips" title="${levels.title}">${levels.stars}</div>` : "";
   const fr = cardFrame(c.rarity);
-  return `<div class="card framed f-${fr.kind}${lv ? " lv" + Math.min(lv, 3) : ""}${LINE_ART_FULL.has(c.artKey) ? " full-art" : ""}" style="--edge:${edge};--fc:${fc}${nameFit(c.name)}"><div class="shape"><div class="face" style="${fr.clip}">
+  return `<div class="card framed f-${fr.kind}${lv ? " lv" + Math.min(lv, 3) : ""}${LINE_ART_FULL.has(c.artKey) ? " full-art" : ""}${opts.pop ? ` pop${opts.pop === "up" ? " up" : ""}` : ""}" style="--edge:${edge};--fc:${fc}${nameFit(c.name)}"><div class="shape"><div class="face" style="${fr.clip}">
     ${medal(c.group)}${groupsOf(c).length > 1 ? medal(groupsOf(c)[1], "medal second") : ""}
     ${opts.field ? "" : `<div class="cost">${cost}</div>`}
     <div class="name${TWO_LINE_NAMES.has(c.name) ? " two" : ""}"><span>${esc(c.name)}</span></div>

@@ -20,6 +20,7 @@ const artStar = (x, y, s = 1) => `s.8 y2 M${x} ${y - 10 * s}l${3 * s} ${6.5 * s}
 
 Object.assign(LINE_ART, {
 noob: `${artGrid()}
+// figure
 { @60,104 sw1 st4,0,3
 ${artBust(60, 48, "s2", "h1")}
 s s1 M36 80Q46 70 60 74Q74 70 84 80L78 86Q60 78 42 86Z
@@ -43,6 +44,7 @@ f k M94 20H98V28H94ZM94 30H98V33H94Z
 }`,
 
 glitch: `${artGrid("b3", "b4")}
+// figure
 { @60,54 gl7
 f t2 M28 32H31V88H28ZM36 22H39V32H36Z
 }
@@ -80,6 +82,7 @@ s.6 p2 M100 22h6v6h-6ZM104 78h6v6h-6Z
 }`,
 
 spam_bot: `${artGrid("v2", "v3")}
+// figure
 { @52,100 sw1 st-4,0,-3
 l.9 M50 30V18
 { @50,14 pu
@@ -138,6 +141,7 @@ s k b 48 89 14 9 4
 
 speedrunner: `${artGrid("t3", "b4")}
 i1.4 t1 M2 46H24M-2 60H18M4 76H22
+// figure
 { @56,92 sw1 st14,-2,0
 { ~-22,0
 i.9 t2 M60 28a11 11 0 1 0 .1 0M58 50L52 70L36 66M56 70L72 78L66 92
@@ -155,6 +159,7 @@ f t1 M87 17H90V25H87ZM93 17H99V19H96V25H93ZM101 19H103V21H101ZM101 23H103V25H101
 }`,
 
 beta_tester: `${artGrid("g3", "g4")}
+// figure
 { @40,104 sw1 st3,0,2
 ${artBust(40, 50, "y2", "h3")}
 s k M26 48Q22 30 40 30Q58 30 54 48Q50 40 46 44Q40 38 34 44Q30 40 26 48Z
@@ -197,6 +202,7 @@ i.9 w M28 92V80M92 92V78M20 98V92M100 100V92
 
 digital_girlfriend: `# p1
 f w M0 0L50 50L0 101ZM120 0L70 50L120 101Z
+// figure
 { @60,60 sw2 st0,-4,0
 s b5 b 26 4 68 104 9
 s v1 b 32 12 56 100 4
@@ -277,6 +283,7 @@ s k M57 65H63L65 76H55Z
 }`,
 
 pro_gamer: `${artGrid("v2", "v4")}
+// figure
 { @58,104 sw1 st5,0,3
 ${artBust(58, 50, "k", "h2")}
 f p2 M36 82L44 74H72L80 82L78 90H38Z
@@ -305,6 +312,7 @@ i1 y3 M88 32H83Q82 42 89 44M112 32H117Q118 42 111 44
 }`,
 
 pesky_programmer: `${artGrid("g3", "k")}
+// figure
 { @60,104 sw1
 ${artBust(60, 42, "r2", "h1")}
 s o2 M44 40Q38 20 50 18Q58 10 68 16Q82 16 76 40Q72 30 66 32Q58 26 52 33Q46 32 44 40Z
@@ -333,6 +341,7 @@ hacker: `# k
 { @60,50 dr0,14
 f g3 M10 8h5v8h-5ZM10 22h5v5h-5ZM26 2h5v5h-5ZM26 14h5v9h-5ZM92 6h5v9h-5ZM92 22h5v5h-5ZM106 2h5v5h-5ZM106 16h5v10h-5ZM10 44h5v9h-5ZM106 40h5v8h-5ZM18 62h5v5h-5ZM98 58h5v9h-5Z
 }
+// figure
 { @60,104 sw1 st4,0,2
 s s4 M22 106Q22 76 38 68Q30 22 60 18Q90 22 82 68Q98 76 98 106Z
 s b5 M42 52Q40 30 60 29Q80 30 78 52Q76 72 60 74Q44 72 42 52Z
@@ -353,6 +362,7 @@ s.7 g1 M53 90H67V100H53ZM55 90V87Q55 83 60 83Q65 83 65 87
 gymfluencer: `# y1
 f o1 M0 0H120V26H0Z
 ${artFloor(88).replace("f d2", "f p1")}
+// figure
 { @50,104 sw1 st0,-4,0
 t13 h2 M70 72Q92 74 96 52
 t11 h2 M96 52Q94 38 78 34
@@ -403,6 +413,7 @@ f r2 M0 0H36V16H68V0H120V34H98V56H120V101H0V72H16V44H0Z
 s s1 M34 24Q26 24 28 16Q32 8 40 12Q46 2 54 10Q62 8 60 18Q58 24 50 24Z
 s s1 M66 20Q62 12 70 10Q78 2 86 10Q94 12 90 20Q86 24 78 22Z
 }
+// figure
 { @60,104 sw1 st6,0,4
 ${artBust(60, 48, "s4", "r1")}
 f r2 M47 46Q47 33 60 33Q73 33 73 46Z
@@ -421,6 +432,7 @@ s.7 y2 o 60 88 3 3
 i1.1 y1 M22 60L14 54L18 66L8 64M98 62L108 58L102 70L114 70`,
 
 data_collector: `${artGrid("b3", "b5")}
+// figure
 { @60,46 bo-3 st0,4,0
 t5 s4 M40 62Q16 70 16 88
 t5 s4 M80 62Q104 70 104 88
@@ -455,6 +467,7 @@ server_farm: `# b1
 ${artSun(94, 20, 13)}
 f g1 M0 46Q60 36 120 46V101H0Z
 f d2 M0 62Q60 52 120 62V101H0Z
+// figure
 ${[[18, 60, 0.62], [44, 58, 0.62], [72, 58, 0.62], [100, 60, 0.62], [30, 90, 1], [62, 88, 1], [94, 90, 1]].map(([x, y, s], i) => `{ ~${x},${y},0,${s} @0,0 st0,${-6 - (i % 3) * 3},0
 s g2 M0 -40Q-14 -50 -16 -58Q-4 -58 0 -46Q2 -62 12 -62Q14 -50 0 -40Z
 s s4 b -12 -42 24 44 3
@@ -515,6 +528,7 @@ s.7 p1 M48 54h5v5h-5Z
 i1 w M54 4V16M50 12L54 17L58 12M96 6V14M92 11L96 16L100 11`,
 
 packet_sniffer: `${artGrid("t3", "b4")}
+// figure
 { @46,100 sw1 st6,2,4
 s s3 M4 106V80Q6 68 20 68H50V106Z
 l1 M16 42L6 24
@@ -544,6 +558,7 @@ ${artSun(94, 20, 13)}
 ${artWheat(10, 104, 44)}
 ${artWheat(24, 104, 38)}
 ${artWheat(112, 104, 40)}
+// figure
 { @58,104 sw1 st4,0,3
 s s3 b 38 76 40 30 5
 f s2 M41 79H54V104H41Z
@@ -566,6 +581,7 @@ s s2 M86 72H98V84H86Z
 
 button_masher: `# v3
 f v2 M0 0H40V20H80V0H120V60H0Z
+// figure
 { @60,104 sw2 st0,-3,0
 s d3 M24 106Q26 76 44 70H76Q94 76 96 106Z
 ${artMonkey(60, 44, 1.15, { fur: "d3", mood: "grr", eyes: "wide", on: `s p2 b -27 -9 9 17 3

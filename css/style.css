@@ -2308,3 +2308,130 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 #almanac, #builder, #guide { background: linear-gradient(#1a2358, #0f1535 420px); }
 .almanac-bar { background: #202b6b; border-bottom: 4px solid var(--line); box-shadow: 0 2px 0 #b9c9ff; }
 .bld-head { background-color: #202a62; border-bottom: 3px solid var(--line); }
+
+/* --------------------------------------------------------------------- the pop-up table (js/popup.js)
+   Settings, off to start with. A card lies tilted at the foot of its usual box and its character
+   stands up off it. Nothing is really in 3D: the tilt is on the card's own shape, so every position
+   on the table stays what it was. --k is the card's size (smaller in a crowd), --sk how far its sides
+   lean toward the middle of the table. Copies of a card (js/table-effects.js) keep the look, because it
+   hangs on the card (.card.pop), not on the table. */
+.popup .field-card { width: 114px; height: 162px; }
+.card.pop { position: absolute; left: 50%; bottom: 0; margin-left: -4.75em; }
+:is(.field-card, .shard-hold, .death-fall) > .card.pop { font-size: calc(12px * var(--k, 1)); }
+.card.pop .shape { transform: skewX(var(--sk, 0deg)) perspective(52em) rotateX(43deg); transform-origin: 50% 100%; }
+.card.pop .art { top: 0.55em; height: 7.6em; }
+.card.pop .medal { left: 0.75em; top: 0.75em; }
+.card.pop .medal.second { left: 1.95em; top: 1.9em; }
+.card.pop .tags { top: 6.1em; }
+.card.pop .level-pips { top: 0.8em; }
+.card.pop .equip-count { top: 1em; }
+.card.pop.up :is(.medal, .tags, .level-pips, .equip-count), .card.pop .rarity-gem { display: none; }
+/* numbers and name at the foot of the card, big, where the figure never covers them */
+:is(#stage, #stage.small) .card.pop .stats { left: 0.3em; right: 0.3em; bottom: 1.42em; font-size: 1.62em; }
+.card.pop .stats :is(.a, .h) { min-width: 1.6em; justify-content: center; gap: 0.02em; padding: 0.04em 0.22em; border-radius: 0.32em; border: 0.13em solid var(--line); color: #fff; }
+.card.pop .stats .a { background: #a5303a; }
+.card.pop .stats .h { background: #37784a; }
+.card.pop .stats .h.low { background: #c8641f; }
+.card.pop .stats :is(.a, .h)::before { display: none; }
+:is(#stage, #stage.small) .card.pop .name { left: 0; right: 0; top: auto; bottom: 0; height: 1.75em; padding: 0 0.4em; font-size: 1.12em; background: var(--line); color: #f2e7cf; text-shadow: none; }
+/* skills: their symbols only (tap the card to read them), in the corner of a card lying down, and standing
+   up beside the figure (.pop-skills) */
+:is(#stage, #stage.small) .card.pop .skills { left: auto; right: 0.55em; top: 0.8em; height: auto; flex-direction: column; font-size: 1em; gap: 0.1em; }
+.card.pop.up .skills { display: none; }
+.card.pop .skills > span { font-size: 0; }
+.card.pop .skills .skill-ico { font-size: 12px; width: 2em; height: 2em; margin: 0; }
+.card.pop.full-art .art { top: 0; height: 100%; }
+.card.pop.full-art.up .art::after { background: linear-gradient(transparent 50%, rgba(8, 10, 30, 0.75) 66%); }
+
+/* The rows of the table narrow toward the back, and each world's scenery stands at their ends. */
+.popup .lane { border-radius: 0; clip-path: polygon(5.5% 0, 94.5% 0, 100% 100%, 0 100%); }
+.pop-prop { position: absolute; width: 96px; height: 104px; background: center / 100% 100% no-repeat; transform-origin: 50% 97%; pointer-events: none; animation: pop-up 0.55s var(--la-spring); }
+.pop-prop::before { content: ""; position: absolute; left: 14%; right: 4%; bottom: -3%; height: 11%; border-radius: 50%; background: rgba(5, 6, 15, 0.32); z-index: -1; }
+.pop-prop.folded { transform: scaleY(0.02); opacity: 0; animation: pop-down 0.3s ease-in; }
+@keyframes pop-down { from { transform: none; opacity: 1; } }
+
+/* The figure: its feet on the card, just above the numbers. */
+.pop-fig, .pop-shade { position: absolute; left: 50%; bottom: calc(52px * var(--k, 1)); width: calc(132px * var(--k, 1)); height: calc(111px * var(--k, 1)); margin-left: calc(-66px * var(--k, 1)); transform-origin: 50% 100%; pointer-events: none; }
+.big > :is(.pop-fig, .pop-shade) { width: calc(134px * var(--k, 1)); height: calc(158px * var(--k, 1)); margin-left: calc(-67px * var(--k, 1)); }
+:is(.pop-fig, .pop-shade) svg.la { display: block; width: 100%; height: 100%; overflow: visible; background: none !important; clip-path: inset(-30% -30% 0 -30%); }
+.big > :is(.pop-fig, .pop-shade) svg.la { clip-path: none; }
+.pop-shade { opacity: 0.32; transform: skewX(-32deg) scaleY(0.5); }
+.pop-chip { position: absolute; left: 50%; bottom: calc(150px * var(--k, 1)); transform: translateX(-50%); display: flex; gap: 5px; padding: 1px 8px; border-radius: 9px; background: rgba(23, 20, 43, 0.9); color: #ffd25e; font: 800 13px/1.3 var(--font-body); white-space: nowrap; pointer-events: none; }
+.big > .pop-chip { bottom: calc(206px * var(--k, 1)); }
+/* a phone's top row starts at the screen's edge: a champion is a little smaller, so its head fits */
+#stage.phone :is(.big, .actor.big) :is(.pop-fig, .pop-shade) { width: 104px; height: 122px; margin-left: -52px; }
+#stage.phone .pop-chip { bottom: calc(143px * var(--k, 1)); }
+.popup .field-card .rune-ring { left: 0.5px; top: 18px; scale: calc(1.2 * var(--k, 1)); transform: skewX(var(--sk, 0deg)) perspective(520px) rotateX(43deg); transform-origin: 50% 100%; z-index: 0; }
+.pop-skills { position: absolute; right: calc(-5px * var(--k, 1)); bottom: calc(54px * var(--k, 1)); display: flex; flex-direction: column-reverse; gap: 2px; pointer-events: none; }
+.pop-skills .skill-ico { display: block; width: calc(21px * var(--k, 1)); height: calc(21px * var(--k, 1)); margin: 0; padding: 2px; box-sizing: border-box; border-radius: 50%; background-color: #1c2756; box-shadow: 0 0 0 1.5px var(--line), 0 0 0 2.5px #dfe7ff; }
+.pop-chip i { font-style: normal; color: #9fe0ff; }
+.field-card.away > :is(.pop-fig, .pop-shade, .pop-chip, .pop-skills) { visibility: hidden; }
+
+/* It pops up: the figure folds up off the card with a bounce. Then what happens to a card happens to it. */
+.pop-fig card-art { transform-origin: 50% 100%; animation: pop-up 0.62s var(--la-spring) var(--pd, 0ms) backwards; }   /* on the picture inside, so a hit on the figure never replays it */
+@keyframes pop-up { from { transform: scaleY(0.06); opacity: 0; } 12% { opacity: 1; } }
+.pop-shade { animation: la-fade 0.4s var(--pd, 0ms) backwards; }
+:is(.actor, .shard-hold, .death-fall, .pop-folding) :is(.pop-fig card-art, .pop-shade) { animation: none; }
+.pop-folding { position: absolute; width: 114px; height: 162px; z-index: 1; }
+.pop-folding .pop-fig { animation: pop-fold 0.25s ease-in both; }
+@keyframes pop-fold { to { transform: scaleY(0.06); opacity: 0.4; } }
+/* Standing about, a figure sways a little. Off with Heavy effects off (phones start that way). */
+.field-card.stands .pop-fig svg.la { transform-origin: 50% 100%; animation: pop-sway 3.8s ease-in-out calc(var(--d, 0s) * -1) infinite; }
+@keyframes pop-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg) scaleY(1.015); } }
+html.light-fx .field-card.stands .pop-fig svg.la { animation: none !important; }
+.popup :where(.field-card) .card { animation: none; }   /* the card itself lies still */
+:is(.pop-fig, .pop-shade) .la path { animation: none !important; }
+.field-card:is(.spent, .tired) .pop-fig { filter: brightness(0.62) saturate(0.7); }
+.field-card.hit .pop-fig { animation: hit 0.45s; }
+.field-card.step-in .pop-fig { animation: step-in 0.5s ease-out; }
+.field-card.standoff .pop-fig { animation: standoff 0.7s ease-in-out; }
+.field-card.teeter .pop-fig { animation: teeter 0.9s ease-in-out; }
+.field-card.flinch .pop-fig { animation: flinch 0.45s ease-out; }
+.field-card.hunger-up .pop-fig { animation: hunger-up 0.7s ease-in-out; }
+.field-card.hunger-down .pop-fig { animation: hunger-down 0.7s ease-in-out; }
+.field-card.skill-glow .pop-fig { animation: skill-glow 0.9s ease-out; }
+.popup .field-card.attacking .card { transform: none; }
+/* the tags sit under the card, clear of its name; in a crowd the red edge says "attacking" without words */
+.popup .field-card .battle-tag, .popup .field-card[data-side="top"] .battle-tag { top: auto; bottom: -20px; }
+#stage.phone.popup .field-card .battle-tag, #stage.phone.popup .field-card[data-side="top"] .battle-tag { top: auto; bottom: -13px; }
+.popup .field-card.crowd .battle-tag { font-size: 11px; padding: 0 6px; bottom: -11px; }
+.popup .field-card.crowd.attacking:not(.blocked) .battle-tag { display: none; }
+.popup .field-card.brink .pop-fig { animation: brink 0.32s linear infinite; }
+html.light-fx .field-card.brink .pop-fig { animation: none !important; }
+
+/* Attacks (js/popup-attacks.js): a copy of the figure, its feet at the point it is placed at. */
+.actor { position: absolute; width: 0; height: 0; z-index: 2; }
+.actor .lift { position: absolute; width: 0; height: 0; }
+.actor .lift.dig { clip-path: inset(-400px -400px 0 -400px); }
+.actor :is(.pop-fig, .pop-shade) { left: 0; bottom: 0; }
+.actor.big :is(.pop-fig, .pop-shade) { width: calc(134px * var(--k, 1)); height: calc(158px * var(--k, 1)); margin-left: calc(-67px * var(--k, 1)); }
+.actor.big :is(.pop-fig, .pop-shade) svg.la { clip-path: none; }
+.actor.strike .la .m-st { animation: la-strike 0.45s; }
+.actor.strike .la .m-on { animation: la-show 0.45s; }
+.pop-thing { position: absolute; transform-origin: 50% 100%; z-index: 3; }
+.pop-thing svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pop-ring { position: absolute; width: var(--size); height: calc(var(--size) * 0.42); margin: calc(var(--size) * -0.21) 0 0 calc(var(--size) * -0.5); border: 7px solid var(--c); border-radius: 50%; animation: pop-ring 0.5s ease-out both; }
+@keyframes pop-ring { from { scale: 0.1; } to { scale: 1; opacity: 0; } }
+.pop-slash { position: absolute; width: 190px; height: 9px; margin: -5px 0 0 -95px; background: #fff; border: 2.5px solid var(--line); border-radius: 50%; rotate: -28deg; z-index: 4; animation: pop-slash 0.36s ease-out both; }
+@keyframes pop-slash { from { scale: 0 1; } 30% { scale: 1 1; } to { scale: 1 0.1; opacity: 0; } }
+.pop-beam { position: absolute; height: 42px; margin-top: -21px; transform-origin: 0 50%; opacity: 0; background: #f0588f; border-block: 5px solid var(--line); z-index: 3; }
+.pop-beam i { position: absolute; inset: 7px 0; background: #fff; box-shadow: 0 0 0 5px #9df2f6; }
+
+/* Leaving the pop-up table (popDeath): the card goes dark while the figure falls. */
+.death-fall { position: absolute; width: 114px; height: 162px; pointer-events: none; z-index: 2; }
+.shard-hold { width: 114px; height: 162px; }
+.death-fall > .card { animation: fall-card 0.85s ease-in forwards; }
+@keyframes fall-card { 30% { opacity: 1; } to { opacity: 0; } }
+.death-fall > :is(.pop-shade, .pop-chip, .pop-skills) { display: none; }
+.death-fall.away > .pop-fig, .shard-hold.away > :is(.pop-fig, .pop-shade, .pop-chip, .pop-skills) { visibility: hidden; }
+.fall-over > .pop-fig { animation: fall-over 0.8s ease-in forwards; }
+@keyframes fall-over { 55% { transform: rotate(82deg); opacity: 1; } 66% { transform: rotate(74deg); } 76% { transform: rotate(84deg); opacity: 1; } to { transform: rotate(84deg); opacity: 0; } }
+.fall-sink > .pop-fig { animation: fall-sink 0.85s ease-in forwards; }
+@keyframes fall-sink { from { clip-path: inset(-60% -60% 0 -60%); } to { transform: translateY(105%); clip-path: inset(-60% -60% 105% -60%); } }
+.fall-pixel > .pop-fig { animation: fall-pixel 0.7s steps(1) forwards; }
+@keyframes fall-pixel { 0% { translate: 0; } 15% { translate: -12px 0; opacity: 0.8; } 30% { translate: 16px 0; opacity: 1; } 45% { translate: -20px 0; opacity: 0.6; } 60% { translate: 10px 0; opacity: 0.9; } 75% { translate: -26px 0; opacity: 0.3; } to { opacity: 0; } }
+.fall-tumble > .pop-fig { animation: death-tumble 0.9s cubic-bezier(0.3, -0.3, 0.7, 1) forwards; --dx: 130px; --r: 540deg; }
+@media (prefers-reduced-motion: reduce) { .pop-fig card-art, .field-card.stands .pop-fig svg.la, .pop-shade, .pop-prop, .pop-prop.folded, .popup .field-card.brink .pop-fig { animation: none; } }
+/* Areas and equipment lie on the tilted table too. */
+.popup .small-card .shape { transform: perspective(52em) rotateX(30deg); transform-origin: 50% 100%; }
+.popup .field-card .brink-cracks { inset: auto 0 0; width: 100%; height: 162px; transform: skewX(var(--sk, 0deg)) perspective(620px) rotateX(43deg) scale(var(--k, 1)); transform-origin: 50% 100%; }

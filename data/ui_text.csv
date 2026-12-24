@@ -62,6 +62,8 @@ settings_hints,Beginner hints: {state},Settings
 settings_log,Battle log on the table: {state},Settings
 settings_speed,Computer speed: {speed},Settings
 settings_speed_tip,How fast the computer plays its turn,Settings
+settings_popup,Pop-up table: {state},Settings
+settings_popup_tip,"The table tilts back and characters stand up off their cards, each with its own way of attacking",Settings
 settings_fx,Heavy effects: {state},Settings
 settings_fx_tip,"The always-on glows, shimmers and falling shards. Turn off if the game feels slow on this device",Settings
 settings_flow,Draw and skip by themselves: {state},Settings
@@ -256,3 +258,8 @@ log_title,Battle log,Battle log
 log_panel_label,Battle log: tap to read the whole match,Battle log
 log_empty,Nothing has happened yet.,Battle log
 log_back,Back to the game,Battle log
+attack_the_simplistic,Everything Is Fine!,Pop-up table
+attack_the_man_ape,Troop Slam!,Pop-up table
+attack_soul_shepard,The Flock,Pop-up table
+attack_ip_man,A Hundred Fists!,Pop-up table
+attack_boss_level,CRITICAL HIT,Pop-up table

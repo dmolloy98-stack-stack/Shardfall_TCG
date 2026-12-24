@@ -27,6 +27,7 @@ const SAVE_KEYS = {
   heavyFx: "Settings: heavy effects",
   autoFlow: "Settings: draw and skip by themselves",
   passCheck: "Settings: ask before passing early",
+  popup: "Settings: the pop-up table",
   board: "Settings: board look",
   looks: "which board-look update the board choice belongs to",
 };
