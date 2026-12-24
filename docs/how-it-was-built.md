@@ -616,4 +616,4 @@ happens to the figure is on the figure. (24 Dec 2026)
 
 ---
 
-Last checked: 2026-12-24 (PR 104): the pop-up table (two entries under The screen, three traps).
+Last checked: 2026-12-24 (PR 105): the finished list and the dashboard; nothing here changed.

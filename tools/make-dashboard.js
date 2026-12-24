@@ -93,7 +93,7 @@ const pointQs = openPoints ? (() => { const out = []; let sub = ''; for (const b
 // Recently finished: the newest sections of docs/done.md.
 const status = t => (t.match(/^\*\*(Built|Started|Prepared|Planned|Written)[^*]*\*\*/) || [])[1];
 const title = t => { const b = [...t.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]).filter(x => !/^(Built|Started|Prepared|Planned|Written)\b/.test(x)); return b[0] || t.replace(/^\*\*[^*]+\*\*\s*/, ''); };
-const done = sections('docs/done.md').slice(0, 4).map(s => {
+const done = sections('docs/done.md').slice(0, 8).map(s => {
   const bs = blocks(s.lines);
   const items = bs.filter(b => b.li !== undefined).map(b => ({ st: status(b.li) || 'Built', t: title(b.li) }));
   return { head: s.head, items, summary: items.length ? '' : (bs.find(b => b.p)?.p || '') };

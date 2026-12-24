@@ -5,6 +5,57 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Pop-up table (24 Dec), built
+
+The owner's idea, from the card game in *Adventure Time*. He saw three versions of a mock-up first and picked
+pop-up figures over real 3D models. It is a switch in Settings, off to start with; the flat table stays.
+- **Characters stand up off their cards (Update 104).** The table tilts back, and the characters always face
+  the player (the owner's pick).
+- **Each world attacks in its own way, and each champion has its own big attack (Update 104).** The owner
+  wanted attacks split by world, and the champions to feel special. Claude drafted the moves and their names.
+- **No limit on characters (Update 104).** The owner's rule: Monkeys and future decks live by the swarm. Past
+  five a side the waiting characters lie down, a big crowd sits in two rows, champions always stand, and
+  attackers nobody blocks charge together.
+- Claude's own choices, for the owner to overrule: a champion's whole attack plays on its first attack of the
+  match and on a finishing blow, otherwise a quick version; the cut-off of five; the scenery.
+
+## Champions in the big moments (23 Dec), built
+
+- **Champions jump in when they level up, and hold up the shard when you claim it (Update 102).** The words
+  that say what the shard gave you can be read now. The computer's aiming arrow, the home shards and the
+  picture that shows when the link is shared are new too.
+- **Two new winning poses (Update 101).** The owner asked for The Simplistic's thumbs up and Soul Shepard's
+  wicked grin. The grin is a false trail (clue log in `docs/world.md`).
+- **Pictures in the windows that only had words, and the dashboard's new look (Update 103).** The welcome,
+  your champion's ability and the big shard's rules.
+
+## The whole game in line art (23 Dec), built
+
+The owner picked bold line art (thick ink over flat colour) from three styles, one style for every deck, and
+asked for everything to match: "everything needs the new art style to keep consistent". Other styles will be
+something to unlock (`docs/todo.md`). The look decisions are in `docs/look.md`.
+- **Every card has its own picture (Update 91).** All 133 cards. They move when the card does something, and
+  the five champions fill their whole card.
+- **The Two Worlds board (Update 92).** The owner's pick of three: each half of the table is that player's
+  champion's home.
+- **The health shard and the other table pieces (Update 93).** Crystals, the big shard, Protected, card backs,
+  the deck, the graveyard and the buttons.
+- **The menu's falling shards and the skill symbols (Update 94).** Every skill has its own small picture.
+- **The opening story in pictures (Update 96).** One for each line; the words are the same.
+- **The end screens, campaign map, menu, trophies and badges (Update 98).** Also the app icon. The emoji are
+  gone.
+- **Hits, deaths and the five older boards (Update 99).** Each world throws its own things.
+
+## A bigger table on phones, and small fixes (22 and 23 Dec), built
+
+- **Cards almost twice as big on a phone held sideways (Update 97).** The owner's pick (option A): the table
+  fills the whole screen, with health, mana, deck and graveyard in panels at the left.
+- **The campaign's Fight button fits on a phone (Update 100).** Update 98 had pushed it off the screen.
+- **The tutorial can't get stuck any more (Update 96).** It could stop for good after a block, depending on
+  how fast you tapped. That had been possible since Update 80.
+- **A quick double tap no longer confirms the "press again" buttons (22 Dec, pull request 85).** Such as
+  Restart, Main menu and Start over.
+
 ## Signature cards (22 Dec), built
 
 From the Magic Spellslingers study (idea 6): each champion has one card that helps its ability and
@@ -13,16 +64,16 @@ approved the five samples and their stories: **Early Harvest** (The Simplistic),
 (The Man Ape), **Come and Spar** (IP Man), **Continue?** (Boss Level) and **Funeral Procession** (Soul
 Shepard). None of the stories hides a clue.
 - A deck can hold 4 copies, like other cards (the owner's pick, over 2 like a champion).
-- Each starter deck has 4 copies. The owner asked whether that is too much, so it was tested, 320
+- **Each starter deck has 4 copies.** The owner asked whether that is too much, so it was tested, 320
   games for each version: fine for four of them, but at 2 mana Call the Cousins took Monkey from 51%
-  to 73% (68% with only 2 copies, and still 67% at 3 mana). He picked **4 mana**, which gives 54%.
+  to 73% (68% with only 2 copies, and still 67% at 3 mana). He picked 4 mana, which gives 54%.
 - Taken out to make room: Simple 2 Helm, Nope for One, Simple Barkeep. Monkey Ape, Banana, Arboreal
   Intelligence, Smart Monkey. Zombie Infection, Village Gravedigger, Sneaky Skinbag, Plaguemancer.
   Fighter 2 Black Belt Student, Bo Staff, Bite the Ear. Digital Hacker, Packet Sniffer, Gymfluencer,
   Pro Gamer. They were among the cards that helped their deck least in 1,500 games.
-- All five together, in 2,000 fresh games: Monkey 57%, Zombie 56%, Simple 50%, Fighter 45%, Digital 42%,
+- **All five tested together, then Boss Level raised to 29 health.** In 2,000 fresh games: Monkey 57%, Zombie 56%, Simple 50%, Fighter 45%, Digital 42%,
   and the first player wins 51%. Digital was the weakest, so the owner raised Boss Level's starting
-  health from 27 to **29** the same night and asked for no new test games. (These win rates are from
+  health from 27 to 29 the same night and asked for no new test games. (These win rates are from
   before that. By the usual rule of thumb, 2 health is worth about 4 points.)
 - The computer now knows that maximum mana is worth something. Before, it never played Early Harvest.
 
