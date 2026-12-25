@@ -5,6 +5,20 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## The big shard takes the table (24 Dec), built
+
+The owner asked if the big shard could do more to the whole field, and picked one of four ideas.
+- **Your world takes over (Update 107).** Whoever breaks the big shard gets both halves of the table, and all
+  their characters have +1 Attack for the rest of the match, on top of the card and the champion's bonus. In
+  1,800 computer matches with the old rule and 1,800 with the new, the shard is broken in 59% of the matches it
+  falls in (it was 53%) and the breaker wins 65% (57%). The starter decks are about as even as before: 44% to
+  59% (44% to 57%). The first 600 matches made them look more even than that, and the owner was told so before
+  the longer test showed otherwise.
+- **A bigger deal that it is there (Update 107).** Its shadow, its fall, its size and light, and what the table
+  does when it breaks (`docs/look.md`).
+- Not picked (600 matches each): a blast that hurts the other side when it breaks, +1 Attack for everyone while
+  it stands (it was broken less often), and a shockwave when it lands (it knocked out half of a Monkey side).
+
 ## Pop-up table (24 Dec), built
 
 The owner's idea, from the card game in *Adventure Time*. He saw three versions of a mock-up first and picked

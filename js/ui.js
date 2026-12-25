@@ -219,6 +219,7 @@ const U = {
   rushAt: -1e9,          // when several attackers last swooped in one rush (no wind-ups)
   finalHero: null,       // uid of the character that dealt the winning blow
   shardFellAt: 0, shardHitAt: 0,   // when the big shard landed, and was last hit
+  worldHold: false, worldAt: -1e5,   // it is broken: the table waits for the blow, and when the breaker's world took over
   scar: null,            // the cracked table under the big shard, drawn once a match: { game, paths }
   flowTimer: 0,          // the automatic draw or skip waiting to happen (Settings: auto flow)
   // The end of a match (js/progress.js)
@@ -266,7 +267,7 @@ function scheduleAI() {
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
   clearTimeout(U.aiTimer); clearTimeout(U.fightTimer);
-  Object.assign(U, { fightTimer: null, beatSkip: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null });
+  Object.assign(U, { fightTimer: null, beatSkip: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null, worldHold: false, worldAt: -1e5, shardFellAt: 0 });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
   U.popHold.clear(); U.popAway.clear(); U.popUp.clear(); U.popLate.clear(); U.popPeek = null;
 }

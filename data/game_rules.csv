@@ -17,6 +17,7 @@ shard_round,8,number,"The round the big shard falls into the middle of the table
 shard_health,10,number,Health of the big shard
 shard_draw,1,number,"Cards the player who breaks the big shard draws, on top of their champion's shard bonus"
 shard_draw_no_champion,2,number,Cards the player who breaks the big shard draws when their deck has no champion
+shard_world_attack,1,number,"Extra Attack for all the characters of the player who broke the big shard, for the rest of the match: their world takes over the table. 0 turns it off, and the table stays as it was"
 evolve_bonus,3,number,Attack and Health a character gains when it Evolves
 level_up_max,3,number,"How many times a Level Up character can level up (a card's ""rule: levelCap"" can change it)"
 rally_needed,3,number,How many Rally characters of one fracture a side needs before each gets the Rally bonus

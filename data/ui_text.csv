@@ -175,6 +175,15 @@ sr_can_block,Can block,Board
 banner_attacked,Block the attack!,Board
 moment_level_up,Level up!,Board
 moment_shard,The big shard is claimed!,Board
+moment_shard_falls,The big shard has fallen!,Board
+moment_shard_falls_prize,"Break it, and your world takes over the whole table",Board
+moment_world,Your world takes over!,Board
+moment_world_other,{world} takes over the table!,Board
+moment_world_prize,+{n} Attack for all its characters,Board
+table_owner,For the rest of the match,Board
+table_owner_name,The table is {world},Board
+table_owner_desc,{name}'s characters: +{n} Attack,Board
+shard_tag,Break it in Battle: your world takes the table,Board
 moment_card,+1 card,Board
 moment_cards,+{n} cards,Board
 moment_no_card,No card: the deck is empty,Board

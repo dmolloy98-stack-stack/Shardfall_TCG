@@ -245,6 +245,7 @@ A shard never gives a card into a full hand or from an empty deck; mana grows as
 | shard_health | Health of the big shard |
 | shard_draw | Cards the player who breaks the big shard draws, on top of their champion's shard bonus |
 | shard_draw_no_champion | Cards the player who breaks the big shard draws when their deck has no champion |
+| shard_world_attack | Extra Attack for all the characters of the player who broke the big shard, for the rest of the match (their world takes over the table). 0 turns it off, and the table keeps its two worlds |
 | tribe_family_<Name> | (None in use.) A wider name for several tribes, separated by `\|`. Undead used to be one; it is now a fracture. Cards that say Undead (Soul Shepard, Midnight Madness, Rise from the Dead) then reach them all. Another family is another `tribe_family_<Name>` row |
 | min_deck_size, max_copies, max_unknown_copies, max_unknown_kinds | Deck-building rules (max_unknown_kinds: how many different Unknown cards, the champions, a deck may hold) |
 

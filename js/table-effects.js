@@ -18,7 +18,10 @@ function eventLine() {
   if (bigIn <= RULES.eventWarn && (!e || e.round > RULES.shardRound)) {
     return { when: `${bigIn <= 1 ? "Next round" : `In ${bigIn} rounds`} · big shard fall`, name: "The big shard", desc: `${RULES.shardHealth} health. Break it to claim it`, now: false, big: true };
   }
-  if (!e) return null;
+  if (!e) {   // the big shard is broken: whose table it is now
+    const p = !U.worldHold && tableOwner();
+    return p ? { when: T("table_owner"), name: T("table_owner_name", { world: DATA.factions[p.faction]?.name || p.faction }), desc: T("table_owner_desc", { name: p.name, n: RULES.shardWorldAttack }), table: DATA.factions[p.faction]?.color } : null;
+  }
   const info = DATA.events[e.id];
   const left = S.event ? 0 : e.round - S.round;
   const rest = S.event ? S.event.round + RULES.eventLength - S.round : 0;   // rounds it still lasts, this one included
@@ -29,7 +32,7 @@ function eventLine() {
 function eventPill() {
   const e = eventLine();
   if (!e) return "";
-  return `<div class="event-pill${e.now ? " now" : ""}${e.big ? " big" : ""}" ${L.phone ? `role="button" tabindex="0" data-act="event"` : `role="status"`}><span class="event-when">${esc(e.when)}</span><b>${esc(e.name)}</b><span class="event-desc">${esc(e.desc)}</span></div>`;
+  return `<div class="event-pill${e.now ? " now" : ""}${e.big ? " big" : ""}${e.table ? " table" : ""}"${e.table ? ` style="--tc:${e.table}"` : ""} ${L.phone ? `role="button" tabindex="0" data-act="event"` : `role="status"`}><span class="event-when">${esc(e.when)}</span><b>${esc(e.name)}</b><span class="event-desc">${esc(e.desc)}</span></div>`;
 }
 
 // A phone's small card has no room for what the event does: tap it to read that.
@@ -268,7 +271,8 @@ onGameEvent((type, d) => {
     levelUpMoment(d.player, d.id);   // the champion jumps in (js/moments.js)
   } else if (type === "shardFall") {
     U.shardFellAt = now;
-    later(250, () => { addTrauma(0.95); impactAt(L.shard.x, L.shard.y, 12); sparkle(L.shard.x, L.shard.y, 30); });
+    fxBusy(SHARD_DROP + 400);
+    later(REDUCED_MOTION ? 0 : SHARD_DROP, shardLands);   // js/board-marks.js
   } else if (type === "shardHit") {
     const tier = feelTier(d.amount), world = strikerWorld(null);
     later(delay, () => {
@@ -280,11 +284,13 @@ onGameEvent((type, d) => {
       if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
     });
   } else if (type === "shardClaim") {
+    U.worldHold = true;   // the table keeps its two worlds until the blow lands
     later(delay + 120, () => {
-      addTrauma(0.85);
+      addTrauma(0.95);
       for (let k = 0; k < 3; k++) sparkle(L.shard.x + (k - 1) * 30, L.shard.y + (k - 1) * 20, 22);
       impactAt(L.shard.x, L.shard.y, 14);
-      shardMoment(d);
+      worldTakesOver();   // js/board-marks.js
+      later(REDUCED_MOTION ? 0 : 450, () => shardMoment(d));
     });
   } else if (type === "champPhase") {
     phaseMoment(d.player, d.phase);
@@ -296,7 +302,7 @@ onGameEvent((type, d) => {
     U.selected = null; U.armed = null;
     turnHandover(d.player);
     if (matchRule("curtain")) checkHandOver();   // the pass-the-device screen (js/board.js)
-    else if (S.shard && now - (U.shardFellAt || 0) < 100) banner("The big shard falls");
+    else if (S.shard && now - (U.shardFellAt || 0) < 100) { /* the big shard falls: its landing says so */ }
     else if (S.event && S.event.round === S.round) banner(`Mini shard fall: ${DATA.events[S.event.id].name}`);
     else {
       const gift = U.homeShardGift, gave = gift && gift.player === d.player && now - gift.at < 100;

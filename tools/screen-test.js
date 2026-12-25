@@ -134,6 +134,32 @@ const TESTS = [
     expect(await pg.evaluate(() => !!document.activeElement?.closest('#modal')), 'Shift+Tab moved keyboard focus out of the pop-up');
     await pg.click('#modal-content [data-close]');
   }],
+  ['match: the big shard falls, stands tall, and breaking it turns the whole table into your world', async ({ pg }) => {
+    await quickMatch(pg, 'monkey_starter', 'zombie_starter');
+    const lands = () => pg.evaluate(() => [...document.querySelectorAll('.side')].map(e => e.dataset.faction).join());
+    await pg.evaluate(() => { S.round = 6; S.shardFell = false; S.shard = null; render(); });
+    expect(await pg.isVisible('.shard-shadow'), 'no shadow two rounds ahead');
+    await pg.evaluate(() => {
+      for (const p of S.players) p.field.chars.length = 0;
+      const c = newCard(DATA.cardsById.gorilla); putOnField(c, S.players[0]); c.hasAttacked = false; c.attack = 12;
+      S.round = RULES.shardRound; act(() => shardFall());
+    });
+    await pg.waitForFunction(() => document.querySelector('.moment')?.textContent.includes('The big shard has fallen'), null, { timeout: 5000 });
+    await pg.waitForFunction(() => !document.querySelector('.moment') && document.querySelector('.shard-cta'), null, { timeout: 6000 });
+    const size = await pg.evaluate(() => document.querySelector('.shard-rock').offsetWidth);
+    expect(size > 110, 'the shard is not big when there is room: ' + size);
+    expect(await lands() === 'Undead,Wild', 'the table is not two worlds yet: ' + await lands());
+    const before = await pg.evaluate(() => { S.phase = PHASE.BATTLE; S.attackRound = 0; render(); return stats(S.players[0].field.chars[0]).a; });
+    await pg.evaluate(() => { act(() => move('declare', [{ uid: S.players[0].field.chars[0].uid, at: 'shard' }])); if (S.pending?.kind === 'block') act(() => move('block', [])); });
+    await pg.waitForFunction(() => document.querySelector('.moment')?.textContent.includes('Your world takes over'), null, { timeout: 8000 });
+    await pg.waitForFunction(() => !document.querySelector('.world-sweep, .moment'), null, { timeout: 8000 });
+    expect(await lands() === 'Wild,Wild', 'the breaker does not have both halves: ' + await lands());
+    expect(/The table is Wild/.test(await pg.textContent('.event-pill')), 'nothing says whose table it is');
+    expect(await pg.evaluate(() => stats(S.players[0].field.chars[0]).a) >= before + 1, 'no +1 Attack');
+    expect(await pg.evaluate(() => !document.querySelector('.shard-rock, .shard-light')), 'the shard or its light is still there');
+    await pg.evaluate(() => startGame({ opponentDeckId: 'zombie_starter' }));
+    expect(await lands() === 'Undead,Wild', 'the next match does not start with two worlds: ' + await lands());
+  }],
   ['match: a champion levelling up and a claimed shard show the champion and every word, one after the other', async ({ pg }) => {
     await quickMatch(pg);
     await pg.waitForTimeout(1700);   // the "Your turn" banner

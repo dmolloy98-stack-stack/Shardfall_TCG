@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+107,2026-12-24,"Break the big shard and your world takes over the whole table: all your characters have +1 Attack for the rest of the match.|The big shard is a bigger deal. You see its shadow before it falls, the table jumps when it lands, and it stands taller, with a health bar."
 106,2026-12-24,"On the pop-up table a crowd is easier to play: every card answers its own tap, and nobody standing hides the attack and health of the card behind.|When you choose a fight, a character with Reanimate says Comes back. It used to show a wrong number."
 104,2026-12-24,"New in Settings: the pop-up table. The table tilts back and characters stand up off their cards.|On it, each world attacks in its own way, and each champion has its own big attack.|A swarm nobody blocks charges together."
 103,2026-12-23,"The welcome, your champion's ability and the big shard's rules have pictures.|On a phone held sideways, their Close button is always in sight."

@@ -1936,27 +1936,56 @@ html.intro-on .menu-inner { visibility: hidden; }
 @keyframes rune-flash { 0% { filter: brightness(2.2) drop-shadow(0 0 8px #bfeeff); } }
 @media (prefers-reduced-motion: reduce) { .ward .s, .ward.hit, .ward.hit .s.chip, .ward.forming .s, .rune-ring > i, .rune-ring .load, .rune-ring > i svg { animation: none; } }
 
-/* The big shard (shardHTML in js/ui.js): a tall crystal in the middle band, purple, blue and green.
-   It drops in when it lands, shakes when hit, and glows brighter when it can be attacked. */
-.shard-rock { position: absolute; width: 80px; height: 132px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 6;
+/* The big shard (shardHTML in js/board-marks.js): a tall crystal in the middle band, purple, blue and green,
+   --ss times its drawing's size, standing at --sx, --sy. It drops in when it lands, shakes when hit, and glows
+   brighter when it can be attacked. The moment that says it fell (js/moments.js) shows the same drawing. */
+.shard-rock { position: absolute; left: calc(var(--sx) - 40px * var(--ss, 1)); top: calc(var(--sy) - 66px * var(--ss, 1)); width: calc(80px * var(--ss, 1)); height: calc(132px * var(--ss, 1)); padding: 0; border: 0; background: none; cursor: pointer; z-index: 6;
   filter: drop-shadow(0 0 14px rgba(150, 110, 255, 0.75)); animation: shard-bob 3.4s ease-in-out infinite alternate; }
-.shard-rock svg { display: block; width: 80px; height: 120px; overflow: visible; }
-.shard-rock .sr-rim { fill: none; stroke: #efe4ff; stroke-width: 8.5; stroke-linejoin: round; }
-.shard-rock .sr-body { animation: shard-hue 6s linear infinite; }
-.shard-rock .sr-line, .shard-rock .sr-ink, .shard-rock .sr-crack, .shard-rock .sr-glint { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
-.shard-rock .sr-line { stroke-width: 1.7; }
-.shard-rock .sr-ink { stroke-width: 4; }
-.shard-rock .sr-crack { stroke-width: 3; }
-.shard-rock .sr-glint { stroke: #fff; stroke-width: 3; }
-.shard-rock .sr-hp { position: absolute; left: 50%; bottom: -4px; translate: -50% 0; min-width: 30px; padding: 1px 7px; border-radius: 10px;
-  background: #493371; border: 2px solid var(--line); box-shadow: 0 0 0 1.5px #efe4ff; color: #fff; font: 800 15px/1.2 var(--font-body, sans-serif); }
+.shard-rock svg { position: relative; display: block; width: 100%; height: 91%; overflow: visible; }
+:is(.shard-rock, .mo-rock) .sr-rim { fill: none; stroke: #efe4ff; stroke-width: 8.5; stroke-linejoin: round; }
+:is(.shard-rock, .mo-rock) .sr-body { animation: shard-hue 6s linear infinite; }
+:is(.shard-rock, .mo-rock) :is(.sr-line, .sr-ink, .sr-crack, .sr-glint) { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+:is(.shard-rock, .mo-rock) .sr-line { stroke-width: 1.7; }
+:is(.shard-rock, .mo-rock) .sr-ink { stroke-width: 4; }
+:is(.shard-rock, .mo-rock) .sr-crack { stroke-width: 3; }
+:is(.shard-rock, .mo-rock) .sr-glint { stroke: #fff; stroke-width: 3; }
+/* its health: a bar that empties, with the number on it */
+.shard-rock .sr-hp { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; width: 92px; box-sizing: border-box; padding: 2px 0 3px; border-radius: 4px 11px 4px 11px; overflow: hidden; text-align: center;
+  background: #2a1d4d; border: 2.5px solid var(--line); box-shadow: 0 0 0 1.5px #efe4ff; color: #fff; font: 800 18px/1.15 var(--font-body, sans-serif); text-shadow: var(--ink-num); }
+.shard-rock .sr-hp::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: linear-gradient(#a27bf0, #6f48c9); }
+.shard-rock .sr-hp span { position: relative; } .shard-rock .sr-hp small { font-size: 0.72em; opacity: 0.85; }
 .shard-rock.attackable { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #d0a8ff) drop-shadow(0 0 30px #5dffb5); }
 .shard-rock.attackable .sr-hp { box-shadow: 0 0 0 2px var(--danger), 0 0 10px var(--danger); }
-.shard-rock.landing { animation: shard-land 1.3s cubic-bezier(.3, .0, .4, 1) both; animation-delay: var(--age); }
+.shard-rock.landing { animation: shard-land 1.3s linear both; animation-delay: var(--age); }
 .shard-rock.hit svg { animation: shard-hit 0.4s ease-out; }
+/* small loose shards hang in the air around it */
+.sr-loose i { position: absolute; width: 17px; height: 36px; background: var(--art-chip-blue) center / 100% 100%; animation: loose-bob 2.7s ease-in-out infinite alternate; }
+.sr-loose i:nth-child(1) { left: -20%; top: 8%; rotate: -24deg; }
+.sr-loose i:nth-child(2) { right: -22%; top: 16%; rotate: 28deg; scale: 0.8; background-image: var(--art-chip-green); animation-delay: -0.9s; }
+.sr-loose i:nth-child(3) { left: -34%; top: 48%; rotate: -50deg; scale: 0.65; background-image: var(--art-chip-pink); animation-delay: -1.6s; }
+.sr-loose i:nth-child(4) { right: -30%; top: 54%; rotate: 48deg; scale: 0.7; animation-delay: -2.2s; }
+.shard-rock.landing .sr-loose { visibility: hidden; }
+@keyframes loose-bob { from { translate: 0 5px; } to { translate: 0 -7px; } }
+/* its light lies over the table, with rays that turn slowly; and, before it falls, its shadow */
+.shard-light { position: absolute; inset: 0; pointer-events: none; overflow: hidden; background: radial-gradient(circle at var(--sx) var(--sy), rgba(190, 140, 255, 0.5), rgba(110, 120, 255, 0.2) 240px, transparent 560px); animation: shard-light-in 0.5s ease-out backwards; animation-delay: var(--age); }
+.shard-light i { position: absolute; left: calc(var(--sx) - 330px); top: calc(var(--sy) - 330px); width: 660px; height: 660px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(214, 180, 255, 0.34) 0 9deg, transparent 9deg 30deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 68%); mask: radial-gradient(circle, #000 12%, transparent 68%); animation: rays-turn 40s linear infinite; }
+@keyframes rays-turn { to { rotate: 360deg; } }
+@keyframes shard-light-in { from { opacity: 0; } }
+.shard-shadow { position: absolute; left: calc(var(--sx) - 60px); top: calc(var(--sy) - 26px); width: 120px; height: 62px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(12, 5, 34, 0.95) 30%, rgba(122, 78, 220, 0.8) 88%, rgba(200, 160, 255, 0.9)); box-shadow: 0 0 22px 6px rgba(160, 110, 255, 0.55); animation: shadow-pulse 1.5s ease-in-out infinite alternate; }
+.shard-shadow.near { scale: 1.6; box-shadow: 0 0 34px 14px rgba(176, 128, 255, 0.75); animation-duration: 0.7s; }
+@keyframes shadow-pulse { from { opacity: 0.6; } to { opacity: 1; } }
+/* the breaker's world runs out over the table from where it stood */
+.world-sweep { position: absolute; inset: 0; animation: world-sweep 1.3s cubic-bezier(0.35, 0, 0.3, 1) both; animation-delay: var(--age); }
+@keyframes world-sweep { from { clip-path: circle(0 at var(--sx) var(--sy)); } to { clip-path: circle(1500px at var(--sx) var(--sy)); } }
+.event-pill.table { background: color-mix(in srgb, var(--tc) 40%, #161a42); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tc) 55%, #fff); }
+.event-pill.table .event-when { color: color-mix(in srgb, var(--tc) 30%, #fff); }
+.mo-rock svg { position: absolute; left: 50%; bottom: 12px; width: 172px; height: 258px; margin-left: -86px; overflow: visible; filter: drop-shadow(0 0 16px rgba(200, 160, 255, 0.9)); animation: mo-jump 0.55s 0.12s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.moment.narrow .mo-rock svg { width: 128px; height: 192px; margin-left: -64px; }
 @keyframes shard-bob { from { translate: 0 -3px; } to { translate: 0 3px; } }
 @keyframes shard-hue { 50% { filter: hue-rotate(35deg) brightness(1.15); } }
-@keyframes shard-land { 0% { translate: 0 -520px; scale: 0.6; opacity: 0; } 55% { translate: 0 8px; scale: 1.08; opacity: 1; } 70% { translate: 0 -6px; scale: 0.97; } 100% { translate: 0 0; scale: 1; } }
+/* 55% of 1.3 s is SHARD_DROP in js/board-marks.js: when it hits the table */
+@keyframes shard-land { 0% { translate: 0 -720px; scale: 1.5; opacity: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 12% { opacity: 1; } 55% { translate: 0 10px; scale: 1.12 0.9; } 68% { translate: 0 -9px; scale: 0.96 1.06; } 82% { translate: 0 2px; scale: 1.02 0.98; } 100% { translate: 0 0; scale: 1; } }
 @keyframes shard-hit { 0% { transform: translateX(0) scale(1.08); filter: brightness(2.2); } 30% { transform: translateX(-5px); } 60% { transform: translateX(4px); } 100% { transform: none; filter: none; } }
 
 /* The cracked table after the big shard falls (scarHTML in js/board-marks.js): inked splits from the spot
@@ -1970,7 +1999,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 @keyframes scar-pulse { from { opacity: 0.6; } to { opacity: 0.88; } }
 .event-pill.big { background: #493371; box-shadow: 0 0 0 1.5px #d9c2ff; }
 .event-pill.big .event-when { color: #d9c2ff; }
-@media (prefers-reduced-motion: reduce) { .shard-rock, .shard-rock .sr-body, .shard-scar, .shard-scar .scar-line { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .shard-light, .shard-light i, .shard-shadow, .sr-loose i, .world-sweep, .mo-rock svg, .mo-rock .sr-body, .shard-rock, .shard-rock .sr-body, .shard-scar, .shard-scar .scar-line { animation: none; } }
 
 /* ------------------------------------------------------------------ */
 /* Cards that travel (js/motion.js) */
@@ -2177,7 +2206,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 html.light-fx *, html.light-fx *::before, html.light-fx *::after { animation-iteration-count: 1 !important; }
 html.light-fx .scene, html.light-fx .scene *, html.light-fx .scene::before, html.light-fx .scene::after,
 html.light-fx .side::before, html.light-fx .side::after, html.light-fx .rift, html.light-fx .rift::before, html.light-fx .rift::after,
-html.light-fx .shard-scar .scar-line, html.light-fx .ward:not(.forming) .s, html.light-fx .rune-ring .load, html.light-fx .rune-ring > i svg,
+html.light-fx :is(.shard-light i, .sr-loose i, .sr-body, .shard-shadow), html.light-fx .shard-scar .scar-line, html.light-fx .ward:not(.forming) .s, html.light-fx .rune-ring .load, html.light-fx .rune-ring > i svg,
 html.light-fx .field-card.ready, html.light-fx .field-card.brink .shape, html.light-fx #stage.tense #fx-layer::before { animation: none !important; }
 
 /* Dozing (wake() in js/ui.js): nothing has happened for a while, so every animation pauses

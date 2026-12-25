@@ -305,7 +305,7 @@ function attackParts(c) {
   const add = (n, label) => { if (n) parts.push({ n, label }); };
   const printed = DATA.cardsById[c.id]?.attack ?? c.attack;
   const ch = ownerOf(c).champ;
-  const LABELS = { equipment: "Equipment", lord: "Lord", rally: "Rally", aura: "Aura", champion: ch ? DATA.championAbilities[ch.id]?.name || "Champion" : "Champion" };
+  const LABELS = { equipment: "Equipment", lord: "Lord", rally: "Rally", aura: "Aura", champion: ch ? DATA.championAbilities[ch.id]?.name || "Champion" : "Champion", world: "Your world" };
   for (const s of statSources(c)) {   // the same parts the rules add up (js/engine.js)
     if (s.kind === "card") add(s.a - printed, c.levelUpCount ? "Levels" : "Grown");
     else add(s.a, LABELS[s.kind] || "Other");
