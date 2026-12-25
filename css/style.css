@@ -2365,7 +2365,9 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 @keyframes pop-down { from { transform: none; opacity: 1; } }
 
 /* The figure: its feet on the card, just above the numbers. */
-.pop-fig, .pop-shade { position: absolute; left: 50%; bottom: calc(52px * var(--k, 1)); width: calc(132px * var(--k, 1)); height: calc(111px * var(--k, 1)); margin-left: calc(-66px * var(--k, 1)); transform-origin: 50% 100%; pointer-events: none; }
+.pop-fig, .pop-shade { position: absolute; left: 50%; bottom: calc(52px * var(--k, 1)); width: calc(132px * var(--k, 1) * var(--fs, 1)); height: calc(111px * var(--k, 1) * var(--fs, 1)); margin-left: calc(-66px * var(--k, 1) * var(--fs, 1)); transform-origin: 50% 100%; pointer-events: none; }
+/* in a crowd of two rows the ones standing are half as big, so nobody hides the numbers of the card behind */
+.crowd:not(.big) { --fs: 0.5; }
 .big > :is(.pop-fig, .pop-shade) { width: calc(134px * var(--k, 1)); height: calc(158px * var(--k, 1)); margin-left: calc(-67px * var(--k, 1)); }
 /* the paper edge and the shadow are ready pictures, a little bigger than the drawing's box (ART_BLEED in js/art-kit.js) */
 .pop-fig card-art { position: relative; }
@@ -2413,6 +2415,19 @@ html.light-fx .field-card.stands .pop-fig card-art { animation: pop-up 0.62s var
 #stage.phone.popup .field-card .battle-tag, #stage.phone.popup .field-card[data-side="top"] .battle-tag { top: auto; bottom: -13px; }
 .popup .field-card.crowd .battle-tag { font-size: 11px; padding: 0 6px; bottom: -11px; }
 .popup .field-card.crowd.attacking:not(.blocked) .battle-tag { display: none; }
+/* your own tags ("Blocks ...") sit on the picture: under the front row are the cards in your hand */
+#stage.popup .field-card.crowd[data-side="bottom"] .battle-tag { bottom: calc(50px * var(--k, 1)); }
+/* A crowd is two rows of small cards. The box of each is still full size, so only the card itself takes
+   taps there (with half the gap beside it), and a champion's figure; the numbers are bigger; a small
+   figure's card keeps its symbols; and a preview sits on its own card, not on the one behind. */
+.popup .field-card.crowd { pointer-events: none; }
+.popup .field-card.crowd > .card .shape { pointer-events: auto; }
+.popup .field-card.crowd > .card .shape::after { content: ""; position: absolute; inset: -0.2em -0.5em 0; z-index: -1; }
+.popup .field-card.crowd.big::before { content: ""; position: absolute; left: 50%; bottom: calc(52px * var(--k, 1)); width: 64px; margin-left: -32px; height: calc(130px * var(--k, 1)); pointer-events: auto; }
+:is(#stage, #stage.small) .crowd > .card.pop .stats { font-size: 2.05em; bottom: 1.12em; left: 0.12em; right: 0.12em; }
+.crowd:not(.big) > .card.pop.up :is(.skills, .level-pips) { display: flex; }
+.crowd:not(.big) > .card.pop.up .equip-count { display: grid; }
+#stage.popup .field-card.crowd .fight-badge { top: auto; bottom: calc(64px * var(--k, 1)); font-size: max(11px, calc(17px * var(--k, 1))); letter-spacing: -0.02em; padding: 1px 4px; border-width: 1.5px; z-index: 5; }
 .popup .field-card.brink .pop-fig { animation: brink 0.32s linear infinite; }
 html.light-fx .field-card.brink .pop-fig { animation: none !important; }
 
@@ -2450,5 +2465,6 @@ html.light-fx .field-card.brink .pop-fig { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .pop-fig card-art, html.light-fx .field-card.stands .pop-fig card-art, .pop-shade, .pop-prop, .pop-prop.folded, .popup .field-card.brink .pop-fig { animation: none; } }
 /* Areas and equipment lie on the tilted table too. */
 .popup .small-card .shape { transform: perspective(52em) rotateX(30deg); transform-origin: 50% 100%; }
-.popup .field-card .brink-cracks { inset: auto 0 0; width: 100%; height: 162px; transform: skewX(var(--sk, 0deg)) perspective(620px) rotateX(43deg) scale(var(--k, 1)); transform-origin: 50% 100%; }
+.popup .field-card .brink-cracks { inset: auto 0 0; width: 100%; height: 162px; transform: skewX(var(--sk, 0deg)) perspective(620px) rotateX(43deg) scale(var(--k, 1)); transform-origin: 50% 100%; clip-path: inset(0 0 33% 0); }   /* on the picture, never over the numbers */
+.popup .field-card.crowd .brink-cracks { clip-path: inset(0 0 41% 0); }
 .popup .field-card .eot-badge { top: auto; bottom: calc(100px * var(--k, 1)); left: 6px; }

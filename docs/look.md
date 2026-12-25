@@ -89,6 +89,11 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
   is that player's champion's home. Mentioned as possible later steps, not decided: areas that change
   the land, ground that cracks as health falls, and things in the corners to tap.
+- 24 Dec 2026: **Small figures in a crowd** (owner's pick of three after his first match on the pop-up table;
+  the others were everyone lying down until they fight, and the numbers held up in front of the figures). In
+  two rows, whoever stands is half as big, so the attack and health of every card can be read, and grows to
+  full size for its attack. The numbers are bigger there too. Champions stay big. Claude chose the label
+  "Comes back" for a character Reanimate will bring back.
 - 24 Dec 2026: **A pop-up table, as a switch** (owner's idea, from the card game in *Adventure Time*; option
   1 of three: pop-up figures, 3D champions only, everything in 3D). The table tilts back and characters stand
   up off their cards like paper cut-outs. Owner's choices: characters always face the player; it starts as a

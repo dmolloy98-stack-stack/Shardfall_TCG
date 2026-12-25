@@ -8,7 +8,8 @@
 // attaches the report to the run ("picture-changes"). A change is a warning, never a failure:
 // many look changes are on purpose.
 // To keep pictures steady, animations are switched off, the falling-shard background is hidden,
-// and every match uses a fixed seed.
+// every match uses a fixed seed, and the game doesn't draw a card by itself (it did so just as the
+// picture was taken).
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
 const serve = require('./serve');
@@ -46,7 +47,7 @@ async function shoot(browser, root, size, scene) {
   const ctx = await browser.newContext({ ...SIZES[size], reducedMotion: 'reduce' });
   await serve(ctx, root);
   const pg = await ctx.newPage();
-  await pg.addInitScript(() => { try { localStorage.setItem('shardfall.welcomed', 'true'); localStorage.setItem('shardfall.hints', 'false'); localStorage.setItem('shardfall.heavyFx', 'false'); } catch {} });
+  await pg.addInitScript(() => { try { localStorage.setItem('shardfall.welcomed', 'true'); localStorage.setItem('shardfall.hints', 'false'); localStorage.setItem('shardfall.heavyFx', 'false'); localStorage.setItem('shardfall.autoFlow', 'false'); } catch {} });
   await pg.goto('http://game.local/#menu');
   await pg.waitForSelector('#btn-campaign', { state: 'attached' });
   await pg.addStyleTag({ content: STILL });

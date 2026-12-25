@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 104: **Update 104** (2026-12-24): New in Settings: the pop-up table. The table tilts back and characters stand up off their cards. On it, each world attacks in its own way, and each champion has its own big attack. A swarm nobody blocks charges together.
+Update 106: **Update 106** (2026-12-24): On the pop-up table a crowd is easier to play: every card answers its own tap, and nobody standing hides the attack and health of the card behind. When you choose a fight, a character with Reanimate says Comes back. It used to show a wrong number.
+
+**Update 104** (2026-12-24): New in Settings: the pop-up table. The table tilts back and characters stand up off their cards. On it, each world attacks in its own way, and each champion has its own big attack. A swarm nobody blocks charges together.
 
 **Update 103** (2026-12-23): The welcome, your champion's ability and the big shard's rules have pictures. On a phone held sideways, their Close button is always in sight.
-
-**Update 102** (2026-12-23): Your champion jumps in when it levels up, and holds up the shard when you claim it. You can now read what the shard gave you. The computer's aiming arrow is drawn like the rest of the game. The home shards have pictures. Sharing the game's link shows a picture of all five champions.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

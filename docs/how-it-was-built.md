@@ -614,6 +614,14 @@ picture directly. (24 Dec 2026)
 goes away, the element's first animation starts over. The pop-up is on the picture inside the figure, and what
 happens to the figure is on the figure. (24 Dec 2026)
 
+**A box bigger than what you see steals taps.** In a crowd on the pop-up table the cards are drawn small, but
+each box stayed full size, so the front row's empty boxes lay over the back row: some cards couldn't be
+tapped at all. It was missed because the tests asked for a card by its name and clicked "anyway". To test taps, tap
+where the player sees the card and ask what is there (`elementFromPoint`), with a full table. (24 Dec 2026)
+
+**Health before and after isn't the damage.** The fight preview showed "−0" and "−−3" for characters that fall
+and come back (Reanimate) or grow during the fight (Soul Shepard). (24 Dec 2026)
+
 ---
 
-Last checked: 2026-12-24 (PR 105): the finished list and the dashboard; nothing here changed.
+Last checked: 2026-12-24 (PR 106): crowds on the pop-up table (two traps).

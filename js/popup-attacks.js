@@ -241,6 +241,9 @@ function popAttack(d, wind) {
   for (const uid of [c.uid, ...(d.blockers || [])]) U.popHold.set(uid, performance.now() + end);
   document.querySelector(`.field-card[data-uid="${c.uid}"]`)?.classList.add("away");
   fxLayer().appendChild(el);
+  // in a crowd its figure is small (js/popup.js): it grows as it sets off, and shrinks as it gets home
+  const small = from.k < 1 && !isChampionCard(c);
+  if (small) popPlay(el, 0, 170, [{ scale: "0.5" }, { scale: "1" }]);
   if (wind) popPlay(A.fig, 0, wind, [{ rotate: "0deg" }, { rotate: `${side * 9}deg`, scale: "1.06 .95" }, { rotate: `${side * 7}deg`, scale: "1.08 .94" }]);
   const start = () => { goer.go(A, T0); popStrike(A, goer.hit); };
   if (wind) later(wind, start); else start();
@@ -252,7 +255,9 @@ function popAttack(d, wind) {
     if (!POP_ACTORS.size && U.screen === "game" && S) render(); };
   later(stay, () => {
     if (A.dies) { popPlay(A.fig, 0, 420, [{ rotate: "0deg", opacity: 1 }, { rotate: `${side * 84}deg`, opacity: 1, offset: 0.75 }, { rotate: `${side * 84}deg`, opacity: 0 }], "ease-in"); later(420, finish); return; }
-    later(move.back(A, T0) + 20, finish);
+    const home = move.back(A, T0);
+    if (small) popPlay(el, home - 150, 150, [{ scale: "1" }, { scale: "0.5" }], "ease-in");
+    later(home + 20, finish);
   });
   setTimeout(finish, end + 200);   // a safety net, in case a new match starts in the middle
   fxBusy(stay + (own ? 500 : 380));
@@ -268,7 +273,7 @@ onGameEvent((type, d) => {
 // many pieces of a flat card; with a standing figure in each that is too much for a phone).
 const POP_FALLS = { sink: "fall-sink", pixel: "fall-pixel", tumble: "fall-tumble" };
 function popDeath(src, group) {
-  const cls = src.cls ?? [...src.classList].filter(k => k === "big" || k === "away").join(" ");
+  const cls = src.cls ?? [...src.classList].filter(k => k === "big" || k === "away" || k === "crowd").join(" ");
   const p = fxDiv(`death-fall ${cls} ${POP_FALLS[DATA.factions[group]?.death] || "fall-over"}`, `left:${src.offsetLeft}px;top:${src.offsetTop}px;${src.vars ?? popVarsOf(src)}`, 900);
   p.innerHTML = src.innerHTML;
 }

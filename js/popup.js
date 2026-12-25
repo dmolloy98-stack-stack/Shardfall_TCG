@@ -5,13 +5,17 @@
 // How it works. Nothing is really in 3D. A character keeps the box it has on the flat table (FIELD_W
 // x FIELD_H, js/layout.js): the card is drawn lying back at the foot of the box (css/style.css, "the
 // pop-up table"), and its picture's character, cut out (artPart in js/art-kit.js), stands in the
-// rest. So taps, arrows, flights, damage numbers and the phone's layout need nothing new.
+// rest. So arrows, flights, damage numbers and the phone's layout need nothing new. Taps do in a crowd:
+// there the boxes overlap, so only the card itself takes them ("A crowd" in css/style.css).
 //
 // How attacks look here is js/popup-attacks.js.
 
 // Up to this many characters a side, everyone stands. Past it, the ones waiting lie down on their
 // cards, so the table stays readable: only champions, whoever is in the attack and the one picked or
 // pointed at stand up. There is no limit on how many characters there can be (the owner's rule).
+// In two rows (popSpot below) those that stand are small, so nobody in front hides the numbers behind;
+// they are full size again when they charge. Champions keep a column to themselves and stay big. (The
+// owner's pick of three after his first match on it, 24 Dec 2026.)
 const POP_ROOM = 5;
 
 // A character can stand when its drawing says where the character starts ("// figure"); a champion has
@@ -27,23 +31,25 @@ function popStands(c, n) {
 // What fieldHTML (js/board.js) needs for a character: extra classes, how its card is drawn, and the figure.
 function popLook(c, n, spot) {
   if (!U.popup) return null;
-  const up = popStands(c, n), cls = [];
+  const up = popStands(c, n), crowd = spot.k < 1, cls = [];
   if (!up) U.popLate.delete(c.uid);
-  if (spot.k < 1) cls.push("crowd");
+  if (crowd) cls.push("crowd");
   if (up) cls.push("stands");
   if (up && isChampionCard(c)) cls.push("big");
   if (stillOn(U.popAway, c.uid)) cls.push("away");
-  return { cls, card: up ? "up" : "flat", html: up ? popFigure(c) : "" };
+  return { cls, card: up ? "up" : "flat", html: up ? popFigure(c, crowd && !isChampionCard(c)) : "" };
 }
 // A figure's shadow, and the figure itself: its paper edge is an image, its picture is drawn, so its parts can move.
 const popDelay = late => (late ? `;--pd:${late}ms` : "");
 const popShadeHTML = (key, late) => `<div class="pop-shade" aria-hidden="true" style="--pp:${figureVar(key, "shade")}${popDelay(late)}"></div>`;
 const popFigHTML = (key, late) => `<div class="pop-fig" aria-hidden="true" style="--pp:${figureVar(key, "paper")}${popDelay(late)}">${artTag(key + "__fig")}</div>`;
-function popFigure(c) {
+// small: in a crowd, where its skills, levels and equipment stay on the card.
+function popFigure(c, small) {
   const levels = levelPips(c), gear = c.equipped?.length;
   const chip = levels || gear ? `<div class="pop-chip">${levels ? `<span title="${levels.title}">${levels.stars}</span>` : ""}${gear ? `<i title="Equipped">●${gear}</i>` : ""}</div>` : "";
   const skills = c.skills?.length ? `<div class="pop-skills" aria-hidden="true">${c.skills.map(k => skillIconHTML(DATA.skills[k])).join("")}</div>` : "";
   const late = U.popLate.get(c.uid);   // a card just played lands first, then its character pops up
+  if (small) return popShadeHTML(c.artKey, late) + popFigHTML(c.artKey, late);
   return `${popShadeHTML(c.artKey, late)}${popFigHTML(c.artKey, late)}${skills}${chip}`;
 }
 onGameEvent((type, d) => {
@@ -58,7 +64,7 @@ function popAfterRender() {
     const down = [...U.popUp].filter(uid => !now.has(uid) && !POP_ACTORS.has(uid)).map(uid => document.querySelector(`#board .field-card[data-uid="${uid}"]`)).filter(Boolean);
     for (const el of down.slice(0, 8)) {
       const c = findChar(+el.dataset.uid)?.c;
-      if (c) fxDiv("pop-folding", `left:${el.offsetLeft}px;top:${el.offsetTop}px;${popVarsOf(el)}`, 260).innerHTML = popFigHTML(c.artKey);
+      if (c) fxDiv(`pop-folding${el.classList.contains("crowd") ? " crowd" : ""}${isChampionCard(c) ? " big" : ""}`, `left:${el.offsetLeft}px;top:${el.offsetTop}px;${popVarsOf(el)}`, 260).innerHTML = popFigHTML(c.artKey);
     }
   }
   U.popUp = now;

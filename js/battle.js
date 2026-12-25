@@ -136,11 +136,11 @@ function blockPreview(aUid) {
   const bUid = U.selected;
   if (bUid == null) return null;
   const hpOf = uid => { const f = findChar(uid); return f ? Math.max(0, rawStats(f.c).h) : 0; };
-  const h0 = hpOf(aUid);
+  const h0 = hpOf(aUid), returns = reanimates(aUid);
   return previewRun(() => {
     if (!chooseBlocks([...U.blocks.filter(([b, a]) => !(b === bUid && a === aUid)), [bUid, aUid]])) return null;
     const me = S.players[1 - S.active];
-    return { aDies: !findChar(bUid), tDies: !findChar(aUid), dmg: h0 - hpOf(aUid), first: false, theirs: false, lethal: S.over && S.winner === me.idx };
+    return { aDies: !findChar(bUid), tDies: !findChar(aUid), back: returns(), dmg: h0 - hpOf(aUid), first: false, theirs: false, lethal: S.over && S.winner === me.idx };
   });
 }
 // How much the person blocking will take with the blocks picked so far.

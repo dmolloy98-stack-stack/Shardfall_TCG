@@ -314,6 +314,39 @@ const TESTS = [
     await pg.click('.field-card[data-side="bottom"][data-uid="' + await pg.evaluate(() => S.players[0].field.chars[1].uid) + '"] .name', { force: true });
     expect((await standing()).includes('fat_monkey'), 'the picked attacker did not stand up');
   }],
+  ['pop-up table: in a crowd every card takes its own taps and shows its numbers, back row included', async ({ pg }) => {
+    await quickMatch(pg);
+    await pg.evaluate(() => { U.popup = true; });
+    const mine = ['chimp', 'fat_monkey', 'gorilla', 'ape', 'the_man_ape', 'baboon', 'chimp', 'primate', 'orangutan', 'chimp', 'ape', 'gorilla'];
+    await popCrowd(pg, mine, ['lurker', 'hungry_corpse', 'soul_shepard', 'patched_husk', 'lurker', 'plaguemancer', 'lurker', 'patched_husk', 'lurker', 'lurker', 'patched_husk', 'lurker']);
+    await pg.evaluate(() => { S.active = 1; S.players[0].field.chars.forEach(c => { c.tired = false; }); act(() => move('declare', S.players[1].field.chars.map(c => ({ uid: c.uid })))); document.getElementById('banner').hidden = true; });
+    await pg.waitForFunction(() => S.pending?.kind === 'block' && performance.now() > U.busyUntil);
+    await pg.waitForTimeout(900);
+    const bad = await pg.evaluate(() => {
+      const box = e => e.getBoundingClientRect(), mid = e => { const r = box(e); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const figures = [...document.querySelectorAll('.field-card .pop-fig svg')].map(f => [f.closest('.field-card'), box(f)]), out = [];
+      for (const el of document.querySelectorAll('.field-card')) {
+        const name = findChar(+el.dataset.uid).c.name;
+        for (const part of ['.art', '.stats .a', '.stats .h', '.name']) if (document.elementFromPoint(...mid(el.querySelector('.card ' + part)))?.closest('.field-card') !== el) out.push(`a tap on ${name} ${part} goes elsewhere`);
+        for (const n of el.querySelectorAll('.stats .a, .stats .h')) { const [x, y] = mid(n); if (figures.some(([o, f]) => o !== el && x > f.left && x < f.right && y > f.top && y < f.bottom)) out.push(`a figure hides the numbers of ${name}`); }
+      }
+      return out;
+    });
+    expect(!bad.length, bad.slice(0, 3).join('; '));
+    const [b, a] = await pg.evaluate(() => [S.players[0].field.chars[0].uid, S.players[1].field.chars[0].uid]);   // both in the back row
+    for (const uid of [b, a]) { const r = await pg.locator(`.field-card[data-uid="${uid}"] .card .art`).boundingBox(); await pg.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(150); }
+    expect(await pg.evaluate(([b, a]) => U.blocks.length === 1 && U.blocks[0][0] === b && U.blocks[0][1] === a, [b, a]), 'tapping a back row blocker and attacker did not make the block');
+  }],
+  ['match: the preview says a Reanimate character comes back', async ({ pg }) => {
+    await quickMatch(pg, 'monkey_starter', 'zombie_starter');
+    const text = await pg.evaluate(() => {
+      for (const p of S.players) p.field.chars.length = 0;
+      const [mine, theirs] = [['gorilla', 0], ['hungry_corpse', 1]].map(([id, i]) => { const c = newCard(DATA.cardsById[id]); putOnField(c, S.players[i]); c.hasAttacked = c.tired = false; return c; });
+      S.active = 1; S.phase = PHASE.BATTLE; S.pending = null; act(() => move('declare', [{ uid: theirs.uid }])); U.selected = mine.uid;
+      return previewBadge(blockPreview(theirs.uid)).replace(/<[^>]+>/g, '');
+    });
+    expect(text === 'Comes back', 'it says ' + text);
+  }],
   ['pop-up table: champions and a swarm attack, and every figure is back on its card afterwards', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.popup = true; });

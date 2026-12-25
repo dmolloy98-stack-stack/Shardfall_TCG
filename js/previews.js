@@ -16,6 +16,9 @@ function previewRun(fn) {
     try { return fn(); } finally { actionGuard = guard; }
   });
 }
+// Asked before a preview, answers in it: did this character fall and come back (Reanimate)? Its health
+// before and after says nothing then: it can come back with more than it had.
+const reanimates = uid => { const c = findChar(uid)?.c, can = !!c && hasSkill(c, "Reanimate") && !c.reanimated; return () => can && !!findChar(uid)?.c.reanimated; };
 // tUid: an enemy the attacker (a Challenge character) pulls in to block it; null for the player.
 function fightPreview(aUid, tUid) {
   const a = findChar(aUid)?.c;
@@ -25,14 +28,14 @@ function fightPreview(aUid, tUid) {
   const first = !t || (isSwift(a) && !isSwift(t));
   const theirs = !!t && isSwift(t) && !isSwift(a);
   const hp0 = opponent().health;
-  const th0 = t ? rawStats(t).h : 0;
+  const th0 = t ? rawStats(t).h : 0, returns = reanimates(tUid);
   return previewRun(() => {
     if (!declareAttack([t ? { uid: aUid, pull: tUid } : { uid: aUid }])) return null;
     if (S.pending?.kind === "block") chooseBlocks([]);
     const alive = uid => !!findChar(uid);
     const tAlive = t && alive(tUid);
     return {
-      first, theirs, aDies: !alive(aUid), tDies: !!t && !tAlive,
+      first, theirs, aDies: !alive(aUid), tDies: !!t && !tAlive, back: returns(),
       lethal: S.over && S.winner === S.active,   // this blow wins the match
       dmg: t ? th0 - (tAlive ? Math.max(0, rawStats(findChar(tUid).c).h) : 0) : hp0 - opponent().health,
     };
@@ -42,8 +45,8 @@ function previewBadge(pv, face) {
   if (!pv) return "";
   if (pv.lethal) return `<div class="fight-badge lethal${face ? " face" : ""}" title="This attack wins the match">${inkText("☠")} LETHAL</div>`;
   if (face) return `<div class="fight-badge face">−${pv.dmg}${pv.aDies ? " · yours falls" : ""}</div>`;
-  const [cls, text] = pv.tDies && !pv.aDies ? ["win", "Defeats it"] : pv.tDies ? ["trade", "Both fall"] : pv.aDies ? ["lose", "Yours falls"] : ["even", `−${pv.dmg} ♥`];
-  const title = pv.first ? "Swift: your character strikes first" : pv.theirs ? "Swift: this enemy strikes first" : "Both strike at the same time";
+  const [cls, text] = pv.tDies && !pv.aDies ? ["win", "Defeats it"] : pv.tDies ? ["trade", "Both fall"] : pv.aDies ? ["lose", "Yours falls"] : pv.back ? ["even", "Comes back"] : ["even", pv.dmg < 0 ? `+${-pv.dmg} ♥` : `−${pv.dmg} ♥`];   // it can end up with more health than it had (Soul Shepard grows when an ally falls)
+  const title = pv.back ? "It falls, and Reanimate brings it back" : pv.first ? "Swift: your character strikes first" : pv.theirs ? "Swift: this enemy strikes first" : "Both strike at the same time";
   return `<div class="fight-badge ${cls}" title="${title}">${pv.first ? "» " : ""}${inkText(text)}</div>`;
 }
 
@@ -54,6 +57,7 @@ function previewBadge(pv, face) {
 function targetPreview(ref) {
   const pd = S.pending;
   if (!pd || pd.kind !== "target") return null;
+  const returns = reanimates(ref.uid);
   return simulate(() => {
     const look = () => ref.isPlayer ? { hp: S.players[ref.idx].health } : (() => { const f = findChar(ref.uid); if (!f) return null; const r = rawStats(f.c); return { a: r.a, h: r.h }; })();
     const before = look();
@@ -62,6 +66,7 @@ function targetPreview(ref) {
     const after = look();
     if (ref.isPlayer) { const d = after.hp - before.hp; return d ? { text: d < 0 ? `−${-d}` : `+${d} ♥`, harm: d < 0 } : null; }
     if (before && !after) return { text: "Falls", harm: true };
+    if (returns()) return { text: "Comes back", harm: true };
     if (!before || !after) return null;
     const da = after.a - before.a, dh = after.h - before.h;
     if (!da && !dh) return null;
