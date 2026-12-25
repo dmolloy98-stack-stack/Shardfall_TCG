@@ -16,6 +16,9 @@ pop-up figures over real 3D models. It is a switch in Settings, off to start wit
 - **No limit on characters (Update 104).** The owner's rule: Monkeys and future decks live by the swarm. Past
   five a side the waiting characters lie down, a big crowd sits in two rows, champions always stand, and
   attackers nobody blocks charge together.
+- **A crowd is easy to tap and read (Update 106).** The owner's first match on it showed two problems. Cards
+  in front caught the taps meant for the ones behind (Claude's bug: some couldn't be tapped at all), and the
+  attackers standing in front hid the numbers behind. He picked small figures in a crowd, from three mock-ups.
 - Claude's own choices, for the owner to overrule: a champion's whole attack plays on its first attack of the
   match and on a finishing blow, otherwise a quick version; the cut-off of five; the scenery.
 

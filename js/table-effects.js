@@ -72,8 +72,7 @@ function shatter(uid, delay = 0, group = null) {
     hold.innerHTML = src.innerHTML;
     const vars = popVarsOf(src);
     hold.style.cssText = `left:${src.offsetLeft}px;top:${src.offsetTop}px;${vars}`;
-    if (src.classList.contains("big")) hold.classList.add("big");
-    if (src.classList.contains("away")) hold.classList.add("away");
+    for (const k of ["big", "away", "crowd"]) if (src.classList.contains(k)) hold.classList.add(k);
     $("#fx-layer").appendChild(hold);
     const card = { offsetLeft: src.offsetLeft, offsetTop: src.offsetTop, innerHTML: src.innerHTML, vars, cls: hold.className.replace("shard-hold", "") };
     setTimeout(() => { hold.remove(); shatterFrom(card, group); }, delay);
