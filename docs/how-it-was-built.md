@@ -628,6 +628,12 @@ where the player sees the card and ask what is there (`elementFromPoint`), with 
 **Health before and after isn't the damage.** The fight preview showed "−0" and "−−3" for characters that fall
 and come back (Reanimate) or grow during the fight (Soul Shepard). (24 Dec 2026)
 
+**The menu can't scroll, so check its height as well as its width.** On a phone held sideways the "What's new"
+line sat 33 pixels below the bottom of the screen and nobody could tap it. The test only checked the menu's
+width. The doors' pictures now shrink with the screen height (`--pic-h` in the short-screen rules of
+`css/style.css`), and the phone menu test checks that the doors, the buttons and that line are all on the
+screen. (25 Dec 2026)
+
 ---
 
-Last checked: 2026-12-24 (PR 107): the big shard takes the table (a decision and a trap).
+Last checked: 2026-12-25 (PR 108): the sideways phone menu fits on the screen again (a trap).

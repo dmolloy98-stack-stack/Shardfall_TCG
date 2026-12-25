@@ -807,6 +807,10 @@ const PHONE_TESTS = [
   ['phone: every lesson of the tutorial can be done, all the way to "You won!"', async ({ pg }) => { await everyLesson(pg); }],
   ['phone: the menu fits the screen sideways', async ({ pg }) => {
     expect(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the menu is wider than the screen');
+    // The menu can't scroll, so everything on it, down to the "What's new" line, must be on the screen (it was once pushed off the bottom, 25 Dec 2026)
+    await pg.waitForTimeout(600);
+    const off = await pg.evaluate(() => ['#btn-campaign', '#door-quick', '#btn-decks', '#btn-settings', '#btn-version'].filter(s => { const b = document.querySelector(s)?.getBoundingClientRect(); return !b || b.height < 1 || b.bottom > innerHeight + 0.5; }));
+    expect(!off.length, 'cut off the bottom of the phone menu: ' + off.join(', '));
   }],
   ["phone: the campaign map's Fight button and the story window's Begin button show without scrolling", async ({ pg }) => {
     const shows = sel => pg.evaluate(sel => { const b = document.querySelector(sel).getBoundingClientRect(), m = document.querySelector('.modal-box').getBoundingClientRect(); return b.height > 0 && b.bottom <= m.bottom; }, sel);
