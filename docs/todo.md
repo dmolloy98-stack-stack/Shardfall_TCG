@@ -372,6 +372,10 @@ means "not now"; the owner may pick it up later.
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.
 - **Units marching on their own** (Stormbound's March skill, everyone marching, marching rows): turned down 19 Dec. The owner wants the suspense of fights, not a board that moves by itself (see "Fight suspense").
 - **Automatic draw and a hand that refills each turn** (from the Stormbound ideas): on hold since 19 Dec; drawing and hand size stay as they are. The owner liked auto-draw and a refill but worried mana would get too scarce. Ideas ready for then: faster early mana, a refill to 4, shattering a card for +1 mana once a turn, saving up to 2 unspent mana, lanes that pay mana.
+- **Bigger opening hands (7 going first, 8 going second) without the second player's +1 mana:** tried and turned down 25 Dec 2026;
+  the owner kept 6 and 7 cards with the +1 mana. In 1,200 computer matches each, the first player won 50% as it is, 64% without the
+  +1 mana, 69% with 7 and 8 cards and no +1 mana (64% with a hand limit of 10), and 52% with 7 and 8 cards, the +1 mana and a limit of 10
+  (800 matches). The +1 mana is what makes going second fair; the number of cards hardly matters.
 - **More modes, such as Shardstorm** (both players pick boosts during a match; from the Bazaar study): not needed now, may come later (21 Dec).
 - **A chain counter and reaction limit in every deck** (from the Bazaar study): turned down 21 Dec. It may become its own deck instead (see "Deck ideas"). Until there is a limit, a new card must never be able to set itself off again: in a test copy, "when another of your characters levels up, level up your characters" plus Boss Level locked the game in an endless loop.
 - **Lanes** (three lanes, block only in your own lane; from the Stormbound ideas): picked, planned, then turned down 19 Dec. The plan stays above as a reference ("Lanes: DISCONTINUED").
