@@ -5,26 +5,72 @@
 //   - the Protected shell around a player's health gem
 //   - the rune ring around a card with the Protected skill
 
-// The big shard (js/rules-shard.js): a tall crystal in the middle band, left of
-// the phases, glowing purple, blue and green. It cracks more as it loses health. When it lands, the
-// table cracks open from that spot (L.shard, js/layout.js) and stays cracked, glowing, for the rest of the match.
-function shardHTML(human) {
+// The big shard (js/rules-shard.js): a tall crystal in the middle band, left of the phases, glowing
+// purple, blue and green. The owner wanted a big deal made of it (24 Dec 2026):
+//   before    its shadow grows on the table where it will land (shardGroundHTML)
+//   landing   it drops for SHARD_DROP ms, then the whole table jumps, the cracks run out, and a big moment
+//             says what breaking it is worth (shardLands, js/moments.js)
+//   standing  it is as big as the rows leave room for, with turning rays, loose shards around it, its light
+//             over the table, a health bar, and a label that says why to break it
+//   broken    the breaker's world runs out over both halves from where it stood (worldTakesOver)
+// It cracks more as it loses health. The table cracks open from that spot (L.shard, js/layout.js) and stays
+// cracked, glowing, for the rest of the match.
+const SHARD_DROP = 720;   // as long as the fall in "shard-land" (css/style.css)
+const SHARD_BIG = 1.55, SHARD_BIG_PHONE = 1.25, WORLD_SWEEP = 1300;
+function shardScale() {
+  const big = L.phone ? SHARD_BIG_PHONE : SHARD_BIG, half = 40 * big + 14;
+  for (const side of ["top", "bottom"]) {
+    const chars = rowOwner(side).field.chars, xs = chars.map((c, i) => charSpot(i, chars, side).x);
+    if (xs.length && Math.min(...xs) < L.shard.x + half && Math.max(...xs) + FIELD_W > L.shard.x - half) return 1;   // a long row needs the room
+  }
+  return big;
+}
+function shardHTML() {
   const sh = S.shard;
   if (!sh) return "";
-  const now = performance.now(), cracks = Math.round((1 - sh.health / sh.max) * SHARD_CRACKS.length);
-  const landing = now - (U.shardFellAt || 0) < 1300, hit = now - (U.shardHitAt || 0) < 400;
+  const now = performance.now(), cracks = Math.round((1 - sh.health / sh.max) * SHARD_CRACKS.length), k = shardScale();
+  const age = now - (U.shardFellAt || -1e5), landing = age < SHARD_DROP + 600, hit = now - (U.shardHitAt || 0) < 400;
   const attackable = humanPlanning() && !!aimedPlan() && !!S.shard;   // js/battle.js, as planShard() reads it
-  return `<button type="button" class="shard-rock${attackable ? " attackable" : ""}${landing ? " landing" : ""}${hit ? " hit" : ""}" data-act="shard"
-    style="left:${L.shard.x - 40}px;top:${L.shard.y - 66}px;--age:-${landing ? (now - U.shardFellAt).toFixed(0) : 0}ms" aria-label="The big shard: ${sh.health} of ${sh.max} health. Break it to claim it.">
-    ${bigShardSVG(cracks)}
-    <b class="sr-hp">${sh.health}</b></button>${shardCta()}`;
+  const place = `--sx:${L.shard.x}px;--sy:${L.shard.y}px;--ss:${k};--age:-${landing ? age.toFixed(0) : 0}ms`;
+  return `<button type="button" class="shard-rock${attackable ? " attackable" : ""}${landing ? " landing" : ""}${hit ? " hit" : ""}" data-act="shard" style="${place}" aria-label="The big shard: ${sh.health} of ${sh.max} health. Break it to claim it.">
+    <span class="sr-loose" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${bigShardSVG(cracks)}
+    <b class="sr-hp" style="--p:${(sh.health / sh.max * 100).toFixed(0)}%"><span>${sh.health}<small> / ${sh.max}</small></span></b></button>${landing ? "" : shardCta(k)}`;
 }
-// While you pick attackers, a label over the shard says how to send one there (js/battle.js).
-function shardCta() {
-  if (!humanPlanning() || !active().field.chars.some(canAttack)) return "";
-  const x = aimedPlan(), a = x && findChar(x.uid)?.c;
-  const text = !a ? T("shard_cta_pick") : x.at === "shard" ? T("shard_cta_undo", { name: a.name }) : T("shard_cta_send", { name: a.name });
-  return `<div class="shard-cta${a ? " on" : ""}" style="left:${L.shard.x - (L.phone ? 48 : 110)}px;${L.phone ? `bottom:${L.h - L.shard.y + 68}px` : `top:${L.shard.y - 104}px`}" aria-hidden="true">${esc(text)}</div>`;
+// On the table under the cards: its light and turning rays while it stands and, for the two rounds before it
+// falls, its shadow (bigger and darker the round before).
+function shardGroundHTML() {
+  const at = `--sx:${L.shard.x}px;--sy:${L.shard.y}px`;
+  if (S.shard) return `<div class="shard-light" style="${at};--ss:${shardScale()};--age:${(Math.max(0, SHARD_DROP - (performance.now() - (U.shardFellAt || -1e5)))).toFixed(0)}ms" aria-hidden="true"><i></i></div>`;
+  const left = eventLine()?.big ? RULES.shardRound - S.round : 0;
+  return left > 0 ? `<div class="shard-shadow${left === 1 ? " near" : ""}" style="${at}" aria-hidden="true"></div>` : "";
+}
+// The label over the shard: why to break it or, while you pick attackers, how to send one there (js/battle.js).
+function shardCta(k) {
+  const planning = humanPlanning() && active().field.chars.some(canAttack), x = planning ? aimedPlan() : null, a = x && findChar(x.uid)?.c;
+  const text = !planning ? (tablePrize() ? T("shard_tag") : "") : !a ? T("shard_cta_pick") : x.at === "shard" ? T("shard_cta_undo", { name: a.name }) : T("shard_cta_send", { name: a.name });
+  if (!text) return "";
+  return `<div class="shard-cta${a ? " on" : ""}" style="left:${L.shard.x - (L.phone ? 48 : 110)}px;bottom:${(L.h - L.shard.y + 66 * k + 4).toFixed(0)}px" aria-hidden="true">${esc(text)}</div>`;
+}
+// It hits the table: everything on it jumps, the nearest first.
+function shardLands() {
+  const { x, y } = L.shard;
+  addTrauma(1); impactAt(x, y, 14); sparkle(x, y, 30); shockwave(x, y);
+  if (!REDUCED_MOTION) for (const el of document.querySelectorAll("#board :is(.field-card, .small-card, .pile, .pop-prop, .plate)")) {
+    const b = el.getBoundingClientRect(), s = $("#stage").getBoundingClientRect(), far = Math.hypot((b.left + b.width / 2 - s.left) / U.scale - x, (b.top + b.height / 2 - s.top) / U.scale - y);
+    el.animate([{ translate: "0 0" }, { translate: `0 -${Math.max(8, 30 - far / 40).toFixed(0)}px`, easing: "ease-in" }, { translate: "0 0" }, { translate: "0 -5px" }, { translate: "0 0" }], { duration: 520, delay: far * 0.32, easing: "ease-out" });
+  }
+  later(REDUCED_MOTION ? 0 : 380, shardFallMoment);
+  later(650, render);   // it has landed: its label shows
+}
+// The shard is broken: its breaker's world spreads from there over the whole table. For WORLD_SWEEP ms the
+// board draws the new lands over the old ones, in a circle that grows (sidesHTML, js/board.js).
+function worldTakesOver() {
+  U.worldHold = false;
+  if (!tableOwner()) return;
+  U.worldAt = performance.now();
+  shockwave(L.shard.x, L.shard.y);
+  render();
+  later(WORLD_SWEEP + 50, render);
 }
 // The cracks in the table: long splits that run to a point, inked like everything else on the table, with
 // light inside. Drawn once per match from the match seed, so they don't jump around.
@@ -51,8 +97,8 @@ function scarPaths() {
 }
 function scarHTML() {
   if (!S.shardFell) return "";
-  const age = performance.now() - (U.shardFellAt || 0), d = scarPaths().join(""), { x, y } = L.shard, r = CARD_H * 4.6;
-  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${L.w} ${L.h}" style="--age:-${Math.min(age, 2200).toFixed(0)}ms;transform-origin:${x}px ${y}px" aria-hidden="true">
+  const age = performance.now() - (U.shardFellAt || 0) - SHARD_DROP, d = scarPaths().join(""), { x, y } = L.shard, r = CARD_H * 4.6;
+  return `<svg class="shard-scar${age < 2200 ? " forming" : ""}" viewBox="0 0 ${L.w} ${L.h}" style="--age:${(-Math.min(age, 2200)).toFixed(0)}ms;transform-origin:${x}px ${y}px" aria-hidden="true">
     <defs><radialGradient id="scar-grad" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${r.toFixed(0)}"><stop offset="0" stop-color="#e2b8ff"/><stop offset="0.35" stop-color="#b07bff"/><stop offset="0.65" stop-color="#5cb8ff"/><stop offset="1" stop-color="#5ff0b4"/></radialGradient></defs>
     <path class="scar-ink" d="${d}"/><path class="scar-line" d="${d}"/></svg>`;
 }
@@ -62,7 +108,8 @@ function showShard() {
   openModal(picWindow(windowArt("shard"), `<h2 id="modal-title">The big shard</h2>
     <p class="sub">${sh.health} of ${sh.max} health</p>
     <p>It fell into the middle of the table in round ${RULES.shardRound}. When you pick attackers, tap the shard to send one there instead of at the other player. The other player can block it, like any attack. The shard never hits back. Spells can't touch it.</p>
-    <p>Its health is shared. <b>Whoever deals the blow that breaks it claims it</b>: you draw ${RULES.shardDraw === 1 ? "a card" : RULES.shardDraw + " cards"} and get your champion's shard bonus. A deck with no champion draws ${RULES.shardDrawNoChamp} cards instead.</p>
+    <p>Its health is shared, and whoever deals the blow that breaks it claims it.${tablePrize() ? ` <b>Their world takes over the whole table</b>, and all their characters have +${RULES.shardWorldAttack} Attack for the rest of the match.` : ""}</p>
+    <p>They also draw ${RULES.shardDraw === 1 ? "a card" : RULES.shardDraw + " cards"} and get their champion's shard bonus. A deck with no champion draws ${RULES.shardDrawNoChamp} cards instead.</p>
     <ul>${Object.keys(CHAMPION_RULES).filter(id => DATA.cardsById[id] && CHAMPION_RULES[id].shardText).map(id => `<li>${leaderFace(id, DATA.factions[DATA.cardsById[id].group]?.color || "#888")}<span><b>${esc(DATA.cardsById[id].name)}</b>: ${esc(CHAMPION_RULES[id].shardText)}</span></li>`).join("")}</ul>
     <div class="detail-actions" style="margin-top:16px"><button type="button" class="btn btn-small" data-close>Close</button></div>`, "shard-info"));
 }

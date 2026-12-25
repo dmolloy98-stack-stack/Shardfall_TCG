@@ -110,15 +110,16 @@ function popSpot(i, chars, side) {
 // js/art-popup.js). One folds away when the row, the big shard or the phone's back row needs its place.
 const PROP_W = 96, PROP_H = 104;
 function popSceneryHTML(p, side) {
-  if (!U.popup || U.skin !== "worlds" || !POP_SCENERY[p.faction]) return "";
+  const world = landOf(p).faction;   // the big shard's breaker has both halves (js/board.js)
+  if (!U.popup || U.skin !== "worlds" || !POP_SCENERY[world]) return "";
   const st = $("#stage"), chars = p.field.chars, xs = chars.map((c, i) => charSpot(i, chars, side).x);
   const from = Math.min(...xs, Infinity), to = Math.max(...xs, -Infinity) + FIELD_W;
   const left = L.midX - L.frontW / 2, right = L.midX + L.frontW / 2;
   return (L.phone ? [0, 1] : [0, 1, 2, 3]).map(i => {
     const front = L.phone || i > 1, x = i % 2 ? right - PROP_W - (front ? 4 : 30) : left + (front ? 4 : 30), y = L[side].chars + (front ? 156 : 84) - PROP_H;
     const folded = i % 2 ? to > x - 12 || L.phone && !!S.shard : from < x + PROP_W + 12 || L.phone && frontRow(side).left > left;
-    const name = `--pop-${p.faction}-${i}`;
-    if (!st.style.getPropertyValue(name)) st.style.setProperty(name, popProp(p.faction, i));
+    const name = `--pop-${world}-${i}`;
+    if (!st.style.getPropertyValue(name)) st.style.setProperty(name, popProp(world, i));
     return `<i class="pop-prop${folded ? " folded" : ""}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background-image:var(${name})"></i>`;
   }).join("");
 }

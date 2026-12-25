@@ -478,6 +478,10 @@ all the capabilities; adding another rule means restating all of them again, nev
 - Play a Friend will use Firebase; the counter window will always pause briefly online when the
   other player has spare mana, so the pause gives nothing away (21 Nov 2026).
 - Claude merges a pull request once GitHub's tests pass (Nov 2026).
+- Breaking the big shard gives you the table (24 Dec 2026): your world covers both halves and your characters have
+  +1 Attack for good. Everything that asks whose half it is goes through `landOf()` (`js/board.js`), and the bonus
+  is one more part in `eachStatSource()` (`js/engine.js`), so previews, the wind-up's sum and the computer all
+  see it.
 - Random events (mini shard falls) are not part of normal play: campaign, Play vs Computer and Two
   players have none. They wait for a later "shake-up" mode. The big shard fall stays (27 Nov 2026).
 - Going second is made up for in three ways: the first player skips a draw, and the second starts
@@ -509,6 +513,8 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **A simulation that reads the live files.** A long test of rule ideas ran while the rules were being changed,
+  and its later matches used the new rules too. Run it on a frozen copy (`git archive HEAD`) (24 Dec 2026).
 - **Two big messages in one place hide each other.** Claiming the big shard showed a banner and a callout at
   the same moment in the middle of the table, so the prize was never readable. Anything with news for the
   player goes through `bigMoment()` (`js/moments.js`), which waits for its turn (23 Dec 2026).
@@ -624,4 +630,4 @@ and come back (Reanimate) or grow during the fight (Soul Shepard). (24 Dec 2026)
 
 ---
 
-Last checked: 2026-12-24 (PR 106): crowds on the pop-up table (two traps).
+Last checked: 2026-12-24 (PR 107): the big shard takes the table (a decision and a trap).

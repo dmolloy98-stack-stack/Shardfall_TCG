@@ -71,7 +71,7 @@ DATA.decks[NOCHAMP] = { ...DATA.decks.simple_starter, cards: DATA.decks.simple_s
 
   p = game('monkey_starter'); testAttack(hitter(p, 15).uid, 'shard');
   const chimp = p.field.chars.find(c => c.id === 'chimp');
-  ok('The Man Ape: a free 2/2 Monkey (before Chest Thump)', !!chimp && rawStats(chimp).a - (chestThump(p) ? 1 : 0) === 2 && rawStats(chimp).h === 2, chimp ? rawStats(chimp).a + '/' + rawStats(chimp).h : 'none');
+  ok('The Man Ape: a free 2/2 Monkey (before Chest Thump and the table)', !!chimp && rawStats(chimp).a - (chestThump(p) ? 1 : 0) - worldBonus(chimp) === 2 && rawStats(chimp).h === 2, chimp ? rawStats(chimp).a + '/' + rawStats(chimp).h : 'none');
 
   p = game('fighter_starter'); const weak = hitter(p, 1), strong = hitter(p, 6); const breaker = hitter(p, 15);
   strong.hasAttacked = true; testAttack(breaker.uid, 'shard');
@@ -84,6 +84,20 @@ DATA.decks[NOCHAMP] = { ...DATA.decks.simple_starter, cards: DATA.decks.simple_s
   const inHand = () => p.hand.filter(c => c.id === deadId).length, before = inHand();
   testAttack(hitter(p, 15).uid, 'shard');
   ok('Soul Shepard: its last fallen character returns to the hand', inHand() === before + 1 && !p.grave.some(c => c.id === deadId && c.type === 'Character'));
+}
+{ // breaking it gives you the table: your world takes over, and your characters have +1 Attack from then on
+  const p = game('simple_starter'), q = S.players[1];
+  const mine = hitter(p, 2), theirs = hitter(q, 2), base = rawStats(mine).a, foe = rawStats(theirs).a, breaker = hitter(p, 15);
+  ok('while it stands nobody has the table', tableOwner() === null && worldBonus(mine) === 0);
+  testAttack(breaker.uid, 'shard');
+  ok('the breaker has the table', tableOwner() === p);
+  ok('their characters have +1 Attack', rawStats(mine).a === base + RULES.shardWorldAttack && statSources(mine).some(x => x.kind === 'world' && x.a === 1));
+  ok('the other side has not', rawStats(theirs).a === foe);
+  const late = hitter(p, 3); ok('a character played later has it too', rawStats(late).a === 4);
+  ok('a card in the hand does not show it yet', p.hand.every(c => c.type !== 'Character' || worldBonus(c) === 0));
+  S.round += 9; ok('it lasts for the rest of the match', worldBonus(mine) === 1);
+  ok('the move list and the copy the computer thinks with keep it', JSON.parse(JSON.stringify(S)).shardBy === 0);
+  const was = RULES.shardWorldAttack; RULES.shardWorldAttack = 0; ok('shard_world_attack 0 turns it off', tableOwner() === null && worldBonus(mine) === 0); RULES.shardWorldAttack = was;
 }
 { // the computer goes for it when it can break it
   const p = game('simple_starter'); S.players[0].isAI = true;

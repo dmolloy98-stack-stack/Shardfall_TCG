@@ -89,6 +89,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   others were calmer crystal in each deck's colour, and two floating islands). Each half of the table
   is that player's champion's home. Mentioned as possible later steps, not decided: areas that change
   the land, ground that cracks as health falls, and things in the corners to tap.
+- 24 Dec 2026: **The big shard is a big deal** (owner: "make a bigger deal that the shard is there"). Claude's
+  version, for the owner to overrule: a growing shadow where it will land, a fall that makes the whole table
+  jump and a big moment that says what it is worth; then it stands half as big again (smaller when a long row
+  needs the room), with turning rays, loose shards in the air, its light over the table, a health bar and a
+  label. When it breaks, the breaker's world runs out over both halves, on every board, and a sign says whose
+  table it is.
 - 24 Dec 2026: **Small figures in a crowd** (owner's pick of three after his first match on the pop-up table;
   the others were everyone lying down until they fight, and the numbers held up in front of the figures). In
   two rows, whoever stands is half as big, so the attack and health of every card can be read, and grows to

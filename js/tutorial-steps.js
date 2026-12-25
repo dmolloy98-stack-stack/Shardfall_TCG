@@ -272,7 +272,7 @@ const TUT_STEPS = [
       <li><b>Equipment</b> and <b>spells</b> change the fight.</li>
       <li><b>Skills</b> like Rush, Signal, Tower and Challenge add special rules.</li>
       <li>Your deck's <b>champion</b> gives it an <b>ability</b> from turn one, and some abilities <b>level up</b> once in a match.</li>
-      <li>In round 8 a <b>big shard</b> falls into the middle of the table. Break it to claim it.</li>
+      <li>In round 8 a <b>big shard</b> falls into the middle of the table. Break it, and your world takes over the whole table: all your characters get +1 Attack.</li>
       <li>Bring the other player to <b>0 health</b> to win.</li></ul>
       <p>Next, try a real game against the computer with the Simple deck. Beginner hints will guide you, and you can turn them off any time.</p>`,
   },

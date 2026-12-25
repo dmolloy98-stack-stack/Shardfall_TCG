@@ -32,6 +32,7 @@ const RULES = {
   shardHealth: DATA.rules.shard_health ?? 10,
   shardDraw: DATA.rules.shard_draw ?? 1,
   shardDrawNoChamp: DATA.rules.shard_draw_no_champion ?? 2,
+  shardWorldAttack: DATA.rules.shard_world_attack ?? 1,   // for the breaker's characters, the rest of the match
   // A player with this many characters (or one with the Protected skill) takes half damage, rounded up. 0 = off.
   protectAt: DATA.rules.protected_min_characters ?? 0,
   // Skill numbers (data/skills.csv describes them in words; keep the two in step).
@@ -341,6 +342,7 @@ function eachStatSource(c, part) {
   part("rally", c.rallyBonus || 0, 0);
   part("aura", aura.a, aura.h);
   part("champion", ch.a, ch.h);
+  part("world", worldBonus(c), 0);   // the big shard is broken: its breaker's world has the table (js/rules-shard.js)
 }
 function statSources(c) {
   const out = [];

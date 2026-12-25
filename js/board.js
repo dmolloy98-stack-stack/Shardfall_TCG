@@ -221,11 +221,23 @@ function setSkin(id) {
 // The picture behind each half: on Two Worlds the home of its champion (js/art-boards.js), on the other
 // boards that board's own (js/art-skins.js). It is set on the stage, not in the board's HTML, and only
 // when it changes, so redraws never repaint it.
+// Once the big shard is broken, its breaker's world has both halves (js/rules-shard.js).
+const landOf = p => (U.worldHold ? null : tableOwner()) || p;
 function setLands(them, me) {
+  them = landOf(them); me = landOf(me);
   const st = $("#stage"), home = (p, near) => (U.skin === "worlds" ? boardLand(p.champ?.id || p.champion, p.faction, near) : skinLand(U.skin, p.faction, near));
   const now = { "--land-top": home(them, false), "--land-bottom": home(me, true), "--fc-top": DATA.factions[them.faction]?.color || "#9cc2ff", "--fc-bottom": DATA.factions[me.faction]?.color || "#9cc2ff" };
+  if (performance.now() - U.worldAt < 60 && st.__lands) st.__was = st.__lands;   // the shard was just broken: the worlds that are leaving
   for (const [k, v] of Object.entries(now)) if (st.__lands?.[k] !== v) st.style.setProperty(k, v);
   st.__lands = now;
+}
+// The two halves. While a world takes over (worldTakesOver, js/board-marks.js) the old ones lie underneath.
+function sidesHTML(them, me) {
+  const one = (p, side, more = "") => `<div class="side ${side}" data-faction="${esc(p.faction)}" style="${esc(sideStyle(p) + more)}"></div>`;
+  const now = one(landOf(them), "top") + one(landOf(me), "bottom"), age = performance.now() - U.worldAt, was = $("#stage").__was;
+  if (!was || age > WORLD_SWEEP || REDUCED_MOTION) return now;
+  return one(them, "top", `;--land-top:${was["--land-top"]}`) + one(me, "bottom", `;--land-bottom:${was["--land-bottom"]}`)
+    + `<div class="world-sweep" style="--sx:${L.shard.x}px;--sy:${L.shard.y}px;--age:-${age.toFixed(0)}ms">${now}</div>`;
 }
 function skinButtons(attr) {
   return SKINS.map(k => `<button type="button" class="skin-tile" ${attr}="${k.id}" aria-pressed="${k.id === U.skin}"><span class="skin-preview" style="background-image:${esc(k.id === "worlds" ? boardLand("the_simplistic", "Simple", true) : skinLand(k.id, "Undead", true))}"></span><strong>${esc(k.name)}</strong><span>${esc(k.desc)}</span></button>`).join("");
@@ -281,8 +293,8 @@ function render() {
   setLands(them, me);
   // The scenery behind the table; each board skin styles these pieces its own way.
   let h = `<div class="scene"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="side top" data-faction="${esc(them.faction)}" style="${sideStyle(them)}"></div><div class="side bottom" data-faction="${esc(me.faction)}" style="${sideStyle(me)}"></div>
-    <div class="rift"></div>${scarHTML()}`;
+    ${sidesHTML(them, me)}
+    <div class="rift"></div>${scarHTML()}${shardGroundHTML()}`;
   for (const side of ["top", "bottom"]) {
     h += `<div class="lane back" data-side="${side}" style="left:${L.backX - 26}px;top:${L[side].backline - 6}px;width:${RULES.maxBackline * L.slot + 26}px;height:${BACK_H + 12}px"></div>`;
     h += `<div class="lane front" data-side="${side}" style="left:${L.midX - L.frontW / 2 - 12}px;top:${L[side].chars - 8}px;width:${L.frontW + 24}px;height:${FIELD_H + 16}px"></div>`;
@@ -309,7 +321,7 @@ function render() {
   h += strip ? strip.html : `<div class="phases">${DATA.phases.map((ph, i) => `<div class="phase-step${i === S.phase ? " on" : ""}">${esc(ph.name)}</div>`).join("")}</div>`;
   if (strip) h += `<div class="battle-edge ${strip.color}" aria-hidden="true"></div>`;
   h += eventPill();
-  h += shardHTML(human);
+  h += shardHTML();
   // Battle: the attack buttons, or what the blockers will let through (js/battle.js).
   const band = !S.over ? battleBandHTML(me, them) : null;
   if (band != null) h += band;

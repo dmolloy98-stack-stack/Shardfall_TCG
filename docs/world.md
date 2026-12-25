@@ -28,6 +28,7 @@ Edit this file whenever the story changes. Open questions are listed at the end.
 - Shards fall everywhere. A battle happens when two or more Shardkeepers meet.
 - Shards keep falling during a battle too: one big shard in round 8 that crashes into the middle of the table. The table cracks open
   and glows purple, blue and green, and both Shardkeepers fight to break the shard and claim it.
+  The world of the one who breaks it spreads over the whole table (owner, 24 Dec 2026).
   What the big shard is, and whether it hints at what caused the Shardfall, is the owner's to
   decide (see `docs/todo.md`).
 - On hold: two mini shard falls (the random events, rounds 4 and 12). The owner switched them off
