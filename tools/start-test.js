@@ -64,6 +64,8 @@ const with100 = fn => { const r = DATA.homeShards.restless, was = r.chance; r.ch
   ok('it takes the mana and gives a card', move('payDraw') === true && p.mana === 5 - n && p.hand.length === 3 && p.deck.length === deck - 1, [p.mana, p.hand.length].join(' '));
   ok('it is written down as a move', S.moves.length === notes + 1 && S.moves.at(-1)[1] === 'payDraw');
   p.mana = 9; ok('only once a turn', !canPayDraw(p) && move('payDraw') === false && p.mana === 9 && p.hand.length === 3);
+  let more = 0; for (let i = 0; i < 10; i++) { p.mana = p.manaMax = 99; p.manaToken = true; move('token'); S.phase = PHASE.BATTLE; S.phase = PHASE.SETUP; if (move('payDraw')) more++; }
+  ok('no amount of mana, bonus mana or a second Setup step buys another', more === 0 && p.hand.length === 3, more); p.manaToken = false; p.mana = p.manaMax = 1;
   endTurn(); ok('not on the turn of the other player, nor in the Draw step', !canPayDraw(p) && !canPayDraw(q) && move('payDraw') === false);
   move('draw'); endTurn(); p.mana = 9; move('draw'); ok('again on your next turn', canPayDraw(p));
   move('next'); ok('only in Setup', S.phase === PHASE.BATTLE && !canPayDraw(p) && move('payDraw') === false); S.phase = PHASE.SETUP;

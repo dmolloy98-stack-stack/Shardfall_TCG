@@ -514,6 +514,8 @@ all the capabilities; adding another rule means restating all of them again, nev
   hand that refills by itself was on hold because the owner feared mana would get too scarce. Paying 3 mana for a
   card (`payDraw()`, `pay_draw_cost`) uses mana that would be lost, so win rates hardly move. The button stays in
   its place all through Setup and only dims: on a phone, buttons that come and go move the others under a thumb.
+  It is once a turn for good: the owner doesn't want future cards to build crazy combos on it. Extra mana or a
+  second Setup step doesn't get around it (`tools/start-test.js` checks). Ask him before making a card that resets it.
 
 ## Traps already fallen into
 
