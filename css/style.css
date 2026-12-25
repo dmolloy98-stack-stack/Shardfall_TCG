@@ -208,7 +208,8 @@ button { font: inherit; color: inherit; }
   .menu-home { gap: 12px; }
   .doors { gap: 12px; grid-template-columns: 1.2fr 1fr 1fr; }
   .door { padding: 0 12px 11px; gap: 4px; }
-  .door { --pic-h: min(33vh, 150px); }
+  .door { --pic-h: clamp(30px, calc(100vh - 292px), 150px); }
+  .menu-actions { margin-top: 0; }   /* the "What's new" line under the buttons must stay on the screen (it was pushed off the bottom) */
   .door-art { width: calc(100% + 24px); margin: 0 -12px 3px; border-bottom-width: 3px; }
   .door-title { font-size: 23px; margin-top: 7px; }
   .door-text { font-size: 12.5px; line-height: 1.25; }
