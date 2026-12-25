@@ -296,6 +296,9 @@ onGameEvent((type, d) => {
     phaseMoment(d.player, d.phase);
   } else if (type === "manaToken") {
     floatText(L.mana[sideOf(d.player)].x, L.mana[sideOf(d.player)].y, "+1 MANA", "#ffd27a", true);
+  } else if (type === "payDraw") {
+    const at = L.phone ? L.mana[sideOf(d.player)] : pileAt(d.player, "deck");   // off the deck; on a phone, clear of the side panel
+    floatText(at.x + 40, at.y, T("float_extra_card"), "#ffd27a", true);
   } else if (type === "homeShard") {
     U.homeShardGift = { player: d.player, name: DATA.homeShards[d.id].name, at: now };   // the turn banner says it, below
   } else if (type === "turn") {

@@ -338,6 +338,7 @@ function render() {
   const canPhase = human && !S.pending && !U.armed;
   h += `<button type="button" class="btn stage-btn${canPhase && S.phase === PHASE.DRAW ? " glow" : ""}" data-act="phase" title="Keyboard: Space" style="${boxStyle(L.phaseBtn)}" ${canPhase ? "" : "disabled"}>${label}</button>`;
   h += `<button type="button" class="btn stage-btn" data-act="pass" title="Keyboard: E" style="${boxStyle(L.passBtn)}" ${canPhase ? "" : "disabled"}>Pass turn</button>`;
+  h += payDrawHTML(human);
   h += RG("log");
   if (U.showLog) h += logPanelHTML();
   h += RG("over");
@@ -356,6 +357,17 @@ function render() {
   popAfterRender();   // js/popup.js
   autoFlow();
   paceFights();   // js/battle.js
+}
+
+// The Extra card button (payDraw, js/rules-turns.js), all through your Setup step once your mana could
+// ever pay for it, so the phone's buttons don't move under a thumb. It is dimmed while it can't be used,
+// and glows when it is the only thing left to spend mana on.
+function payDrawHTML(human) {
+  const p = active(), n = RULES.payDrawCost;
+  if (!human || !n || S.phase !== PHASE.SETUP || p.manaMax < n || matchRule("coached")) return "";
+  const can = canPayDraw(p) && !U.armed;
+  const why = p.paidDraw === S.round ? "paydraw_used" : !p.deck.length ? "paydraw_empty" : p.hand.length >= RULES.maxHand ? "paydraw_full" : p.mana < n ? "paydraw_mana" : "paydraw_label";
+  return `<button type="button" class="btn stage-btn pay-draw${can && !p.hand.some(c => canPlay(c, p)) ? " glow" : ""}" data-act="paydraw" title="${esc(T(why, { n }))}" aria-label="${esc(T("paydraw_label", { n }))}" style="${boxStyle(L.payDraw)}" ${can ? "" : "disabled"}><span>${esc(T("paydraw_name"))}</span><small>${crystalSVG("mana-crystal lit")}${esc(T("paydraw_cost", { n }))}</small></button>`;
 }
 
 // Turn history: every card played and every attack becomes a small icon in a row along the top

@@ -66,6 +66,7 @@
     <li><span class="badge-num">11</span><span><b>Your health.</b></span></li>
     <li><span class="badge-num">12</span><span><b>Menu.</b> These rules, the Almanac of every card, Settings (beginner hints, the board's look and the pop-up table), restart.</span></li>
     <li><span class="badge-num">13</span><span><b>Turn crystal.</b> Glows in the color of the player whose turn it is. When the turn passes, a shard falls into it and it changes color.</span></li>
+    <li><span class="badge-num">14</span><span><b>Extra card.</b> Pay <span data-rule="pay_draw_cost">3</span> mana to draw a card, once a turn, in your Setup step.</span></li>
   </ul>
   <p>The list of recent moves on the right says what just happened, such as who attacked whom.</p>
   <p><b>On a phone held sideways</b> the table shows only the characters, the turn steps and your hand, so the cards are bigger. Health, mana, hand, deck and graveyard are in the panels at the left (tap the headstone to look inside a graveyard), areas and equipment sit at the left end of each row, and the buttons are at the right. The list of moves is under Menu, Battle log.</p>
@@ -99,7 +100,7 @@
   <p>Players take turns. Every turn goes through the same four steps, in order. The step strip in the middle of the table lights up the one you're on, and the big button on the right moves you to the next.</p>
   <div class="steps">
     <div class="step"><h4>Draw</h4><p>Press <b>Draw card</b> to take the top card of your deck into your hand.</p></div>
-    <div class="step"><h4>Setup</h4><p>Play cards from your hand by paying their mana cost. Play as many as your mana allows.</p></div>
+    <div class="step"><h4>Setup</h4><p>Play cards from your hand by paying their mana cost. Play as many as your mana allows. Mana to spare? Press <b>Extra card</b>.</p></div>
     <div class="step"><h4>Battle</h4><p>Your characters attack. Each one can attack once.</p></div>
     <div class="step"><h4>End</h4><p>Some cards do something now. Then press <b>Pass turn</b> and it's your opponent's turn.</p></div>
   </div>
@@ -109,6 +110,7 @@
     <li>Mana is what you spend to play cards. At the start of every turn your mana <b>refills</b>, and your maximum grows by <b><span data-rule="mana_growth_per_turn">1</span></b>. So you have 1 mana on your first turn, 2 on your second, and so on.</li>
     <li><b>Your home shard</b> decides how your maximum mana grows. Pick one under your deck before a match; the game remembers it for each deck. The computer always brings the first one.
       <ul data-fill="homeShards"><li>Steady Shard and Restless Shard</li></ul></li>
+    <li><b>Extra card:</b> once in each of your Setup steps you can pay <b><span data-rule="pay_draw_cost">3</span> mana</b> to draw a card. The button is above your deck (on a phone, above the step buttons). It works while your hand has room and your deck has cards.</li>
     <li>Mana you don't spend is lost at the end of the turn, so try to use it.</li>
     <li>Going first is an advantage, so the first player <b>skips their first Draw</b>, and the second player starts with <b><span data-rule="second_player_extra_cards">1</span> more card</b> and gets a one-time <b>+1</b> token next to their mana. Tap it on any of your turns for 1 extra mana that turn.</li>
   </ul>
@@ -209,6 +211,7 @@
   <h2 id="tips">10. Tips for your first games</h2>
   <ul>
     <li><b>Spend your mana every turn.</b> Cheap characters early on add up.</li>
+    <li><b>Running out of cards?</b> Play what you can, then spend leftover mana on an <b>Extra card</b>.</li>
     <li><b>Look at their blockers before you attack.</b> If their characters would win the fight against yours, they will likely block, and yours is knocked out.</li>
     <li><b>Keep a blocker home.</b> Characters that attack are tired on the other player's turn. If their attack could finish you, hold some back.</li>
     <li><b>Block when it wins the fight</b>, and chump-block (block with a small character you'll lose) only when the hit would hurt too much.</li>
@@ -222,6 +225,7 @@
     <dt>Home shard</dt><dd>What you bring to a match along with your deck. It decides how your maximum mana grows.</dd>
     <dt>Hand</dt><dd>The cards you hold. Only you can see them. A hand holds up to <span data-rule="max_hand_size">8</span> cards; a card drawn into a full hand goes to the graveyard.</dd>
     <dt>Deck</dt><dd>Your face-down pile. You draw from it.</dd>
+    <dt>Extra card</dt><dd>A card you pay <span data-rule="pay_draw_cost">3</span> mana to draw, once a turn, in your Setup step.</dd>
     <dt>Table</dt><dd>Where played characters, areas and equipment sit. Also called the field or battlefield.</dd>
     <dt>Frontline</dt><dd>The row where your characters stand and fight.</dd>
     <dt>Backline</dt><dd>The row behind your frontline, for areas and saved equipment.</dd>

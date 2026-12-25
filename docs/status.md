@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 107: **Update 107** (2026-12-24): Break the big shard and your world takes over the whole table: all your characters have +1 Attack for the rest of the match. The big shard is a bigger deal. You see its shadow before it falls, the table jumps when it lands, and it stands taller, with a health bar.
+Update 109: **Update 109** (2026-12-25): Running out of cards? Once a turn, in your Setup step, you can pay 3 mana to draw an extra card. The button is above your deck, or beside the table on a phone. The computer can do it too. Fixed: on a phone, the computer's +1 mana coin showed on your panel.
+
+**Update 107** (2026-12-24): Break the big shard and your world takes over the whole table: all your characters have +1 Attack for the rest of the match. The big shard is a bigger deal. You see its shadow before it falls, the table jumps when it lands, and it stands taller, with a health bar.
 
 **Update 106** (2026-12-24): On the pop-up table a crowd is easier to play: every card answers its own tap, and nobody standing hides the attack and health of the card behind. When you choose a fight, a character with Reanimate says Comes back. It used to show a wrong number.
-
-**Update 104** (2026-12-24): New in Settings: the pop-up table. The table tilts back and characters stand up off their cards. On it, each world attacks in its own way, and each champion has its own big attack. A swarm nobody blocks charges together.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -30,19 +30,19 @@ Nothing: no round is open in docs/todo.md.
 Measured 2026-12-25 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-simple_starter        53.8%  (86/160)
-monkey_starter        52.5%  (84/160)
-digital_starter       50.6%  (81/160)
-zombie_starter        48.8%  (78/160)
-fighter_starter       44.4%  (71/160)
-First player wins: 48.8%
-Average game: 13.0 turns (both players' turns counted)
+simple_starter        53.1%  (85/160)
+monkey_starter        53.1%  (85/160)
+digital_starter       53.1%  (85/160)
+zombie_starter        45.6%  (73/160)
+fighter_starter       45.0%  (72/160)
+First player wins: 50.3%
+Average game: 12.9 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **-837547559**, random games (rand 300) **-1924357555**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **1964932128**, random games (rand 300) **485779733**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code

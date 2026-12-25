@@ -343,6 +343,15 @@ function aiBladeAction() {
 // computer answers its own choices at any time, and waits while a person answers theirs.
 function aiStep() { return aiDecide().run(); }
 
+// Pay for an extra card? Asked when nothing in hand is worth playing, so the mana would be lost. Not when
+// next turn's draw wouldn't fit in the hand, when the deck is nearly gone, or when the mana left would no
+// longer pay for a counter spell it holds.
+function aiPaysToDraw() {
+  const p = active(), left = p.mana - RULES.payDrawCost;
+  return canPayDraw(p) && p.hand.length < RULES.maxHand - 1 && p.deck.length > 5
+    && !p.hand.some(c => counterKinds(c) && playCost(c, p) <= p.mana && playCost(c, p) > left);
+}
+
 // What the computer will do next, without doing it yet: { run, aim }. run() makes the move
 // (and returns what aiStep returns); aim is { from, to } when the move points at something
 // (an attack, or a target for a spell or ability), so the screen can show it aiming first.
@@ -370,6 +379,7 @@ function aiDecide() {
     if (best) return { aim: null, run: () => { best.run(); return true; } };
     // Spend the one-time mana token only when the extra mana unlocks a good play.
     if (active().manaToken && simulate(() => useManaToken() && aiSetupActions().length > 0)) return { aim: null, run: () => { move("token"); return true; } };
+    if (aiPaysToDraw()) return { aim: null, run: () => { move("payDraw"); return true; } };
     return { aim: null, run: () => { move("next"); return true; } };
   }
   if (S.phase === PHASE.BATTLE) {

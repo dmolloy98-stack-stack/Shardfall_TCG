@@ -41,6 +41,7 @@ const RULES = {
   rallyNeeded: DATA.rules.rally_needed ?? 3,
   rallyBonus: DATA.rules.rally_bonus ?? 1,
   manaToken: DATA.rules.mana_token ?? 1,
+  payDrawCost: DATA.rules.pay_draw_cost ?? 0,   // mana for an extra card, once a turn; 0 = off
 };
 const BACKLINE = () => DATA.text("zone_backline", "Backline");
 const backlineCount = p => p.field.areas.length + p.field.equips.length;
@@ -95,6 +96,7 @@ const MOVES = {
   next: () => advancePhase(),
   end: () => endTurn(),
   token: () => useManaToken(),
+  payDraw: () => payDraw(),   // pay mana for an extra card
   play: (uid, opts) => playCard(uid, opts || {}),
   attach: (equipUid, charUid) => attachFieldEquipment(equipUid, charUid),
   area: uid => activateArea(uid),

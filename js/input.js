@@ -134,6 +134,7 @@ $("#board").addEventListener("click", e => {
   if (a === "blade") { if (human) { U.selected = null; act(() => move("blade", uid)); } return; }
   if (a === "char") return clickChar(uid);
   if (a === "token") { if (human) act(() => move("token")); return; }
+  if (a === "paydraw") { if (human && !drag) { U.selected = null; act(() => move("payDraw")); } return; }
   if (a === "grave") return showGrave(S.players[Number(el.dataset.player)]);
   if (a === "event") return showEvent();
   if (a === "champ") return showChampion(S.players[Number(el.dataset.player)]);
