@@ -5,6 +5,18 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## An extra card for 3 mana (25 Dec), built
+
+The owner ran out of cards in long matches and felt he had no options. Tests showed why: one draw a turn while
+mana keeps growing, and only one card in the five starter decks says "draw a card". From about a player's 8th
+turn, 1 turn in 10 starts with one card or none, and 7 or 8 mana.
+- **Extra card (Update 109).** Once in each of your Setup steps, pay 3 mana to draw a card. He picked it from
+  three ideas. In 1,200 computer matches each way, the starter decks win 47% to 55% (45% to 55% before) and the
+  first player 51% (50%).
+- Not picked: a second card when your turn starts with an empty hand, and real draw cards in every deck.
+- Claude's own choices, for the owner to overrule: the button's name, place and glow, only in Setup, never into a
+  full hand or from an empty deck, and that the computer only pays when nothing in its hand can be played.
+
 ## The big shard takes the table (24 Dec), built
 
 The owner asked if the big shard could do more to the whole field, and picked one of four ideas.

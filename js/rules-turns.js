@@ -11,7 +11,7 @@ function makePlayer(idx, deckId, isAI) {
   return {
     idx, name: isAI ? COMPUTER_NAME : `Player ${idx + 1}`, isAI: !!isAI, deckId, faction: def.faction,
     deckLabel: def.custom ? def.name : `${def.faction} deck`,
-    mana: 0, manaMax: 0, turnsPlayed: 0, hasDrawn: false, ripen: false,
+    mana: 0, manaMax: 0, turnsPlayed: 0, hasDrawn: false, paidDraw: 0, ripen: false,
     deck: [], hand: [], grave: [],
     health: RULES.startingHealth, maxHealth: RULES.startingHealth,
     field: { chars: [], areas: [], equips: [] },
@@ -88,6 +88,27 @@ function useManaToken() {
   p.mana += RULES.manaToken;
   emit("manaToken", { player: p.idx });
   log(`${p.name} uses their bonus mana token.`);
+  return true;
+}
+
+// An extra card: once in each of their Setup steps a player may pay RULES.payDrawCost mana to draw a
+// card, so late in a match spare mana is still worth something when the hand runs dry (the owner's pick,
+// 25 Dec 2026). Never into a full hand or from an empty deck: it can't lose you a card or the match.
+// p.paidDraw is the round it was last used.
+function canPayDraw(p) {
+  p = p || active();
+  return RULES.payDrawCost > 0 && !S.over && !S.pending && p === active() && S.phase === PHASE.SETUP && p.paidDraw !== S.round
+    && p.mana >= RULES.payDrawCost && p.deck.length > 0 && p.hand.length < RULES.maxHand;
+}
+function payDraw() {
+  if (!allowed("payDraw")) return false;
+  const p = active();
+  if (!canPayDraw(p)) return false;
+  p.paidDraw = S.round;
+  p.mana -= RULES.payDrawCost;
+  log(`${p.name} pays ${RULES.payDrawCost} mana to draw a card.`);
+  emit("payDraw", { player: p.idx });
+  drawCard(p);
   return true;
 }
 

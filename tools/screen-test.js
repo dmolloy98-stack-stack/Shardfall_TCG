@@ -459,6 +459,20 @@ const TESTS = [
     await pg.waitForFunction(() => S.active === 0 || S.over, null, { timeout: 60000 });
     expect(await pg.evaluate(() => S.moves.some(m => m[0] === 1)), 'the computer made no moves');
   }],
+  ['match: Extra card takes 3 mana and draws a card, once a turn', async ({ pg }) => {
+    await quickMatch(pg);
+    const button = '#board [data-act="paydraw"]';
+    await pg.evaluate(() => { U.autoFlow = false; const p = S.players[0]; p.mana = p.manaMax = 2; render(); });
+    expect(!(await pg.$(button)), 'the button shows before your mana could ever pay for it');
+    await pg.evaluate(() => { const p = S.players[0]; p.mana = p.manaMax = 6; p.hand.length = 0; render(); });
+    expect(await pg.$(button + '.glow'), 'the button does not glow when there is nothing to play');
+    await pg.click(button);
+    const now = await pg.evaluate(() => { const p = S.players[0]; return p.hand.length + ' ' + p.mana; });
+    expect(now === '1 3', 'cards in hand and mana left should be 1 3, but are ' + now);
+    expect(await pg.isDisabled(button), 'the button can be pressed twice in one turn');
+    await pg.click('[data-act="phase"]');
+    expect(!(await pg.$(button)), 'the button is still there in Battle');
+  }],
   ['match: a quick double tap on the step button moves on one step, not two', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.autoFlow = false; U.passCheck = false; if (S.phase === PHASE.DRAW) act(() => move('draw')); });
@@ -828,6 +842,18 @@ const PHONE_TESTS = [
     const b = await pg.locator('#stage').boundingBox();
     const vp = pg.viewportSize();
     expect(b && b.x >= -1 && b.y >= -1 && b.x + b.width <= vp.width + 1 && b.y + b.height <= vp.height + 1, 'the table goes off the screen');
+  }],
+  ['phone: Extra card is beside the table, using it moves no other button, and the +1 coin is only on its own panel', async ({ pg }) => {
+    await quickMatch(pg);
+    const button = '#controls [data-press="paydraw"]', next = () => pg.evaluate(() => Math.round(document.querySelector('#controls [data-press="phase"]').getBoundingClientRect().top));
+    await pg.evaluate(() => { U.autoFlow = false; const p = S.players[0]; p.mana = p.manaMax = 6; p.hand.length = 1; render(); });
+    const size = await pg.locator(button).boundingBox();
+    expect(size && size.height >= 42 && size.x + size.width <= await pg.evaluate(() => innerWidth), 'the button is too small or off the screen');
+    const before = await next();
+    await pg.tap(button);
+    await pg.waitForFunction(() => S.players[0].hand.length === 2 && S.players[0].mana === 3);
+    expect(await next() === before, 'the step button moved when the extra card was drawn');
+    expect(await pg.evaluate(() => S.players[1].manaToken && !S.players[0].manaToken && !document.querySelector('.si-token')), "the computer's +1 coin shows on your panel");
   }],
   ['phone: Almanac tabs, filter chips and Back can be hit just above and below their edge (thumb-sized area)', async ({ pg }) => {
     await pg.tap('#btn-almanac');

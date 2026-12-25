@@ -510,6 +510,10 @@ all the capabilities; adding another rule means restating all of them again, nev
   neither sees the other's hand (29 Nov 2026).
 - 24 Dec 2026: there is no limit on characters on the table, now or later: Monkeys and future decks live by
   the swarm. Anything that draws the table must cope with a crowd.
+- An extra card is bought with spare mana, not given (25 Dec 2026). The hand runs dry late in a match, but a
+  hand that refills by itself was on hold because the owner feared mana would get too scarce. Paying 3 mana for a
+  card (`payDraw()`, `pay_draw_cost`) uses mana that would be lost, so win rates hardly move. The button stays in
+  its place all through Setup and only dims: on a phone, buttons that come and go move the others under a thumb.
 
 ## Traps already fallen into
 
@@ -636,4 +640,4 @@ screen. (25 Dec 2026)
 
 ---
 
-Last checked: 2026-12-25 (PR 108): the sideways phone menu fits on the screen again (a trap).
+Last checked: 2026-12-25 (PR 109): paying mana for an extra card (a decision).

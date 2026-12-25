@@ -1,6 +1,6 @@
 const fs = require('fs');
 // Checks how a match starts and how mana grows: the opening hands, each champion's starting health,
-// and the home shards (data/home_shards.csv): node tools/start-test.js .
+// the home shards (data/home_shards.csv), and paying mana for an extra card: node tools/start-test.js .
 const dir = process.argv[2] || '.';
 const rulesCode = require(require('path').join(__dirname, 'rules-code'));
 eval(rulesCode(dir, ['champions', 'ai']) + rulesCode.kit + `
@@ -55,6 +55,27 @@ const with100 = fn => { const r = DATA.homeShards.restless, was = r.chance; r.ch
     p.turnsPlayed = r.from - 1; p.hand.length = 0; for (let k = 0; k < 5; k++) { const m = p.manaMax; p.hand.length = 0; startTurn(p); turns++; if (p.manaMax === m) hits++; } }
   const share = Math.round(100 * hits / turns);
   ok('Restless Shard: it happens about ' + DATA.homeShards.restless.chance + '% of the time', Math.abs(share - DATA.homeShards.restless.chance) <= 4, share + '%');
+}
+{ // an extra card: pay_draw_cost mana, once in each of your Setup steps
+  const n = RULES.payDrawCost, [p, q] = game({ shard: false });
+  ok('an extra card costs 3 mana', n === 3, n);
+  ok('it waits until you have the mana', p.mana < n && !canPayDraw(p) && move('payDraw') === false);
+  p.mana = 5; p.hand.length = 2; const deck = p.deck.length, notes = S.moves.length;
+  ok('it takes the mana and gives a card', move('payDraw') === true && p.mana === 5 - n && p.hand.length === 3 && p.deck.length === deck - 1, [p.mana, p.hand.length].join(' '));
+  ok('it is written down as a move', S.moves.length === notes + 1 && S.moves.at(-1)[1] === 'payDraw');
+  p.mana = 9; ok('only once a turn', !canPayDraw(p) && move('payDraw') === false && p.mana === 9 && p.hand.length === 3);
+  endTurn(); ok('not on the turn of the other player, nor in the Draw step', !canPayDraw(p) && !canPayDraw(q) && move('payDraw') === false);
+  move('draw'); endTurn(); p.mana = 9; move('draw'); ok('again on your next turn', canPayDraw(p));
+  move('next'); ok('only in Setup', S.phase === PHASE.BATTLE && !canPayDraw(p) && move('payDraw') === false); S.phase = PHASE.SETUP;
+  const hand = p.hand; p.hand = Array.from({ length: RULES.maxHand }, () => newCard(DATA.cardsById.sword)); ok('never into a full hand, so no card is lost', !canPayDraw(p)); p.hand = hand;
+  const rest = p.deck; p.deck = []; ok('never from an empty deck, so it can not lose the match', !canPayDraw(p) && move('payDraw') === false && !S.over); p.deck = rest;
+  RULES.payDrawCost = 0; ok('0 in game_rules.csv turns it off', !canPayDraw(p)); RULES.payDrawCost = n;
+  // the computer: only with mana it has no other use for
+  p.isAI = true; p.mana = p.manaMax = 6; p.hand = [];
+  aiStep(); ok('the computer pays when it has nothing to play', p.hand.length === 1 && p.mana === 6 - n, [p.hand.length, p.mana].join(' '));
+  const counter = Object.values(DATA.cardsById).find(c => counterKinds(c));
+  if (counter) { p.paidDraw = 0; p.hand = [newCard(counter)]; p.mana = playCost(p.hand[0], p); ok('the computer keeps the mana for a counter spell', canPayDraw(p) && !aiPaysToDraw(), counter.name); }
+  p.paidDraw = 0; p.mana = 9; p.hand = Array.from({ length: RULES.maxHand - 1 }, () => newCard(DATA.cardsById.sword)); ok('the computer leaves room for its next draw', canPayDraw(p) && !aiPaysToDraw());
 }
 { // whole matches with the Restless Shard on both sides replay exactly
   let same = true;

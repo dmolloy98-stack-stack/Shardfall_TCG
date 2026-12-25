@@ -30,6 +30,7 @@ function hintText() {
     if (p.hand.some(c => canPlay(c, p))) return T("hint_setup_play", { mana: p.mana });
     if (p.manaToken && p.hand.some(c => playCost(c, p) === p.mana + 1 && !counterKinds(c))) return T("hint_setup_bonus");
     if (p.field.equips.some(e => canAttachFromField(e, p))) return T("hint_setup_attach", { backline: BACKLINE() });
+    if (canPayDraw(p)) return T("hint_setup_paydraw", { n: RULES.payDrawCost });
     return T("hint_setup_none");
   }
   if (S.phase === PHASE.BATTLE) {
@@ -109,6 +110,7 @@ function renderControls() {
     // the Battle buttons, beside the step buttons (the table's own copies are hidden)
     h += btn("faceall", "danger") + btn("attackgo", "danger") + btn("attackclear") + btn("blockdone", "btn-primary");
     if (U.armed || (U.selected && !U.plan.length) || (S.pending?.kind === "target" && !S.pending.required && isHere(S.players[S.pending.owner]))) h += `<button type="button" class="btn" data-press="cancel">Cancel</button>`;
+    h += btn("paydraw", "pay-draw" + (board.querySelector(".pay-draw.glow") ? " glow" : ""));
     h += btn("phase", S.phase === PHASE.DRAW ? "btn-primary" : "");
     if (S.phase !== PHASE.END) h += btn("pass");
   }
@@ -146,7 +148,7 @@ function renderSideInfo() {
     const plate = board.querySelector(`.plate[data-player="${p.idx}"]`);
     const state = ["targetable", "attackable", "danger", "critical", "thinking"].filter(k => plate?.classList.contains(k)).join(" ");
     const tier = lifeTier(p).cls;
-    const token = cls === "me" ? board.querySelector('[data-act="token"]') : null;
+    const token = cls === "me" ? board.querySelector(`.mana[data-player="${p.idx}"] [data-act="token"]`) : null;   // theirs, not the first coin on the table
     const tokenBtn = token ? `<button type="button" class="mana-token si-token" data-si="token" ${token.disabled ? "disabled" : ""} title="${esc(token.title)}">+1</button>` : "";
     const grave = Math.max(0, p.grave.length - (MOTION.flying[p.idx] || 0));
     return `<div class="si-player ${cls} ${state}" data-player="${p.idx}" style="--pc:${PLAYER_COLORS[p.idx]}">

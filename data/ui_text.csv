@@ -139,6 +139,13 @@ attack_clear,Clear,Board
 attack_done,Your attack is done this turn. Press To end →,Board
 block_done,Done blocking,Button
 block_none,No blocks,Button
+paydraw_name,Extra card,Button
+paydraw_cost,{n} mana,Button
+paydraw_label,"Pay {n} mana to draw a card, once a turn",Button
+paydraw_used,You have already paid for an extra card this turn,Button
+paydraw_mana,An extra card costs {n} mana,Button
+paydraw_full,Your hand is full,Button
+paydraw_empty,Your deck is empty,Button
 block_safe,Every hit is blocked,Board
 block_tired,"{name} is tired: it attacked on your last turn, so it can't block",Board
 block_pulled,{name} was pulled in by Challenge and must block that attacker,Board
@@ -194,6 +201,7 @@ target_redirect,an enemy character or player to take the {amount} damage instead
 target_strike,an enemy character to take {damage} damage (an ability: not an attack),Board
 target_data_transfer,one of your characters to lose a Level (you gain {heal} HP),Board
 float_disabled,DISABLED,Floating word
+float_extra_card,EXTRA CARD,Floating word
 float_drain,-{n} ATK,Floating word
 float_evolve,EVOLVE!,Floating word
 float_transform,TRANSFORM!,Floating word
@@ -253,6 +261,7 @@ hint_setup_play,"Setup: cards glowing green in your hand fit your {mana} mana. D
 hint_setup_bonus,Tap the +1 beside your mana to use your one-time bonus mana and afford one more card.,Hints
 hint_setup_attach,"You can attach equipment saved on your {backline}: tap it, then tap a character. Or press “To battle →”.",Hints
 hint_setup_none,"Nothing else in your hand fits your mana this turn. Press “To battle →” to attack. Mana you leave unspent can pay for a counter spell on the other player's turn, then it is gone.",Hints
+hint_setup_paydraw,"Nothing in your hand to play? Press “Extra card” to pay {n} mana and draw a card. You can do this once a turn.",Hints
 hint_battle_done,Your attack is done for this turn. Press “To end →”.,Hints
 hint_battle_attack,"Battle: characters with a green outline can attack. Tap the ones you want, then press Attack, or press All attack to send them all. They all go for the other player, who then chooses blockers. Keep some back if you need blockers on their turn.",Hints
 hint_battle_cannot,"None of your characters can attack right now. New characters wait a turn unless they have Rush, and Tower characters never attack. Press “To end →”.",Hints

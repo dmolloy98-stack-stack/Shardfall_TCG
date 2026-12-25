@@ -4,6 +4,8 @@
 //   node tools/guide-shots.js
 //
 // Needs Node.js and Playwright (npm install playwright, then npx playwright install chromium).
+// The lettering comes from Google Fonts. Where that site can't be reached the pictures come out in a plain font: in a side copy,
+// put the same two fonts (npm: @fontsource/im-fell-english-sc, @fontsource/alegreya-sans) in index.html as @font-face data and run it there.
 // It loads this folder straight from disk (tools/serve.js), sets up each scene with the real game code, draws the
 // boxes, numbers and arrows on top, and takes the screenshot.
 
@@ -129,6 +131,7 @@ function showDiagram(html) {
     { box: '.mana[data-player="0"]', n: 6, pad: 10 },
     { box: ".phases", n: 7 },
     { box: '[data-act="phase"]', n: 8 },
+    { box: '[data-act="paydraw"]', n: 14 },
     { box: ['.pile.deck[data-player="0"]', '.pile.grave[data-player="0"]'], n: 9 },
     { box: '.lane.back[data-side="bottom"]', n: 10, at: [1012, 622], pad: 2 },
     { box: '.plate[data-player="0"]', n: 11 },

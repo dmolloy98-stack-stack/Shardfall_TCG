@@ -26,6 +26,7 @@ const DESK = {
   menuBtn:  { x: 16, y: 11, w: 110, h: 44 },   // ☰ Menu
   phaseBtn: { x: 1220, y: 372, w: 200, h: 56 },  // Draw card / To battle → / …
   passBtn:  { x: 1240, y: 942, w: 180, h: 48 },  // Pass turn
+  payDraw:  { x: 28, y: 558, w: 114, h: 54 },    // Extra card, 3 mana: on top of your deck
   oppHand:  { x: 960, y: 7 },                    // the other player's cards, face down
   turnInfoY: 372,                                // "Round n · whose turn"
   // The Battle buttons (All attack / Attack + Clear / Done blocking) sit in the bottom bar, just

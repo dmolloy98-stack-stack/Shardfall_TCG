@@ -79,6 +79,7 @@ if("${mode}"==="ai"){
           for(const e of p.field.equips) if(canAttachFromField(e,p)) for(const t of p.field.chars) opts.push(["attach "+e.name,()=>move("attach",e.uid,t.uid)]);
           for(const ar of p.field.areas) if(canActivateArea(ar,p)) opts.push(["activate "+ar.name,()=>move("area",ar.uid)]);
           if(p.manaToken) opts.push(["token",()=>move("token")]);
+          if(canPayDraw(p)) opts.push(["extra card",()=>move("payDraw")]);
           if(S.phase===PHASE.BATTLE){ const ready=p.field.chars.filter(canAttack);
             if(ready.length) opts.push(["declare",()=>{ const list=ready.filter(()=>rnd()<0.7).map(c=>{ const x={uid:c.uid}; if(S.shard&&rnd()<0.4) x.at="shard"; if(skillNow(c,"Challenge")&&opponent().field.chars.length&&rnd()<0.6) x.pull=pick(opponent().field.chars).uid; return x; }); return list.length?move("declare",list):false; }]);
             for(const c of p.field.chars) if(canUseBlade(c)) opts.push(["blade",()=>move("blade",c.uid)]); }
