@@ -148,7 +148,8 @@ first player is asked by `newGame()`, the second when their first turn starts (`
 hand. It is an ordinary "choose" question (`CHOICES.sift`), so the window, the computer's answer and
 the recording come for free. New matches write `sift: true` into `S.setup`; a recording made before it
 has none and replays without it (`replaySetup()`). Tests about other rules start with `sift: false`, and
-the screen tests' `quickMatch()` keeps the hand. (26 Dec 2026)
+the screen tests' `quickMatch()` keeps the hand. A tool that starts a match on screen and fast-forwards
+must also close the window (`closeModal()`): no tap answered it, so it stays open over the table. (26 Dec 2026)
 
 **The computer's look-ahead must not learn secrets.** It tries moves on a copy of the game. The
 counter window never opens on a copy, because that would let the computer learn whether you hold

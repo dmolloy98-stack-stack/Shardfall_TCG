@@ -32,6 +32,7 @@ fs.mkdirSync(outDir, { recursive: true });
       startGame({ opponentDeckId: 'fighter_starter' });
       S.players[0].isAI = true; let n = 0;
       while (!S.over && S.round < r && n++ < 600) aiDecide().run();
+      closeModal();   // Shard Sift opened with the match; the fast-forward answered it, not a tap
       S.players[0].isAI = false; S.active = 0; render();
       return { round: S.round, over: S.over, health: S.players.map(p => p.health) };
     }, rounds);

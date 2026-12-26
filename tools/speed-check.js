@@ -33,6 +33,7 @@ const serve = require('./serve');
     startGame({ opponentDeckId: 'fighter_starter' });
     S.players[0].isAI = true; let n = 0;
     while (!S.over && S.round < 10 && n++ < 600) aiDecide().run();
+    closeModal();   // Shard Sift opened with the match; the fast-forward answered it, not a tap
     S.players[0].isAI = false; S.active = 0; S.phase = PHASE.SETUP; render();
   });
   await setFx(true); await pg.waitForTimeout(2000); out.tableFpsHeavyOn = await fps();

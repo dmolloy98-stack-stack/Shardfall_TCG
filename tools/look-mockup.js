@@ -44,6 +44,8 @@ fs.mkdirSync(outDir, { recursive: true });
       await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
       await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
       await pg.waitForTimeout(1800);   // the "Your turn" banner
+      const sift = await pg.$('#modal:not([hidden]) [data-opt="sift"]');
+      if (sift) await sift.click();    // Shard Sift opens with the match: keep the hand
     }
     if (plan.setup) await pg.evaluate(plan.setup);
     if (v.css) await pg.addStyleTag({ content: v.css });
