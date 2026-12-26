@@ -837,6 +837,16 @@ const PHONE_TESTS = [
       await pg.evaluate(() => closeModal());
     }
   }],
+  ['phone: a quick double tap on Begin starts the match and the second tap opens no card window', async ({ pg }) => {
+    await pg.click('#btn-campaign');
+    await pg.click('[data-camp="0"]');
+    const b = await centre(pg, '[data-camp-go="0"]');
+    await pg.mouse.dblclick(b.x, b.y);
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
+    await pg.waitForTimeout(1600);
+    expect(!(await modalOpen(pg)), 'the second tap of a double tap on Begin opened a window on the table');
+    expect(await pg.evaluate(() => !U.armed && U.selected == null), 'the second tap picked something on the table');
+  }],
   ['phone: a match starts and the table fits', async ({ pg }) => {
     await quickMatch(pg);
     const b = await pg.locator('#stage').boundingBox();

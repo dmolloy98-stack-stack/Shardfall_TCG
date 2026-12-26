@@ -177,7 +177,7 @@ const U = {
   beatSkip: null,       // skips the pause before a fight (js/suspense.js, js/battle.js)
   blowWait: null,       // when the latest blow lands on screen (js/table-effects.js)
   busyUntil: 0,          // the computer waits for big animations to finish (js/fx.js)
-  stats: null, endBadges: [], dragAttackAt: -1e9, castCard: null, castAt: -1e9,   // the card just played, and when
+  stats: null, endBadges: [], dragAttackAt: -1e9, matchAt: -1e9, castCard: null, castAt: -1e9,   // the card just played, and when
   lungeAt: 0,
   turnLandedAt: 0,
   hints: PREFS.get("hints", true),
@@ -286,6 +286,7 @@ function startGame(opts = {}) {
   if (deckProblem(U.deckId)) { showScreen("menu"); return; }
   endTutorial();
   resetMatchScreen();
+  U.matchAt = performance.now();   // taps on the table in the first moment are ignored (a double tap on Begin / Start / Play again, js/input.js)
   U.campaign = opts.campaign ?? null;
   newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, homeShards: matchHomeShards(opts), stepFights: true });
   showScreen("game");
