@@ -70,7 +70,7 @@ function annotate(marks) {
 function setupBoard({ phase = "setup", select = false } = {}) {
   U.hints = false;
   U.deckId = "simple_starter"; U.mode = "ai";
-  newGame({ deckId: "simple_starter", opponentDeckId: "monkey_starter", mode: "ai" });
+  newGame({ deckId: "simple_starter", opponentDeckId: "monkey_starter", mode: "ai", sift: false });
   const [me, ai] = S.players;
   const put = (p, name) => { const c = cardByName(name); putOnField(c, p); c.hasAttacked = false; return c; };
   S.round = 9; me.manaMax = 5; me.mana = 3; ai.manaMax = 4; ai.mana = 0; ai.manaToken = false;

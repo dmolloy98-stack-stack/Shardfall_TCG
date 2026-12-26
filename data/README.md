@@ -235,6 +235,7 @@ A shard never gives a card into a full hand or from an empty deck; mana grows as
 | starting_hand_size | Cards in the opening hand |
 | second_player_extra_cards | Extra cards in the opening hand of the player who goes second |
 | pay_draw_cost | Mana a player can pay to draw a card, once in each of their Setup steps; 0 turns it off |
+| sift_max | Shard Sift: at the start of their first turn, a player may send up to this many opening cards to the bottom of their deck and draw that many; 0 turns it off |
 | max_hand_size | Most cards a hand can hold; a card drawn or returned to a full hand goes to the graveyard |
 | mana_growth_per_turn | Maximum mana gained each turn |
 | max_field_backline | Most cards on one side's backline (areas and stored equipment together) |

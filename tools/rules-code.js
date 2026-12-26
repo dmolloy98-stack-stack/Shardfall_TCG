@@ -84,7 +84,7 @@ function answer() {
 }
 
 function table() {
-  newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 77, events: false, shard: false, abilities: false });
+  newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 77, events: false, shard: false, abilities: false, sift: false });
   for (const p of S.players) {
     p.hand.length = 0;
     p.manaMax = 10;

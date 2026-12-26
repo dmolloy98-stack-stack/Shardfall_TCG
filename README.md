@@ -30,6 +30,7 @@ New players have three kinds of help:
 The short version:
 
 - Each player starts with 6 cards from a 35-card deck (7 for the player who goes second) and 25 health, or their champion's own starting health. Reduce the other player to 0 health to win. Drawing from an empty deck loses.
+- **Shard Sift:** at the start of your first turn you may send up to 2 cards from your opening hand to the bottom of your deck and draw that many (`sift_max`). The window names the deck and champion you face.
 - A hand holds at most 8 cards. A card drawn or returned to a full hand goes to the graveyard instead.
 - A spell that needs a target is only paid for once you pick the target, so cancelling leaves it in your hand.
 - **Draw → Setup → Battle → End.** Your maximum mana grows by 1 each turn, with no cap (your home shard, picked with your deck, can change that). The player who goes first skips their first draw; the player who goes second starts with an extra card and gets a one-time **+1** mana token beside their mana, usable on any of their turns.
@@ -181,7 +182,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 
 ## The starter decks
 
-Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. Each also has 4 copies of its champion's **signature card**, which only a deck with that champion can use. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 47–55% of their games (1,200 games, 25 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip, and the second player's extra card and mana token, the first player wins about half of the games.
+Every starter has 35 cards and follows the deck rules: at most 4 copies of a card, and one champion (an Unknown card) with at most 2 copies. Each also has 4 copies of its champion's **signature card**, which only a deck with that champion can use. They are meant as introductions to each faction; custom decks are where the real strategy lives. In computer-vs-computer games, all five starters win 47–55% of their games (1,200 games, 25 Dec 2026, random events off). A game lasts about 13 turns in total (both players' turns counted). With the first-player draw skip, and the second player's extra card and mana token, the first player wins about half of the games. (With Shard Sift, 26 Dec 2026, 1,200 games: the starters win 46–54% and the first player 52%.)
 
 | Deck | Style | Cards costing 0–2 / 3–4 / 5+ | Characters |
 |---|---|---|---|

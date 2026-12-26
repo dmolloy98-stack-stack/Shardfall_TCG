@@ -142,6 +142,15 @@ the same shards. A shard with no Chance never calls `rand()`: matches without th
 the luck they had before home shards existed. A shard never gives a card into a full hand or from an
 empty deck, where the gift would burn the card or lose the match. (22 Dec 2026)
 
+**Shard Sift is a question at the start of each player's own first turn, not before the match.** The
+first player is asked by `newGame()`, the second when their first turn starts (`askSift()` in
+`js/rules-turns.js`), so on one device the pass-the-device screen comes first and nobody sees the other
+hand. It is an ordinary "choose" question (`CHOICES.sift`), so the window, the computer's answer and
+the recording come for free. New matches write `sift: true` into `S.setup`; a recording made before it
+has none and replays without it (`replaySetup()`). Tests about other rules start with `sift: false`, and
+the screen tests' `quickMatch()` keeps the hand. A tool that starts a match on screen and fast-forwards
+must also close the window (`closeModal()`): no tap answered it, so it stays open over the table. (26 Dec 2026)
+
 **The computer's look-ahead must not learn secrets.** It tries moves on a copy of the game. The
 counter window never opens on a copy, because that would let the computer learn whether you hold
 a counter spell.
@@ -467,6 +476,8 @@ all the capabilities; adding another rule means restating all of them again, nev
 - Fight suspense (the block reveal, standoff, on the brink, match point) is looks and pacing only;
   the fights themselves don't change. The Stormbound ideas of units marching on their own, lanes,
   and a hand that refills were turned down or put on hold (19 Dec 2026).
+- Shard Sift, a mulligan of up to 2 cards to the bottom of the deck (26 Dec 2026, idea 2 of the weekly
+  inspiration study on openings). The opponent's deck and champion are named in the question.
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
   it does). In code the fracture is still `group` and the file is `factions.csv` (Nov 2026).
 - Card pictures are line art that Claude draws in code (23 Dec 2026, replacing "art is out of
@@ -640,6 +651,12 @@ width. The doors' pictures now shrink with the screen height (`--pic-h` in the s
 `css/style.css`), and the phone menu test checks that the doors, the buttons and that line are all on the
 screen. (25 Dec 2026)
 
+**A window that opens as a match starts needs the same first-moment guard as the table.** Shard Sift
+opens at once, so the second tap of a double tap on Begin landed in it and picked a card. Its clicks are
+ignored for the same first third of a second as the table's (`U.matchAt`, `chooseClick()` in
+`js/panels.js`). GitHub's test machine is faster than that, so its press on Done was ignored and 41 screen
+tests waited forever: a screen test waits out the first moment first (`pastFirstMoment()`). (26 Dec 2026)
+
 ---
 
-Last checked: 2026-12-26 (the double-tap-on-Begin fix): a table-ignore-taps moment after a match starts.
+Last checked: 2026-12-26 (Shard Sift, pull request #111): the sift question at the start of each first turn, and its first-moment tap guard.

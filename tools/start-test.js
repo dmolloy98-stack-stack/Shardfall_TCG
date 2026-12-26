@@ -4,7 +4,7 @@ const fs = require('fs');
 const dir = process.argv[2] || '.';
 const rulesCode = require(require('path').join(__dirname, 'rules-code'));
 eval(rulesCode(dir, ['champions', 'ai']) + rulesCode.kit + `
-const game = opts => { newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 21, ...opts }); return S.players; };
+const game = opts => { newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 21, sift: false, ...opts }); return S.players; };
 const deckOf = id => DATA.deckOrder.find(d => DATA.decks[d].cards.some(e => e.cardId === id));
 
 { // the opening hands
@@ -51,7 +51,7 @@ const with100 = fn => { const r = DATA.homeShards.restless, was = r.chance; r.ch
     ok('Restless Shard: an empty deck grows mana instead, so it can not lose the match', p.manaMax === 7 && !S.over);
   });
   let hits = 0, turns = 0;
-  for (let s = 0; s < 400; s++) { newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 5000 + s * 9973, homeShards: ['restless', 'steady'] }); const p = S.players[0], r = DATA.homeShards.restless;
+  for (let s = 0; s < 400; s++) { newGame({ deckId: 'simple_starter', opponentDeckId: 'zombie_starter', mode: 'hotseat', seed: 5000 + s * 9973, homeShards: ['restless', 'steady'], sift: false }); const p = S.players[0], r = DATA.homeShards.restless;
     p.turnsPlayed = r.from - 1; p.hand.length = 0; for (let k = 0; k < 5; k++) { const m = p.manaMax; p.hand.length = 0; startTurn(p); turns++; if (p.manaMax === m) hits++; } }
   const share = Math.round(100 * hits / turns);
   ok('Restless Shard: it happens about ' + DATA.homeShards.restless.chance + '% of the time', Math.abs(share - DATA.homeShards.restless.chance) <= 4, share + '%');
@@ -76,6 +76,45 @@ const with100 = fn => { const r = DATA.homeShards.restless, was = r.chance; r.ch
   const counter = Object.values(DATA.cardsById).find(c => counterKinds(c));
   if (counter) { p.paidDraw = 0; p.hand = [newCard(counter)]; p.mana = playCost(p.hand[0], p); ok('the computer keeps the mana for a counter spell', canPayDraw(p) && !aiPaysToDraw(), counter.name); }
   p.paidDraw = 0; p.mana = 9; p.hand = Array.from({ length: RULES.maxHand - 1 }, () => newCard(DATA.cardsById.sword)); ok('the computer leaves room for its next draw', canPayDraw(p) && !aiPaysToDraw());
+}
+{ // Shard Sift: at the start of your first turn, send up to sift_max opening cards to the bottom and draw that many
+  const n = RULES.siftMax;
+  ok('Shard Sift: up to 2 cards', n === 2, n);
+  let [p, q] = game({ sift: true });
+  ok('Shard Sift: the first player is asked before anything else', S.pending?.resolve === 'sift' && S.pending.owner === 0 && S.pending.pick === n && S.pending.cards.length === p.hand.length);
+  ok('Shard Sift: it names the opponent and their deck', S.pending.prompt.includes(q.name) && S.pending.prompt.includes(q.deckLabel));
+  ok('Shard Sift: nothing else can happen until it is answered', move('end') === false && move('payDraw') === false && cancelPending() === false);
+  const out = p.hand.slice(0, 3).map(c => c.uid), size = p.hand.length, deck = p.deck.length, top = p.deck.slice(-2).map(c => c.uid);
+  ok('Shard Sift: it is a move', move('choose', out, 'sift') === true && S.moves.at(-1)[1] === 'choose');
+  ok('Shard Sift: only 2 go back, even if 3 are picked', p.hand.length === size && p.deck.length === deck && !out.slice(0, 2).some(u => p.hand.some(c => c.uid === u)) && p.hand.some(c => c.uid === out[2]));
+  ok('Shard Sift: you draw from the top first', top.every(u => p.hand.some(c => c.uid === u)));
+  ok('Shard Sift: the sent cards are at the bottom, so they cannot come straight back', out.slice(0, 2).every(u => p.deck.slice(0, 2).some(c => c.uid === u)));
+  ok('Shard Sift: the second player is not asked yet', !S.pending);
+  endTurn();
+  ok('Shard Sift: the second player is asked at the start of their first turn, before their draw', S.active === 1 && S.pending?.resolve === 'sift' && S.pending.owner === 1 && S.pending.cards.length === q.hand.length && !q.hasDrawn);
+  const qh = q.hand.map(c => c.uid).join();
+  ok('Shard Sift: picking none keeps the hand', move('choose', [], 'sift') === true && q.hand.map(c => c.uid).join() === qh && !S.pending);
+  ok('Shard Sift: then the turn goes on as usual', move('draw') === true && q.hand.length === RULES.startingHand + RULES.secondExtraCards + 1);
+  endTurn(); move('draw'); endTurn();
+  ok('Shard Sift: only on your first turn', !S.pending && S.players[1].turnsPlayed === 2);
+  game({ sift: false }); ok('Shard Sift: off for the tutorial', !S.pending);
+  RULES.siftMax = 0; game({ sift: true }); ok('Shard Sift: 0 in game_rules.csv turns it off', !S.pending); RULES.siftMax = n;
+  // the computer: sends back expensive cards (never its champion) when it has fewer than 2 cheap ones
+  const mk = ids => ids.map(id => newCard(DATA.cardsById[id]));
+  const pd = { cards: mk(['simple_farmer', 'simpler_farmer', 'simplicity', 'the_simplistic', 'sabre', 'herd']), pick: 2 };
+  const [picks] = AI_CHOICES.sift(pd, 0), names = picks.map(u => pd.cards.find(c => c.uid === u).id);
+  ok('the computer sifts its 2 most expensive cards, but keeps its champion', names.length === 2 && names.includes('simplicity') && !names.includes('the_simplistic'), names.join(' '));
+  const good = { cards: mk(['simple_farmer', 'sword', 'simplicity', 'the_simplistic']), pick: 2 };
+  ok('the computer keeps a hand with 2 cheap cards', AI_CHOICES.sift(good, 0)[0].length === 0);
+  // a whole match with the sift replays exactly; one recorded before the sift replays without it
+  newGame({ deckId: 'monkey_starter', opponentDeckId: 'digital_starter', mode: 'ai', seed: 4242 }); S.players[0].isAI = true;
+  for (let k = 0; !S.over && k < 6000; k++) aiStep();
+  const end = JSON.stringify([S.round, S.winner, S.rng]), rec = matchRecord();
+  ok('Shard Sift: the computer answers both sifts and the match finishes', S.over && rec.moves.filter(m => m[1] === 'choose').length >= 2);
+  replayMatch(JSON.parse(JSON.stringify(rec)));
+  ok('Shard Sift: the match replays exactly from its moves', end === JSON.stringify([S.round, S.winner, S.rng]));
+  const old = JSON.parse(JSON.stringify(rec.setup)); delete old.sift;
+  newGame(replaySetup(old)); ok('Shard Sift: a match recorded before it came in replays without it', !S.pending && S.setup.sift === false);
 }
 { // whole matches with the Restless Shard on both sides replay exactly
   let same = true;

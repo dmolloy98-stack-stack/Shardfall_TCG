@@ -77,6 +77,29 @@ function startTurn(p) {
     emit("homeShard", { player: p.idx, id: gift.id });
     for (let k = 0; k < gift.draw && p.deck.length && p.hand.length < RULES.maxHand; k++) drawCard(p);
   }
+  if (p.turnsPlayed === 1 && p.idx === 1) askSift(p);   // the first player's is asked by newGame
+}
+
+// Shard Sift (the owner's pick, 26 Dec 2026, from the weekly inspiration study): at the start of
+// their first turn, before anything else, a player may send up to RULES.siftMax cards from their
+// opening hand to the bottom of their deck and draw that many. They draw first and the cards go
+// under the deck after, so a sifted card can't come straight back. Each player sifts at the start of
+// their own turn, so on one device the other player never sees the hand. The first player sifts
+// before their Setup step (they skip their first draw); the second before their first draw.
+// The question names the opponent's deck and champion, so the choice can depend on the matchup.
+// The answer is CHOICES.sift (js/rules-play.js), the computer's AI_CHOICES.sift (js/ai.js).
+function askSift(p) {
+  if (S.noSift || RULES.siftMax <= 0 || !p.hand.length || S.over) return;
+  const foe = foeOf(p);
+  const champ = foe.champ && DATA.cardsById[foe.champ.id];
+  const facing = `You face ${foe.name} (${foe.deckLabel ?? foe.faction + " deck"}${champ ? `, led by ${champ.name}` : ""}).`;
+  const n = RULES.siftMax;
+  ask({
+    kind: "choose", source: null, owner: p.idx, title: "Shard Sift",
+    prompt: `${facing} Tap up to ${n} card${n === 1 ? "" : "s"} to send to the bottom of your deck; you draw that many. Tap none to keep your hand.`,
+    cards: p.hand.slice(), pick: n, options: [{ id: "sift", label: "Done" }],
+    resolve: "sift", required: true,
+  });
 }
 
 // One-time bonus for the player who goes second: +RULES.manaToken mana this turn.
@@ -138,7 +161,7 @@ const baseState = () => ({ players: [], active: 0, phase: PHASE.DRAW, round: 1, 
 
 // A recorded match's setup, ready for newGame(). Matches recorded before 27 Nov 2026 had random
 // events unless the setup said events: false; newer ones always say which.
-const replaySetup = setup => ({ ...setup, events: setup.events ?? true });
+const replaySetup = setup => ({ ...setup, events: setup.events ?? true, sift: setup.sift ?? false });   // and no Shard Sift before it came in
 
 // A new match. Everything needed to replay it is kept in S.setup: these same settings, the seed,
 // and both deck lists (so a replay works even where a custom deck isn't saved).
@@ -148,9 +171,10 @@ const replaySetup = setup => ({ ...setup, events: setup.events ?? true });
 //   events       true turns the random events on (off unless asked: kept for a later shake-up mode)
 //   homeShards   [home shard, home shard] by ShardID (data/home_shards.csv); left out: the default for both
 //   stepFights   true on a screen: an attack plays out one fight at a time ("fight" moves), so each blow can be seen
-function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, homeShards, stepFights }) {
+//   sift         false: no Shard Sift (the tutorial; matches recorded before it came in)
+function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, homeShards, stepFights, sift }) {
   seed = (seed ?? newSeed()) >>> 0;
-  S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false, stepFights: !!stepFights };
+  S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false, stepFights: !!stepFights, noSift: sift === false };
   let opp = opponentDeckId;
   if (!opp || randPick) {
     randPick = true;
@@ -159,7 +183,7 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
     if (!opp) opp = others.length ? others[Math.floor(pick * others.length)] : deckId;
   }
   lists = lists || [deckId, opp].map(id => DATA.decks[id].cards.map(e => ({ cardId: e.cardId, quantity: e.quantity })));
-  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, homeShards: [0, 1].map(i => (DATA.homeShards[homeShards?.[i]] ? homeShards[i] : DATA.homeShardOrder[0])), stepFights: !!stepFights };
+  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, homeShards: [0, 1].map(i => (DATA.homeShards[homeShards?.[i]] ? homeShards[i] : DATA.homeShardOrder[0])), stepFights: !!stepFights, sift: !S.noSift };
   S.players = [makePlayer(0, deckId, false), makePlayer(1, opp, mode === "ai")];
   for (const p of S.players) {
     p.deck = buildDeck(lists[p.idx]);
@@ -181,6 +205,7 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
   S.players[1].manaToken = true;
   log(`${S.players[0].name} (${S.players[0].faction}) vs ${S.players[1].name} (${S.players[1].faction}) · match seed ${seed}`);
   if (foeChampion) campaignChampion(S.players[1], foeChampion);
+  askSift(S.players[0]);
   emit("newGame", {});
   return S;
 }

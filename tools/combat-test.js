@@ -7,7 +7,7 @@ const rulesCode = require(require('path').join(__dirname, 'rules-code'));
 eval(rulesCode(dir, ['champions', 'ai']) + rulesCode.kit + `
 const all = Object.values(DATA.cardsById);
 const plain = all.find(c => c.type === 'Character' && !c.effect && !(c.skills || []).length && c.rarity !== 'Unknown');
-const game = () => { newGame({ deckId: 'simple_starter', opponentDeckId: 'fighter_starter', mode: 'hotseat', seed: 3, events: false, abilities: false, shard: false });
+const game = () => { newGame({ deckId: 'simple_starter', opponentDeckId: 'fighter_starter', mode: 'hotseat', seed: 3, events: false, abilities: false, shard: false, sift: false });
   for (const p of S.players) { p.field.chars.length = 0; p.field.areas.length = 0; } S.phase = PHASE.BATTLE; return S.players; };
 // a character with exactly these stats and skills, ready to attack
 const mk = (p, a, h, skills = [], id = plain.id) => { const c = newCard(DATA.cardsById[id]); c.attack = a; c.health = h; c.skills = skills.slice(); c.effect = ''; putOnField(c, p); c.hasAttacked = false; return c; };
@@ -122,7 +122,7 @@ const hp = c => rawStats(c).h;
   ok('the 3-character Protected rule is off', RULES.protectAt === 0);
 }
 { // on a screen, an attack plays out one fight at a time ("fight" moves), and replays the same
-  newGame({ deckId: 'simple_starter', opponentDeckId: 'fighter_starter', mode: 'hotseat', seed: 9, events: false, shard: false, stepFights: true });
+  newGame({ deckId: 'simple_starter', opponentDeckId: 'fighter_starter', mode: 'hotseat', seed: 9, events: false, shard: false, stepFights: true, sift: false });
   const [p, q] = S.players; p.field.chars.length = 0; q.field.chars.length = 0;
   S.phase = PHASE.BATTLE;
   const a = mk(p, 2, 3), b = mk(p, 3, 3), wall = mk(q, 1, 4);

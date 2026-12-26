@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+111,2026-12-26,"Shard Sift: at the start of your first turn, tap up to 2 cards in your opening hand to send them to the bottom of your deck, and draw that many. Tap none to keep your hand. The window says which deck and champion you face. The computer sifts too."
 109,2026-12-25,"Running out of cards? Once a turn, in your Setup step, you can pay 3 mana to draw an extra card. The button is above your deck, or beside the table on a phone. The computer can do it too.|Fixed: on a phone, the computer's +1 mana coin showed on your panel."
 107,2026-12-24,"Break the big shard and your world takes over the whole table: all your characters have +1 Attack for the rest of the match.|The big shard is a bigger deal. You see its shadow before it falls, the table jumps when it lands, and it stands taller, with a health bar."
 106,2026-12-24,"On the pop-up table a crowd is easier to play: every card answers its own tap, and nobody standing hides the attack and health of the card behind.|When you choose a fight, a character with Reanimate says Comes back. It used to show a wrong number."

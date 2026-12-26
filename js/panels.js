@@ -99,6 +99,9 @@ function drawChoose() {
 }
 function chooseClick(t) {
   const pd = S.pending, picked = openModal.choose.picked;
+  // Shard Sift opens as a match starts: the second tap of a double tap on Begin, Start or Play again
+  // must not pick a card or press Done (the same first moment as on the table, js/input.js).
+  if (pd?.resolve === "sift" && performance.now() - U.matchAt < 350) return;
   const pick = t.closest("[data-pick]");
   if (pick) {
     const uid = Number(pick.dataset.pick);
