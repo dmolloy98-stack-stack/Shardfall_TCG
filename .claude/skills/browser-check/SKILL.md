@@ -96,7 +96,8 @@ const serve = require('/home/user/Shardfall_TCG/tools/serve');
 ```
 
 Handy things inside `pg.evaluate`:
-- Start a match: `U.deckId = 'zombie_starter'; U.mode = 'ai'; startGame({ opponentDeckId: 'fighter_starter' });`
+- Start a match: `U.deckId = 'zombie_starter'; U.mode = 'ai'; startGame({ opponentDeckId: 'fighter_starter', intro: false });`
+  (`intro: false` leaves out the match intro; without it, `endMatchIntro()` skips it)
   Deck ids are in `data/decks.csv`. Turn off coach tips first: `PREFS.set('hints', false); U.hints = false;`
 - Fast-forward: `S.players[0].isAI = true; while (!S.over && S.round < 6) aiDecide().run();`
   then hand back: `S.players[0].isAI = false; S.active = 0; S.phase = PHASE.SETUP; render();`

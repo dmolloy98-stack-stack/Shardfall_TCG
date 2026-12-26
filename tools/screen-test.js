@@ -33,14 +33,24 @@ async function quickMatch(pg, deck = 'simple_starter', opp = 'monkey_starter') {
   await pg.click('#door-quick');
   await pg.click(`[data-deck="${deck}"]`);
   await pg.click(`[data-opp="${opp}"]`);
-  await pg.click('#btn-start');
-  await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
+  await startMatch(pg);
   await keepHand(pg);
   await pg.waitForTimeout(1600);   // the "Your turn" banner
 }
 // Taps in a match's first moment (0.35 s) are ignored, so a double tap on Begin can't pick a card. A test
 // can be faster than that: wait it out, as a person would.
 const pastFirstMoment = pg => pg.waitForFunction(() => performance.now() - U.matchAt > 400);
+// Presses Start and taps the match intro away (it has tests of its own).
+async function startMatch(pg) {
+  await pg.click('#btn-start');
+  await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
+  await skipIntro(pg);
+}
+async function skipIntro(pg) {
+  await pastFirstMoment(pg);
+  if (await pg.evaluate(() => !!U.intro)) await pg.mouse.click(40, 40);
+  await pg.waitForFunction(() => !U.intro);
+}
 // Shard Sift opens at the start of your first turn: keep the hand (Done with nothing picked).
 async function keepHand(pg) {
   await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
@@ -527,7 +537,7 @@ const TESTS = [
     expect(await pg.evaluate(() => S.players[0].field.chars.length) === n - 1, 'Undo did not take the card back');
   }],
   ['match: Shard Sift opens before your first turn, names the opponent, takes at most 2 cards, and sends them under your deck', async ({ pg }) => {
-    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await startMatch(pg);
     await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
     expect(/Shard Sift/.test(await pg.textContent('#modal-title')), 'the window is not called Shard Sift');
     expect(/Monkey|Wild/.test(await pg.textContent('#modal-content .sub')), 'the window does not name the opponent\'s deck');
@@ -558,8 +568,8 @@ const TESTS = [
     await pg.waitForTimeout(450);
     await pg.click('[data-m="mainmenu"]');
     expect(await pg.evaluate(() => U.screen) === 'menu', 'the second tap on Main menu did not leave');
-    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game'); await keepHand(pg); await pg.waitForTimeout(1600);
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await startMatch(pg);
+    await keepHand(pg); await pg.waitForTimeout(1600);
     await pg.evaluate(() => { window.__m = S; });
     await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.waitForTimeout(450); await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'the second tap on Restart did not restart');
@@ -575,6 +585,7 @@ const TESTS = [
     await pg.waitForTimeout(450);
     await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'a later tap on Restart did not confirm');
+    await skipIntro(pg); await keepHand(pg);
     await pg.evaluate(() => { PREFS.set('campaign', 2); showCampaign(); });
     await pg.dblclick('[data-camp-reset]');
     expect(await pg.evaluate(() => PREFS.get('campaign', 0)) === 2, 'a quick double tap on Start over wiped the campaign progress');
@@ -626,8 +637,7 @@ const TESTS = [
   }],
   ['two players: the pass-the-device screen shows between turns, and no mastery is counted', async ({ pg }) => {
     await pg.click('#door-two');
-    await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    await startMatch(pg);
     expect(await pg.isVisible('.curtain'), 'no pass-the-device screen at the start');
     await pg.evaluate(() => { U.curtain = false; act(() => move('end')); });
     await pg.waitForSelector('.curtain', { timeout: 4000 });
@@ -641,14 +651,13 @@ const TESTS = [
     await pg.waitForSelector('#btn-campaign', { state: 'attached' });
     await pg.click('#door-two');
     await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat' && !U.intro);   // the match intro, played to its end
     await pg.click('#board [data-act="curtain"]');
     expect(await pg.evaluate(() => !U.curtain), 'the first tap on the pass-the-device screen was ignored');
   }],
   ['two players: blocking passes the device to the defender and back, and no hand shows meanwhile', async ({ pg }) => {
     await pg.click('#door-two');
-    await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game' && S && S.mode === 'hotseat');
+    await startMatch(pg);
     // After a hand-over the table spins in (0.75 s). The Battle buttons sit at its edge, so a click
     // during the spin can miss them on a slow machine: wait for it to finish, as a person would.
     const settled = () => pg.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'rotate-in' && a.playState === 'running'));
@@ -681,6 +690,35 @@ const TESTS = [
     await settled();
     expect(JSON.stringify(await handShown()) === JSON.stringify(ids.hand1), 'the attacker does not get their own hand back');
     expect(await pg.evaluate(() => S.active === 0 && !S.pending && S.players[1].health === S.players[1].maxHealth), 'the block did not stop the attack');
+  }],
+  ['match intro: shows both champions, the match waits for it, and it ends by itself', async ({ pg }) => {
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
+    await pg.waitForSelector('#match-intro.crashed .mi-vs', { state: 'visible' });
+    await pg.waitForTimeout(1000);   // the ribbons are in
+    const words = await pg.evaluate(() => ['far', 'near'].map(s => document.querySelector('.mi-name.' + s).textContent).join(' | '));
+    expect(/Computer.*The Man Ape.*Wild deck.*You.*The Simplistic.*Simple deck/.test(words), 'the ribbons do not name both champions: ' + words);
+    expect(await pg.evaluate(() => S.players.every(p => document.querySelector(`.mi-name.${p.idx ? 'far' : 'near'}`).textContent.includes(p.health))), 'a health is missing');
+    const cut = await pg.evaluate(() => [...document.querySelectorAll('.mi-name, .mi-vs, .mi-fig, .mi-skip')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map(e => e.className));
+    expect(!cut.length, 'off the screen: ' + cut.join(', '));
+    expect(await pg.evaluate(() => document.getElementById('modal').hidden && document.getElementById('banner').hidden), 'Shard Sift or "Your turn" did not wait for the intro');
+    await pg.waitForFunction(() => !U.intro && !document.getElementById('match-intro'), null, { timeout: 8000 });
+    await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 3000 });
+  }],
+  ['match intro: a tap or a key skips it, in the campaign too, and the same tap touches nothing on the table', async ({ pg }) => {
+    await pg.click('#btn-campaign'); await pg.click('[data-camp="0"]'); await pg.click('[data-camp-go="0"]');
+    await pg.waitForSelector('#match-intro.crashed');
+    expect(/Match 1 of/.test(await pg.textContent('.mi-name.far')), 'the campaign match is not named');
+    const spot = await pg.evaluate(() => { const r = document.querySelector('.hand-card').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 3 }; });
+    await pg.mouse.dblclick(spot.x, spot.y);
+    expect(await pg.evaluate(() => !U.intro && !document.getElementById('match-intro')), 'a tap did not skip the intro');
+    await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 3000 });
+    expect(await pg.evaluate(() => S.pending?.resolve === 'sift' && openModal.choose.picked.size === 0 && !U.armed), 'the tap that skipped the intro also touched a card');
+    await pg.evaluate(() => { closeModal(); U.campaign = null; startGame({ opponentDeckId: 'zombie_starter' }); });
+    await pg.waitForSelector('#match-intro.crashed');
+    await pg.keyboard.press('Space');
+    expect(await pg.evaluate(() => !U.intro && S.phase !== PHASE.BATTLE), 'Space did not skip the intro, or also pressed the step button');
+    await pg.evaluate(() => { closeModal(); startGame({ opponentDeckId: 'zombie_starter' }); showScreen('menu'); startTutorial(); });
+    expect(await pg.evaluate(() => !U.intro && !document.getElementById('match-intro')), 'the intro stayed over the tutorial');
   }],
   ['campaign: the first champion\'s match starts', async ({ pg }) => {
     await pg.click('#btn-campaign');
@@ -749,8 +787,7 @@ const TESTS = [
     expect(await pg.evaluate(() => U.menuView) === 'home', 'the Back button did not return to the doors');
     await pg.click('#door-quick');
     await pg.click('[data-deck="simple_starter"]');
-    await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game');
+    await startMatch(pg);
     await pg.goBack(); await pg.waitForTimeout(300);
     expect(await pg.evaluate(() => U.screen === 'game' && !document.getElementById('modal').hidden), 'Back in a match did not open the game menu');
   }],
@@ -874,7 +911,9 @@ const PHONE_TESTS = [
     const b = await centre(pg, '[data-camp-go="0"]');
     await pg.mouse.dblclick(b.x, b.y);
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
-    await pg.waitForTimeout(1600);
+    expect(await pg.evaluate(() => !!U.intro), 'the second tap of a double tap on Begin skipped the match intro');
+    await skipIntro(pg);
+    await pg.waitForTimeout(600);
     // The only window is Shard Sift, which opens at the start of your first turn, with nothing picked in it.
     expect(await pg.evaluate(() => document.getElementById('modal').hidden || (S.pending?.resolve === 'sift' && openModal.choose && openModal.choose.picked.size === 0)), 'the second tap of a double tap on Begin opened a window on the table, or picked a card');
     expect(await pg.evaluate(() => !U.armed && U.selected == null), 'the second tap picked something on the table');
@@ -950,7 +989,7 @@ const PHONE_TESTS = [
     await pg.click('#door-quick');
     await pg.click('[data-deck="simple_starter"]');
     await pg.click('[data-opp="monkey_starter"]');
-    await pg.click('#btn-start');
+    await startMatch(pg);
     await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]');
     await pastFirstMoment(pg);
     for (const n of [6, 7]) {   // the player who goes second has 7 cards

@@ -29,7 +29,7 @@ fs.mkdirSync(outDir, { recursive: true });
     const readMenu = await readability(pg);
     const res = await pg.evaluate(r => {
       PREFS.set('hints', false); U.hints = false; U.deckId = 'zombie_starter'; U.mode = 'ai';
-      startGame({ opponentDeckId: 'fighter_starter' });
+      startGame({ opponentDeckId: 'fighter_starter', intro: false });
       S.players[0].isAI = true; let n = 0;
       while (!S.over && S.round < r && n++ < 600) aiDecide().run();
       closeModal();   // Shard Sift opened with the match; the fast-forward answered it, not a tap

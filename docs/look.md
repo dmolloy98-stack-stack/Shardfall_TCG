@@ -61,6 +61,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 26 Dec 2026: **Every match opens with "Worlds collide"** (owner's pick of three moving options; the others were
+  Face-off, both champions split by a crack of light, and Out of the shard, where the enemy bursts out of a
+  falling shard). The enemy's world and yours fall together and crash, both champions land, and they shrink into
+  their corners. "Definitely the most Shardfall like." It plays in the campaign too, and a tap skips it. Claude's
+  own choices: it also plays with two players and on every rematch, not before the tutorial; a small "Tap to
+  skip"; in the campaign the enemy's ribbon says which match it is.
 - 23 Dec 2026: **The champion takes part in the big moments** (owner's go-ahead from a list Claude made). It
   jumps in when it levels up, and holds up a piece of the shard when its player claims it. The computer's
   aiming arrow is inked, the home shards have pictures, and a shared link shows all five champions. The windows

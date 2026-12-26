@@ -126,6 +126,8 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
   their words: `picWindow()` with a `WINDOW_ART` scene or a campaign stop, in `js/art-menu.js`.
 - **The big moments** (`js/moments.js`): the figure jumps into a band in its world's colour, with the words
   beside it.
+- **The match intro** (`js/match-intro.js`): both players' lands (`boardLand()`, a little brighter than on the table) and
+  both champions' figures.
 - **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big
   shapes: a badge is about 14 pixels wide on a table card.
 - **Signs typed in words** (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) are swapped for small pictures by `inkText()` in

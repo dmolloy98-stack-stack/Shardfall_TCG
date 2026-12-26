@@ -370,6 +370,17 @@ home. The fight is already decided when it sets off; `U.lungeWind` holds back th
 fall until the copy arrives, the same way a wind-up does on the flat table. A new move needs only its
 time to the blow (`hit`) and its animations. (24 Dec 2026)
 
+**While something plays before the match, the match holds: `U.intro`.** The match intro lies over a table that is
+already drawn, so anything that starts by itself would start unseen behind it. The Shard Sift window, the computer,
+the automatic draw and the "Your turn" banner all wait while `U.intro` is set, and it is set before the first draw,
+because that draw is what opens Shard Sift. Anything new that starts by itself with a match must wait too. Its end
+sets `U.matchAt` again, so the tap that skipped it can't pick a card. A tool or test that starts a match must pass
+`intro: false` or tap it away, or it looks at the intro instead of the table (26 Dec 2026).
+
+**The crash is timed by the fall, not by a timer.** On a slow phone the first picture can come a moment late. The
+crash waits for the falling world's own animation to end, so the sparks and the jolt always land on the beat. With
+reduced motion there is no fall, so a plain timer shows the finished picture instead (26 Dec 2026).
+
 ## Saving and loading
 
 **Everything saved is listed in one place.** `SAVE_KEYS` in `js/saves.js` lists every item kept in
@@ -665,4 +676,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-26 (Shard Sift on a phone, pull request #112): cards sized to the screen in its window.
+Last checked: 2026-12-26 (the match intro, pull request #113): the match holds while it plays.

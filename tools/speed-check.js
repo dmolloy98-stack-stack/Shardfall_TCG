@@ -30,7 +30,7 @@ const serve = require('./serve');
 
   await pg.evaluate(() => {
     PREFS.set('hints', false); U.hints = false; U.deckId = 'monkey_starter'; U.mode = 'ai';
-    startGame({ opponentDeckId: 'fighter_starter' });
+    startGame({ opponentDeckId: 'fighter_starter', intro: false });
     S.players[0].isAI = true; let n = 0;
     while (!S.over && S.round < 10 && n++ < 600) aiDecide().run();
     closeModal();   // Shard Sift opened with the match; the fast-forward answered it, not a tap

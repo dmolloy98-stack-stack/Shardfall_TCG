@@ -197,6 +197,7 @@ const U = {
   popUp: new Set(),      // pop-up table: who stood at the last redraw
   aiSpeed: PREFS.get("aiSpeed", "normal"), // how fast the computer plays: slow, normal or fast (Settings)
   logAt: new Map(),      // log line -> when it was written, so new lines light up
+  intro: null,           // the match intro while it is on (js/match-intro.js); the match holds until it ends
   myTurnAt: 0,           // when your turn began, for the "your turn" moment
   hintOpen: true,
   hintNoteUntil: 0,
@@ -249,7 +250,7 @@ if (!AI_SPEEDS[U.aiSpeed]) U.aiSpeed = "normal";
 function scheduleAI() {
   clearTimeout(U.aiTimer);
   const aiChoice = S?.pending && S.players[S.pending.owner].isAI;
-  if (!S || S.over || !(active().isAI || aiChoice) || U.screen !== "game" || matchRule("coached")) return;
+  if (!S || S.over || U.intro || !(active().isAI || aiChoice) || U.screen !== "game" || matchRule("coached")) return;
   if (S.combat?.blocks && !S.pending) return;   // an attack is being played out: paceFights() (js/battle.js) drives it
   const wait = Math.max(0, U.busyUntil - performance.now());
   U.aiTimer = setTimeout(() => {
@@ -266,6 +267,7 @@ function scheduleAI() {
 // The screen's state for one match, cleared before a new one (a match, the campaign or the tutorial).
 // A new per-match field in U is reset here.
 function resetMatchScreen() {
+  dropMatchIntro();
   clearTimeout(U.aiTimer); clearTimeout(U.fightTimer);
   Object.assign(U, { fightTimer: null, beatSkip: null, selected: null, plan: [], blocks: [], armed: null, curtain: false, seat: null, turnTaken: 0, ended: false, undo: [], turnColor: null, worldHold: false, worldAt: -1e5, shardFellAt: 0 });
   U.spawn.clear(); U.hits.clear(); U.lunges.clear(); U.drawn.clear();
@@ -289,10 +291,14 @@ function startGame(opts = {}) {
   U.matchAt = performance.now();   // taps on the table in the first moment are ignored (a double tap on Begin / Start / Play again, js/input.js)
   U.campaign = opts.campaign ?? null;
   newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, homeShards: matchHomeShards(opts), stepFights: true });
+  if (matchRule("curtain")) U.curtain = true;
+  const begin = () => {
+    if (!U.curtain) banner("Your turn");
+    if (matchRule("speech")) championMatchStarts();
+  };
+  if (opts.intro !== false) U.intro = { then: begin };   // set before the first draw, so the match holds from the start
   showScreen("game");
-  if (matchRule("curtain")) U.curtain = true; else banner("Your turn");
-  if (matchType() === "ai" && matchRule("speech")) championMatchStarts();   // the computer's champion speaks (js/campaign.js; the campaign starts it itself)
-  render();
+  if (U.intro) playMatchIntro(); else { begin(); render(); }   // the check tools (intro: false) go straight to the table
 }
 
 function onPhaseButton() {
@@ -323,7 +329,7 @@ function passTurn() {
 // redraw; any move of yours cancels the wait.
 function autoFlow() {
   clearTimeout(U.flowTimer);
-  if (!U.autoFlow || matchRule("coached") || !S || S.over || U.ended || !humanTurn() || S.pending || U.armed || !$("#modal").hidden) return;
+  if (!U.autoFlow || matchRule("coached") || U.intro || !S || S.over || U.ended || !humanTurn() || S.pending || U.armed || !$("#modal").hidden) return;
   const p = active();
   if (S.phase === PHASE.DRAW) U.flowTimer = setTimeout(() => { if (humanTurn() && S.phase === PHASE.DRAW && !S.pending && $("#modal").hidden) onPhaseButton(); }, 700);
   else if (S.phase === PHASE.BATTLE && !p.field.chars.some(c => canAttack(c) || canUseBlade(c)) && !p.hand.some(c => canPlay(c, p))) {
@@ -394,6 +400,7 @@ window.addEventListener("popstate", () => {
   if (!backSteps) return;   // Back from the menu itself leaves the page, as it should
   if (U.screen === "game") {
     try { history.pushState({ shardfall: 1 }, ""); } catch {}   // stay in the match
+    if (U.intro) { endMatchIntro(); return; }
     if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); }
     else showGameMenu();
     return;

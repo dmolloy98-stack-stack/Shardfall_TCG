@@ -281,3 +281,10 @@ attack_the_man_ape,Troop Slam!,Pop-up table
 attack_soul_shepard,The Flock,Pop-up table
 attack_ip_man,A Hundred Fists!,Pop-up table
 attack_boss_level,CRITICAL HIT,Pop-up table
+match_intro_vs,VS,Match intro
+match_intro_you,You,Match intro
+match_intro_campaign,Match {n} of {all},Match intro
+match_intro_keeper,Shardkeeper,Match intro
+match_intro_health,♥ {n},Match intro
+match_intro_skip,Tap to skip,Match intro
+match_intro_says,"You play {mine}. You face {foe}, {theirs}.",Match intro
