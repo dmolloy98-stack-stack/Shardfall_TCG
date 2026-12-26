@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 112: **Update 112** (2026-12-26): On a phone, the Shard Sift window fits the screen: you see your whole hand and the Done button without scrolling, even with 7 cards.
+Update 113: **Update 113** (2026-12-26): Every match opens with two worlds crashing together: you see your champion, the champion you face, both decks and both healths. It plays in the campaign and with two players too. Tap to skip it.
+
+**Update 112** (2026-12-26): On a phone, the Shard Sift window fits the screen: you see your whole hand and the Done button without scrolling, even with 7 cards.
 
 **Update 111** (2026-12-26): Shard Sift: at the start of your first turn, tap up to 2 cards in your opening hand to send them to the bottom of your deck, and draw that many. Tap none to keep your hand. The window says which deck and champion you face. The computer sifts too.
-
-**Update 109** (2026-12-25): Running out of cards? Once a turn, in your Setup step, you can pay 3 mana to draw an extra card. The button is above your deck, or beside the table on a phone. The computer can do it too. Fixed: on a phone, the computer's +1 mana coin showed on your panel.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -46,7 +46,7 @@ Average game: 12.8 turns (both players' turns counted)
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
-- 56 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-skins.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-badges.js, art-popup.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, popup.js, popup-attacks.js, input.js, moments.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, end-screen.js, boot.js.
+- 57 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-skins.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-badges.js, art-popup.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, popup.js, popup-attacks.js, input.js, moments.js, match-intro.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, end-screen.js, boot.js.
 - 40 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 

@@ -65,7 +65,6 @@ function beginCampaignMatch(i) {
     opponentDeckId: campaignDeck(st.faction),
     foeChampion: st.champion,   // the champion starts with its card in hand (campaignChampion in js/engine.js)
   });
-  championMatchStarts();
 }
 
 function campaignNext() {

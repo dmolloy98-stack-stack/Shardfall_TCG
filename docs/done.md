@@ -5,6 +5,18 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## The match intro, "Worlds collide" (26 Dec), built
+
+After a couple of games the owner asked for a loading screen that says you are going into a match and which champion
+you face, like MTG Arena or BTD Battles, and for a Shard Sift animation, each as options to choose from.
+- **Worlds collide (Update 113)** plays before every match, about 3.5 seconds: the enemy's world falls in from above
+  and yours from below, they crash along the crack, both champions land, ribbons name them with their deck and
+  health, and the picture gives way to the table. Picked over "Face-off" and "Out of the shard".
+- The owner's answers: a tap skips it (any key does too), and it plays in the campaign, after the story window.
+- The match waits for it: "Your turn", Shard Sift and the computer all start when it is over.
+- The Shard Sift animation is still being chosen: the owner liked "The void" and "Shatter and join" and asked for three
+  more versions of each, with the shatter ones more exciting.
+
 ## Shard Sift (26 Dec), built
 
 From the weekly inspiration study on openings (26 Dec 2026), the owner liked only idea 2: a mulligan.
