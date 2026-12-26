@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 109: **Update 109** (2026-12-25): Running out of cards? Once a turn, in your Setup step, you can pay 3 mana to draw an extra card. The button is above your deck, or beside the table on a phone. The computer can do it too. Fixed: on a phone, the computer's +1 mana coin showed on your panel.
+Update 111: **Update 111** (2026-12-26): Shard Sift: at the start of your first turn, tap up to 2 cards in your opening hand to send them to the bottom of your deck, and draw that many. Tap none to keep your hand. The window says which deck and champion you face. The computer sifts too.
+
+**Update 109** (2026-12-25): Running out of cards? Once a turn, in your Setup step, you can pay 3 mana to draw an extra card. The button is above your deck, or beside the table on a phone. The computer can do it too. Fixed: on a phone, the computer's +1 mana coin showed on your panel.
 
 **Update 107** (2026-12-24): Break the big shard and your world takes over the whole table: all your characters have +1 Attack for the rest of the match. The big shard is a bigger deal. You see its shadow before it falls, the table jumps when it lands, and it stands taller, with a health bar.
-
-**Update 106** (2026-12-24): On the pop-up table a crowd is easier to play: every card answers its own tap, and nobody standing hides the attack and health of the card behind. When you choose a fight, a character with Reanimate says Comes back. It used to show a wrong number.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -42,7 +42,7 @@ Average game: 12.9 turns (both players' turns counted)
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **1964932128**, random games (rand 300) **485779733**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **1620810328**, random games (rand 300) **672841333**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code

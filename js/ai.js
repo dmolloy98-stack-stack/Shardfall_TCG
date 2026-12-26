@@ -131,6 +131,14 @@ const AI_CHOICES = {
     return [[], top && top.manaCost <= p.manaMax + 2 ? "top" : "bottom"];
   },
   discardDraw: (pd, me) => aiPickByCost(pd, me, true),   // throw away the cheapest
+  // Shard Sift: with fewer than 2 cards costing 2 or less, send back the most expensive cards costing
+  // 5 or more, never its champion. Otherwise keep the hand.
+  sift(pd, me) {
+    const cheap = pd.cards.filter(c => c.manaCost <= 2).length;
+    if (cheap >= 2) return [[], "sift"];
+    const out = pd.cards.filter(c => c.manaCost >= 5 && c.rarity !== "Unknown").sort((a, b) => b.manaCost - a.manaCost);
+    return [out.slice(0, pd.pick || 1).map(c => c.uid), "sift"];
+  },
 };
 
 // Take the most expensive cards allowed (or the cheapest), and bring a card back to the field

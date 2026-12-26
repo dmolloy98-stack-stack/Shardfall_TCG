@@ -3,7 +3,7 @@ const fs = require('fs');
 const dir = process.argv[2] || '.';
 const rulesCode = require(require('path').join(__dirname, 'rules-code'));
 eval(rulesCode(dir, ['champions', 'ai']) + rulesCode.kit + `
-const fresh = () => { newGame({ deckId: 'fighter_starter', opponentDeckId: 'zombie_starter', mode: 'ai', seed: 5 }); const p = S.players[0]; p.field.chars.length = 0; S.players[1].field.chars.length = 0; p.field.areas.length = 0; return p; };
+const fresh = () => { newGame({ deckId: 'fighter_starter', opponentDeckId: 'zombie_starter', mode: 'ai', seed: 5, sift: false }); const p = S.players[0]; p.field.chars.length = 0; S.players[1].field.chars.length = 0; p.field.areas.length = 0; return p; };
 const put = (p, name) => putCard(p, name);
 
 { // Speedrunner: +1 attack per other Swift character

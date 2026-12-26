@@ -5,6 +5,22 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Shard Sift (26 Dec), built
+
+From the weekly inspiration study on openings (26 Dec 2026), the owner liked only idea 2: a mulligan.
+- **Shard Sift (Update 111).** At the start of your first turn, tap up to 2 cards in your opening hand to
+  send them to the bottom of your deck, and draw that many. Tap none to keep the hand. The window names
+  the opponent's deck and champion. `sift_max` in `data/game_rules.csv` sets the 2 (0 turns it off).
+- In 1,200 computer matches each way, the starter decks win 46% to 54% (47% to 55% before) and the first
+  player 52% (51%).
+- Not picked from the same study: Opening Rift, Opening Vows, The First Crack, Dawn cards, and the
+  "Bottom of the Barrel" sample card.
+- Claude's own choices, for the owner to overrule: the second player sifts at the start of their own first
+  turn (so on one device the hand stays hidden, and they have seen the first player's turn); you draw before
+  the sent cards go under the deck, so they can't come straight back; off in the tutorial; the computer
+  sends back its most expensive cards costing 5 or more (never its champion) when it holds fewer than 2
+  cards costing 2 or less; the words in the window and its Done button.
+
 ## An extra card for 3 mana (25 Dec), built
 
 The owner ran out of cards in long matches and felt he had no options. Tests showed why: one draw a turn while

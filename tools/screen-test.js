@@ -35,7 +35,14 @@ async function quickMatch(pg, deck = 'simple_starter', opp = 'monkey_starter') {
   await pg.click(`[data-opp="${opp}"]`);
   await pg.click('#btn-start');
   await pg.waitForFunction(() => U.screen === 'game' && S && S.players.length === 2);
+  await keepHand(pg);
   await pg.waitForTimeout(1600);   // the "Your turn" banner
+}
+// Shard Sift opens at the start of your first turn: keep the hand (Done with nothing picked).
+async function keepHand(pg) {
+  await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
+  await pg.click('[data-opt="sift"]');
+  await pg.waitForFunction(() => !S.pending && document.getElementById('modal').hidden);
 }
 // Puts these characters (CardIDs) on the table, ready to attack, in your Battle step. Their abilities are left out.
 async function popCrowd(pg, mine, theirs) {
@@ -515,6 +522,24 @@ const TESTS = [
     await pg.click('[data-m="undo"]');
     expect(await pg.evaluate(() => S.players[0].field.chars.length) === n - 1, 'Undo did not take the card back');
   }],
+  ['match: Shard Sift opens before your first turn, names the opponent, takes at most 2 cards, and sends them under your deck', async ({ pg }) => {
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
+    await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
+    expect(/Shard Sift/.test(await pg.textContent('#modal-title')), 'the window is not called Shard Sift');
+    expect(/Monkey|Wild/.test(await pg.textContent('#modal-content .sub')), 'the window does not name the opponent\'s deck');
+    expect(!(await pg.isDisabled('[data-opt="sift"]')), 'Done can not be pressed with nothing picked (keeping the hand)');
+    expect(!(await pg.isVisible('#modal [data-opt="__skip"]')), 'there is a Skip button as well as Done');
+    const uids = await pg.evaluate(() => S.players[0].hand.map(c => c.uid));
+    for (const u of uids.slice(0, 3)) await pg.click(`#modal [data-pick="${u}"]`);
+    expect(await pg.evaluate(() => document.querySelectorAll('#modal .picked').length) === 2, 'more than 2 cards can be picked');
+    const before = await pg.evaluate(() => S.players[0].hand.length);
+    const picked = await pg.evaluate(() => [...document.querySelectorAll('#modal .picked')].map(e => +e.dataset.pick));
+    await pg.click('[data-opt="sift"]');
+    await pg.waitForFunction(() => !S.pending && document.getElementById('modal').hidden);
+    const after = await pg.evaluate(() => ({ n: S.players[0].hand.length, hand: S.players[0].hand.map(c => c.uid), bottom: S.players[0].deck.slice(0, 2).map(c => c.uid) }));
+    expect(after.n === before, 'the hand size changed');
+    expect(picked.every(u => !after.hand.includes(u) && after.bottom.includes(u)), 'the picked cards are not at the bottom of the deck');
+  }],
   ['match: Restart and Main menu in the game menu ask once before giving up the match', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { window.__m = S; });
@@ -529,7 +554,7 @@ const TESTS = [
     await pg.click('[data-m="mainmenu"]');
     expect(await pg.evaluate(() => U.screen) === 'menu', 'the second tap on Main menu did not leave');
     await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await pg.click('#btn-start');
-    await pg.waitForFunction(() => U.screen === 'game'); await pg.waitForTimeout(1600);
+    await pg.waitForFunction(() => U.screen === 'game'); await keepHand(pg); await pg.waitForTimeout(1600);
     await pg.evaluate(() => { window.__m = S; });
     await pg.click('[data-act="menu"]'); await pg.click('[data-m="restart"]'); await pg.waitForTimeout(450); await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'the second tap on Restart did not restart');
@@ -624,6 +649,7 @@ const TESTS = [
     const settled = () => pg.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'rotate-in' && a.playState === 'running'));
     await pg.click('#board [data-act="curtain"]');
     await settled();
+    await keepHand(pg);
     const ids = await pg.evaluate(() => {
       const [p1, p2] = S.players;
       const put = (p, id) => { const c = newCard(DATA.cardsById[id]); c.owner = p.idx; putOnField(c, p); c.hasAttacked = false; return c; };
@@ -844,7 +870,8 @@ const PHONE_TESTS = [
     await pg.mouse.dblclick(b.x, b.y);
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     await pg.waitForTimeout(1600);
-    expect(!(await modalOpen(pg)), 'the second tap of a double tap on Begin opened a window on the table');
+    // The only window is Shard Sift, which opens at the start of your first turn, with nothing picked in it.
+    expect(await pg.evaluate(() => document.getElementById('modal').hidden || (S.pending?.resolve === 'sift' && openModal.choose && openModal.choose.picked.size === 0)), 'the second tap of a double tap on Begin opened a window on the table, or picked a card');
     expect(await pg.evaluate(() => !U.armed && U.selected == null), 'the second tap picked something on the table');
   }],
   ['phone: a match starts and the table fits', async ({ pg }) => {

@@ -223,6 +223,18 @@ const CHOICES = {
   toHand: { run(pd, owner, picked) {
     for (const c of picked) { takeFromGrave(c); if (addToHand(owner, freshCopy(c))) log(`${c.name} returns to ${owner.name}'s hand.`); }
   } },
+  sift: { needsPick: false, run(pd, owner, picked) {   // Shard Sift (js/rules-turns.js)
+    const out = [];
+    for (const c of picked) {
+      const i = owner.hand.findIndex(x => x.uid === c.uid);
+      if (i >= 0) out.push(owner.hand.splice(i, 1)[0]);
+    }
+    if (!out.length) { log(`${owner.name} keeps their opening hand.`); return; }
+    for (let k = 0; k < out.length && !S.over; k++) drawCard(owner);
+    for (const c of out) owner.deck.unshift(c);   // the bottom of the deck (the top is the end)
+    log(`${owner.name} sifts ${out.length} card${out.length === 1 ? "" : "s"} to the bottom of their deck and draws ${out.length === 1 ? "one" : "as many"}.`);
+    emit("sift", { player: owner.idx, n: out.length });
+  } },
   discardDraw: { run(pd, owner, picked) {
     const c = picked[0];
     const i = c ? owner.hand.findIndex(x => x.uid === c.uid) : -1;

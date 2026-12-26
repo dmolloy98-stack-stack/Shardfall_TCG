@@ -42,6 +42,7 @@ const RULES = {
   rallyBonus: DATA.rules.rally_bonus ?? 1,
   manaToken: DATA.rules.mana_token ?? 1,
   payDrawCost: DATA.rules.pay_draw_cost ?? 0,   // mana for an extra card, once a turn; 0 = off
+  siftMax: DATA.rules.sift_max ?? 0,   // Shard Sift: opening cards a player may send back at the start of their first turn; 0 = off
 };
 const BACKLINE = () => DATA.text("zone_backline", "Backline");
 const backlineCount = p => p.field.areas.length + p.field.equips.length;
