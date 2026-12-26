@@ -657,6 +657,12 @@ ignored for the same first third of a second as the table's (`U.matchAt`, `choos
 `js/panels.js`). GitHub's test machine is faster than that, so its press on Done was ignored and 41 screen
 tests waited forever: a screen test waits out the first moment first (`pastFirstMoment()`). (26 Dec 2026)
 
+**A window that shows a whole hand can't have cards of a fixed size.** On a phone held sideways, player 2's
+seventh card wrapped onto a second row and pushed Shard Sift's Done button out of sight. The cards there now
+take the biggest size that fits the screen in one, two or three rows (`.sift-cards` in `css/style.css`; the code
+only passes how many cards there are). It measures the screen in `dvh`, the height you really see: `vh` on an
+iPhone also counts the part behind Safari's bars. (26 Dec 2026)
+
 ---
 
-Last checked: 2026-12-26 (Shard Sift, pull request #111): the sift question at the start of each first turn, and its first-moment tap guard.
+Last checked: 2026-12-26 (Shard Sift on a phone, pull request #112): cards sized to the screen in its window.
