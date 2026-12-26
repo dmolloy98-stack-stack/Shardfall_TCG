@@ -654,7 +654,8 @@ screen. (25 Dec 2026)
 **A window that opens as a match starts needs the same first-moment guard as the table.** Shard Sift
 opens at once, so the second tap of a double tap on Begin landed in it and picked a card. Its clicks are
 ignored for the same first third of a second as the table's (`U.matchAt`, `chooseClick()` in
-`js/panels.js`). (26 Dec 2026)
+`js/panels.js`). GitHub's test machine is faster than that, so its press on Done was ignored and 41 screen
+tests waited forever: a screen test waits out the first moment first (`pastFirstMoment()`). (26 Dec 2026)
 
 ---
 

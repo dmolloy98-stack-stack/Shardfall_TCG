@@ -38,9 +38,13 @@ async function quickMatch(pg, deck = 'simple_starter', opp = 'monkey_starter') {
   await keepHand(pg);
   await pg.waitForTimeout(1600);   // the "Your turn" banner
 }
+// Taps in a match's first moment (0.35 s) are ignored, so a double tap on Begin can't pick a card. A test
+// can be faster than that: wait it out, as a person would.
+const pastFirstMoment = pg => pg.waitForFunction(() => performance.now() - U.matchAt > 400);
 // Shard Sift opens at the start of your first turn: keep the hand (Done with nothing picked).
 async function keepHand(pg) {
   await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
+  await pastFirstMoment(pg);
   await pg.click('[data-opt="sift"]');
   await pg.waitForFunction(() => !S.pending && document.getElementById('modal').hidden);
 }
@@ -529,6 +533,7 @@ const TESTS = [
     expect(/Monkey|Wild/.test(await pg.textContent('#modal-content .sub')), 'the window does not name the opponent\'s deck');
     expect(!(await pg.isDisabled('[data-opt="sift"]')), 'Done can not be pressed with nothing picked (keeping the hand)');
     expect(!(await pg.isVisible('#modal [data-opt="__skip"]')), 'there is a Skip button as well as Done');
+    await pastFirstMoment(pg);
     const uids = await pg.evaluate(() => S.players[0].hand.map(c => c.uid));
     for (const u of uids.slice(0, 3)) await pg.click(`#modal [data-pick="${u}"]`);
     expect(await pg.evaluate(() => document.querySelectorAll('#modal .picked').length) === 2, 'more than 2 cards can be picked');
