@@ -92,8 +92,11 @@ function drawChoose() {
   const pd = S.pending, picked = openModal.choose.picked;
   const options = pd.options || [{ id: "ok", label: "Confirm" }];
   const needPick = CHOICES[pd.resolve]?.needsPick !== false;
+  // Shard Sift shows a whole hand: on a phone its cards take the biggest size that fits (.sift-cards, css/style.css).
+  const n = pd.cards.length;
+  const row = pd.resolve === "sift" ? `<div class="modal-cards sift-cards" style="--n:${n};--n2:${Math.ceil(n / 2)};--n3:${Math.ceil(n / 3)}">` : `<div class="modal-cards">`;
   $("#modal-content").innerHTML = `<h2 id="modal-title">${esc(pd.title)}</h2><p class="sub">${esc(pd.prompt)}</p>
-      <div class="modal-cards">${pd.cards.map(c => `<button type="button" class="${picked.has(c.uid) ? "picked" : ""}" data-pick="${c.uid}">${cardHTML(c)}</button>`).join("")}</div>
+      ${row}${pd.cards.map(c => `<button type="button" class="${picked.has(c.uid) ? "picked" : ""}" data-pick="${c.uid}">${cardHTML(c)}</button>`).join("")}</div>
       <div class="detail-actions" style="margin-top:16px">${options.map(o => `<button type="button" class="btn${o === options[0] ? " btn-primary" : ""}" data-opt="${o.id}" ${needPick && !picked.size && pd.required ? "disabled" : ""}>${esc(o.label)}</button>`).join("")}
       ${pd.required ? "" : `<button type="button" class="btn btn-small" data-opt="__skip">Skip</button>`}</div>`;
 }

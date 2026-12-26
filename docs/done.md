@@ -13,6 +13,8 @@ From the weekly inspiration study on openings (26 Dec 2026), the owner liked onl
   the opponent's deck and champion. `sift_max` in `data/game_rules.csv` sets the 2 (0 turns it off).
 - In 1,200 computer matches each way, the starter decks win 46% to 54% (47% to 55% before) and the first
   player 52% (51%).
+- **It fits a phone (Update 112).** The whole hand and Done show without scrolling, with 6 or 7 cards, sideways and
+  upright. The cards are as big as the screen allows, so 7 are a little smaller than 6. (The owner asked, 26 Dec.)
 - Not picked from the same study: Opening Rift, Opening Vows, The First Crack, Dawn cards, and the
   "Bottom of the Barrel" sample card.
 - Claude's own choices, for the owner to overrule: the second player sifts at the start of their own first

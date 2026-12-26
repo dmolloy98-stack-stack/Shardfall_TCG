@@ -807,6 +807,23 @@ button, .btn { touch-action: manipulation; }
 .modal-cards .card { font-size: 11px; cursor: pointer; }
 .modal-cards .picked .card { --glow: drop-shadow(0 0 1.5px var(--target)) drop-shadow(0 0 1.5px var(--target)) drop-shadow(0 0 9px var(--target)); }
 .modal-cards button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 9px; }
+/* Shard Sift on a phone: the whole opening hand and Done fit without scrolling. The cards take the biggest
+   size that fits in one, two or three rows; --n, --n2 and --n3 (drawChoose, js/panels.js) are how many cards
+   a row then holds. --wide and --tall are the room for them: the screen, less the window's edges and words. */
+@media (max-height: 520px) and (orientation: landscape), (max-width: 640px) and (orientation: portrait) {
+  .modal-box:has(.sift-cards) { --side: max(16px, var(--sai-l), var(--sai-r)); max-width: min(860px, 100vw - 2 * var(--side)); padding: 14px 20px;
+    --wide: calc(min(860px, 100vw - 2 * var(--side)) - 49px); --tall: calc(100dvh - 224px); }
+  .modal-box:has(.sift-cards) h2 { font-size: 1.5rem; }
+  .modal-box:has(.sift-cards) .sub { font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
+  .sift-cards { gap: 10px; margin-top: 10px; }
+  .sift-cards .card { font-size: min(14px, max(
+    min((var(--wide) - (var(--n) - 1) * 10px) / var(--n) / 9.5, var(--tall) / 13.5),
+    min((var(--wide) - (var(--n2) - 1) * 10px) / var(--n2) / 9.5, (var(--tall) - 10px) / 2 / 13.5),
+    min((var(--wide) - (var(--n3) - 1) * 10px) / var(--n3) / 9.5, (var(--tall) - 20px) / 3 / 13.5))); }
+  .sift-cards + .detail-actions { margin-top: 10px !important; position: sticky; bottom: -15px; margin-bottom: -14px; padding-bottom: 14px; background: linear-gradient(transparent, #161a42 16px); }   /* Done stays in sight even under a very long deck name; a picked card's glow fades out behind it */
+  .sift-cards + .detail-actions .btn { padding-block: 0.4em; }
+}
+@media (max-width: 640px) and (orientation: portrait) { .modal-box:has(.sift-cards) { --tall: calc(100dvh - 262px); } }   /* the words take four lines */
 .menu-list { display: grid; gap: 10px; margin-top: 16px; min-width: min(320px, 100%); }
 .menu-list .btn { width: 100%; }
 .menu-list .btn[data-m] { text-transform: lowercase; }   /* a few of the game menu's words are typed in capitals in ui_text.csv */

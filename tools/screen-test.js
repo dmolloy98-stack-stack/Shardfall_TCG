@@ -946,6 +946,28 @@ const PHONE_TESTS = [
       expect(await pg.evaluate(() => { const s = document.querySelector('.mo-strip').getBoundingClientRect(); return [...document.querySelectorAll('.mo-words > *')].every(e => { const r = e.getBoundingClientRect(); return r.top >= s.top && r.bottom <= s.bottom && r.right <= s.right; }); }), `${id}: some words do not fit in the band`);
     }
   }],
+  ['phone: the whole opening hand and Done fit in the Shard Sift window, sideways and upright', async ({ pg }) => {
+    await pg.click('#door-quick');
+    await pg.click('[data-deck="simple_starter"]');
+    await pg.click('[data-opp="monkey_starter"]');
+    await pg.click('#btn-start');
+    await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]');
+    await pastFirstMoment(pg);
+    for (const n of [6, 7]) {   // the player who goes second has 7 cards
+      await pg.evaluate(n => { const c = S.pending.cards; while (c.length < n) c.push(S.players[0].deck[c.length]); drawChoose(); }, n);
+      for (const [width, height] of [[956, 372], [844, 390], [667, 331], [430, 739], [375, 548]]) {
+        await pg.setViewportSize({ width, height });
+        const bad = await pg.evaluate(() => {
+          const box = document.querySelector('.modal-box'), m = box.getBoundingClientRect(), done = box.querySelector('[data-opt="sift"]').getBoundingClientRect();
+          if (box.scrollHeight > box.clientHeight || box.scrollWidth > box.clientWidth) return 'the window has to be scrolled';
+          if (done.bottom > m.bottom || done.height < 44) return 'Done is cut off or too small to tap';
+          const cards = [...box.querySelectorAll('[data-pick]')].map(e => e.getBoundingClientRect());
+          return cards.some(c => c.right > m.right || c.bottom > done.top) ? 'a card is cut off or under Done' : cards.some(c => c.width < 60) ? 'the cards are tiny' : '';
+        });
+        expect(!bad, `${n} cards at ${width} x ${height}: ${bad}`);
+      }
+    }
+  }],
   ['phone: the windows with a picture always show their buttons', async ({ pg }) => {
     const shows = async (open, sel) => {
       await pg.evaluate(open);
