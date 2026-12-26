@@ -27,16 +27,16 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-25 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2026-12-26 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-simple_starter        53.1%  (85/160)
-monkey_starter        53.1%  (85/160)
-digital_starter       53.1%  (85/160)
+simple_starter        55.6%  (89/160)
+digital_starter       53.8%  (86/160)
+monkey_starter        51.3%  (82/160)
 zombie_starter        45.6%  (73/160)
-fighter_starter       45.0%  (72/160)
-First player wins: 50.3%
-Average game: 12.9 turns (both players' turns counted)
+fighter_starter       43.8%  (70/160)
+First player wins: 52.3%
+Average game: 12.8 turns (both players' turns counted)
 ```
 <!-- /winrates -->
 
