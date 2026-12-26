@@ -299,6 +299,8 @@ double actions.
 
 **"Press again to confirm" buttons ignore a double tap.** Restart and Main menu in the game menu, Start over in the campaign, loading a save code and pasting a deck over unsaved changes all ask for a second press. A quick double tap used to count as that second press and threw the match or the progress away (found by playing, 22 Dec 2026). Use `tapConfirmed(button)` from `js/dom.js` for any new button like this: it counts the second press only 0.4 seconds or more after the first.
 
+**The table ignores taps for a third of a second after a match starts.** A quick double tap on the campaign's Begin button (on a phone) started the match and the second tap landed on a hand card, opening its detail window (found by playing, 26 Dec 2026). `startGame` sets `U.matchAt`; the hand's `handDown` and the board's click handler (`js/input.js`) skip taps inside 350 ms, except the pass-the-device screen's tap (`curtain`), which must always count.
+
 **The pop-up's dark edge ignores a tap for 0.4 seconds after the window opens.** A quick double tap on "Pass turn" (or a hand card) opened the window and the second tap, landing on the dark edge, closed it again, so it looked like the button did nothing (found by playing, 16 Dec 2026). The guard is in the one click handler of the window (`js/panels.js`, `modalOpenedAt`). Buttons inside the window are not guarded, only the backdrop.
 
 **While a card is held, the step buttons wait.** On a phone the side buttons (Next step, Pass turn) sit under the other thumb, so a second finger could end the turn or skip a step while a card was being dragged (found by driving the game, 17 Dec 2026). Space and E already did nothing while held; the board click handler (`js/input.js`) now does the same for `phase`, `pass` and `deck` when `drag` is set, and the side buttons go through that same click.
@@ -640,4 +642,4 @@ screen. (25 Dec 2026)
 
 ---
 
-Last checked: 2026-12-25 (PR 109): paying mana for an extra card (a decision).
+Last checked: 2026-12-26 (the double-tap-on-Begin fix): a table-ignore-taps moment after a match starts.

@@ -13,6 +13,7 @@ function stagePoint(e) {
 function handDown(e) {
   const el = e.target.closest(".hand-card");
   if (!el || e.button === 2) return;
+  if (performance.now() - U.matchAt < 350) return;   // the second tap of a double tap on Begin, Start or Play again must not land on a card
   if (drag) return;   // a second finger on another card while one is held is ignored, so no ghost is left behind
   const uid = Number(el.dataset.uid);
   drag = { uid, el, start: stagePoint(e), moved: false, pointerId: e.pointerId, tilt: 0 };
@@ -100,6 +101,7 @@ $("#board").addEventListener("click", e => {
   if (!el || !S) return;
   if (performance.now() - U.dragAttackAt < 400) return;   // the release of a drag-to-attack
   const a = el.dataset.act;
+  if (a !== "curtain" && performance.now() - U.matchAt < 350) return;   // the same for the table's buttons
   const uid = Number(el.dataset.uid);
   const human = humanTurn();
   // While a card is held (a second finger on the phone's side buttons), the step buttons wait, so the
