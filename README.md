@@ -209,7 +209,7 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 - **Simple Wizard** (4 copies) picks off small enemies. **Orchard Hand** grows with every other Simple character beside it.
 - **Early Harvest** (4 copies), The Simplistic's signature card, grows your maximum mana, so its ability levels up sooner.
 - **Simple Defender** (Challenge and Tower) can block two attackers at once and grows +2 health every turn.
-- Finishers: **Simplicity** shrinks the whole enemy side by 2 in every stat and heals you. **The Simplistic** (8 mana, 5/5) gives every Simple card on the table +3 to each stat, makes Simple spells deal or give 3 more, and stops curse spells from targeting Simple cards.
+- Finishers: **Simplicity** shrinks the whole enemy side by 2 in every stat and heals you. **The Simplistic** (6 mana, 5/5) gives every Simple card on the table +3 to each stat, makes Simple spells deal or give 3 more, and stops curse spells from targeting Simple cards.
 
 **Strengths and weaknesses:** steady and forgiving, with an answer for most situations, but each card is modest on its own. Area damage like Flame Surge can wipe out a board of 1-health characters.
 
@@ -267,7 +267,7 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 - Level Up triggers: **Spam Bot**, **Digital Girlfriend**, **Continue?** (4 copies; Boss Level's signature card, twice for 3 of your health), **Beta Tester** (levels itself every End Phase) and **Pro Gamer** (each time it attacks).
 - **Packet Sniffer** deals 1 damage to the opposing player each time another of your characters Levels Up.
 - **Data Collector** gains +1 Health each time another of your characters levels up, growing into a Challenge wall.
-- Finisher: **Boss Level** (7 mana, 6/4) has no limit on Level Up.
+- Finisher: **Boss Level** (5 mana, 6/4) has no limit on Level Up.
 
 **Strengths and weaknesses:** explosive if your characters survive long enough to level, but nearly all of them have 1 health. Area damage and fast removal hit Digital hardest.
 
