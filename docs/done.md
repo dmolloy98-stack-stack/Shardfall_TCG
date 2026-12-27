@@ -14,8 +14,9 @@ you face, like MTG Arena or BTD Battles, and for a Shard Sift animation, each as
   health, and the picture gives way to the table. Picked over "Face-off" and "Out of the shard".
 - The owner's answers: a tap skips it (any key does too), and it plays in the campaign, after the story window.
 - The match waits for it: "Your turn", Shard Sift and the computer all start when it is over.
-- The Shard Sift animation is still being chosen: the owner liked "The void" and "Shatter and join" and asked for three
-  more versions of each, with the shatter ones more exciting.
+- **Shard Sift plays "The hungry sky" (Update 114)**, about 3.4 seconds. The owner liked "The void" and "Shatter and
+  join", asked for three more versions of each, and picked 1A. The sift is done before the show starts, so skipping it
+  changes nothing. All nine versions stay on the options page (https://claude.ai/artifact/ESQ2SLDJ1EArTjZzZTKKWR).
 
 ## Shard Sift (26 Dec), built
 

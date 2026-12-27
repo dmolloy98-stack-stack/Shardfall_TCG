@@ -126,6 +126,8 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
   their words: `picWindow()` with a `WINDOW_ART` scene or a campaign stop, in `js/art-menu.js`.
 - **The big moments** (`js/moments.js`): the figure jumps into a band in its world's colour, with the words
   beside it.
+- **The void** of Shard Sift's show (`js/sift-show.js`): four flat bands of purple with curved streaks, each turning at
+  its own speed, and the big shard for each new card.
 - **The match intro** (`js/match-intro.js`): both players' lands (`boardLand()`, a little brighter than on the table) and
   both champions' figures.
 - **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big

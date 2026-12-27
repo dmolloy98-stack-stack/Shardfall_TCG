@@ -1325,13 +1325,16 @@ dl.words dd { margin: 0; }
 /* copies of a character on the table (death effects) are drawn at table size */
 .shard-hold .card, .shard-piece .card, .death-sink .card, .death-pixel .card, .death-tumble .card, .death-slash .card { font-size: 12px; }
 
+/* A loose shard in a show over the whole screen (js/shows.js). */
+.loose-shard { position: absolute; will-change: transform; }
+.loose-shard svg { display: block; width: 100%; height: auto; overflow: visible; }
+
 /* The match intro (js/match-intro.js): two worlds fall together, crash, and both champions land on them. It
    covers the whole screen, over the windows and the turn-your-phone page. Sizes are shares of the screen (cq). */
 #match-intro { position: fixed; inset: 0; z-index: 210; container-type: size; overflow: hidden; background: #150a33; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .mi-table { --fs: min(8.1cqh, 4.3cqw, 55px); position: absolute; inset: 0; }
 .crashed .mi-table { animation: mi-jolt 0.48s linear; }
 @keyframes mi-jolt { 0% { translate: 18px 0; } 17% { translate: -15px 11px; } 33% { translate: 12px -9px; } 50% { translate: -9px 7px; } 67% { translate: 6px -4px; } 83% { translate: -3px 2px; } }
-.mi-shards i, .mi-burst i { position: absolute; will-change: transform; }
 .mi-shards i { animation: mi-drift 0.9s linear both; }
 @keyframes mi-drift { to { transform: translateY(24px) rotate(var(--turn)); } }
 .mi-table svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -1391,6 +1394,20 @@ dl.words dd { margin: 0; }
   #match-intro *, #match-intro .figure * { animation: none !important; }
   :is(.mi-crack, .mi-fig, .mi-name, .mi-vs, .mi-skip) { visibility: visible !important; }
 }
+
+/* Shard Sift's show, the hungry sky (js/sift-show.js, which moves everything here). Over the windows, like the intro. */
+#sift-show { position: fixed; inset: 0; z-index: 210; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#sift-show > div { position: absolute; }
+#sift-show .ss-dim { inset: 0; background: #05060f; }
+.ss-card { left: 0; top: 0; will-change: transform; }
+.ss-card .card { position: absolute; left: 0; top: 0; }
+.ss-card.fresh .card { --glow: drop-shadow(0 0 1.5px #c9a2ff) drop-shadow(0 0 1.5px #c9a2ff) drop-shadow(0 0 9px #a06bff) !important; }
+.ss-void svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
+.ss-tag { transform: translate(-50%, -50%); padding: 0.3em 0.9em 0.35em; border: 3px solid var(--line); border-radius: 5px 14px 5px 14px; background: #493371; box-shadow: 0 0 0 2px #b79af0; color: #f0e8ff; font-family: var(--font-body); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.ss-rock svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.ss-trail { position: absolute; left: 16%; bottom: 60%; width: 68%; background: #c9b8ff; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ss-bang { background: var(--art-bang-none) center / contain no-repeat; }
+.ss-ring { border-radius: 50%; border: 6px solid #f4ecff; box-shadow: 0 0 0 3.5px var(--line), inset 0 0 0 3.5px var(--line); }
 
 /* The big moments (js/moments.js): a champion jumps into a band across the middle of the table. */
 .moment { position: absolute; z-index: 72; pointer-events: none; animation: mo-out 0.3s ease-in both; animation-delay: calc(var(--ms) - 300ms); }
@@ -2031,13 +2048,13 @@ html.intro-on .menu-inner { visibility: hidden; }
 .shard-rock { position: absolute; left: calc(var(--sx) - 40px * var(--ss, 1)); top: calc(var(--sy) - 66px * var(--ss, 1)); width: calc(80px * var(--ss, 1)); height: calc(132px * var(--ss, 1)); padding: 0; border: 0; background: none; cursor: pointer; z-index: 6;
   filter: drop-shadow(0 0 14px rgba(150, 110, 255, 0.75)); animation: shard-bob 3.4s ease-in-out infinite alternate; }
 .shard-rock svg { position: relative; display: block; width: 100%; height: 91%; overflow: visible; }
-:is(.shard-rock, .mo-rock) .sr-rim { fill: none; stroke: #efe4ff; stroke-width: 8.5; stroke-linejoin: round; }
+:is(.shard-rock, .mo-rock, .ss-rock) .sr-rim { fill: none; stroke: #efe4ff; stroke-width: 8.5; stroke-linejoin: round; }
 :is(.shard-rock, .mo-rock) .sr-body { animation: shard-hue 6s linear infinite; }
-:is(.shard-rock, .mo-rock) :is(.sr-line, .sr-ink, .sr-crack, .sr-glint) { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
-:is(.shard-rock, .mo-rock) .sr-line { stroke-width: 1.7; }
-:is(.shard-rock, .mo-rock) .sr-ink { stroke-width: 4; }
-:is(.shard-rock, .mo-rock) .sr-crack { stroke-width: 3; }
-:is(.shard-rock, .mo-rock) .sr-glint { stroke: #fff; stroke-width: 3; }
+:is(.shard-rock, .mo-rock, .ss-rock) :is(.sr-line, .sr-ink, .sr-crack, .sr-glint) { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+:is(.shard-rock, .mo-rock, .ss-rock) .sr-line { stroke-width: 1.7; }
+:is(.shard-rock, .mo-rock, .ss-rock) .sr-ink { stroke-width: 4; }
+:is(.shard-rock, .mo-rock, .ss-rock) .sr-crack { stroke-width: 3; }
+:is(.shard-rock, .mo-rock, .ss-rock) .sr-glint { stroke: #fff; stroke-width: 3; }
 /* its health: a bar that empties, with the number on it */
 .shard-rock .sr-hp { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; width: 92px; box-sizing: border-box; padding: 2px 0 3px; border-radius: 4px 11px 4px 11px; overflow: hidden; text-align: center;
   background: #2a1d4d; border: 2.5px solid var(--line); box-shadow: 0 0 0 1.5px #efe4ff; color: #fff; font: 800 18px/1.15 var(--font-body, sans-serif); text-shadow: var(--ink-num); }

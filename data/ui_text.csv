@@ -288,3 +288,6 @@ match_intro_keeper,Shardkeeper,Match intro
 match_intro_health,♥ {n},Match intro
 match_intro_skip,Tap to skip,Match intro
 match_intro_says,"You play {mine}. You face {foe}, {theirs}.",Match intro
+sift_show_out,To the bottom of your deck,Shard Sift's show
+sift_show_one,1 new card,Shard Sift's show
+sift_show_more,{n} new cards,Shard Sift's show

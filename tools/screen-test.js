@@ -58,6 +58,14 @@ async function keepHand(pg) {
   await pg.click('[data-opt="sift"]');
   await pg.waitForFunction(() => !S.pending && document.getElementById('modal').hidden);
 }
+// Picks the first n cards in the Shard Sift window and presses Done: the hungry sky starts (js/sift-show.js).
+async function sendBack(pg, n) {
+  await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 5000 });
+  await pastFirstMoment(pg);
+  for (let i = 0; i < n; i++) await pg.locator('#modal [data-pick]').nth(i).click();
+  await pg.click('[data-opt="sift"]');
+  expect(await pg.evaluate(() => !!U.sift && !!document.getElementById('sift-show')), 'Done did not start the hungry sky');
+}
 // Puts these characters (CardIDs) on the table, ready to attack, in your Battle step. Their abilities are left out.
 async function popCrowd(pg, mine, theirs) {
   await pg.evaluate(([mine, theirs]) => {
@@ -554,6 +562,39 @@ const TESTS = [
     const after = await pg.evaluate(() => ({ n: S.players[0].hand.length, hand: S.players[0].hand.map(c => c.uid), bottom: S.players[0].deck.slice(0, 2).map(c => c.uid) }));
     expect(after.n === before, 'the hand size changed');
     expect(picked.every(u => !after.hand.includes(u) && after.bottom.includes(u)), 'the picked cards are not at the bottom of the deck');
+  }],
+  ['Shard Sift: the hungry sky shows it, the match waits, and the new cards appear when they land', async ({ pg }) => {
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await startMatch(pg);
+    await sendBack(pg, 2);
+    expect(await pg.evaluate(() => !S.pending && S.players[0].hand.length === document.querySelectorAll('#hand-layer .hand-card').length), 'the sift was not done when the show started');
+    const hidden = () => pg.evaluate(() => [...document.querySelectorAll('#hand-layer .hand-card')].filter(e => getComputedStyle(e).visibility === 'hidden').length);
+    expect(await hidden() === 2, 'the new cards show before they land');
+    expect(await pg.evaluate(() => matchHolds()), 'the match does not wait for the show');
+    await pg.waitForSelector('#sift-show .ss-void');
+    await pg.waitForFunction(() => /bottom of your deck/.test(document.querySelector('#sift-show .ss-tag')?.textContent));
+    await pg.waitForFunction(() => [...document.querySelectorAll('#sift-show .ss-tag')].some(e => e.textContent === '2 new cards'));
+    await pg.waitForFunction(() => !U.sift && !document.getElementById('sift-show'), null, { timeout: 8000 });
+    expect(await hidden() === 0, 'a new card stayed hidden');
+    expect(await pg.evaluate(() => S.players[0].hand.length) === 6, 'the hand size changed');
+  }],
+  ['Shard Sift: a tap or a key skips the show and touches nothing; keeping your hand shows nothing', async ({ pg }) => {
+    await pg.click('#door-quick'); await pg.click('[data-deck="simple_starter"]'); await pg.click('[data-opp="monkey_starter"]'); await startMatch(pg);
+    await sendBack(pg, 1);
+    await pastFirstMoment(pg);
+    const spot = await centre(pg, '#hand-layer .hand-card');
+    await pg.mouse.dblclick(spot.x, spot.y);
+    const calm = () => pg.evaluate(() => !U.sift && !document.getElementById('sift-show') && document.getElementById('modal').hidden && !U.armed && S.phase === PHASE.SETUP && [...document.querySelectorAll('#hand-layer .hand-card')].every(e => getComputedStyle(e).visibility === 'visible'));
+    expect(await calm(), 'a tap did not skip the show, or it also touched the table');
+    await pg.evaluate(() => startGame({ opponentDeckId: 'zombie_starter', intro: false }));
+    await sendBack(pg, 2);
+    await pg.keyboard.press('Space');
+    expect(await calm(), 'Space did not skip the show, or also pressed the step button');
+    await pg.evaluate(() => startGame({ opponentDeckId: 'zombie_starter', intro: false }));
+    await sendBack(pg, 1);
+    await pg.evaluate(() => startGame({ opponentDeckId: 'monkey_starter', intro: false }));
+    expect(await pg.evaluate(() => !U.sift && !document.getElementById('sift-show') && S.pending?.resolve === 'sift'), 'the show stayed over the next match');
+    await keepHand(pg);
+    expect(await pg.evaluate(() => !document.getElementById('sift-show')), 'keeping the hand played the show');
   }],
   ['match: Restart and Main menu in the game menu ask once before giving up the match', async ({ pg }) => {
     await quickMatch(pg);

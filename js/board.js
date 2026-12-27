@@ -496,7 +496,7 @@ function renderPrompt() {
   el.hidden = !msg;
   if (msg) el.innerHTML = `<span>${esc(msg)}</span>${cancel ? `<button type="button" class="btn" data-act="cancel">Cancel</button>` : ""}`;
 
-  if (pd?.kind === "choose" && isHere(S.players[pd.owner]) && !U.curtain && !U.intro && !openModal.choose) showChoose();
+  if (pd?.kind === "choose" && isHere(S.players[pd.owner]) && !U.curtain && !matchHolds() && !openModal.choose) showChoose();
 }
 
 // The Strike button on a character holding equipment with "rule: strike" (Kenshi's Blade). Its words
