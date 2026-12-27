@@ -16,12 +16,28 @@ node tools/winrates.js 10            # quick read (under a minute: the decks pla
 node tools/winrates.js 50            # solid read (about 4 minutes; run in the background)
 node tools/winrates.js 20 --check    # what GitHub runs on every pull request: warns outside 40-60%
 node tools/winrates.js 50 --pairs    # also every pairing
+node tools/winrates.js 50 --skill    # also a careful computer against a careless one (twice as long)
 ```
 
 It plays every starter deck against every other with the computer on both sides
 (`tools/selftest.js`, the same well-spread seeds every time) and prints each deck's win rate, the first player's
 win rate and the average game length. Each game per pairing adds about 13 seconds, so 50 per
 pairing (~1,250 games) takes about 11 minutes: start it with `run_in_background` and keep working.
+
+The same games also answer three more questions, printed under the win rates:
+- **Comebacks:** how many winners were once 8 or more health behind, and how often the player ahead on
+  health halfway through wins. Near 50% means the match is still open at half time; well above it means
+  whoever gets ahead stays ahead.
+- **Champions:** in how many matches each champion's card is played, against the owner's goal.
+- **Mostly left in the hand:** cards that were drawn but not played in half or more of those matches. Either
+  they cost too much for a match of this length, or the computer doesn't see what they are worth
+  (check that first: "The computer ignores what `evaluate()` doesn't count" in `docs/how-it-was-built.md`).
+
+`--skill` plays the games again with one careless side (it makes a random choice 4 times in 10). If the
+careful side wins only a little over half, luck decides too much. The figure is only good for comparing one
+version of the game with another, because how careless the careless side is was Claude's choice.
+
+These are computer players. What a person sees and feels goes in the playtest log (`playtest-log` skill).
 
 ## Before and after at the same time
 
@@ -45,6 +61,9 @@ both, and report them side by side.
   the one-time +1 mana token). The owner is fine with the second player being slightly ahead.
 - To even out starter decks, try the champions' starting health first (StartingHealth in
   `data/champion_abilities.csv`, about 22 to 29): one health is worth about 2 points of win rate.
+- **A champion's card is played in 20% to 60% of its deck's matches, depending on the deck** (the owner's goal,
+  26 Dec 2026; `CHAMPION_GOAL` in `tools/winrates.js`). The tool says which are outside it. It isn't a
+  warning on pull requests.
 - A match lasts about 14–15 turns (both players' turns counted). The owner wanted matches
   "longer, but not dragging"; health is 25 without a champion.
 

@@ -13,6 +13,8 @@ Update 114: **Update 114** (2026-12-26): Shard Sift comes alive: the whole sky o
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
+- **Champions played more often: which rule?** (26 Dec) The owner's goal is a champion's card played in 20% to 60% of its deck's matches, depending on the deck. Today three are below it. Tested in copies, 1,000 fresh computer matches each; nothing is built. Both choices reach the goal for every champion: A. **A champion arrives by a set turn:** if it hasn't come by its player's turn 5, that turn's draw is the champion (no extra card). Only for The Simplistic, The Man Ape and Boss Level, and The Man Ape costs 6 (was 7). Played in: The Simplistic 30%, The Man Ape 31%, Soul Shepard 58%, IP Man 33%, Boss Level 35%. B. **Cheaper champions:** The Simplistic 6 (was 8), The Man Ape 5 (was 7), Boss Level 5 (was 7). Played in 30%, 37%, 57%, 32% and 37%, in the same order. Today: 15%, 12%, 58%, 33% and 19%. Not good enough: turn 5 for all five (Soul Shepard 94%), and a champion that gets 1 cheaper each turn it waits in the hand (Soul Shepard 64%, and the Digital deck fell to 29% wins); those two had 400 matches each.
+- **Monkey is stronger and Fighter weaker than the notes say.** (26 Dec) `tools/winrates.js` always plays the same matches, and on those the starters win 46% to 54%. On 1,400 fresh ones: Monkey 61%, Simple 56%, Digital 47%, Zombie 47%, Fighter 39%. A and B above both push Monkey up a little more (63% and 65%). The owner decides whether to even them out; the champions' starting health is the usual first try.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.
@@ -62,6 +64,7 @@ Average game: 12.8 turns (both players' turns counted)
 - **code-map**: Keeping Shardfall's code maps current: docs/code-map.md (the written map) and the "Shardfall File Map" and "Shardfall Turn Flow" pages on claude.ai.
 - **ideas-menu**: Answering Shardfall "what's next / what can be improved / look at other games for ideas" questions: the format the owner likes, the games to draw from, and the list of ideas already turned down or on hold so they aren't offered again.
 - **move-words**: Moving one Shardfall screen's words (buttons, titles, messages, hints) out of the code into the editable word table data/ui_text.csv, with T("id"), so the owner can reword them; proven by the picture comparison showing no change.
+- **playtest-log**: Writing down what happened when a person played Shardfall (the owner, a friend or family member) in docs/playtests.md, with what happened kept apart from what they thought, and turning it into a short list of things to try.
 - **pr-cycle**: Shardfall's GitHub routine: push every commit to the work branch, decide when a group of changes is ready for a pull request, open it, merge it once GitHub's tests pass, then restart the branch and back up.
 - **sheet-sync**: Bringing cards, decks, fractures and skills from the owner's Google Sheet "Shardfall – card and deck builder" into the game's data files, and writing game changes back to the sheet.
 - **story-writing**: Writing Shardfall's story text: champion lines and reactions, campaign scenes, card stories (flavor text), the intro, and hidden clues about the Shardfall.
@@ -78,6 +81,7 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 - `docs/look.md`
 - `docs/online-play.md`
 - `docs/play-numbers.md`
+- `docs/playtests.md`
 - `docs/real-phones.md`
 - `docs/status.md`
 - `docs/todo.md`
