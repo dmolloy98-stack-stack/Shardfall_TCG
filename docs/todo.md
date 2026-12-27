@@ -16,17 +16,15 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
-- **Evening out the decks: the plan to confirm.** (27 Dec) The cheaper champions (Update 117, the owner's pick) reach his
-  goal of 20% to 60%, but push Monkey to about 65% wins. The owner's answer on health: **Soul Shepard stays at 28, The
-  Man Ape can be 18, and nobody should look much stronger than the rest**, because players read more health as a better
-  champion. So Soul Shepard at 30 or 35 is off the table. He asked for more and smarter balancing matches, and to
-  confirm the plan before anything is run.
-  What is known so far, with the cheaper champions: The Simplistic 25, The Man Ape 18, IP Man 27, Boss Level 29 and Soul
-  Shepard 28 gave Simple 60%, Digital 53%, Monkey 51%, Fighter 46% and Zombie 41% (only 500 matches). Soul Shepard at 6
-  or 7 mana drops the Zombie deck to 34% and 31%.
-- **The win-rate tool always plays the same matches.** (26 Dec) On those, before Update 117, the starters won 46% to 54%.
-  On 1,400 fresh ones it was Monkey 61%, Simple 56%, Digital 47%, Zombie 47%, Fighter 39%. Measure a change on fresh
-  matches before trusting it.
+- **Evening out the decks: option A or B?** (27 Dec) With the cheaper champions (Update 117) the starters win 42% to 60%.
+  Both options start The Simplistic at 24 health (was 26) and IP Man at 27 (was 23), leave Boss Level at 29 and Soul
+  Shepard at 28 (the owner's wish), and make **Funeral Procession cost 2** (was 3). That one card does the most: Zombie was
+  being run over by the two swarm decks. They differ in how Monkey comes down. 3,000 fresh matches each; nothing is built.
+  A. **The Man Ape starts at 20** (was 22), and the Monkey starter swaps 1 Fat Monkey for a third Gorilla: 46.7% to 51.7%.
+  B. **The Man Ape starts at 18**, and no Monkey card or deck changes: 47.0% to 51.7%.
+  In both, every champion's card is played in 29% to 55% of its deck's matches. The owner felt 20 should be the lowest.
+  Tried and not picked: Fat Monkey at 1/2 (even, but the same card as Chimp), Fat Monkey at 0/3 and Baby Monkey at 0/1
+  (Monkey fell to 46-47%), Lurker at 1/2 and Hungry Corpse at 2/2 (no real help for Zombie).
 
 ## Still to do from earlier rounds
 

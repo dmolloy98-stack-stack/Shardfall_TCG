@@ -253,6 +253,7 @@ their own story or coaching, then hand over to the same engine.
 | Checking a rules or card change broke nothing | `node tools/test-all.js` (every test; GitHub runs it on each push), and `node tools/selftest.js . rand 1000` for a deeper look |
 | Checking a screen change in a browser | `node tools/browser-check.js` (uses `tools/serve.js` to load the game from disk and `tools/readability.js` for the "can you read it?" check); the `browser-check` skill in `.claude/skills/` |
 | Deck win rates, game length, comebacks, how often champions are played | `node tools/winrates.js` (plays `tools/selftest.js` games and sums them up); `--skill` adds a careful player against a careless one |
+| Trying a balance change before making it | `node tools/balance-lab.js versions.json` (fresh matches, today's version beside each idea) |
 | What happened when a person played | `docs/playtests.md`, the playtest log (`playtest-log` skill) |
 | How smoothly the game runs | `node tools/speed-check.js` |
 | Showing the owner look options | the `look-advisor` agent; `node tools/look-mockup.js <plan> <out>` shows versions on the real screen without changing the game; decisions go in `docs/look.md` |
