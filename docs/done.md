@@ -13,8 +13,10 @@ it (The Man Ape at about 1 match in 10).
   champion that arrives by turn 5. Soul Shepard stays at 5: at 6 the Zombie deck fell to 34% wins.
 - **Even decks (Update 117), option A:** The Simplistic starts at 24 health (was 26), The Man Ape at 20 (was 22), IP Man at
   27 (was 23); Boss Level stays at 29 and Soul Shepard at 28. **Funeral Procession costs 2** (was 3), and the Monkey starter
-  swaps 1 Fat Monkey for a third Gorilla. In 3,000 fresh matches: Simple 51%, Monkey 52%, Zombie 51%, Fighter 47%, Digital
-  49% (57%, 60%, 42%, 43% and 49% with only the cheaper champions). Champions are played in 29% to 54% of matches.
+  swaps 1 Fat Monkey for a third Gorilla. In 6,000 fresh matches: Simple 52%, Monkey 52%, Zombie 49%, Fighter 49%, Digital
+  49% (in 3,000 with only the cheaper champions: 57%, 60%, 42%, 43% and 49%). Champions are played in 30% to 55% of matches.
+- The 6,000 are two runs of 3,000. Zombie won 51% in one and 46% in the other, Fighter 47% and 52%, with nothing changed:
+  even 3,000 matches can be 2 or 3 points off for a deck.
 - The owner's words on health: players will see more health on a champion and assume it is better, so champions shouldn't
   differ much. Soul Shepard stays at 28, and 20 feels like the lowest.
 - Not picked: option B, The Man Ape at 18 with the Monkey deck as it was (47% to 52%, just as even).
