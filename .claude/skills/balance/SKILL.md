@@ -39,6 +39,33 @@ version of the game with another, because how careless the careless side is was 
 
 These are computer players. What a person sees and feels goes in the playtest log (`playtest-log` skill).
 
+## Trying changes: the balance lab
+
+`tools/winrates.js` always plays the same matches. They look more even than fresh ones do (26 Dec 2026: 46–54% there,
+39–61% on fresh ones), so never choose or judge a change by them. Use the lab:
+
+```bash
+node tools/balance-lab.js versions.json                          # today and each version, 1,000 fresh matches each
+node tools/balance-lab.js versions.json --matches 3000 --cards   # the finalists, and what each card is worth to its deck
+```
+
+`versions.json` names each version and its changes (the form is at the top of the tool); keep it in the scratchpad.
+Nothing in the game changes. 1,000 matches take about 5 minutes on two processors and are good to about 5 points
+either way for each deck; 3,000 to about 3. Run it in the background, and don't switch branches while it runs.
+
+How to use it (the plan the owner approved, 27 Dec 2026; the ideas come from the game-balance-audit skill, which
+isn't installed):
+1. **Find the cause first**, with `--cards` and `tools/winrates.js --pairs`. A weak deck often has one or two bad
+   matchups, not a weak champion.
+2. **Try about 8 versions**, each with as few changes as possible, 1,000 matches each.
+3. **Play the best two and today's version 3,000 times each**, on new matches.
+4. **The owner picks.** Give him the choice in cards and health, with the lowest and highest deck.
+
+The owner's limits: champions' starting health shouldn't differ much, because players read more health as a better
+champion; Soul Shepard stays at 28, and 20 is the lowest. He is happy with small changes to any card.
+
+A card's "points of win rate when drawn" is a hint, not proof: it also depends on how well the computer plays the card.
+
 ## Before and after at the same time
 
 To compare the old rules with your uncommitted change, run the old version from a side copy:
@@ -59,8 +86,8 @@ both, and report them side by side.
   they are a baseline, and custom decks are the real test. Don't over-tune.
 - First player wins about 52% (since 22 Dec 2026 the second player starts with an extra card, on top of
   the one-time +1 mana token). The owner is fine with the second player being slightly ahead.
-- To even out starter decks, try the champions' starting health first (StartingHealth in
-  `data/champion_abilities.csv`, about 22 to 29): one health is worth about 2 points of win rate.
+- To even out starter decks, look for one cheap card to change by 1, and use the champions' starting health
+  (StartingHealth in `data/champion_abilities.csv`) for small steps: one health is worth about 2 points of win rate.
 - **A champion's card is played in 20% to 60% of its deck's matches, depending on the deck** (the owner's goal,
   26 Dec 2026; `CHAMPION_GOAL` in `tools/winrates.js`). The tool says which are outside it. It isn't a
   warning on pull requests.
@@ -71,8 +98,7 @@ both, and report them side by side.
 
 1. **Measure before** with the same game count you'll use after.
 2. Make the change.
-3. **Measure after**, on matches that weren't used to pick the numbers (more games per pairing brings
-   new ones). Numbers tuned and tested on the same matches look better than they are. Report both in a small table in plain words ("Monkey went from 41% to
+3. **Measure after**, on matches that weren't used to pick the numbers (the balance lab plays new ones every run). Numbers tuned and tested on the same matches look better than they are. Report both in a small table in plain words ("Monkey went from 41% to
    47%"). Mention the game count, since small runs swing by ±5%.
 4. Only the owner decides card and rule changes. When results suggest a fix, offer 2–3
    options with numbers, recommend one, wait.

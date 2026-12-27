@@ -4,17 +4,15 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 114: **Update 114** (2026-12-26): Shard Sift comes alive: the whole sky opens into the void, drags up the cards you send away, and spits out big shards that crash into your hand with your new cards inside. Tap to skip it. Keep your hand and nothing plays.
+Update 117: **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7). The five starter decks are more even. Champions start with a little more or less health: The Simplistic 24 (was 26), The Man Ape 20 (was 22) and IP Man 27 (was 23). Funeral Procession costs 2 (was 3), and the Monkey starter deck swaps a Fat Monkey for a third Gorilla.
+
+**Update 114** (2026-12-26): Shard Sift comes alive: the whole sky opens into the void, drags up the cards you send away, and spits out big shards that crash into your hand with your new cards inside. Tap to skip it. Keep your hand and nothing plays.
 
 **Update 113** (2026-12-26): Every match opens with two worlds crashing together: you see your champion, the champion you face, both decks and both healths. It plays in the campaign and with two players too. Tap to skip it.
-
-**Update 112** (2026-12-26): On a phone, the Shard Sift window fits the screen: you see your whole hand and the Done button without scrolling, even with 7 cards.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
-- **Champions played more often: which rule?** (26 Dec) The owner's goal is a champion's card played in 20% to 60% of its deck's matches, depending on the deck. Today three are below it. Tested in copies, 1,000 fresh computer matches each; nothing is built. Both choices reach the goal for every champion: A. **A champion arrives by a set turn:** if it hasn't come by its player's turn 5, that turn's draw is the champion (no extra card). Only for The Simplistic, The Man Ape and Boss Level, and The Man Ape costs 6 (was 7). Played in: The Simplistic 30%, The Man Ape 31%, Soul Shepard 58%, IP Man 33%, Boss Level 35%. B. **Cheaper champions:** The Simplistic 6 (was 8), The Man Ape 5 (was 7), Boss Level 5 (was 7). Played in 30%, 37%, 57%, 32% and 37%, in the same order. Today: 15%, 12%, 58%, 33% and 19%. Not good enough: turn 5 for all five (Soul Shepard 94%), and a champion that gets 1 cheaper each turn it waits in the hand (Soul Shepard 64%, and the Digital deck fell to 29% wins); those two had 400 matches each.
-- **Monkey is stronger and Fighter weaker than the notes say.** (26 Dec) `tools/winrates.js` always plays the same matches, and on those the starters win 46% to 54%. On 1,400 fresh ones: Monkey 61%, Simple 56%, Digital 47%, Zombie 47%, Fighter 39%. A and B above both push Monkey up a little more (63% and 65%). The owner decides whether to even them out; the champions' starting health is the usual first try.
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.
@@ -29,27 +27,35 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-26 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2026-12-27 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-simple_starter        55.6%  (89/160)
-digital_starter       53.8%  (86/160)
-monkey_starter        51.3%  (82/160)
-zombie_starter        45.6%  (73/160)
-fighter_starter       43.8%  (70/160)
-First player wins: 52.3%
-Average game: 12.8 turns (both players' turns counted)
+simple_starter        51.9%  (83/160)
+zombie_starter        51.3%  (82/160)
+monkey_starter        50.0%  (80/160)
+digital_starter       49.4%  (79/160)
+fighter_starter       47.5%  (76/160)
+First player wins: 51.3%
+Average game: 12.9 turns (both players' turns counted)
+Comebacks: 24.8% of winners were once 8 or more health behind
+Ahead on health halfway through: wins 54.6%
+Matches where the champion's card is played (goal 20-60%):
+The Simplistic        36.9%
+The Man Ape           37.5%
+Soul Shepard          56.9%
+IP Man                34.4%
+Boss Level            35.6%
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **1620810328**, random games (rand 300) **672841333**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **-31303054**, random games (rand 300) **1926531169**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
 - 59 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-champions.js, art-boards.js, art-skins.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-badges.js, art-popup.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, popup.js, popup-attacks.js, input.js, moments.js, shows.js, match-intro.js, sift-show.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, campaign.js, progress.js, end-screen.js, boot.js.
-- 40 tools in `tools/` (the README's file table lists them).
+- 41 tools in `tools/` (the README's file table lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)

@@ -424,6 +424,14 @@ is played, and which cards stay in the hand (`tools/winrates.js`). `tools/selfte
 to a file of their own, never into the lines the play fingerprint is made from, so measuring more can't
 look like a change in play. (26 Dec 2026)
 
+**Changes are tried in a lab, not in the game.** `tools/balance-lab.js` changes the cards in memory only and plays
+today's version beside each idea. It copies the game for the computer's look-ahead in its own quicker way (about twice
+as fast), so before every run it plays five matches both ways and stops if they differ. The game keeps the plain
+copy, which can't go wrong when a card gets a new field. In the lab a deck is also judged by a "sharp" player (damage
+counts for more, and so does the hit back), so it can't look even only because of how the usual computer plays. Things
+that didn't make a better player: planning 3 plays ahead instead of 2 (50.5% of 400 matches), and playing out the
+enemy's next attack (52.5% of 80, ten times slower). (27 Dec 2026)
+
 **The Drive backups are proven, not assumed.** `tools/restore.js` rebuilds the game from a
 monthly snapshot plus the patches after it and runs every test (tried 22 Nov 2026: identical to
 update 29). Images aren't in the backups, because the Drive connector can't carry them.
@@ -500,6 +508,9 @@ all the capabilities; adding another rule means restating all of them again, nev
   the fights themselves don't change. The Stormbound ideas of units marching on their own, lanes,
   and a hand that refills were turned down or put on hold (19 Dec 2026).
 - A champion's card should be played in 20% to 60% of its deck's matches, depending on the deck (26 Dec 2026).
+  The owner got there with cheaper champions (27 Dec 2026), not with a champion that arrives by a set turn.
+- Champions' starting health shouldn't differ much, because players read more health as a better champion: Soul
+  Shepard stays at 28, and 20 is the lowest (27 Dec 2026).
 - Shard Sift, a mulligan of up to 2 cards to the bottom of the deck (26 Dec 2026, idea 2 of the weekly
   inspiration study on openings). The opponent's deck and champion are named in the question.
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
@@ -689,4 +700,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-27 (lesson cards): nothing new to write down here, the lessons are in `docs/lesson-cards.md`.
+Last checked: 2026-12-27 (cheaper champions, even starter decks and the balance lab, pull request #117): changes are tried in a lab, not in the game.
