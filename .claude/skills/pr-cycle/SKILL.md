@@ -31,6 +31,8 @@ Repo `dmolloy98-stack-stack/Shardfall_TCG`; work branch is the one the session n
   change entries if this pull request picked a pattern, made a trade-off, fixed a bug that could
   recur, replaced an entry, or recorded an owner decision that shapes the code. Update its "Last
   checked" line with today's date and this pull request's number either way.
+- **Lesson cards:** if this pull request fixed a kind of bug that was fixed before, add its commit to
+  that card in `docs/lesson-cards.md`, or write a new card. No repeat: no card.
 - **Code health review:** if the pull request adds, splits or renames files, adds a new kind of
   rule, screen, saved data or tool, or changes how files talk to each other, run the
   `architect-review` agent (`.claude/agents/architect-review.md`) on it. Fix "must fix" findings

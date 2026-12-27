@@ -682,4 +682,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-27 (the "What's new" line gets a thumb-sized tap area, daily run): nothing new to write down, it reuses the invisible tap-area pattern in "bigger touch areas" in css/style.css.
+Last checked: 2026-12-27 (lesson cards): nothing new to write down here, the lessons are in `docs/lesson-cards.md`.

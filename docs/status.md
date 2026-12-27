@@ -74,6 +74,7 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 - `docs/code-map.md`
 - `docs/done.md`
 - `docs/how-it-was-built.md`
+- `docs/lesson-cards.md`
 - `docs/line-art.md`
 - `docs/look.md`
 - `docs/online-play.md`
