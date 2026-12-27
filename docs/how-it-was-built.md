@@ -690,4 +690,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-26 (balance checks and the playtest log, pull request #115): facts are measured beside the fingerprint, never in it.
+Last checked: 2026-12-27 (cheaper champions, pull request #117): the owner's champion decision added.
