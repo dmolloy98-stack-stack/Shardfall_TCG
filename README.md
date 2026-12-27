@@ -136,7 +136,9 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `docs/world.md` | The story bible: the Shardfall, Shardkeepers, factions and champions, tone, and the hidden-clue log |
 | `js/fx.js` | Game feel: aiming line, impacts sized small, medium or large (shake, hit-stop, rings), Swift blows landing before the reply, big entrances, skill spotlights, wind-ups and the final blow |
 | `js/moments.js` | The big moments: a champion jumps into a band across the table when it levels up or its player claims the big shard |
+| `js/shows.js` | What the shows over the whole screen share: skipping with a tap or a key, and the loose shards that fly about |
 | `js/match-intro.js` | The match intro, "Worlds collide": both worlds crash together and both champions land, with their names, before every match. A tap skips it |
+| `js/sift-show.js` | Shard Sift's show, "The hungry sky": the void drags up the cards you send away and spits out shards with your new cards inside. A tap skips it |
 | `js/previews.js` | What an attack or spell would do, shown on its target before you commit, and the end-of-turn hint |
 | `js/motion.js` | Cards that travel: drawn cards slide out of the deck, played cards fly from the hand to the table (the computer's from its hidden hand), cards drift into the graveyard, the hand closes up smoothly, a cast spell is shown in the middle of the table, and health counts down instead of jumping |
 | `js/guide.js` | Fills the guide's rule numbers, skills, rarities and decks from the CSV files |

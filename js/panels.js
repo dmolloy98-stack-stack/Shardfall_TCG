@@ -115,6 +115,7 @@ function chooseClick(t) {
   const opt = t.closest("[data-opt]");
   if (!opt) return;
   const picks = [...picked];
+  if (pd.resolve === "sift" && picks.length && !REDUCED_MOTION) { playSiftShow(picks); return; }   // js/sift-show.js: sifts them, then shows it
   closeModal();
   if (opt.dataset.opt === "__skip") act(() => move("choose", [], null));
   else act(() => move("choose", picks, opt.dataset.opt));

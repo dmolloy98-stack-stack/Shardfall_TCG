@@ -61,6 +61,12 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 26 Dec 2026: **Shard Sift plays "The hungry sky"** (1A, the owner's pick from nine moving versions). His idea: a
+  swirling purple void sucks the cards away, then shards fall from the sky and crash into your hand as the new cards.
+  The whole sky becomes the void, drags your cards up, swallows, and spits out a big shard for each new card. A tap
+  skips it, and keeping your hand plays nothing. Not picked: the void as a small whirlpool, a pool of soup, the crack
+  in the table as a mouth, goo hands from the void; and the cards shattering: into the deck and back, in a storm,
+  under the big shard, or with the whole table breaking like a window.
 - 26 Dec 2026: **Every match opens with "Worlds collide"** (owner's pick of three moving options; the others were
   Face-off, both champions split by a crack of light, and Out of the shard, where the enemy bursts out of a
   falling shard). The enemy's world and yours fall together and crash, both champions land, and they shrink into
