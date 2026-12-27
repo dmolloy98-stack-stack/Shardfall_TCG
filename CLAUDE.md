@@ -110,6 +110,7 @@ the steps out again:
   owner decided), `sheet-sync` (the card sheet), `balance` (win rates, `tools/winrates.js`)
 - `ability-words` (turning one-off card code into ability words, with the same-play check),
   `move-words` (a screen's words into the word table), `bug-report` (a player's bug report),
+  `playtest-log` (what happened when a person played, in `docs/playtests.md`),
   `ci-check` (reading GitHub's results before merging)
 - `story-writing` (champion voices, card stories, clues), `ideas-menu` ("what's next?"),
   `code-map` (the written map and the claude.ai map pages), `worlds-and-tribes`

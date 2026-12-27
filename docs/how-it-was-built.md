@@ -418,6 +418,12 @@ never needs editing for a new file.
   table pieces even while they gently move, as a player would.
 - The balance check warns on a pull request if a starter deck leaves 40–60% wins.
 
+**The balance tool asks more than who wins.** A deck can win half its matches while its champion never
+reaches the table. So the same games also say how often players come back, how often each champion's card
+is played, and which cards stay in the hand (`tools/winrates.js`). `tools/selftest.js` writes those facts
+to a file of their own, never into the lines the play fingerprint is made from, so measuring more can't
+look like a change in play. (26 Dec 2026)
+
 **The Drive backups are proven, not assumed.** `tools/restore.js` rebuilds the game from a
 monthly snapshot plus the patches after it and runs every test (tried 22 Nov 2026: identical to
 update 29). Images aren't in the backups, because the Drive connector can't carry them.
@@ -493,6 +499,7 @@ all the capabilities; adding another rule means restating all of them again, nev
 - Fight suspense (the block reveal, standoff, on the brink, match point) is looks and pacing only;
   the fights themselves don't change. The Stormbound ideas of units marching on their own, lanes,
   and a hand that refills were turned down or put on hold (19 Dec 2026).
+- A champion's card should be played in 20% to 60% of its deck's matches, depending on the deck (26 Dec 2026).
 - Shard Sift, a mulligan of up to 2 cards to the bottom of the deck (26 Dec 2026, idea 2 of the weekly
   inspiration study on openings). The opponent's deck and champion are named in the question.
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
@@ -682,4 +689,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-26 (Shard Sift's hungry sky, pull request #114): a show never carries the rules.
+Last checked: 2026-12-26 (balance checks and the playtest log, pull request #115): facts are measured beside the fingerprint, never in it.
