@@ -16,15 +16,6 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
-- **Evening out the decks: option A or B?** (27 Dec) With the cheaper champions (Update 117) the starters win 42% to 60%.
-  Both options start The Simplistic at 24 health (was 26) and IP Man at 27 (was 23), leave Boss Level at 29 and Soul
-  Shepard at 28 (the owner's wish), and make **Funeral Procession cost 2** (was 3). That one card does the most: Zombie was
-  being run over by the two swarm decks. They differ in how Monkey comes down. 3,000 fresh matches each; nothing is built.
-  A. **The Man Ape starts at 20** (was 22), and the Monkey starter swaps 1 Fat Monkey for a third Gorilla: 46.7% to 51.7%.
-  B. **The Man Ape starts at 18**, and no Monkey card or deck changes: 47.0% to 51.7%.
-  In both, every champion's card is played in 29% to 55% of its deck's matches. The owner felt 20 should be the lowest.
-  Tried and not picked: Fat Monkey at 1/2 (even, but the same card as Chimp), Fat Monkey at 0/3 and Baby Monkey at 0/1
-  (Monkey fell to 46-47%), Lurker at 1/2 and Hungry Corpse at 2/2 (no real help for Zombie).
 
 ## Still to do from earlier rounds
 

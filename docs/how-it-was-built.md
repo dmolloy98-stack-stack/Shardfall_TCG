@@ -509,6 +509,8 @@ all the capabilities; adding another rule means restating all of them again, nev
   and a hand that refills were turned down or put on hold (19 Dec 2026).
 - A champion's card should be played in 20% to 60% of its deck's matches, depending on the deck (26 Dec 2026).
   The owner got there with cheaper champions (27 Dec 2026), not with a champion that arrives by a set turn.
+- Champions' starting health shouldn't differ much, because players read more health as a better champion: Soul
+  Shepard stays at 28, and 20 is the lowest (27 Dec 2026).
 - Shard Sift, a mulligan of up to 2 cards to the bottom of the deck (26 Dec 2026, idea 2 of the weekly
   inspiration study on openings). The opponent's deck and champion are named in the question.
 - Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
@@ -698,4 +700,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-27 (cheaper champions and the balance lab, pull request #117): changes are tried in a lab, not in the game.
+Last checked: 2026-12-27 (cheaper champions, even starter decks and the balance lab, pull request #117): changes are tried in a lab, not in the game.

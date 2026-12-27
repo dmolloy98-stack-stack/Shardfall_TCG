@@ -62,7 +62,7 @@ isn't installed):
 4. **The owner picks.** Give him the choice in cards and health, with the lowest and highest deck.
 
 The owner's limits: champions' starting health shouldn't differ much, because players read more health as a better
-champion; Soul Shepard stays at 28. He is happy with small changes to any card.
+champion; Soul Shepard stays at 28, and 20 is the lowest. He is happy with small changes to any card.
 
 A card's "points of win rate when drawn" is a hint, not proof: it also depends on how well the computer plays the card.
 

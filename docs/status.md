@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 117: **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7).
+Update 117: **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7). The five starter decks are more even. Champions start with a little more or less health: The Simplistic 24 (was 26), The Man Ape 20 (was 22) and IP Man 27 (was 23). Funeral Procession costs 2 (was 3), and the Monkey starter deck swaps a Fat Monkey for a third Gorilla.
 
 **Update 114** (2026-12-26): Shard Sift comes alive: the whole sky opens into the void, drags up the cards you send away, and spits out big shards that crash into your hand with your new cards inside. Tap to skip it. Keep your hand and nothing plays.
 
@@ -13,7 +13,6 @@ Update 117: **Update 117** (2026-12-27): Three champions cost less, so you get t
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
-- **Evening out the decks: option A or B?** (27 Dec) With the cheaper champions (Update 117) the starters win 42% to 60%. Both options start The Simplistic at 24 health (was 26) and IP Man at 27 (was 23), leave Boss Level at 29 and Soul Shepard at 28 (the owner's wish), and make **Funeral Procession cost 2** (was 3). That one card does the most: Zombie was being run over by the two swarm decks. They differ in how Monkey comes down. 3,000 fresh matches each; nothing is built. A. **The Man Ape starts at 20** (was 22), and the Monkey starter swaps 1 Fat Monkey for a third Gorilla: 46.7% to 51.7%. B. **The Man Ape starts at 18**, and no Monkey card or deck changes: 47.0% to 51.7%. In both, every champion's card is played in 29% to 55% of its deck's matches. The owner felt 20 should be the lowest. Tried and not picked: Fat Monkey at 1/2 (even, but the same card as Chimp), Fat Monkey at 0/3 and Baby Monkey at 0/1 (Monkey fell to 46-47%), Lurker at 1/2 and Hungry Corpse at 2/2 (no real help for Zombie).
 
 ## Being built now
 Nothing: no round is open in docs/todo.md.
@@ -31,27 +30,27 @@ Nothing: no round is open in docs/todo.md.
 Measured 2026-12-27 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-simple_starter        59.4%  (95/160)
-monkey_starter        52.5%  (84/160)
-digital_starter       50.0%  (80/160)
-fighter_starter       44.4%  (71/160)
-zombie_starter        43.8%  (70/160)
-First player wins: 50.5%
-Average game: 12.8 turns (both players' turns counted)
-Comebacks: 26.0% of winners were once 8 or more health behind
-Ahead on health halfway through: wins 58.8%
+simple_starter        51.9%  (83/160)
+zombie_starter        51.3%  (82/160)
+monkey_starter        50.0%  (80/160)
+digital_starter       49.4%  (79/160)
+fighter_starter       47.5%  (76/160)
+First player wins: 51.3%
+Average game: 12.9 turns (both players' turns counted)
+Comebacks: 24.8% of winners were once 8 or more health behind
+Ahead on health halfway through: wins 54.6%
 Matches where the champion's card is played (goal 20-60%):
-The Simplistic        38.8%
-The Man Ape           26.9%
-Soul Shepard          57.5%
-IP Man                30.6%
+The Simplistic        36.9%
+The Man Ape           37.5%
+Soul Shepard          56.9%
+IP Man                34.4%
 Boss Level            35.6%
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **54329423**, random games (rand 300) **1670430016**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **-31303054**, random games (rand 300) **1926531169**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
