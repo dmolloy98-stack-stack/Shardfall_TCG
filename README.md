@@ -127,6 +127,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/end-screen.js` | The win, lose and draw screens |
 | `docs/code-map.md` | How the files fit together: diagrams of the big picture, one move's path and the screens, plus where to change things |
 | `docs/play-numbers.md` | A plan for anonymous play numbers (not built, nothing collected): what could be counted, the owner's decisions, a draft privacy note |
+| `docs/playtests.md` | The playtest log: what happened when people played, kept apart from what they thought, and what came of it |
 | `docs/real-phones.md` | How to check the game on real phones (a free device cloud for open-source projects) and a checklist of what to look at |
 | `docs/status.md` | "Shardfall at a glance": version, what's being built, what waits on the owner, numbers, tests, skills. Written by `tools/make-status.js`; read it first |
 | `docs/todo.md` | What is still to do: waiting on the owner, the current round, ideas and what was turned down |
@@ -171,7 +172,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/screen-test.js` | Automatic screen tests: a test browser clicks and drags through the menu, Settings, the Almanac, a match, the campaign, the tutorial and the deck builder, at desktop and phone size: `node tools/screen-test.js`. GitHub runs it on every pull request |
 | `tools/picture-test.js` | Picture comparison: photographs the same scenes from an older version and this one and flags any that look different, with before / after / difference pictures in a `report.html`: `node tools/picture-test.js <older game folder>`. GitHub runs it on every pull request against `main` |
 | `tools/browser-check.js` | Opens the game in a test browser at desktop and phone size, plays a few rounds, saves screenshots and checks the text is readable: `node tools/browser-check.js <folder>` (needs Node.js and Playwright) |
-| `tools/winrates.js` | Plays every starter deck against every other (the decks side by side, using every processor) and prints win rates and game length: `node tools/winrates.js 50`. With `--check` it warns about a deck outside 40–60%; GitHub runs that on every pull request |
+| `tools/winrates.js` | Plays every starter deck against every other (the decks side by side, using every processor) and prints win rates, game length, comebacks, how often each champion's card is played, and cards mostly left in the hand: `node tools/winrates.js 50`. With `--skill` it also shows how much playing well matters. With `--check` it warns about a deck outside 40–60%; GitHub runs that on every pull request |
 | `tools/speed-budget.js` | Speed budget: measures an older version and this one side by side on a slowed processor (loading, starting a match, redrawing, the computer's turn, download size) and warns if this one is more than 15% slower: `node tools/speed-budget.js <older game folder>`. GitHub runs it on every pull request against `main` |
 | `tools/speed-check.js` | Measures how smoothly the game runs on a slowed-down computer (like a phone), with Heavy effects on and off: `node tools/speed-check.js` |
 | `tools/readability.js` | Used by the browser check: finds text that is too small, overlapping or cut off |

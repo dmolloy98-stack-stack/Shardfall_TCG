@@ -13,6 +13,11 @@
 // SELFTEST_SPREAD=1 gives every game its own seed, spread over all possible seeds. tools/winrates.js
 // uses it: the usual seeds sit close together and repeat between pairings, which is fine for finding
 // broken rules and for the fingerprints, but gives misleading win rates.
+// SELFTEST_FACTS=<file> also writes one line of JSON per ai game for tools/winrates.js: both healths at
+// the start of every turn, the cards each player played, and the cards left in each hand at the end.
+// SELFTEST_CARELESS=1 makes one side careless, the first player in one game and the second in the next:
+// 4 times in 10 it plays any useful card instead of the best one, or attacks with a random half of its
+// characters. Neither changes the normal games or their fingerprints.
 const fs=require('fs');const dir=process.argv[2];const mode=process.argv[3]||'ai';const N=+process.argv[4]||6;
 eval(require(require('path').join(__dirname, 'rules-code'))(dir, ['champions', 'ai']) + `
 const decks=DATA.deckOrder.filter(id=>DATA.decks[id].isPlayable);
@@ -35,6 +40,13 @@ function check(tag){
 }
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h;};
 const fp=[];
+const FACTS=${JSON.stringify(process.env.SELFTEST_FACTS||'')}, facts=[], CARELESS=${process.env.SELFTEST_CARELESS==='1'};
+let careless=-1;   // the careless side in this game, or -1
+if(CARELESS){
+  const bestPlay=aiPlanSetup, bestAttack=aiPlanAttack;
+  aiPlanSetup=()=>{ if(S.active!==careless||rnd()>=0.4) return bestPlay(); const o=aiSetupActions(); return o.length?pick(o):null; };
+  aiPlanAttack=()=>{ if(S.active!==careless||rnd()>=0.4) return bestAttack(); const l=active().field.chars.filter(canAttack).filter(()=>rnd()<0.5).map(c=>({uid:c.uid})); return l.length?l:null; };
+}
 // Every finished game is also written down as a move list (see "The front door for moves" in
 // js/engine.js), turned into text and back, and replayed from the start. The replay must end in
 // exactly the same position, or the move list is missing something.
@@ -47,11 +59,13 @@ function replayCheck(tag){
 if("${mode}"==="ai"){
   for(const a of decks)for(const b of decks)for(let g=0;g<${N};g++){ if(${JSON.stringify(process.env.SELFTEST_DECK||'')}&&a!==${JSON.stringify(process.env.SELFTEST_DECK||'')}) continue;
     const seed=SPREAD?Math.imul(1+(g*decks.length+decks.indexOf(a))*decks.length+decks.indexOf(b),2654435761)>>>0:1000+g*7+decks.indexOf(a)*100+decks.indexOf(b)*10;
-    const fullLog=[]; listeners=[]; onGameEvent((t,d)=>{ if(t==="log") fullLog.push(d.msg); });
+    const fullLog=[], played=[{},{}], healths=[]; listeners=[]; onGameEvent((t,d)=>{ if(t==="log") fullLog.push(d.msg); if(t==="play"&&d.card) played[d.player][d.card.id]=1; });
+    if(CARELESS){ careless=g%2; seedR=seed%2147483646+1; }
     newGame({deckId:a,opponentDeckId:b,mode:'ai',seed}); S.players[0].isAI=true;
-    let steps=0; try{ while(!S.over&&steps<6000){aiStep();steps++;check(a+" v "+b+" seed "+seed);} }catch(e){ note("CRASH "+e.message,a+" v "+b+" seed "+seed+" "+(e.stack||"").split("\\n")[1]); }
+    let steps=0; try{ while(!S.over&&steps<6000){if(FACTS&&healths.length<S.round) healths.push(S.players.map(p=>p.health)); aiStep();steps++;check(a+" v "+b+" seed "+seed);} }catch(e){ note("CRASH "+e.message,a+" v "+b+" seed "+seed+" "+(e.stack||"").split("\\n")[1]); }
     if(!S.over) note("game never ended",a+" v "+b+" seed "+seed);
     fp.push([a,b,seed,S.winner,S.round,S.players[0].health,S.players[1].health,steps,hash(fullLog.join("|"))].join(","));
+    if(FACTS) facts.push(JSON.stringify({a,b,winner:S.winner,careless,healths,played:played.map(Object.keys),left:S.players.map(p=>p.hand.map(c=>c.id))}));
     replayCheck(a+" v "+b+" seed "+seed);
   }
 } else {
@@ -96,4 +110,5 @@ if("${mode}"==="ai"){
 const keys=Object.keys(problems);
 console.log(JSON.stringify({games:fp.length,fingerprint:hash(fp.join(";")),problems:Object.fromEntries(keys.map(k=>[k+" x"+problems[k].n,problems[k].slice(0,2)]))},null,1));
 if(process.argv[5]) fs.writeFileSync(process.argv[5],fp.join("\\n"));
+if(FACTS) fs.writeFileSync(FACTS,facts.join("\\n"));
 `);
