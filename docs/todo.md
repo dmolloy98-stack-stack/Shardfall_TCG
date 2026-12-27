@@ -16,6 +16,21 @@ them; nothing is lost while they wait.
   players first or count by default, which numbers to count, and who sees them; plus the draft
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
+- **Champions played more often: which rule?** (26 Dec) The owner's goal is a champion's card played in 20% to
+  60% of its deck's matches, depending on the deck. Today three are below it. Tested in copies, 1,000 fresh
+  computer matches each; nothing is built. Both choices reach the goal for every champion:
+  A. **A champion arrives by a set turn:** if it hasn't come by its player's turn 5, that turn's draw is the
+  champion (no extra card). Only for The Simplistic, The Man Ape and Boss Level, and The Man Ape costs 6 (was 7).
+  Played in: The Simplistic 30%, The Man Ape 31%, Soul Shepard 58%, IP Man 33%, Boss Level 35%.
+  B. **Cheaper champions:** The Simplistic 6 (was 8), The Man Ape 5 (was 7), Boss Level 5 (was 7). Played in 30%,
+  37%, 57%, 32% and 37%, in the same order.
+  Today: 15%, 12%, 58%, 33% and 19%. Not good enough: turn 5 for all five (Soul Shepard 94%), and a champion that
+  gets 1 cheaper each turn it waits in the hand (Soul Shepard 64%, and the Digital deck fell to 29% wins); those
+  two had 400 matches each.
+- **Monkey is stronger and Fighter weaker than the notes say.** (26 Dec) `tools/winrates.js` always plays the same
+  matches, and on those the starters win 46% to 54%. On 1,400 fresh ones: Monkey 61%, Simple 56%, Digital 47%,
+  Zombie 47%, Fighter 39%. A and B above both push Monkey up a little more (63% and 65%). The owner decides whether
+  to even them out; the champions' starting health is the usual first try.
 
 ## Still to do from earlier rounds
 
