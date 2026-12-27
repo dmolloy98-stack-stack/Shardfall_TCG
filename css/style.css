@@ -1908,6 +1908,10 @@ html.intro-on .menu-inner { visibility: hidden; }
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%);
   }
   .chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 40px; transform: translate(-50%, -50%); }
+  /* The "Update N · What's new" line on a landscape phone is only 16 px tall (it has to fit under the menu buttons).
+     Its thumb-sized area reaches 6 px up (half the gap to the buttons above, so it never covers them) and down to the menu's edge (about 32 px in all). */
+  .menu-version { position: relative; }
+  .menu-version::after { content: ""; position: absolute; left: 50%; top: -6px; width: max(100%, 44px); height: 44px; transform: translateX(-50%); }
   /* The small Close button in card, graveyard and champion windows is 38 px tall: the same thumb-sized area. */
   #modal .btn-small { position: relative; }
   #modal .btn-small::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }

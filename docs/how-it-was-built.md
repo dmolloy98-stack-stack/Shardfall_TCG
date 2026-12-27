@@ -689,4 +689,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-26 (balance checks and the playtest log, pull request #115): facts are measured beside the fingerprint, never in it.
+Last checked: 2026-12-27 (the "What's new" line gets a thumb-sized tap area, daily run): nothing new to write down, it reuses the invisible tap-area pattern in "bigger touch areas" in css/style.css.
