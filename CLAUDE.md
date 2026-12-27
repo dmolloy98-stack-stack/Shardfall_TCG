@@ -69,6 +69,22 @@ builds it, tests it, and explains it.
 - New script files go in `GAME_SCRIPTS` in `js/data.js` (order matters, `js/boot.js` last) and
   the README file table.
 
+## Lesson cards (from Shardfall's own history)
+
+The full cards, with their evidence, are in `docs/lesson-cards.md`. Skip a card when its "Do not use
+when" fits.
+
+- **Fix the whole family.** After fixing a tap, Back, Escape or drag bug, try the same bug on every
+  other screen, window and button that works the same way. Fix the ones the same small change covers;
+  list the rest in `docs/todo.md`.
+- **Fullest case, smallest phone.** Before saying a screen works, fill it (a full hand, a crowded
+  table, the longest words) at the smallest phone size, sideways and upright, and tap where the
+  player sees each thing.
+- **Shaky test, real cause.** When a test fails only sometimes, find what the timing or the deal
+  changed before touching the test. Ask first whether a fast player could hit the same thing.
+- **Win numbers last.** Give the owner win rates only from matches not used for tuning, at least
+  1,000 for each version, with the match count and the lowest and highest deck.
+
 ## Code map
 
 `docs/code-map.md` shows how the files fit together. Update it when files are added, split or

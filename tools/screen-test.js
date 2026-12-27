@@ -1026,6 +1026,17 @@ const PHONE_TESTS = [
       expect(await pg.evaluate(() => { const s = document.querySelector('.mo-strip').getBoundingClientRect(); return [...document.querySelectorAll('.mo-words > *')].every(e => { const r = e.getBoundingClientRect(); return r.top >= s.top && r.bottom <= s.bottom && r.right <= s.right; }); }), `${id}: some words do not fit in the band`);
     }
   }],
+  ['phone: the "What\'s new" line under the menu buttons can be hit just above and below its edge (thumb-sized area) without covering the buttons above', async ({ pg }) => {
+    const res = await pg.evaluate(() => {
+      const el = document.getElementById('btn-version'), r = el.getBoundingClientRect(), x = r.x + r.width / 2, at = dy => document.elementFromPoint(x, r.y + dy);
+      const above = at(-14), up = at(-4), low = at(22);
+      return { lowHits: !!low && el.contains(low), upHits: !!up && el.contains(up), aboveSteals: !!above && el.contains(above), h: r.height };
+    });
+    expect(res.lowHits && res.upHits, 'a tap just above or below the What\'s new line misses it (line is ' + Math.round(res.h) + ' px tall)');
+    expect(!res.aboveSteals, 'the What\'s new line takes taps meant for the buttons just above it');
+    await pg.tap('#btn-version');
+    await pg.waitForSelector('.whats-new li');
+  }],
   ['phone: the whole opening hand and Done fit in the Shard Sift window, sideways and upright', async ({ pg }) => {
     await pg.click('#door-quick');
     await pg.click('[data-deck="simple_starter"]');

@@ -13,7 +13,7 @@ Update 117: **Update 117** (2026-12-27): Three champions cost less, so you get t
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
 - **Anonymous play numbers** (round two, step 11). Three decisions in `docs/play-numbers.md`: ask players first or count by default, which numbers to count, and who sees them; plus the draft privacy note to reword. Also needs the Firebase project (the same one as Play a Friend). Nothing is collected until then.
-- **Champion health, to even out the decks: package 1 or 2?** (27 Dec) The cheaper champions (Update 117, the owner's pick) reach his goal of 20% to 60%, but push Monkey to about 65% wins. Both packages start The Simplistic at 24 health (was 26), The Man Ape at 18 (was 22) and IP Man at 28 (was 23). Boss Level keeps 29. Tested in copies, 1,000 fresh computer matches each; nothing is built. 1. **Soul Shepard stays at 5 mana**, with 30 health (was 28). The starters win 47% to 54%. Played in: The Simplistic 32%, The Man Ape 32%, Soul Shepard 56%, IP Man 36%, Boss Level 31%. 2. **Soul Shepard costs 6**, with 35 health. The starters win 48% to 53%. Played in 33%, 33%, 39%, 35% and 32%, in the same order. Not good enough (500 matches each): Soul Shepard at 6 or 7 mana with nothing to make up for it (the Zombie deck fell to 34% and 31% wins).
+- **Evening out the decks: the plan to confirm.** (27 Dec) The cheaper champions (Update 117, the owner's pick) reach his goal of 20% to 60%, but push Monkey to about 65% wins. The owner's answer on health: **Soul Shepard stays at 28, The Man Ape can be 18, and nobody should look much stronger than the rest**, because players read more health as a better champion. So Soul Shepard at 30 or 35 is off the table. He asked for more and smarter balancing matches, and to confirm the plan before anything is run. What is known so far, with the cheaper champions: The Simplistic 25, The Man Ape 18, IP Man 27, Boss Level 29 and Soul Shepard 28 gave Simple 60%, Digital 53%, Monkey 51%, Fighter 46% and Zombie 41% (only 500 matches). Soul Shepard at 6 or 7 mana drops the Zombie deck to 34% and 31%.
 - **The win-rate tool always plays the same matches.** (26 Dec) On those, before Update 117, the starters won 46% to 54%. On 1,400 fresh ones it was Monkey 61%, Simple 56%, Digital 47%, Zombie 47%, Fighter 39%. Measure a change on fresh matches before trusting it.
 
 ## Being built now
@@ -85,6 +85,7 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 - `docs/code-map.md`
 - `docs/done.md`
 - `docs/how-it-was-built.md`
+- `docs/lesson-cards.md`
 - `docs/line-art.md`
 - `docs/look.md`
 - `docs/online-play.md`
