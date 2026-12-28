@@ -156,7 +156,10 @@ add each new deck idea here as a `###` heading.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
 - **His world (owner, 28 Dec 2026):** a new one where the elements are everything, in the spirit of the movie
-  Elemental or Avatar: The Last Airbender (not a copy of either). Its name and details are not decided.
+  Elemental or Avatar: The Last Airbender (not a copy of either). He picked a mix of two ideas: a crowded city where the
+  element folk live on top of each other and barely get along, and a balance of elements that holds the world
+  up, with one of them fading. The classic four elements lead, but there are others. The name is not decided:
+  he likes the sound of Aether, but it must be new and not found in other games.
 - **The cards:** a later project (owner, 28 Dec 2026). Claude's first ideas were set aside, not picked.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
