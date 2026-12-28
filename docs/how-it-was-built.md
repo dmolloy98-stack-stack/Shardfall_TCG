@@ -563,7 +563,8 @@ all the capabilities; adding another rule means restating all of them again, nev
   card (`payDraw()`, `pay_draw_cost`) uses mana that would be lost, so win rates hardly move. The button stays in
   its place all through Setup and only dims: on a phone, buttons that come and go move the others under a thumb.
 
-- The Scree (27 Dec 2026): every one of them except Milktooth has Infest, Cairn starts at 20 health, and its
+- The Scree (27 Dec 2026): every one of them except Milktooth has Infest, a Milktooth bites for 1 (2 was way too
+  powerful when the owner played it), Cairn starts at 28 health, and its
   ability levels up on 5 Milktooths at once (counting 8 dead Scree, the first idea, almost never happened).
 
 ## Traps already fallen into

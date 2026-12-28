@@ -19,7 +19,7 @@ const turnTo = i => { for (let k = 0; k < 4; k++) { if (S.active === i && S.phas
   const ally = put(b, 'simple_farmer');
   ok('it is not one of their characters', crewOf(b).length === 1 && !canBlock(m) && canBlock(ally));
   const h = b.health; a.health = 10; turnTo(1);
-  ok('it deals 2 at the start of their turn, and Drain heals its player 2', b.health === h - 2 && a.health === 12, b.health + ' ' + a.health);
+  ok('it deals 1 at the start of their turn, and Drain heals its player 1', b.health === h - 1 && a.health === 11, b.health + ' ' + a.health);
   move('draw'); S.pending = null;
   const sword = give(b, 'sword');
   ok('they cannot equip it', move('play', sword.uid, { target: { uid: m.uid } }) === false);
@@ -46,7 +46,7 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
 { const [a, b] = start(), k = put(a, 'skullbreacher'); infest(b, 5);
   ok('Skullbreacher: +1 Attack for every 2 Milktooths', stats(k).a === 5, stats(k).a);
   const h = b.health; const s = give(a, 'shrillthroat'); move('play', s.uid);
-  ok('Shrillthroat: 3 Milktooths bite right away', b.health === h - 6, h - b.health);
+  ok('Shrillthroat: 3 Milktooths bite right away', b.health === h - 3, h - b.health);
   const n = a.hand.length, d = give(a, 'picking_bones'); move('play', d.uid);
   ok('Picking Bones: a card for every 2', a.hand.length === n + 2, a.hand.length);
   infest(b, 7); a.hand.length = 0; const e = give(a, 'picking_bones'); move('play', e.uid);
@@ -72,7 +72,7 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
   ok("Death's Grasp: no coming back", !a.field.chars.includes(d)); }
 
 { const [a, b] = start(true);
-  ok('Cairn starts at 20 health', a.maxHealth === 20);
+  ok('Cairn starts at 28 health', a.maxHealth === 28);
   const x = put(a, 'rawjaw'), y = put(a, 'rawjaw'); destroyCharacter(x);
   ok('Dinner Bell: the first death each turn leaves 1 extra', pestsOn(b).length === 2);
   destroyCharacter(y); ok('... only the first', pestsOn(b).length === 3 && a.champ.level === 1);

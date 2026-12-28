@@ -142,7 +142,8 @@ add each new deck idea here as a `###` heading.
 - Cairn still throws the plain attack on the pop-up table. Every other champion has its own: needs an idea.
 - Older bug found on the way: on the smallest upright phones (375 wide) the Almanac's Champions tab is a
   little wider than the screen, so you have to slide it sideways.
-- Its win rate at 20 health has not been measured (the owner said no need yet).
+- Milktooths bit for 2 until the owner played it: way too powerful. They now bite for 1, and Cairn starts at 28
+  instead of 20 (27 Dec 2026). The computer wins 44.8% of 1,000 fresh matches with it, a little on the weak side.
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 

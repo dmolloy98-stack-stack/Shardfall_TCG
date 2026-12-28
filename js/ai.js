@@ -38,7 +38,7 @@ const MANA_WORTH = 9;     // what 1 more maximum mana is worth to the computer a
 const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
 // A Milktooth is worth this much to the player it belongs to, and costs the one it stands with as much.
-const PEST_WORTH = 3, NEST_WORTH = 5, STITCH_WORTH = 0.8;
+const PEST_WORTH = 2, NEST_WORTH = 3.5, STITCH_WORTH = 0.8;
 const infestsEachTurn = a => !!CARD_FX[a.id]?.endTurn?.steps.some(s => s.name === "infest");   // The Weeping Nest
 function charValue(c) {
   if (!c) return 0;

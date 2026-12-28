@@ -42,6 +42,13 @@ The entries up to 26 Dec 2026 were put together from notes already in the projec
 `docs/how-it-was-built.md`, `docs/look.md` and the change history). The notes didn't always say which device
 or how many matches, so the entries don't either.
 
+## 2026-12-27 · the owner · the Scree deck (preview copy)
+
+**What they said**
+- "Way too powerful": put the Milktooths' Drain back to 1, and let Cairn start above 20 health.
+
+**What came of it:** Milktooths bite for 1 instead of 2, and Cairn starts at 28 health (pull request 119).
+
 ## 2026-12-26 · the owner · after a couple of games
 
 **What they said**
