@@ -44,6 +44,7 @@ Five fixes in December.
 - **Lesson:** Four were test problems, but one was a real bug that ignored players' first taps.
 - **Evidence:** the real bug (`87e11be`); test problems (`f157b29`, where 41 tests got stuck, `35e16ae`,
   `5d7e88b`, `d8b3710`)
+  Again on 28 Dec (pull request 120): a tap lost on a trembling card, on the pop-up table.
 - **Trigger:** flaky, now and then, timeout, only on GitHub
 - **Do not use when:** the test fails every time.
 

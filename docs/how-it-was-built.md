@@ -573,6 +573,9 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **Don't animate a tilted card.** On the pop-up table the card is tilted in 3D, and while it trembled ("on the
+  brink") the browser lost taps on it for a few hundredths of a second. Move the figure, never the card's `.shape`
+  (28 Dec 2026; a screen test failed about one time in fifteen, and it was a real lost tap).
 - **Hitting a table one row at a time.** Damage to everything finished the first player's row before touching the
   second's, so a Milktooth left by a dying Scree was hit or not depending on who went first. Damage everyone
   first (`hurtCharacter`), then see who falls (`settleDamage`), and test from both seats (27 Dec 2026).
@@ -715,4 +718,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-28 (Cairn's own attack, pull request #120): nothing new; upright play is turned down.
+Last checked: 2026-12-28 (Cairn's own attack, pull request #120): don't animate a tilted card; upright play is turned down.

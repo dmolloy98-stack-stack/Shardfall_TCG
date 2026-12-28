@@ -2574,6 +2574,7 @@ html.light-fx .field-card.stands .pop-fig card-art { animation: pop-up 0.62s var
 .crowd:not(.big) > .card.pop.up .equip-count { display: grid; }
 #stage.popup .field-card.crowd .fight-badge { top: auto; bottom: calc(64px * var(--k, 1)); font-size: max(11px, calc(17px * var(--k, 1))); letter-spacing: -0.02em; padding: 1px 4px; border-width: 1.5px; z-index: 5; }
 .popup .field-card.brink .pop-fig { animation: brink 0.32s linear infinite; }
+.popup .field-card.brink .shape { animation: none; }   /* the tilted card lies still: while it trembled, some taps on it were lost */
 html.light-fx .field-card.brink .pop-fig { animation: none !important; }
 
 /* Attacks (js/popup-attacks.js): a copy of the figure, its feet at the point it is placed at. */

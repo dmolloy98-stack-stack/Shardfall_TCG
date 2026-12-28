@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 120: **Update 120** (2026-12-28): Cairn has an attack of its own on the pop-up table: one long tentacle creeps across, rears up and comes down.
+Update 120: **Update 120** (2026-12-28): Cairn has an attack of its own on the pop-up table: one long tentacle creeps across, rears up and comes down. On the pop-up table, a character one hit from falling no longer misses some of your taps.
 
 **Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Three new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. A Runt can't attack, block or grow. Milktooths on your side? Pay 1 mana to squash one. With Cairn as your champion, healing can take you above your starting health. Cairn waits at the end of the campaign, by a crack in the air.
 
