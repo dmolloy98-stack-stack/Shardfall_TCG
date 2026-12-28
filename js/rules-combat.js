@@ -410,8 +410,8 @@ function afterBattle(p) {
     if (!monkeys.length) continue;
     ask({
       kind: "choose", source: ape, owner: p.idx, title: ape.name,
-      prompt: `Sacrifice a ${faction} to give ${ape.name} +1 to all stats and heal it fully?`,
-      cards: monkeys, pick: 1, options: [{ id: "sacrifice", label: "Sacrifice it" }], resolve: "apeSacrifice", apeUid: ape.uid,
+      prompt: `Which ${faction} dies protecting ${ape.name}? It gets +1 to all stats and heals fully.`,
+      cards: monkeys, pick: 1, options: [{ id: "sacrifice", label: "Protect the boss" }], resolve: "apeSacrifice", apeUid: ape.uid,
     });
   }
 }

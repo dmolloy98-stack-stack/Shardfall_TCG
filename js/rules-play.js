@@ -280,7 +280,7 @@ const CHOICES = {
     const ape = findChar(pd.apeUid)?.c;
     const monkey = picked[0] && findChar(picked[0].uid)?.c;
     if (ape && monkey && monkey !== ape) {
-      log(`${owner.name} sacrifices ${monkey.name} to ${ape.name}.`);
+      log(`${monkey.name} dies protecting ${ape.name}.`);
       destroyCharacter(monkey);
       ape.attack++; ape.health++;
       ape.baseAttack++; ape.baseHealth++;
