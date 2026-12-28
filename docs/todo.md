@@ -40,8 +40,8 @@ once they are settled.
 - **The deck:** a new deck and cards with a Sherlock Holmes style mystery theme, most likely in
   the **Mortal** fracture.
 - **The champion:** named **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective in dark
-  blue and black. His face is covered by a blank white mask with one glowing keyhole, and he carries the
-  only key. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
+  blue and black. His face is covered by a blank white mask with one glowing keyhole, and the only key
+  hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
   Invincible, Hellboy and Zilean (League of Legends), but the design must stay original, not a copy of
   any of them. The owner picked look A of three sketches (`docs/look.md`).
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
