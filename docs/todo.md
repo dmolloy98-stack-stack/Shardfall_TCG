@@ -107,6 +107,8 @@ add each new deck idea here as a `###` heading.
 
 ### A mystery deck (Plot)
 - **The mechanic:** face-down cards that go off when their condition comes true.
+- **The champion:** **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective with a glowing
+  keyhole for a face.
 - **Inspiration:** Sherlock Holmes. The details and open questions are under "New ideas from the
   owner" above.
 
