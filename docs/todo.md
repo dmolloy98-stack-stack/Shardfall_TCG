@@ -142,6 +142,13 @@ add each new deck idea here as a `###` heading.
 - **Flinder's ability, the owner's first thoughts (28 Dec 2026, not fully worked out):** he burns his own cards, so
   they cost more but are more powerful. He burns the enemy's cards to do the same thing, but their cost goes up
   a lot more.
+- **The rules so far (owner, 28 Dec 2026):** a card can only be burned once; burned again, it turns to ash and
+  goes to the graveyard. Passive: every 3rd card drawn is burned. After 10 burned cards the passive upgrades to
+  +4 Attack and +4 Health. A burned enemy card costs +2 mana. Burned spells only cost more, on purpose: a deck
+  with too many spells should be hard to use. The counter is a deck that draws a lot of cards.
+- **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, opening hand
+  included. Burning every 3rd card of his own, Flinder would never reach 10 burns; 4 burns happens in 76% of
+  matches and 5 in 26%. Counting both players' draws, 10 burns happens in 16%, 8 in 64% and 7 in 90%.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
   up a burning shard like a magic trick (the owner chose a shard over a card). The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
