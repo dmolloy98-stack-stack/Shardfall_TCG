@@ -563,8 +563,23 @@ all the capabilities; adding another rule means restating all of them again, nev
   card (`payDraw()`, `pay_draw_cost`) uses mana that would be lost, so win rates hardly move. The button stays in
   its place all through Setup and only dims: on a phone, buttons that come and go move the others under a thumb.
 
+- The Scree (27 Dec 2026): every one of them except Milktooth has Infest, a Milktooth bites for 1 (2 was way too
+  powerful when the owner played it), Cairn starts at 26 health, and its
+  ability levels up on 5 Milktooths at once (counting 8 dead Scree, the first idea, almost never happened).
+- Runt (27 Dec 2026): can't attack or block, and never above its printed Attack and Health. It is read from the
+  printed card as well as the live skills, because disabling a Runt would otherwise make it stronger.
+- Healing can take Cairn's player above their starting health, with no limit (27 Dec 2026): the `overheal` entry in
+  `js/rules-champions.js`. Nobody else can.
+
 ## Traps already fallen into
 
+- **Hitting a table one row at a time.** Damage to everything finished the first player's row before touching the
+  second's, so a Milktooth left by a dying Scree was hit or not depending on who went first. Damage everyone
+  first (`hurtCharacter`), then see who falls (`settleDamage`), and test from both seats (27 Dec 2026).
+- **A character on the wrong side.** A Milktooth sits in its host's row but works for the other player, so
+  "everyone in `p.field.chars`" is no longer "p's characters". Use `crewOf(p)` for a player's own characters,
+  `pestsOn(p)` for the Milktooths on them and `masterOf(c)` for who it works for (`js/rules-infest.js`).
+  New rules, counts and computer-play code must pick one of these on purpose (27 Dec 2026).
 - **A simulation that reads the live files.** A long test of rule ideas ran while the rules were being changed,
   and its later matches used the new rules too. Run it on a frozen copy (`git archive HEAD`) (24 Dec 2026).
 - **Two big messages in one place hide each other.** Claiming the big shard showed a banner and a callout at
@@ -700,4 +715,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-27 (cheaper champions, even starter decks and the balance lab, pull request #117): changes are tried in a lab, not in the game.
+Last checked: 2026-12-27 (the Scree deck, pull request #119): characters that sit on the enemy's side.

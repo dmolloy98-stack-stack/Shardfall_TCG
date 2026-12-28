@@ -31,7 +31,7 @@ function setPlacing(c) {
   const p = active();
   if (c.type === "Character") st.classList.add("placing-char");
   if ((c.type === "Area" || c.type === "Equipment") && backlineCount(p) < RULES.maxBackline) st.classList.add("placing-back");
-  if (c.type === "Equipment" && p.field.chars.length) st.classList.add("placing-equip");
+  if (c.type === "Equipment" && crewOf(p).length) st.classList.add("placing-equip");
 }
 function handMove(e) {
   if (!drag || e.pointerId !== drag.pointerId) return;
@@ -87,7 +87,7 @@ function handUp(e) {
   if (c.type === "Equipment") {
     if (charEl) act(() => move("play", c.uid, { target: { uid: Number(charEl.dataset.uid) } }));
     else if (inBackRow(pt)) act(() => move("play", c.uid, { toField: true }));
-    else if (pt.y < L.hand.line && active().field.chars.length) { U.armed = { uid: c.uid, from: "hand" }; render(); }
+    else if (pt.y < L.hand.line && crewOf(active()).length) { U.armed = { uid: c.uid, from: "hand" }; render(); }
     else render();
   } else if (pt.y < L.hand.line) act(() => move("play", c.uid));
   else render();
@@ -134,6 +134,7 @@ $("#board").addEventListener("click", e => {
   if (a === "attackclear") { resetBattlePicks(); render(); return; }
   if (a === "blockdone") { sendBlocks(); return; }
   if (a === "blade") { if (human) { U.selected = null; act(() => move("blade", uid)); } return; }
+  if (a === "squash") { if (human) { U.selected = null; act(() => move("squash", uid)); } return; }
   if (a === "char") return clickChar(uid);
   if (a === "token") { if (human) act(() => move("token")); return; }
   if (a === "paydraw") { if (human && !drag) { U.selected = null; act(() => move("payDraw")); } return; }

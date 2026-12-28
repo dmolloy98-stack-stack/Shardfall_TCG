@@ -42,6 +42,7 @@ const RULES = {
   rallyBonus: DATA.rules.rally_bonus ?? 1,
   manaToken: DATA.rules.mana_token ?? 1,
   payDrawCost: DATA.rules.pay_draw_cost ?? 0,   // mana for an extra card, once a turn; 0 = off
+  squashCost: DATA.rules.squash_cost ?? 1,   // mana to destroy a Milktooth on your side
   siftMax: DATA.rules.sift_max ?? 0,   // Shard Sift: opening cards a player may send back at the start of their first turn; 0 = off
 };
 const BACKLINE = () => DATA.text("zone_backline", "Backline");
@@ -105,6 +106,7 @@ const MOVES = {
   block: pairs => chooseBlocks(pairs || []),          // [[blockerUid, attackerUid], ...]
   fight: () => fightStep(),                           // the next fight of an attack played one at a time
   blade: uid => useBlade(uid),
+  squash: uid => squash(uid),                         // pay to destroy a Milktooth on your side (js/rules-infest.js)
   target: t => chooseTarget(t),
   cancel: () => cancelPending(),
   choose: (picks, option) => resolveChoice(picks || [], option ?? null),
@@ -171,6 +173,12 @@ function replayMatch(rec) {
 // Helpers
 // ---------------------------------------------------------------------------
 const hasSkill = (c, n) => (c.skills || []).includes(n);   // printed on the card, or given for good
+// Runt: can't attack or block, and its Attack and Health never go above what its card says. Read from the
+// card too, so disabling a Runt doesn't let it fight or grow.
+const isRunt = c => hasSkill(c, "Runt") || !!DATA.cardsById[c.id]?.skills?.includes("Runt");
+const runtMax = c => DATA.cardsById[c.id] || { attack: c.baseAttack, health: c.baseHealth };
+// Forget any health a Runt was given, before it takes damage, so extra health can't soak a hit.
+function trimRunt(c) { if (isRunt(c)) c.currentHealth = Math.min(c.currentHealth, runtMax(c).health); }
 // A skill a character has right now: its own, or one given while it lasts by equipment it holds or
 // an aura on its side (grantsSkill in js/effects.js). Every skill that is checked during play (Swift,
 // Parry, Protected, Pierce, Cloak, Challenge, Tower, Overwhelm, Flash) asks this, so a new card can
@@ -307,7 +315,7 @@ function offerCounter(held) {
 // Carry out a character or spell that was played and not countered.
 function finishPlay(held) {
   const p = S.players[held.owner], c = held.card, fx = effectFor(c) || EFFECTS[c.id];
-  if (c.type === "Character") { putOnField(c, p); return; }
+  if (c.type === "Character") { putOnField(c, isPest(c) ? foeOf(p) : p); return; }
   if (!held.target) { if (fx?.now) fx.now({ card: c, owner: p, spell: true }); return; }
   const t = held.target.isPlayer ? held.target : (held.target.area ? findArea(held.target.uid) : findChar(held.target.uid))?.c;
   if (!t) return;   // the target left the table while the answer was awaited
@@ -331,6 +339,7 @@ function equipBonuses(c) {
 // (eachStatSource calls part(kind, attack, health) for each one without building a list, since
 // rawStats runs thousands of times while the computer thinks.)
 function eachStatSource(c, part) {
+  if (isRunt(c)) { const m = runtMax(c); part("card", Math.min(c.attack, m.attack), Math.min(c.currentHealth, m.health)); return; }   // no bonus counts
   const p = ownerOf(c);
   const lord = lordBonusOf(c);
   // A lord's faction's equipment is boosted too. Its own health is already in currentHealth, so the bonus is added here.
@@ -461,7 +470,8 @@ function initBattlefieldCharacter(c, p) {
 
   runHook(c, "enter", { owner: p });
   updateRally(p);
-  alliesNotice(p, c, "allyEnters");
+  if (!isPest(c)) alliesNotice(p, c, "allyEnters");   // a Milktooth joins nobody's side: it only stands there
+  else champHook(foeOf(p), "nest");   // Dinner Bell counts them
   triggerSignal(c, p);
   triggerPeek(c, p);
 }
@@ -487,15 +497,15 @@ function equipmentEntered(p) {
 //   now(ctx)                                  (run immediately, no target)
 // ctx = { card, owner, spell }
 // ---------------------------------------------------------------------------
-// Damage to everything on the table at once (Fire Storm, Flame Surge, Zombombadier). Both players are
-// hit before anyone is checked for 0 health, so when both fall it is a draw (the owner's rule, 29 Nov
-// 2026). Before, the first player's fall ended the match at once: the second player always won and
-// never took the damage.
+// Damage to everything on the table at once (Fire Storm, Flame Surge, Zombombadier). Everyone is hit before
+// anyone falls, so it doesn't matter who went first: a Milktooth a dying Scree leaves behind isn't hit, and
+// Cairn can't eat Milktooths the same spell is killing (27 Dec 2026). Both players are hit before anyone is
+// checked for 0 health, so when both fall it is a draw (the owner's rule, 29 Nov 2026).
 function damageEverything(n, spare = null) {   // spare: a character left out (Zombombadier itself)
-  for (const q of S.players) {
-    for (const x of q.field.chars.filter(x => x !== spare)) dealDamageToCharacter(x, n);
-    dealDamageToPlayer(q, n, null, true);
-  }
+  const hit = S.players.flatMap(q => q.field.chars).filter(c => c !== spare);
+  const hurt = hit.filter(c => hurtCharacter(c, n));
+  for (const c of hurt) if (ownerOf(c).field.chars.includes(c)) settleDamage(c);
+  for (const q of S.players) dealDamageToPlayer(q, n, null, true);
   checkHealthWin();
 }
 
@@ -534,7 +544,7 @@ function triggerPeek(c, owner) {
 function validTargets(fx, ctx) {
   const cursed = c => ctx.spell && !isBuff(fx) && shieldedFromCurses(c);
   if (fx.target === "area") return S.players.flatMap(p => p.field.areas).filter(a => !cursed(a));
-  const chars = allChars().filter(c => !(ctx.spell && skillNow(c, "Cloak")) && !cursed(c) && !(c === ctx.card && fx.intent !== "help") && (!fx.filter || fx.filter(c, ctx)));
+  const chars = allChars().filter(c => !(ctx.spell && skillNow(c, "Cloak")) && !cursed(c) && !(fx.intent === "steal" && isPest(c)) && !(c === ctx.card && fx.intent !== "help") && (!fx.filter || fx.filter(c, ctx)));
   if (fx.target === "charOrPlayer") return [...chars, ...S.players.filter(p => !fx.players || fx.players(p.idx, ctx)).map(p => ({ isPlayer: true, idx: p.idx }))];
   return chars;
 }

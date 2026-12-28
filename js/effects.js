@@ -24,6 +24,7 @@ const WHEN = {
   attack: { says: "When it attacks", desc: "When the character attacks" },
   hurt: { says: "When it takes damage and survives", desc: "When the character takes damage and survives" },
   reanimate: { says: "When it comes back through Reanimate", desc: "When the character comes back through Reanimate" },
+  unblocked: { says: "When it attacks the player and nobody blocks it", desc: "When the character's attack on the player isn't blocked, after the damage" },
   allyLevelUp: { says: "When another of its owner's characters levels up", desc: "When another of its owner's characters levels up" },
   gearEnters: { says: "When equipment enters its owner's field", desc: "When equipment enters its owner's field" },
   allyEnters: { says: "When another character enters its owner's field", desc: "When another character enters its owner's field (`that` is the character that entered)" },
@@ -40,6 +41,9 @@ const WHEN = {
 // The rules themselves are in js/engine.js and the js/rules-*.js files; search there for the name in quotes.
 const RULE_WORDS = {
   lord: "<Fracture> <n>: while on the field, that faction's cards get +n, its spells +n, and curses can't target its cards",
+  pest: "<n>: it goes on the enemy's side, isn't theirs to use, and deals n damage to them at the start of their turn (js/rules-infest.js)",
+  brood: "<n>: its Infest puts n Milktooths, not 1",
+  devour: "<n>: instead of dying it eats n Milktooths from the enemy's side and comes back",
   redirect: ": once per turn, the first damage to it or its player goes to an enemy of its player's choice",
   shepherd: "<Kind>: when another card of that faction dies, absorb its stats or return it to hand",
   defend: "<n>: +n to all stats while blocking",
@@ -96,8 +100,8 @@ function selectorFilter(f, where) {
   if (f === "other") return (c, ctx) => c !== ctx.card;
   if (f === "leveler") return c => hasSkill(c, "Level Up");
   if (f === "levels") return c => c.keptLevels > 0;
-  if (f === "enemy") return (c, ctx) => c.owner !== ctx.owner.idx;
-  if (f === "mine") return (c, ctx) => c.owner === ctx.owner.idx;
+  if (f === "enemy") return (c, ctx) => masterOf(c) !== ctx.owner;   // a Milktooth on your side is the enemy's
+  if (f === "mine") return (c, ctx) => masterOf(c) === ctx.owner;
   if (f === "strongest") return null;   // handled after filtering
   if (f === "swift") return c => isSwift(c);
   if (f === "tower") return c => skillNow(c, "Tower");
@@ -127,8 +131,8 @@ function select(sel, ctx) {
     case "target": list = ctx.target ? [ctx.target] : []; break;
     case "that": list = ctx.that ? [ctx.that] : []; break;   // allyEnters and allyDies: who it was
     case "holder": list = ctx.holder ? [ctx.holder] : []; break;
-    case "allies": list = ctx.owner.field.chars.slice(); break;
-    case "enemies": list = foeOf(ctx.owner).field.chars.slice(); break;
+    case "allies": list = crewOf(ctx.owner); break;
+    case "enemies": list = [...crewOf(foeOf(ctx.owner)), ...pestsOn(ctx.owner)]; break;
     case "everyone": list = allChars(); break;
     case "me": return [ctx.owner];
     case "foe": return [foeOf(ctx.owner)];
@@ -145,6 +149,7 @@ function select(sel, ctx) {
 
 // Numbers: whole numbers and these words, joined with + or -:
 //   #allies.Monkey      how many there are       #allies.Monkey>=3   1 if at least 3, else 0
+//   nest                the Milktooths on the enemy's side; nest/2 is half of them, rounded down
 //   boost               The Simplistic's +3 on Simple spells
 //   ripen               1 after Ripen was cast   amount   the damage being redirected (IP Man)
 //   statline            this card's Attack plus Health
@@ -159,6 +164,7 @@ function parseNumber(text, where) {
     }
     let fn;
     if (/^\d+$/.test(body)) { const n = Number(body); fn = () => n; }
+    else if (/^nest(\/\d+)?$/.test(body)) { const by = Number(body.split("/")[1] || 1); fn = ctx => Math.floor(pestsOn(foeOf(ctx.owner)).length / by); }
     else if (body === "boost") fn = ctx => spellBoost(ctx);
     else if (body === "ripen") fn = ctx => (ctx.owner.ripen ? 1 : 0);
     else if (body === "amount") fn = ctx => ctx.amount || 0;
@@ -215,7 +221,7 @@ const ACTIONS = {
   shrink: ["sn", (ctx, who, n) => {   // loses attack and health
     const amt = n(ctx);
     const hit = charsIn(who(ctx));
-    for (const c of hit) { c.attack -= amt; c.currentHealth -= amt; }   // all of them first, then who died
+    for (const c of hit) { trimRunt(c); c.attack -= amt; c.currentHealth -= amt; }   // all of them first, then who died
     for (const c of hit) { emit("charDamage", { uid: c.uid, amount: amt }); checkDeath(c); }
   }],
   setStats: ["snn", (ctx, who, a, h) => { for (const c of charsIn(who(ctx))) { c.attack = a(ctx); c.currentHealth = h(ctx); } }],
@@ -228,6 +234,11 @@ const ACTIONS = {
     for (const a of who(ctx)) { const f = findArea(a.uid); if (f) { f.p.field.areas.splice(f.i, 1); f.p.grave.push(a); log(`${a.name} was destroyed.`); } }
     sweepDeaths();
   }],
+  mend: ["s", (ctx, who) => { for (const c of charsIn(who(ctx))) { const was = c.currentHealth; healFully(c); if (c.currentHealth > was) emit("text", { uid: c.uid, say: "mend", n: c.currentHealth - was }); } }],   // heals all damage
+  // Infest (js/rules-infest.js)
+  infest: ["n", (ctx, n) => infest(foeOf(ctx.owner), n(ctx))],
+  bite: ["n", (ctx, n) => bite(foeOf(ctx.owner), n(ctx))],   // the first n Milktooths over there bite now
+  stitch: ["sn", (ctx, who, n) => { for (const c of charsIn(who(ctx))) c.stitched = { round: S.round, extra: n(ctx) }; }],   // dying this turn, its Infest puts n more
   // skills
   grant: ["sww?", (ctx, who, skill, temp) => {
     for (const c of charsIn(who(ctx))) {
@@ -254,7 +265,7 @@ const ACTIONS = {
   maxMana: ["sn", (ctx, who, n) => {
     for (const p of playersIn(who(ctx))) { const k = n(ctx); p.manaMax = Math.max(0, p.manaMax + k); p.mana = k > 0 ? p.mana + k : Math.min(p.mana, p.manaMax); }
   }],
-  draw: ["sn", (ctx, who, n) => { for (const p of playersIn(who(ctx))) for (let k = n(ctx); k > 0; k--) drawCard(p); }],
+  draw: ["snn?", (ctx, who, n, most) => { for (const p of playersIn(who(ctx))) for (let k = Math.min(n(ctx), most ? most(ctx) : Infinity); k > 0; k--) drawCard(p); }],   // an extra number is the most it draws
   discardHand: ["s", (ctx, who) => { for (const p of playersIn(who(ctx))) while (p.hand.length) p.grave.push(p.hand.pop()); }],
   fetch: ["c", (ctx, id) => { const c = takeFromDeck(ctx.owner, x => x.id === id); if (c) addToHand(ctx.owner, c); }],
   shuffle: ["", ctx => shuffle(ctx.owner.deck)],
@@ -392,7 +403,7 @@ const SCRIPTS = {
     if (!alive.length) return;
     const top = alive.reduce((a, b) => (stats(b).a > stats(a).a ? b : a));
     const drain = top.levelUpCount || 0;
-    for (const c of foeOf(ctx.owner).field.chars) { c.attack -= drain; emit("text", { uid: c.uid, say: "drain", n: drain }); }
+    for (const c of crewOf(foeOf(ctx.owner))) { c.attack -= drain; emit("text", { uid: c.uid, say: "drain", n: drain }); }
   },
 };
 

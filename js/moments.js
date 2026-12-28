@@ -50,7 +50,7 @@ function shardFallMoment() {
 }
 // The shard is claimed: the claimer's world takes over the table (js/rules-shard.js).
 function shardMoment({ player, drawn, extra }) {
-  const p = S.players[player], mine = S.players.filter(isHere).length === 1 && isHere(p), world = DATA.factions[p.faction]?.name || p.faction, table = tableOwner();
+  const p = S.players[player], mine = S.players.filter(isHere).length === 1 && isHere(p), world = groupLabel(p.faction), table = tableOwner();
   bigMoment({ player, mood: "lift", name: table ? T("moment_shard") : "", title: !table ? T("moment_shard") : mine ? T("moment_world") : T("moment_world_other", { world }),
     lines: [table && "⚔ " + momentWords(T("moment_world_prize", { n: RULES.shardWorldAttack }), p), "✦ " + (drawn > 1 ? T("moment_cards", { n: drawn }) : drawn ? T("moment_card") : T("moment_no_card")), extra && "★ " + momentWords(extra, S.players[player])] });
 }

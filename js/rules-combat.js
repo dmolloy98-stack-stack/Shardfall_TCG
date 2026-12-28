@@ -25,16 +25,18 @@ function dealDamageToPlayer(p, amount, source, together = false) {
       amount = half;
     }
   }
+  const before = p.health;
   p.health = Math.max(0, p.health - amount);
   emit("playerDamage", { player: p.idx, amount });
   if (!together) checkHealthWin();
+  drainFor(source, before - p.health);
   champHook(p, "hurt");   // e.g. Boss Phases
 }
 
 function healPlayer(p, amount) {
   if (amount <= 0) return;
   const before = p.health;
-  p.health = Math.max(p.health, Math.min(p.maxHealth, p.health + amount));   // never above the maximum; a heal never lowers it
+  p.health = Math.max(p.health, Math.min(champHook(p, "overheal") ? Infinity : p.maxHealth, p.health + amount));   // never above the maximum (Cairn's player has none); a heal never lowers it
   if (p.health > before) emit("playerHeal", { player: p.idx, amount: p.health - before });   // shows what was really gained
 }
 
@@ -45,7 +47,7 @@ function sendToGraveyard(p, c) {
   const gain = shepard && p.field.chars.includes(c) ? statsAsRead(c) : null;
   const i = p.field.chars.indexOf(c);
   if (i >= 0) p.field.chars.splice(i, 1);
-  p.grave.push(c);
+  (isPest(c) ? foeOf(p) : p).grave.push(c);
   if (i >= 0) {
     // deaths counted by fracture and by tribe, and all together as "Any" (Soul Shepard grows with each)
     for (const k of new Set([...groupsOf(c), ...tribesOf(c), "Any"])) S.died[k] = (S.died[k] || 0) + 1;
@@ -54,7 +56,8 @@ function sendToGraveyard(p, c) {
   updateRally(p);
   emit("death", { uid: c.uid, group: c.group });
   log(`${c.name} was destroyed.`);
-  if (i >= 0) alliesNotice(p, c, "allyDies");
+  if (i >= 0 && !isPest(c)) alliesNotice(p, c, "allyDies");
+  if (i >= 0) infestOnDeath(c, p);
   if (gain) {
     ask({
       kind: "choose", source: shepard, owner: p.idx, title: shepard.name,
@@ -71,6 +74,7 @@ function checkDeath(c) {
   if (rawStats(c).h > 0) return;
   const p = ownerOf(c);
   if (!p.field.chars.includes(c)) return;
+  if (devour(c, p)) return;   // Cairn eats Milktooths instead of dying
   // Reanimate brings the character back with its own printed stats. Health it had from
   // equipment is not restored (the equipment stays on and still adds its attack).
   if (hasSkill(c, "Reanimate") && !c.reanimated) {
@@ -85,14 +89,21 @@ function checkDeath(c) {
   } else sendToGraveyard(p, c);
 }
 
-function dealDamageToCharacter(c, amount) {
-  if (!c || amount <= 0) return;
-  if (cardRule(c, "redirect") && c.redirectRound !== S.round && ownerOf(c).field.chars.includes(c)) { redirectDamage(c, amount); return; }
+// Damage in two halves, so a hit on many can land on all of them before anyone falls (damageEverything).
+// hurtCharacter returns false when the damage went somewhere else (IP Man).
+function hurtCharacter(c, amount) {
+  if (!c || amount <= 0) return false;
+  if (cardRule(c, "redirect") && c.redirectRound !== S.round && ownerOf(c).field.chars.includes(c)) { redirectDamage(c, amount); return false; }
+  trimRunt(c);
   c.currentHealth -= amount;
   emit("charDamage", { uid: c.uid, amount });
+  return true;
+}
+function settleDamage(c) {
   if (rawStats(c).h <= 0) checkDeath(c);
   else runHook(c, "hurt", { owner: ownerOf(c) });
 }
+function dealDamageToCharacter(c, amount) { if (hurtCharacter(c, amount)) settleDamage(c); }
 
 // "rule: redirect" (IP Man): once per turn, the first damage that would hit this character or
 // its player goes to an enemy character or the enemy player instead. Its player picks which.
@@ -154,12 +165,14 @@ function deckOut(p) {
 // enemy a Challenge attacker pulled in, or null.
 function canAttack(c) {
   return S.phase === PHASE.BATTLE && !S.over && !S.pending && !S.combat && c.owner === S.active && !c.hasAttacked
-    && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
+    && !isPest(c) && !isRunt(c) && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
 }
 // Has this turn's attack already been made? (One attack a turn.)
 const attackedThisRound = () => S.attackRound === S.round;
 // Can this character block right now (or on the coming enemy attack)? Tired attackers can't.
-const canBlock = c => !c.tired;
+// Can a Challenge attacker pull this enemy in? Not a Milktooth (it isn't theirs) or a Runt (it can't block).
+const canBePulled = c => !isPest(c) && !isRunt(c);
+const canBlock = c => !c.tired && !isPest(c) && !isRunt(c);
 // How many attackers one blocker may block: a Tower blocks two.
 const blockLimit = c => (skillNow(c, "Tower") ? 2 : 1);
 
@@ -181,7 +194,7 @@ function declareAttack(attackers) {
       if (!skillNow(a, "Challenge")) return false;
       const e = defender.field.chars.find(c => c.uid === x.pull);
       // An enemy can be pulled in only as many times as it can block (a Tower: twice).
-      if (!e || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
+      if (!e || !canBePulled(e) || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
       pull = x.pull;
     }
     list.push({ uid, at, pull });
@@ -286,7 +299,7 @@ function resolveAttacker(x, blocks) {
     if (!blockers.length) {
       const as = stats(a);
       if (x.at === "shard") { if (target === "shard") hitShard(a, as.a); else log(`${a.name} finds the big shard already broken.`); }
-      else { log(`${a.name} hits ${defender.name} for ${as.a}.`); dealDamageToPlayer(defender, as.a, a); }
+      else { log(`${a.name} hits ${defender.name} for ${as.a}.`); dealDamageToPlayer(defender, as.a, a); runHook(a, "unblocked", { owner: p }); }
       return;
     }
     fight(a, blockers, x.at === "shard" ? "shard" : "player");
@@ -316,13 +329,13 @@ function fight(a, blockers, at) {
     const toA = hitters.reduce((n, b) => n + blowOf(b), 0);
     const shares = aStrikes ? shareBlow(a, blockers.filter(alive), shieldOf) : null;
     if (shares) {
-      for (const [b, n] of shares.hits) dealDamageToCharacter(b, Math.max(0, n - shieldOf(b)));
+      for (const [b, n] of shares.hits) { const dealt = Math.max(0, n - shieldOf(b)); dealDamageToCharacter(b, dealt); drainFor(a, dealt); }
       if (shares.left > 0 && skillNow(a, "Overwhelm")) {
         if (at === "shard" && S.shard) hitShard(a, shares.left);
         else dealDamageToPlayer(defender, shares.left, a);
       }
     }
-    if (toA > 0 && alive(a)) dealDamageToCharacter(a, toA);
+    if (toA > 0 && alive(a)) { dealDamageToCharacter(a, toA); for (const b of hitters) drainFor(b, blowOf(b)); }
   };
   if (anySwift) strike(true);
   if (!S.over) strike(false);

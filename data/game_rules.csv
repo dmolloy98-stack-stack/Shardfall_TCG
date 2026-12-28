@@ -29,3 +29,4 @@ mastery_steps,100|300|600|1000|1500,text,"Mastery points a deck needs for each o
 mastery_win,100,number,Mastery points a deck earns for a win against the computer
 mastery_loss,40,number,Mastery points a deck earns for a loss against the computer
 mastery_shard,20,number,Extra mastery points for breaking the big shard in that match
+squash_cost,1,number,"Mana a player pays to squash a Milktooth on their side (Dinner Bell, once leveled up, makes it 2)"

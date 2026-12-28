@@ -16,6 +16,9 @@
 //   hurt(p, ch)         this player just took damage
 //   died(p, c, owner, ch) a character (c, of player index owner) was sent from the field to a graveyard
 //   turnEnd(p, ch)      this player's turn ends (after its end-of-turn abilities)
+//   infestExtra(p, ch)  how many more Milktooths the death of one of this player's characters leaves
+//   nest(p, ch)         a Milktooth was just put on the enemy's side
+//   squashCost(p, ch)   what the enemy pays to squash a Milktooth (undefined: the usual cost)
 //   extraDraws(p, ch)   how many extra cards to draw in the Draw phase
 //   shard(p, ch)        claiming the big shard: do the bonus and return what happened in words
 //   shardText           the shard bonus as the big shard's info window describes it
@@ -82,7 +85,7 @@ const champCount = p => champHook(p, "count") ?? p.champ.n;
 // Chest Thump (The Man Ape): on, while this player has more characters than the opponent. Once it
 // has leveled up it works on both players' turns, not only its own.
 function chestThump(p) {
-  return !!champOf(p, "the_man_ape") && p.field.chars.length > S.players[1 - p.idx].field.chars.length;
+  return !!champOf(p, "the_man_ape") && crewOf(p).length > crewOf(S.players[1 - p.idx]).length;
 }
 
 // Boss Phases (Boss Level): the phase this player's health has reached. 2/3 of the starting
@@ -103,7 +106,7 @@ const CHAMPION_RULES = {
     bonus: (c, p, ch) => (ch.level >= 2 && inGroup(c, "Simple") ? { a: 1, h: 1 } : null),
     count: p => p.manaMax,
     shard(p) {   // back to how it was: every character is fully healed
-      for (const c of p.field.chars) healFully(c);
+      for (const c of crewOf(p)) healFully(c);
       return "all its characters are fully healed";
     },
     shardText: "all your characters are fully healed.",
@@ -117,7 +120,7 @@ const CHAMPION_RULES = {
     attacking(p, a) { if (chestThump(p)) emit("text", { uid: a.uid, say: "chestThump", n: 1 }); },
     status(p) {
       const foe = S.players[1 - p.idx];
-      return { text: `${p.field.chars.length} vs ${foe.field.chars.length}${chestThump(p) ? " · +1 Attack" : ""}`, lit: chestThump(p) };
+      return { text: `${crewOf(p).length} vs ${crewOf(foe).length}${chestThump(p) ? " · +1 Attack" : ""}`, lit: chestThump(p) };
     },
     shard(p) {   // a free 2/2 Monkey: a Chimp (1/2) with +1 Attack
       const c = newCard(DATA.cardsById.chimp);
@@ -142,7 +145,7 @@ const CHAMPION_RULES = {
     },
     fightWon(p) { champProgress(p, 1); },
     shard(p) {   // its strongest character gets Swift for the rest of the match
-      const c = p.field.chars.slice().sort((x, y) => stats(y).a - stats(x).a || x.uid - y.uid)[0];
+      const c = crewOf(p).sort((x, y) => stats(y).a - stats(x).a || x.uid - y.uid)[0];
       if (!c) return "";
       if (!hasSkill(c, "Swift")) c.skills.push("Swift");
       emit("text", { uid: c.uid, say: "gainSwift" });
@@ -186,5 +189,17 @@ const CHAMPION_RULES = {
       return `${c.name} returns to its hand from the graveyard`;
     },
     shardText: "your last fallen character comes back to your hand.",
+  },
+
+  // Dinner Bell (Cairn): the first of its characters with Infest to die each turn leaves 1 more Milktooth.
+  // Levels up when the Goal of them are on the enemy's side at one time: then squashing one costs 2 mana.
+  cairn: {
+    infestExtra(p, ch) { if (ch.bell === S.round) return 0; ch.bell = S.round; return 1; },
+    nest(p, ch) { if (pestsOn(foeOf(p)).length >= DATA.championAbilities.cairn.goal) champLevelUp(p); },
+    overheal: () => true,   // healing can take this player above their starting health
+    squashCost: (p, ch) => (ch.level >= 2 ? 2 : undefined),
+    count: p => pestsOn(foeOf(p)).length,
+    shard(p) { infest(foeOf(p), 3); return "Infest 3"; },
+    shardText: "Infest 3: 3 Milktooths on the enemy's side.",
   },
 };

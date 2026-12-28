@@ -86,12 +86,13 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/rules-play.js` | Costs, playing a card, and the choices a card asks for (targets, pick-a-card windows) |
 | `js/rules-champions.js` | Champion abilities: one entry per champion saying what it does at each moment (turn start, battle, fights, damage, the big shard). A new champion is a new entry |
 | `js/rules-events.js` | The random events (mini shard falls): when they come and what each does |
+| `js/rules-infest.js` | Infest, Drain and the Milktooths that sit on the enemy's side: biting, being eaten, being squashed |
 | `js/rules-shard.js` | The big shard fall in round 8: attacking it, claiming it, and the breaker's world taking over the table |
 | `js/engine.js` | The rules core: the game state, stats and skills (turns, combat and playing cards are the `rules-*.js` files). Every move comes in through one front door and is written down as a short note; with the match seed (shown in the game log) the notes replay a match exactly |
 | `js/effects.js` | Reads each card's Effect from cards.csv, checks it, and runs it; also holds the few one-off card scripts |
 | `js/ai.js` | Computer opponent: plans its Setup plays a few steps ahead, picks which characters attack and which block (trying each idea on a copy of the game), and plays each faction in its own style. `aiDecide()` says what it will do before doing it, so the screen can show it aiming |
 | `js/art-kit.js` | Turns a card's picture recipe into line art (see `docs/line-art.md`) |
-| `js/art-*.js` | The picture recipes: one file per world, plus Unbound and the champions |
+| `js/art-*.js` | The picture recipes: one file per world, plus Unbound, the Scree (`js/art-scree.js`) and the champions |
 | `js/art-boards.js` | The champions' homes: the scenery of the Two Worlds board |
 | `js/art-skins.js` | The scenery of the other boards in Settings |
 | `js/art-intro.js` | The opening story's pictures |
@@ -167,6 +168,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/champions-test.js` | Checks the champion abilities: `node tools/champions-test.js .` |
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
 | `tools/protected-test.js` | Checks the Protected rule and the Pierce and Protected skills: `node tools/protected-test.js .` |
+| `tools/infest-test.js` | Checks the Scree: Infest, Drain, biting, squashing, Cairn eating Milktooths and Dinner Bell: `node tools/infest-test.js .` |
 | `tools/shard-test.js` | Checks the big shard fall: when it lands, attacking it, who claims it and each champion's shard bonus: `node tools/shard-test.js .` |
 | `tools/make-icon.js` | Turns the app icon's drawing (`APP_ICON` in `js/art-menu.js`) into the files in `assets/icons/`, and draws `assets/share.jpg`, the picture that shows with the game's link in a message: `node tools/make-icon.js` |
 | `tools/screen-test.js` | Automatic screen tests: a test browser clicks and drags through the menu, Settings, the Almanac, a match, the campaign, the tutorial and the deck builder, at desktop and phone size: `node tools/screen-test.js`. GitHub runs it on every pull request |

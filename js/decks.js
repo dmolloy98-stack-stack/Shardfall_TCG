@@ -169,7 +169,7 @@ function newDeckFrom(deckId) {
   const from = DATA.decks[deckId];
   const cards = {};
   for (const en of from?.cards || []) if (buildable(DATA.cardsById[en.cardId])) cards[en.cardId] = en.quantity;
-  openBuilder({ id: null, name: from ? `My ${from.faction} deck` : "My deck", cards });
+  openBuilder({ id: null, name: from ? `My ${groupLabel(from.faction)} deck` : "My deck", cards });
 }
 
 function editDeck(id) {

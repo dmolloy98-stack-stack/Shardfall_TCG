@@ -1615,6 +1615,10 @@ html.intro-on .menu-inner { visibility: hidden; }
 }
 .blade-btn:hover, .blade-btn:focus-visible { background: linear-gradient(#a3301f, #5e170e); outline: none; }
 @keyframes blade-pulse { 50% { box-shadow: 0 2px 6px rgba(0,0,0,.6), 0 0 18px rgba(255,180,90,.8); } }
+/* a Milktooth: it stands in your row, but it is the other player's (js/rules-infest.js) */
+.field-card.pest .card { border-radius: 12px; box-shadow: 0 0 0 3px #c4566b, 0 6px 14px rgba(0,0,0,.45); }
+.squash-btn { background: linear-gradient(#4d7268, #24404a); padding: 10px 15px; bottom: 0; font-size: 14px; }
+.squash-btn:hover, .squash-btn:focus-visible { background: linear-gradient(#5f8a7e, #2f5360); }
 @media (prefers-reduced-motion: reduce) { .blade-btn { animation: none; } }
 
 /* Level Up progress on table cards: stars, and a glow that grows with each level */
@@ -1668,7 +1672,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 .camp-deck { margin: 10px 0 4px; color: var(--muted); }
 .camp-deck b { color: var(--brass); margin-right: 6px; }
 /* The campaign map: a road from stop to stop. */
-.camp-map { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 26px; }
+.camp-map { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 22px; }
 .camp-stop { position: relative; display: grid; align-content: start; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
 .camp-stop:nth-child(even) { margin-top: 26px; }
 .camp-stop + .camp-stop::before { content: ""; position: absolute; right: calc(100% - 4px); top: 62px; width: 34px; height: 5px; rotate: 24deg; background: radial-gradient(circle, #ffe08a 0 2.5px, transparent 3px) 0 50% / 11px 5px; }
@@ -1682,6 +1686,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 .camp-stop.locked .ico { left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; font-size: 34px; }
 .camp-stop b { font: 400 1.15rem/1.1 var(--font-display); margin-top: 7px; }
 .camp-stop > span { font-size: 0.82em; color: var(--muted); line-height: 1.25; }
+.camp-stop > span i { font-style: normal; }
 .camp-stop.locked b { color: var(--muted); }
 .camp-stop .btn { margin-top: 5px; }
 @media (max-width: 640px) {
@@ -1696,11 +1701,12 @@ html.intro-on .menu-inner { visibility: hidden; }
   .modal-box:has(.camp-map) { padding: 14px 20px; }
   .modal-box:has(.camp-map) .sub { display: none; }
   .camp-deck { position: absolute; top: 14px; right: 20px; margin: 0; }
-  .camp-map { margin: 12px 0 0; gap: 0 20px; }
+  .camp-map { --gap: clamp(8px, 6.8vw - 37px, 20px); margin: 12px 0 0; gap: 0 var(--gap); }
   .camp-stop:nth-child(even) { margin-top: 0; }
   .camp-stop .stop-pic { width: min(100%, 23vh); }
-  .camp-stop + .camp-stop::before { rotate: 0deg; top: 10vh; right: calc(50% + 12vh); width: calc(100% + 20px - 24vh); }
-  .modal-box:has(.camp-map) .detail-actions { margin-top: 4px; }
+  .camp-stop b { font-size: min(1rem, 2vw); white-space: nowrap; } .camp-stop > span { font-size: min(0.82em, 1.7vw); white-space: nowrap; } .camp-stop > span i { display: none; }
+  .camp-stop + .camp-stop::before { rotate: 0deg; top: 10vh; right: calc(50% + 12vh); width: calc(100% + var(--gap) - 24vh); }
+  .modal-box:has(.camp-map) .detail-actions { margin-top: 12px; }
 }
 .camp-done { color: var(--brass); font-style: italic; }
 .camp-reset { margin-left: auto; }
@@ -2437,7 +2443,7 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
   box-shadow: 0 0 0 var(--rim-w) var(--rim, #b9c9ff), 0 16px 34px rgba(0, 0, 0, 0.5);
 }
 .modal-backdrop { background: rgba(8, 10, 32, 0.76); }
-.modal-box:has(.camp-map) { width: min(940px, 100%); max-width: min(940px, 100%); }
+.modal-box:has(.camp-map) { width: min(1080px, 100%); max-width: min(1080px, 100%); }
 .modal-box:has(.trophy-grid) { width: min(900px, 100%); max-width: min(900px, 100%); }
 :is(.tab, .chip, .hint-chip) { --ink-w: 2.5px; --facet: 9px; --face-0: #2a3678; color: #e6ecff; border-radius: 4px 10px 4px 10px; }
 .chip { --face: #202a62; padding: 0.32em 0.9em; }

@@ -143,10 +143,11 @@ function fieldHTML(p, side) {
     // cards, and the dim, with the red pulse on top, flashed the whole row dark and bright on every
     // tap (the owner's phone playtest, 8 Dec 2026).
     if (c.hasAttacked && c.owner === S.active && S.phase === PHASE.BATTLE && !S.combat?.attackers.some(x => x.uid === c.uid)) cls.push("spent");
+    if (isPest(c)) cls.push("pest");   // a Milktooth stands here, but it is the other player's
     if (U.selected === c.uid) cls.push("selected");
     if (U.finalHero === c.uid) cls.push("final-hero");
     if (humanPending && pd.kind === "target" && pd.targetType !== "area" && isValidTarget({ uid: c.uid })) cls.push("targetable");
-    if (U.armed && side === "bottom" && human) cls.push("targetable");
+    if (U.armed && side === "bottom" && human && !isPest(c)) cls.push("targetable");
     const attackable = side === "top" && battleTargetable(c);
     if (attackable) cls.push("attackable");
     if (recent(U.hits, c.uid, 450)) cls.push("hit");
@@ -173,7 +174,7 @@ function fieldHTML(p, side) {
     // Screen readers: the state the table shows by glow and dimming, said in words (hidden on screen).
     const said = c.tired ? "sr_tired" : cls.includes("ready") ? (blocking ? "sr_can_block" : "sr_ready") : "";
     const state = said ? `<span class="sr-only">${esc(T(said))}</span>` : "";
-    const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : "";
+    const blade = side === "bottom" && human && canUseBlade(c) ? bladeButton(c) : side === "bottom" && human && canSquash(c) ? squashButton(c) : "";
     h += `<div class="${cls.join(" ")}" data-act="char" data-uid="${c.uid}" data-side="${side}" style="left:${spot.x}px;top:${spot.y}px;${vars}">${cardHTML(c, { field: true, pop: pop?.card })}${pop?.html ?? ""}${state}${hasSkill(c, "Protected") ? runeRingHTML(recent(U.hits, c.uid, 450)) : ""}${brink ? BRINK_CRACKS : ""}${eotBadge(c, p.idx)}${preview}${tag}${blade}</div>`;
   });
   return h;
@@ -504,6 +505,12 @@ function renderPrompt() {
 function bladeButton(c) {
   const blade = bladeOf(c), vars = { card: blade.name, damage: playAmount(blade, "damage") ?? "" };
   return `<button type="button" class="blade-btn" data-act="blade" data-uid="${c.uid}" title="${esc(T("blade_tip", vars))}">${inkText(esc(T("blade_button", vars)))}</button>`;
+}
+
+// The Squash button on a Milktooth on your side (js/rules-infest.js).
+function squashButton(c) {
+  const n = squashCost(active());
+  return `<button type="button" class="blade-btn squash-btn" data-act="squash" data-uid="${c.uid}" title="${esc(T("squash_tip", { name: c.name, n }))}">${esc(T("squash_button", { n }))}</button>`;
 }
 
 // The LETHAL button's question, asked once per game position rather than on every redraw.

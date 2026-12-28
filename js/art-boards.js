@@ -257,6 +257,26 @@ ${artBands(153, 72, "g4", "#1d4454", 3, 16)}`,
   },
 };
 
+// Cairn's home (js/art-scree.js holds its parts): the space between the worlds. Torn walls, ribs, a nest
+// that drips, and somebody still scratching on the other side.
+CHAMPION_LANDS.cairn = {
+  near: `# #1d2d3a
+${artBands(253, -14, "#1d2d3a", "#24404a", 5, 22)}
+${screeWall([[0, 168, 40, 24], [0, 196, 62, 26], [0, 226, 48, 27], [52, 226, 40, 27], [636, 226, 40, 27], [680, 226, 40, 27], [664, 196, 56, 26], [688, 168, 32, 24]])}
+${artAt(140, 236, 1.1, `${[-1, 1].map(q => screeParts.ten([[q * 22, 16], [q * 40, 2], [q * 42, -22], [q * 26, -44]], 8, 1.5, SCREE.boneDark)).join("\n")}
+${[[-12, -4, 7], [2, -10, 8], [14, -3, 7]].map(p => screeParts.egg(...p)).join("\n")}
+s ${SCREE.dark} M-34 8Q0 -4 34 8Q30 24 0 24Q-30 24 -34 8Z`)}
+${artAt(584, 226, 0.62, screeParts.tooth(0, 0, 1))}
+${artAt(622, 238, 0.44, screeParts.tooth(0, 0, 1))}`,
+  far: `# #17232e
+f #24404a M0 0H720V34Q360 66 0 38Z
+${screeWall([[556, 0, 44, 18], [604, 0, 26, 18], [676, 0, 44, 18], [560, 22, 34, 18], [690, 22, 30, 18], [570, 44, 40, 18], [684, 44, 36, 18]])}
+s k M632 0L624 14L634 24L618 38L630 52L622 66H678L670 50L682 36L668 24L676 10L668 0Z
+f ${SCREE.glowDark} o 650 36 13 24
+f ${SCREE.glow} o 650 38 6 13
+${artBands(153, 66, "#1d2d3a", "#24404a", 3, 14)}`,
+};
+
 // ---------------------------------------------------------------------------
 // Plain lands, by world, for a deck with no champion (or a champion with no home drawn yet)
 // ---------------------------------------------------------------------------

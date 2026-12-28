@@ -17,7 +17,7 @@ const DOOR_ART = {
   // everyone still to beat waits on the hill, the next one in front; once all are beaten they cheer you
   campaign: (all, next) => {
     const rest = all.filter(id => id !== next), done = !next;
-    const spots = done ? [[34, 118], [108, 122], [164, 120], [218, 122], [276, 118]] : [[34, 112], [82, 118], [130, 116], [292, 112]];
+    const spots = done ? [[34, 118], [108, 122], [164, 120], [218, 122], [276, 118], [248, 134]] : [[34, 112], [82, 118], [130, 116], [292, 112], [256, 120]];
     return `# o1
 ${artBurst(200, 62, 13, "#ffc77a")}
 f y1 o 200 62 40
@@ -108,6 +108,14 @@ ${artDeadTree(24, 104, 0.78)}
 ${artGrave(140, 110, 0.72, 6)}
 f v4 M0 114Q80 100 160 114V150H0Z
 ${artGrave(28, 132, 0.6, -8)}`,
+  // no world: the space between them, seen through a torn wall
+  "N/A": `# #17232e
+f #2c4a50 o 80 62 62 52
+f #3f6f6a o 80 62 40 36
+${screeWall([[0, 0, 26, 20], [0, 24, 14, 20], [0, 48, 24, 20], [0, 72, 12, 20], [134, 0, 26, 20], [146, 24, 14, 20], [136, 48, 24, 20], [148, 72, 12, 20]])}
+f #1d2d3a M0 100Q80 84 160 100V150H0Z
+${[[20, 112, 6], [34, 118, 7], [140, 114, 7]].map(p => screeParts.egg(...p)).join("\n")}
+f #17232e M0 126Q80 114 160 126V150H0Z`,
 };
 // A stop: the champion at home. Beaten, it takes the loss in its own way; not reached yet, it is a dark shape.
 const stopArt = (world, champion, state) => sceneHTML(`stop ${champion} ${state}`, () => `${STOP_ART[world] || STOP_ART.Simple}

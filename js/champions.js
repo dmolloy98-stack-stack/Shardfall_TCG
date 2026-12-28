@@ -214,6 +214,40 @@ const CHAMPIONS = {
       ],
     },
   },
+  cairn: {
+    tag: "The one that thinks. The others only bite.",
+    lines: {
+      start: ["You came to fight. That is a mistake."],
+      champion: ["I am here. Be careful now."],
+      hurt: ["You are being loud."],
+      low: ["Quiet. It is listening."],
+      hit: ["Small teeth. Many of them."],
+      win: ["Be still. It is over."],
+      lose: ["Then run. I would."],
+      shardLost: ["Keep it. It will not hide you."],
+      shardWon: ["This was a wall once."],
+      fell: ["Every fall rings the bell."],
+      brink: ["Stop now. Please."],
+      recallWin: ["Your {card} fought well. It was very loud."],
+      recallLose: ["Your {card} hit hardest. Something heard it."],
+    },
+    // Patient, and happy to lose characters: it cares less for its own side than for the small ones on yours.
+    ai: { face: 1.1, board: 0.85, hand: 0.5 },
+    // The campaign: its place in the order, and the story card before and after the match.
+    campaign: {
+      stage: 6,
+      scene: "A crack in the air, no wider than a door. Something behind it is scratching.",
+      says: "You can go home. We cannot.",
+      intro: "Nobody knows which world the Scree came from. Every champion swears it wasn't theirs. Cairn waits, a small one asleep in its hands.",
+      win: "Cairn gathers the small ones and does not look back. \"We were safe once,\" it says. \"Then someone learned to count us.\" The scratching starts again, further off.",
+    },
+    // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
+    guide: {
+      notes: ["The first of your Scree to die each turn leaves 1 Milktooth more than usual.", "It works on both players' turns, so a Scree that dies while blocking counts too.", "Milktooths don't count: they have no Infest. Neither does Cairn when it eats 2 of them and comes back.", "Healing can take you above your starting health, with no limit, so Milktooths keep feeding you when you are full.", "It levels up the moment {goal} Milktooths are on the enemy's side together. After that, squashing one costs your opponent 2 mana, for the rest of the match."],
+      status: ["Lv 1 · 3/{goal} Milktooths", "Lv 2 · Leveled up"],
+      pairs: [{ caption: "The first Scree you lose each turn, such as a Rawjaw: 2 Milktooths, not 1.", from: "Infest 1", to: "Infest 2" }],
+    },
+  },
 };
 
 // The campaign stages in order, built from the champions above: { champion, faction, stage, ... }.

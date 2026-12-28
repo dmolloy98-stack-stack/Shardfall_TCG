@@ -201,6 +201,17 @@ s r2 M14.8 6L22.6 12L14.8 18Z`,
 f #c9ecff M12 4.2L5 6.7V12L12 12Z
 f b3 M12 12H19Q18.6 17.3 12 20Z
 l.7 M12 3V21M4 12H20`,
+  // a ring mouth, a Milktooth's
+  infest: `s z2 o 12 12 10 10
+s.8 r3 o 12 12 7.4 7.4
+f k o 12 12 5.6 5.6
+f w M9 7.200L10.500 11L12 6.400L13.500 11L15 7.200ZM9 16.800L10.500 13.400L12 17.600L13.500 13.400L15 16.800Z`,
+  // a small tooth under a lid it can't grow past
+  runt: `s r2 M3 3.500H21V8H3Z
+s w M7 11H17Q17.800 16 14.500 21.500L12 17.500L9.500 21.500Q6.200 16 7 11Z`,
+  // a drop with a heart in it
+  drain: `s r2 M12 1.500Q20 11 20 15.500Q19.500 22.500 12 22.500Q4.500 22.500 4 15.500Q4 11 12 1.500Z
+f w M12 19.500L7.600 15.200Q6.800 12 9.500 11.800Q11.300 11.800 12 13.400Q12.700 11.800 14.500 11.800Q17.200 12 16.400 15.200Z`,
   // a half-closed eye: a gentle upper lid, a deep lower lid, only the bottom of the circle showing
   // (the owner's design, 2 Dec 2026)
   peek: `s w M1.6 8.6Q12 3.4 22.4 8.6Q12 26 1.6 8.6Z

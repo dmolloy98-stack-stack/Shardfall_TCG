@@ -450,6 +450,24 @@ const TESTS = [
     await pg.waitForFunction(() => !S.combat, null, { timeout: 6000 });   // the fights play out one at a time
     expect(await pg.evaluate(u => !S.pending && S.players[0].health === S.players[0].maxHealth && !findChar(u), ids[1]), 'the block did not stop the attacker');
   }],
+  ['match: a Challenge attacker cannot be aimed at a Milktooth, and the attack still goes through', async ({ pg }) => {
+    await quickMatch(pg);
+    const ids = await pg.evaluate(() => {
+      const [me, ai] = S.players;
+      me.field.chars.length = 0; ai.field.chars.length = 0;
+      const r = newCard(DATA.cardsById.rawjaw); putOnField(r, me); r.hasAttacked = false;
+      infest(ai, 1);
+      S.pending = null; S.active = 0; S.phase = PHASE.BATTLE; render();
+      return { r: r.uid, m: pestsOn(ai)[0].uid, health: ai.health };
+    });
+    await pg.click(`.field-card[data-uid="${ids.r}"]`, { force: true });
+    expect(await pg.evaluate(u => U.plan.some(x => x.uid === u), ids.r), 'Rawjaw was not picked');
+    expect(await pg.evaluate(u => !battleTargetable(findChar(u).c), ids.m), 'the Milktooth glows as a target');
+    await pg.evaluate(u => planDrop(u.r, 'char', u.m), ids);
+    expect(await pg.evaluate(() => U.plan.length === 1 && U.plan[0].pull == null), 'the Milktooth was aimed at');
+    await pg.evaluate(() => sendAttack());
+    await pg.waitForFunction(h => S.players[1].health < h || S.combat, ids.health, { timeout: 8000 });
+  }],
   ['match: a Tower blocks two attackers; tapping it between them keeps its first block, and attackers are not dimmed', async ({ pg }) => {
     await quickMatch(pg);
     const ids = await pg.evaluate(() => {

@@ -37,16 +37,20 @@ const SHARD_CLAIM = 6;
 const MANA_WORTH = 9;     // what 1 more maximum mana is worth to the computer at 0 (less the more it has, nothing at 10)
 const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
+// A Milktooth is worth this much to the player it belongs to, and costs the one it stands with as much.
+const PEST_WORTH = 2, NEST_WORTH = 3.5, STITCH_WORTH = 0.8;
+const infestsEachTurn = a => !!CARD_FX[a.id]?.endTurn?.steps.some(s => s.name === "infest");   // The Weeping Nest
 function charValue(c) {
   if (!c) return 0;
+  if (isPest(c)) return -PEST_WORTH;
   const st = stats(c);
-  return st.a * 1.4 + st.h + (isSwift(c) ? 1.5 : 0) + (c.manaCost || 0) * 0.8 + (c.skills || []).length;
+  return st.a * 1.4 + st.h + (isSwift(c) ? 1.5 : 0) + (c.manaCost || 0) * 0.8 + (c.skills || []).length + (c.stitched?.round === S.round && !c.hasAttacked ? c.stitched.extra * STITCH_WORTH : 0);
 }
 
 // What a player's maximum mana is worth: the first crystals matter most, and past 10 more hardly helps.
 // It grows by itself every turn, so within a turn this only changes when a card grows or steals it.
 const manaValue = p => { const m = Math.min(10, p.manaMax); return MANA_WORTH * m * (1 - (m - 1) / 20); };
-const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0);
+const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0) + p.field.areas.reduce((n, a) => n + (infestsEachTurn(a) ? NEST_WORTH : 0), 0);
 
 // Score a position from the point of view of player index me.
 const DRAW_SCORE = -1e5;   // a draw (both players fall at once): better than losing, worse than playing on
@@ -73,7 +77,7 @@ function evaluate(me) {
 // if me blocks their biggest attackers with every character free to block (a Tower blocks two).
 function threatAgainst(me) {
   const mine = S.players[me], theirs = S.players[1 - me];
-  const hits = theirs.field.chars.filter(c => !skillNow(c, "Tower")).map(c => stats(c).a).sort((x, y) => y - x);
+  const hits = theirs.field.chars.filter(c => !skillNow(c, "Tower") && !isRunt(c)).map(c => stats(c).a).sort((x, y) => y - x);
   const walls = mine.field.chars.filter(canBlock).reduce((n, c) => n + blockLimit(c), 0);
   return hits.slice(walls).reduce((n, x) => n + x, 0);
 }
@@ -181,18 +185,20 @@ function aiSetupActions() {
   for (const c of p.hand) {
     if (!canPlay(c, p)) continue;
     if (c.type === "Equipment") {
-      for (const t of p.field.chars) tryAction(`equip ${c.name}`, () => move("play", c.uid, { target: t }));
-      if (!p.field.chars.length) tryAction(`place ${c.name}`, () => move("play", c.uid, { toField: true }));
+      for (const t of crewOf(p)) tryAction(`equip ${c.name}`, () => move("play", c.uid, { target: t }));
+      if (!crewOf(p).length) tryAction(`place ${c.name}`, () => move("play", c.uid, { toField: true }));
     } else {
       tryAction(`play ${c.name}`, () => move("play", c.uid));
     }
   }
+  const pest = p.field.chars.find(canSquash);
+  if (pest) tryAction(`squash ${pest.name}`, () => move("squash", pest.uid));
   for (const a of p.field.areas) {
     if (canActivateArea(a, p)) tryAction(`activate ${a.name}`, () => move("area", a.uid));
   }
   for (const e of p.field.equips) {
     if (!canAttachFromField(e, p)) continue;
-    for (const t of p.field.chars) tryAction(`attach ${e.name}`, () => move("attach", e.uid, t.uid));
+    for (const t of crewOf(p)) tryAction(`attach ${e.name}`, () => move("attach", e.uid, t.uid));
   }
   // Developing the board is worth something even when the position score barely moves.
   for (const a of actions) a.gain = a.score - base;
@@ -304,7 +310,7 @@ function aiPlanAttack() {
   const ways = c => {
     const w = [{ uid: c.uid }];
     if (S.shard) w.push({ uid: c.uid, at: "shard" });
-    if (skillNow(c, "Challenge")) for (const e of foe.field.chars) w.push({ uid: c.uid, pull: e.uid });
+    if (skillNow(c, "Challenge")) for (const e of foe.field.chars.filter(canBePulled)) w.push({ uid: c.uid, pull: e.uid });
     return w;
   };
   let list = [], cur = base;
