@@ -88,7 +88,7 @@ const CHAMPIONS = {
       recallWin: ["Your {card} hit hard. Not hard enough. Ha!"],
       recallLose: ["That {card}. The troop will talk about that {card}."],
     },
-    // Territorial: keeps its troop around it, sacrifices cousins readily, and gets angrier
+    // Territorial: keeps its troop around it, lets cousins die protecting it readily, and gets angrier
     // (and faster to attack) the more you hurt it.
     ai: { face: 0.85, board: 1.3, hand: 0.45, wild: 0.25, sac: -1.5, hurt: { below: 0.5, face: 1.5, board: 1.1 } },
     // The campaign: its place in the order, and the story card before and after the match.
@@ -101,7 +101,7 @@ const CHAMPIONS = {
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
-      notes: ["It counts the characters on each side. With more than your opponent, every character you have gets +1 Attack, Monkey or not.", "At first it only works on your turn, when you attack. Your characters don't get it while defending.", "It switches on and off by itself as characters come and go, even in the middle of your attacks.", "It levels up (Troop Tribute) when {goal} of your Monkeys have died, in fights or sacrificed to The Man Ape. After that the +1 Attack works on both players' turns."],
+      notes: ["It counts the characters on each side. With more than your opponent, every character you have gets +1 Attack, Monkey or not.", "At first it only works on your turn, when you attack. Your characters don't get it while defending.", "It switches on and off by itself as characters come and go, even in the middle of your attacks.", "It levels up (Troop Tribute) when {goal} of your Monkeys have died, in fights or protecting The Man Ape. After that the +1 Attack works on both players' turns."],
       status: ["Lv 1 · 2/{goal} monkeys fallen · 4 vs 3", "Lv 2 · Leveled up · 4 vs 3 · +1 Attack"],
       pairs: [{ caption: "With more characters than your opponent, on your turn: +1 Attack.", pick: c => c.group === "Wild" && c.type === "Character" && c.manaCost === 2, change: { attack: 1 } }],
     },
@@ -178,7 +178,7 @@ const CHAMPIONS = {
     },
   },
   soul_shepard: {
-    tag: "A gentle keeper of the fallen. It never argues.",
+    tag: "A gentle keeper of the fallen. She never argues.",
     lines: {
       start: ["Come in. There's room."],
       champion: ["Rest here. All of you."],
@@ -202,7 +202,7 @@ const CHAMPIONS = {
       scene: "Grey stones, quiet. Soul Shepard walks among them, humming.",
       says: "They say I started all this. I only tend what's left.",
       intro: "The other champions all say the Zombies caused the Shardfall. Soul Shepard waits among the graves, gathering the fallen, and does not argue.",
-      win: "Soul Shepard lowers its crook. Among the souls it gathered are faces from every world, not only its own. The shards keep falling.",
+      win: "Soul Shepard lowers her crook. Among the souls she gathered are faces from every world, not only her own. The shards keep falling.",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {

@@ -37,7 +37,7 @@ top) and `docs/world.md`. Short version:
 - **IP Man** (Mortal world; leads the Martial Artists): polite and calm, a teacher; bows (`*bows*`); every fight is a lesson.
 - **Boss Level** (Cyber world; leads the Programs): video-game talk (levels, continues, final boss); its motive is
   "level up". Being fight four, it can carry bolder clues.
-- **Soul Shepard** (Undead world; leads the Zombies): gentle and sad; tends the fallen; blamed for the Shardfall but a
+- **Soul Shepard** (Undead world; leads the Zombies): gentle and sad; called **she** (owner, 28 Dec 2026); tends the fallen; blamed for the Shardfall but a
   victim.
 
 ## Where words live

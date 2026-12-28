@@ -74,7 +74,7 @@ pictures in `CHAMPION_LANDS`, keyed by its CardID:
 | The Man Ape | A throne, torches and his hoard of shards and bananas; far off, a rock with his face |
 | IP Man | A courtyard with a wooden training partner, tea for two and a plum tree; far off, a moon gate |
 | Boss Level | A locked gate, spikes and a treasure chest; far off, a castle that smiles under its own health bar |
-| Soul Shepard | Stones for the fallen, a lantern on a crook and its flock; far off, a chapel under the moon |
+| Soul Shepard | Stones for the fallen, a lantern on a crook and her flock; far off, a chapel under the moon |
 
 - `near` (720 x 253) is your side. Cards cover the middle, so the big things stand in the bottom
   corners. `far` (720 x 153) is the other side; only its top right corner is always clear.
