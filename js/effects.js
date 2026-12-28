@@ -221,7 +221,7 @@ const ACTIONS = {
   shrink: ["sn", (ctx, who, n) => {   // loses attack and health
     const amt = n(ctx);
     const hit = charsIn(who(ctx));
-    for (const c of hit) { c.attack -= amt; c.currentHealth -= amt; }   // all of them first, then who died
+    for (const c of hit) { trimRunt(c); c.attack -= amt; c.currentHealth -= amt; }   // all of them first, then who died
     for (const c of hit) { emit("charDamage", { uid: c.uid, amount: amt }); checkDeath(c); }
   }],
   setStats: ["snn", (ctx, who, a, h) => { for (const c of charsIn(who(ctx))) { c.attack = a(ctx); c.currentHealth = h(ctx); } }],

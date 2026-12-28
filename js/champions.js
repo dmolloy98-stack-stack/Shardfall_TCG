@@ -243,7 +243,7 @@ const CHAMPIONS = {
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
-      notes: ["The first of your Scree to die each turn leaves 1 Milktooth more than usual.", "It works on both players' turns, so a Scree that dies while blocking counts too.", "Milktooths don't count: they have no Infest. Neither does Cairn when it eats 2 of them and comes back.", "It levels up the moment {goal} Milktooths are on the enemy's side together. After that, squashing one costs your opponent 2 mana, for the rest of the match."],
+      notes: ["The first of your Scree to die each turn leaves 1 Milktooth more than usual.", "It works on both players' turns, so a Scree that dies while blocking counts too.", "Milktooths don't count: they have no Infest. Neither does Cairn when it eats 2 of them and comes back.", "Healing can take you above your starting health, with no limit, so Milktooths keep feeding you when you are full.", "It levels up the moment {goal} Milktooths are on the enemy's side together. After that, squashing one costs your opponent 2 mana, for the rest of the match."],
       status: ["Lv 1 · 3/{goal} Milktooths", "Lv 2 · Leveled up"],
       pairs: [{ caption: "The first Scree you lose each turn, such as a Rawjaw: 2 Milktooths, not 1.", from: "Infest 1", to: "Infest 2" }],
     },

@@ -77,7 +77,7 @@ function evaluate(me) {
 // if me blocks their biggest attackers with every character free to block (a Tower blocks two).
 function threatAgainst(me) {
   const mine = S.players[me], theirs = S.players[1 - me];
-  const hits = theirs.field.chars.filter(c => !skillNow(c, "Tower")).map(c => stats(c).a).sort((x, y) => y - x);
+  const hits = theirs.field.chars.filter(c => !skillNow(c, "Tower") && !isRunt(c)).map(c => stats(c).a).sort((x, y) => y - x);
   const walls = mine.field.chars.filter(canBlock).reduce((n, c) => n + blockLimit(c), 0);
   return hits.slice(walls).reduce((n, x) => n + x, 0);
 }

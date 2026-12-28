@@ -45,12 +45,13 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
 
 { const [a, b] = start(), k = put(a, 'skullbreacher'); infest(b, 5);
   ok('Skullbreacher: +1 Attack for every 2 Milktooths', stats(k).a === 5, stats(k).a);
-  const h = b.health; const s = give(a, 'shrillthroat'); move('play', s.uid);
-  ok('Shrillthroat: 3 Milktooths bite right away', b.health === h - 3, h - b.health);
   const n = a.hand.length, d = give(a, 'picking_bones'); move('play', d.uid);
   ok('Picking Bones: a card for every 2', a.hand.length === n + 2, a.hand.length);
   infest(b, 7); a.hand.length = 0; const e = give(a, 'picking_bones'); move('play', e.uid);
   ok('... and 3 at most', a.hand.length === 3, a.hand.length); }
+
+{ const [a, b] = start(); infest(b, 7); const h = b.health, s = give(a, 'shrillthroat'); move('play', s.uid);
+  ok('Shrillthroat: at most 5 Milktooths bite right away', b.health === h - 5, h - b.health); }
 
 { const [a, b] = start(), x = put(a, 'broodspine'); dealDamageToCharacter(x, 2);
   ok('Broodspine: Infest 1 when it survives damage', pestsOn(b).length === 1);
@@ -82,6 +83,19 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
 
 { const [a, b] = start(), t = put(b, 'the_man_ape'); b.champ = { id: 'the_man_ape', level: 1, n: 0 }; infest(b, 3); put(a, "rawjaw");
   ok('Milktooths do not count for Chest Thump', !chestThump(b)); }
+
+{ const [a, b] = start(); infest(b, 1); const m = pestsOn(b)[0];
+  m.attack += 3; m.currentHealth += 3;
+  ok('Runt: a buffed Milktooth is still 0 and 1', stats(m).a === 0 && stats(m).h === 1, JSON.stringify(stats(m)));
+  dealDamageToCharacter(m, 1); ok('Runt: 1 damage still kills it', !pestsOn(b).length);
+  const r = put(a, 'rawjaw'); r.skills = [...r.skills, 'Runt']; r.attack += 2;
+  ok('Runt on another card: no attack, no block, no growing', !canBlock(r) && !canAttack(r) && stats(r).a === 3);
+  infest(b, 1); const d = pestsOn(b)[0]; disableIt(d); d.attack = 5;
+  ok('a disabled Runt still cannot grow', stats(d).a === 0); }
+
+{ const [a, b] = start(true); healPlayer(a, 9); ok('Cairn can heal above 28', a.health === 37, a.health);
+  const h = b.maxHealth; b.health = h; healPlayer(b, 5); ok('the others still stop at their maximum', b.health === h);
+  infest(b, 2); turnTo(1); ok('Drain counts above 28 too', a.health === 39, a.health); }
 
 { const [a, b] = start(); infest(b, 20); b.health = 7; turnTo(1);
   ok('Milktooths can finish a player', S.over && S.winner === 0); }

@@ -48,6 +48,8 @@ or how many matches, so the entries don't either.
 - "Way too powerful": put the Milktooths' Drain back to 1, and let Cairn start above 20 health.
 
 **What came of it:** Milktooths bite for 1 instead of 2, and Cairn starts at 28 health (pull request 119).
+Then the owner asked for three more: Milktooths that can never attack, block or grow (the new skill Runt),
+healing above Cairn's 28, and Shrillthroat waking up to 5 Milktooths instead of 3.
 
 ## 2026-12-26 · the owner · after a couple of games
 

@@ -196,6 +196,7 @@ const CHAMPION_RULES = {
   cairn: {
     infestExtra(p, ch) { if (ch.bell === S.round) return 0; ch.bell = S.round; return 1; },
     nest(p, ch) { if (pestsOn(foeOf(p)).length >= DATA.championAbilities.cairn.goal) champLevelUp(p); },
+    overheal: () => true,   // healing can take this player above their starting health
     squashCost: (p, ch) => (ch.level >= 2 ? 2 : undefined),
     count: p => pestsOn(foeOf(p)).length,
     shard(p) { infest(foeOf(p), 3); return "Infest 3"; },

@@ -18,3 +18,4 @@ protected,Protected,▣,While it is on your side you are Protected: you take hal
 peek,Peek,svg:eye,"When it enters the field, look at the top card of your deck: keep it on top, or put it on the bottom of your deck",170
 infest,Infest,✹,"When it dies, put 1 Milktooth on the enemy's side. Infest 2 puts 2, and so on",180
 drain,Drain,♥,Damage this deals also heals you for the same amount,190
+runt,Runt,▾,Cannot attack or block. Its Attack and Health can never go above what its card says,200

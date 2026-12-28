@@ -143,7 +143,8 @@ add each new deck idea here as a `###` heading.
 - Older bug found on the way: on the smallest upright phones (375 wide) the Almanac's Champions tab is a
   little wider than the screen, so you have to slide it sideways.
 - Milktooths bit for 2 until the owner played it: way too powerful. They now bite for 1, and Cairn starts at 28
-  instead of 20 (27 Dec 2026). The computer wins 44.8% of 1,000 fresh matches with it, a little on the weak side.
+  instead of 20 (27 Dec 2026). With healing past 28 and
+  Shrillthroat's limit of 5, the computer wins 56.6% of 1,000 fresh matches; at 24 health it would be 49.2%.
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 

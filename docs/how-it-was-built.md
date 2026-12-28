@@ -566,6 +566,10 @@ all the capabilities; adding another rule means restating all of them again, nev
 - The Scree (27 Dec 2026): every one of them except Milktooth has Infest, a Milktooth bites for 1 (2 was way too
   powerful when the owner played it), Cairn starts at 28 health, and its
   ability levels up on 5 Milktooths at once (counting 8 dead Scree, the first idea, almost never happened).
+- Runt (27 Dec 2026): can't attack or block, and never above its printed Attack and Health. It is read from the
+  printed card as well as the live skills, because disabling a Runt would otherwise make it stronger.
+- Healing can take Cairn's player above their starting health, with no limit (27 Dec 2026): the `overheal` entry in
+  `js/rules-champions.js`. Nobody else can.
 
 ## Traps already fallen into
 

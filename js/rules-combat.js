@@ -36,7 +36,7 @@ function dealDamageToPlayer(p, amount, source, together = false) {
 function healPlayer(p, amount) {
   if (amount <= 0) return;
   const before = p.health;
-  p.health = Math.max(p.health, Math.min(p.maxHealth, p.health + amount));   // never above the maximum; a heal never lowers it
+  p.health = Math.max(p.health, Math.min(champHook(p, "overheal") ? Infinity : p.maxHealth, p.health + amount));   // never above the maximum (Cairn's player has none); a heal never lowers it
   if (p.health > before) emit("playerHeal", { player: p.idx, amount: p.health - before });   // shows what was really gained
 }
 
@@ -92,6 +92,7 @@ function checkDeath(c) {
 function dealDamageToCharacter(c, amount) {
   if (!c || amount <= 0) return;
   if (cardRule(c, "redirect") && c.redirectRound !== S.round && ownerOf(c).field.chars.includes(c)) { redirectDamage(c, amount); return; }
+  trimRunt(c);
   c.currentHealth -= amount;
   emit("charDamage", { uid: c.uid, amount });
   if (rawStats(c).h <= 0) checkDeath(c);
@@ -158,12 +159,12 @@ function deckOut(p) {
 // enemy a Challenge attacker pulled in, or null.
 function canAttack(c) {
   return S.phase === PHASE.BATTLE && !S.over && !S.pending && !S.combat && c.owner === S.active && !c.hasAttacked
-    && !isPest(c) && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
+    && !isPest(c) && !isRunt(c) && !skillNow(c, "Tower") && S.attackRound !== S.round && active().field.chars.includes(c);
 }
 // Has this turn's attack already been made? (One attack a turn.)
 const attackedThisRound = () => S.attackRound === S.round;
 // Can this character block right now (or on the coming enemy attack)? Tired attackers can't.
-const canBlock = c => !c.tired && !isPest(c);
+const canBlock = c => !c.tired && !isPest(c) && !isRunt(c);
 // How many attackers one blocker may block: a Tower blocks two.
 const blockLimit = c => (skillNow(c, "Tower") ? 2 : 1);
 
@@ -185,7 +186,7 @@ function declareAttack(attackers) {
       if (!skillNow(a, "Challenge")) return false;
       const e = defender.field.chars.find(c => c.uid === x.pull);
       // An enemy can be pulled in only as many times as it can block (a Tower: twice).
-      if (!e || isPest(e) || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
+      if (!e || isPest(e) || isRunt(e) || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
       pull = x.pull;
     }
     list.push({ uid, at, pull });

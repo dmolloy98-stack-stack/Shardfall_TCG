@@ -132,12 +132,12 @@ call_the_cousins,4,Call the Cousins,Exotic,Spell,---,Wild,---,---,Add 2 Baby Mon
 come_and_spar,2,Come and Spar,Exotic,Spell,---,Mortal,---,---,One of your characters gains Challenge and Swift until your next turn,A polite invitation. It is still going to hurt.,come_and_spar,"play: target character.mine help, grant target Challenge temp, grant target Swift temp",---
 continue,2,Continue?,Exotic,Spell,---,Cyber,---,---,Take 3 damage. Your strongest Level Up character Levels Up twice,Insert health to keep playing.,continue,"play: damage me 3, levelUp allies.leveler.strongest 2",---
 funeral_procession,2,Funeral Procession,Exotic,Spell,---,Undead,---,---,Destroy one of your characters. Add 2 Reanimated Corpses to the field under your control,One is laid to rest. Two get up to pay their respects.,funeral_procession,"play: target character.mine harm, destroy target, summon reanimated_corpse 2",---
-milktooth,1,Milktooth,Basic,Character,Scree,N/A,0+1,Drain,"Play it on the enemy's side. At the start of their turn, this deals 1 damage to them. It can't attack or block. They can pay 1 mana to squash it",It,milktooth,rule: pest 1,---
+milktooth,1,Milktooth,Basic,Character,Scree,N/A,0+1,Drain+Runt,"Play it on the enemy's side. At the start of their turn, this deals 1 damage to them. They can pay 1 mana to squash it",It,milktooth,rule: pest 1,---
 marrowling,2,Marrowling,Basic,Character,Scree,N/A,1+1,Infest,Infest 2 instead of 1 when this dies,is,marrowling,rule: brood 2,---
 rawjaw,3,Rawjaw,Basic,Character,Scree,N/A,3+1,Infest+Challenge,---,still,rawjaw,,---
 skitterlimb,3,Skitterlimb,Rare,Character,Scree,N/A,2+2,Infest+Rush,Infest 1 when this attacks the player and nobody blocks it,hungry.,skitterlimb,unblocked: infest 1,---
 skullbreacher,4,Skullbreacher,Rare,Character,Scree,N/A,3+3,Infest+Overwhelm,+1 Attack for every 2 Milktooths on the enemy's side,Stop,skullbreacher,aura: buff self nest/2 0,---
-shrillthroat,5,Shrillthroat,Exotic,Character,Scree,N/A,2+3,Infest+Signal,Up to 3 Milktooths on the enemy's side deal their damage right away,feeding,shrillthroat,play: bite 3,---
+shrillthroat,5,Shrillthroat,Exotic,Character,Scree,N/A,2+3,Infest+Signal,Up to 5 Milktooths on the enemy's side deal their damage right away,feeding,shrillthroat,play: bite 5,---
 broodspine,6,Broodspine,Exotic,Character,Scree,N/A,1+6,Infest,Infest 1 each time this takes damage and survives,it.,broodspine,hurt: infest 1,---
 cairn,5,Cairn,Unknown,Character,Scree,N/A,5+5,Infest,"When this would die, it eats 2 Milktooths on the enemy's side and comes back instead",It was the first to learn that being quiet helps.,cairn,rule: devour 2,---
 picking_bones,2,Picking Bones,Rare,Spell,---,N/A,---,---,"Draw a card for every 2 Milktooths on the enemy's side, up to 3",Nothing goes to waste. Nothing ever has.,picking_bones,play: draw me nest/2 3,---

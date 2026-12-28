@@ -208,7 +208,8 @@ function endBadges(winner) {
   const badges = [];
   if (winner != null) {
     const w = S.players[winner];
-    if (w.health >= w.maxHealth) badges.push(["Flawless", "Won without taking a hit"]);
+    const patchedUp = champHook(w, "overheal") && st.dealt?.[1 - winner] > 0;   // healed past full after being hit
+    if (w.health >= w.maxHealth && !patchedUp) badges.push(["Flawless", "Won without taking a hit"]);
     if ((st.low?.[winner] ?? 1) < 0.35) badges.push(["Comeback", "Won from red health"]);
     if (matchRule("progress") && isHere(S.players[winner])) {
       const wins = PREFS.get("wins", {}) || {};

@@ -178,6 +178,12 @@ const hasSkill = (c, n) => (c.skills || []).includes(n);   // printed on the car
 // Parry, Protected, Pierce, Cloak, Challenge, Tower, Overwhelm, Flash) asks this, so a new card can
 // grant any of them. Skills that do something once (Level Up, Reanimate, Evolve, Signal, Rush, Rally)
 // stay printed skills.
+// Runt: can't attack or block, and its Attack and Health never go above what its card says. Read from the
+// card too, so disabling a Runt doesn't let it fight or grow.
+const isRunt = c => hasSkill(c, "Runt") || !!DATA.cardsById[c.id]?.skills?.includes("Runt");
+const runtMax = c => DATA.cardsById[c.id] || { attack: c.baseAttack, health: c.baseHealth };
+// Forget any health a Runt was given, before it takes damage, so extra health can't soak a hit.
+function trimRunt(c) { if (isRunt(c)) c.currentHealth = Math.min(c.currentHealth, runtMax(c).health); }
 const skillNow = (c, n) => hasSkill(c, n) || (GRANTABLE.has(n) && c.owner != null && grantsSkill(c, n));
 // Where a card is from (its Fracture; a hybrid has two), what it is (tribes) and what it does
 // (classes). A card can have one or two of each. c.group is the first fracture: it sets the color.
@@ -333,6 +339,7 @@ function equipBonuses(c) {
 // (eachStatSource calls part(kind, attack, health) for each one without building a list, since
 // rawStats runs thousands of times while the computer thinks.)
 function eachStatSource(c, part) {
+  if (isRunt(c)) { const m = runtMax(c); part("card", Math.min(c.attack, m.attack), Math.min(c.currentHealth, m.health)); return; }   // no bonus counts
   const p = ownerOf(c);
   const lord = lordBonusOf(c);
   // A lord's faction's equipment is boosted too. Its own health is already in currentHealth, so the bonus is added here.
