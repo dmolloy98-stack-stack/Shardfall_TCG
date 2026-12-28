@@ -150,10 +150,14 @@ add each new deck idea here as a `###` heading.
     +2 mana and gets the same +2/+2, and stays at +2/+2 after the upgrade.
   - Burned spells and areas only cost more, on purpose: a deck with too many of them should be hard to use.
   - After 10 burned cards the passive upgrades to +4/+4, and your cards that are already burned go up too.
-    10 is a starting point, to adjust once the deck is built: many of its cards will burn cards themselves.
+    Burned enemy cards count toward the 10. It is a starting point, to adjust once the deck is built: many of
+    its cards will burn cards themselves.
   - The counter is a deck that draws a lot of cards.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
+- **His world (owner, 28 Dec 2026):** a new one where the elements are everything, in the spirit of the movie
+  Elemental or Avatar: The Last Airbender (not a copy of either). Its name and details are not decided.
+- **The cards:** a later project (owner, 28 Dec 2026). Claude's first ideas were set aside, not picked.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
   up a burning shard like a magic trick (the owner chose a shard over a card). The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
