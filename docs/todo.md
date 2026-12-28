@@ -159,7 +159,10 @@ add each new deck idea here as a `###` heading.
   Elemental or Avatar: The Last Airbender (not a copy of either). He picked a mix of two ideas: a crowded city where the
   element folk live on top of each other and barely get along, and a balance of elements that holds the world
   up, with one of them fading. The classic four elements lead, but there are others. The name is not decided:
-  he likes the sound of Aether, but it must be new and not found in other games.
+  he likes the sound of Aether, but it must be new and not found in other games. Turned down: Aethune, Aefyr
+  and Quaether. He is looking for names too.
+- **His story (owner, 28 Dec 2026):** he is not the reason the balance is failing, but people think he is,
+  because of his villainous personality and look. He will play a key part in saving the worlds.
 - **The cards:** a later project (owner, 28 Dec 2026). Claude's first ideas were set aside, not picked.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
