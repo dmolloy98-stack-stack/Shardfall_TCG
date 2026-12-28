@@ -140,8 +140,8 @@ add each new deck idea here as a `###` heading.
 ### A fire deck (burning your own cards)
 - **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
-  is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who burns
-  a card like a magic trick. The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
+  is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
+  up a burning shard like a magic trick (the owner chose a shard over a card). The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
   fire girl from Elemental; not a copy of any of them. He picked look A of three sketches (`docs/look.md`).
 
 ### A new fire giant champion (later)

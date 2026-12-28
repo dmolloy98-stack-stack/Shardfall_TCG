@@ -63,7 +63,7 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 - 28 Dec 2026: **Two future champions have a look** (owner's picks, one of three sketches each; neither is in
   the game yet). **Flinder**, for the fire deck, is a burnt matchstick gentleman: flame hair, a cracked
-  charcoal face, a smoldering coat. He is sly and villain-like, no longer a giant; a separate fire giant
+  charcoal face, a smoldering coat, and a burning shard in his hand. He is sly and villain-like, no longer a giant; a separate fire giant
   champion comes later. **Inspector Tock**, for the mystery deck, is a gunslinger in dark blue and black whose
   blank white mask has one glowing keyhole; the only key hangs on his watch chain beside a stopped pocket
   watch (owner's pick; the others were clock marks around the keyhole, or no clock at all). His gun is
