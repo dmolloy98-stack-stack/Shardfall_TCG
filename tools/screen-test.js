@@ -405,13 +405,13 @@ const TESTS = [
   ['pop-up table: champions and a swarm attack, and every figure is back on its card afterwards', async ({ pg }) => {
     await quickMatch(pg);
     await pg.evaluate(() => { U.popup = true; });
-    await popCrowd(pg, ['the_simplistic', 'the_man_ape', 'soul_shepard', 'ip_man', 'boss_level', 'chimp', 'hungry_corpse', 'shaolin_warrior', 'speedrunner', 'simple_farmer'], []);
+    await popCrowd(pg, ['the_simplistic', 'the_man_ape', 'soul_shepard', 'ip_man', 'boss_level', 'cairn', 'chimp', 'hungry_corpse', 'shaolin_warrior', 'speedrunner', 'simple_farmer'], []);
     await pg.evaluate(() => { S.players[1].health = S.players[1].maxHealth = 99; window.__out = new Set(); new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(e => e.classList?.contains('actor') && __out.add(e.dataset.uid)))).observe(document.getElementById('fx-layer'), { childList: true }); });
     await pg.click('[data-act="faceall"]', { force: true });
     await pg.waitForFunction(() => !S.combat && !POP_ACTORS.size && !U.fightTimer, null, { timeout: 40000 });
     await pg.waitForTimeout(700);
-    const r = await pg.evaluate(() => ({ out: __out.size, left: document.querySelectorAll('.actor, .field-card.away').length, health: S.players[1].health }));
-    expect(r.out === 10, `${r.out} of 10 figures went out to attack`);
+    const r = await pg.evaluate(() => ({ out: __out.size, left: document.querySelectorAll('.actor, .pop-arm, .field-card.away').length, health: S.players[1].health }));
+    expect(r.out === 11, `${r.out} of 11 figures went out to attack`);
     expect(!r.left && r.health < 99, 'figures left behind, or no damage: ' + JSON.stringify(r));
   }],
   ['match: Escape while dragging an attacker cancels it, and letting go picks nothing', async ({ pg }) => {

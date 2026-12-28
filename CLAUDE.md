@@ -78,8 +78,8 @@ when" fits.
   other screen, window and button that works the same way. Fix the ones the same small change covers;
   list the rest in `docs/todo.md`.
 - **Fullest case, smallest phone.** Before saying a screen works, fill it (a full hand, a crowded
-  table, the longest words) at the smallest phone size, sideways and upright, and tap where the
-  player sees each thing.
+  table, the longest words) at the smallest phone size, held sideways, and tap where the
+  player sees each thing. (The game isn't played upright; owner, 28 Dec 2026.)
 - **Shaky test, real cause.** When a test fails only sometimes, find what the timing or the deal
   changed before touching the test. Ask first whether a fast player could hit the same thing.
 - **Win numbers last.** Give the owner win rates only from matches not used for tuning, at least

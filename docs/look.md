@@ -61,6 +61,9 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 28 Dec 2026: **Cairn attacks with one long tentacle** on the pop-up table (owner's idea). Claude drafted how: he
+  stays still while it creeps out from behind him, rears up and comes down, and later attacks are only the lash. The
+  name that floats up, "The Long Reach", is Claude's too.
 - 26 Dec 2026: **Shard Sift plays "The hungry sky"** (1A, the owner's pick from nine moving versions). His idea: a
   swirling purple void sucks the cards away, then shards fall from the sky and crash into your hand as the new cards.
   The whole sky becomes the void, drags your cards up, swallows, and spits out a big shard for each new card. A tap

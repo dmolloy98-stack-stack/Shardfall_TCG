@@ -26,8 +26,8 @@ The most repeated problem: 17 separate fixes for 4 kinds of bug.
 Four problems in four days, 23–26 Dec.
 
 - **Situation:** You add or change anything on screen.
-- **Action:** Fill the screen (full hand, crowded table, longest words) at the smallest phone size, sideways and
-  upright. Tap where the player sees each thing.
+- **Action:** Fill the screen (full hand, crowded table, longest words) at the smallest phone size, held
+  sideways (the game isn't played upright; owner, 28 Dec 2026). Tap where the player sees each thing.
 - **Lesson:** Screens passed with normal content and broke when full. The owner ran into the crowded table himself.
 - **Evidence:** the Fight button pushed off screen (`ee3400a`), cards that couldn't be tapped in a crowd
   (`a224e61`), "What's new" off screen (`28a5f34`), a 7th card hiding Done (`185a187`)
@@ -44,6 +44,7 @@ Five fixes in December.
 - **Lesson:** Four were test problems, but one was a real bug that ignored players' first taps.
 - **Evidence:** the real bug (`87e11be`); test problems (`f157b29`, where 41 tests got stuck, `35e16ae`,
   `5d7e88b`, `d8b3710`)
+  Again on 28 Dec (pull request 120): a tap lost on a trembling card, on the pop-up table.
 - **Trigger:** flaky, now and then, timeout, only on GitHub
 - **Do not use when:** the test fails every time.
 
