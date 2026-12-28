@@ -6,11 +6,12 @@
 // ---------------------------------------------------------------------------
 // The name a computer player has unless the campaign or tutorial gives it one.
 const COMPUTER_NAME = "Computer";
+const worldWord = f => (f === "N/A" ? DATA.text("fracture_none", "Unbound") : f);   // a deck from no world
 function makePlayer(idx, deckId, isAI) {
   const def = DATA.decks[deckId] || { faction: "Mixed", custom: true, name: "Replayed deck" };   // a replayed custom deck that isn't saved here
   return {
     idx, name: isAI ? COMPUTER_NAME : `Player ${idx + 1}`, isAI: !!isAI, deckId, faction: def.faction,
-    deckLabel: def.custom ? def.name : `${def.faction} deck`,
+    deckLabel: def.custom ? def.name : `${worldWord(def.faction)} deck`,
     mana: 0, manaMax: 0, turnsPlayed: 0, hasDrawn: false, paidDraw: 0, ripen: false,
     deck: [], hand: [], grave: [],
     health: RULES.startingHealth, maxHealth: RULES.startingHealth,
@@ -72,6 +73,8 @@ function startTurn(p) {
     for (const sk of c.tempSkills || []) removeSkill(c, sk);   // e.g. Secure the Data lasts until your next turn
     c.tempSkills = [];
   }
+  bite(p);   // the Milktooths on this side
+  if (S.over) return;
   if (gift) {
     log(`${p.name}'s ${gift.name} gives a card instead of more mana.`);
     emit("homeShard", { player: p.idx, id: gift.id });
@@ -203,7 +206,7 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
   S.players[0].hasDrawn = true;
   S.phase = PHASE.SETUP;
   S.players[1].manaToken = true;
-  log(`${S.players[0].name} (${S.players[0].faction}) vs ${S.players[1].name} (${S.players[1].faction}) · match seed ${seed}`);
+  log(`${S.players[0].name} (${worldWord(S.players[0].faction)}) vs ${S.players[1].name} (${worldWord(S.players[1].faction)}) · match seed ${seed}`);
   if (foeChampion) campaignChampion(S.players[1], foeChampion);
   askSift(S.players[0]);
   emit("newGame", {});

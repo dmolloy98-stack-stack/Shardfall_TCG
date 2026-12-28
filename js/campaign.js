@@ -25,7 +25,7 @@ function showCampaign() {
       ? `<button type="button" class="btn btn-small${state === "next" ? " btn-primary" : ""}" data-camp="${i}">${state === "cleared" ? "Replay" : "Fight"}</button>` : "";
     return `<li class="camp-stop ${state}" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
       <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, state)}${state === "next" ? "" : inkText(state === "cleared" ? "✓" : "🔒")}</div>
-      <b>${i + 1}. ${esc(champName(st.champion))}</b><span>${esc(st.faction)} champion · ${label}</span>
+      <b>${i + 1}. ${esc(champName(st.champion))}</b><span>${esc(groupLabel(st.faction))}<i> champion</i> · ${label}</span>
       ${play}</li>`;
   }).join("");
   const done = cleared >= CAMPAIGN.length
@@ -170,7 +170,7 @@ onGameEvent((type, d) => {
     championSay(d.player === 1 ? "shardWon" : "shardLost", { force: true, once: true });
   } else if (type === "death" && foe.grave.some(c => c.uid === d.uid && c.id === who)) {
     championSay("fell", { force: true, once: true });
-  } else if (type === "turn" && d.player === 1 && foe.field.chars.length > S.players[0].field.chars.length) {   // only champions with an "outnumber" line say it
+  } else if (type === "turn" && d.player === 1 && crewOf(foe).length > crewOf(S.players[0]).length) {   // only champions with an "outnumber" line say it
     championSay("outnumber", { once: true });
   } else if (type === "playerDamage" && d.player === 1 && foe.health > 0) {   // the killing blow has its own moment
     if (foe.health <= 5) championSay("brink", { once: true, force: true });

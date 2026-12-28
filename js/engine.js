@@ -42,6 +42,7 @@ const RULES = {
   rallyBonus: DATA.rules.rally_bonus ?? 1,
   manaToken: DATA.rules.mana_token ?? 1,
   payDrawCost: DATA.rules.pay_draw_cost ?? 0,   // mana for an extra card, once a turn; 0 = off
+  squashCost: DATA.rules.squash_cost ?? 1,   // mana to destroy a Milktooth on your side
   siftMax: DATA.rules.sift_max ?? 0,   // Shard Sift: opening cards a player may send back at the start of their first turn; 0 = off
 };
 const BACKLINE = () => DATA.text("zone_backline", "Backline");
@@ -105,6 +106,7 @@ const MOVES = {
   block: pairs => chooseBlocks(pairs || []),          // [[blockerUid, attackerUid], ...]
   fight: () => fightStep(),                           // the next fight of an attack played one at a time
   blade: uid => useBlade(uid),
+  squash: uid => squash(uid),                         // pay to destroy a Milktooth on your side (js/rules-infest.js)
   target: t => chooseTarget(t),
   cancel: () => cancelPending(),
   choose: (picks, option) => resolveChoice(picks || [], option ?? null),
@@ -307,7 +309,7 @@ function offerCounter(held) {
 // Carry out a character or spell that was played and not countered.
 function finishPlay(held) {
   const p = S.players[held.owner], c = held.card, fx = effectFor(c) || EFFECTS[c.id];
-  if (c.type === "Character") { putOnField(c, p); return; }
+  if (c.type === "Character") { putOnField(c, isPest(c) ? foeOf(p) : p); return; }
   if (!held.target) { if (fx?.now) fx.now({ card: c, owner: p, spell: true }); return; }
   const t = held.target.isPlayer ? held.target : (held.target.area ? findArea(held.target.uid) : findChar(held.target.uid))?.c;
   if (!t) return;   // the target left the table while the answer was awaited
@@ -461,7 +463,8 @@ function initBattlefieldCharacter(c, p) {
 
   runHook(c, "enter", { owner: p });
   updateRally(p);
-  alliesNotice(p, c, "allyEnters");
+  if (!isPest(c)) alliesNotice(p, c, "allyEnters");   // a Milktooth joins nobody's side: it only stands there
+  else champHook(foeOf(p), "nest");   // Dinner Bell counts them
   triggerSignal(c, p);
   triggerPeek(c, p);
 }

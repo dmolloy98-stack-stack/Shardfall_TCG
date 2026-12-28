@@ -50,7 +50,8 @@ RULES.protectAt = 3;
   h = p.health; testAttack(b.uid, null);
   ok('a Pierce attack deals full damage to a Protected player', h - p.health === stats(b).a, pierce.name + ' ' + stats(b).a + ' -> ' + (h - p.health));
 }
-ok('every Challenge character has the Protected skill', all.filter(c => (c.skills || []).includes('Challenge')).every(c => c.skills.includes('Protected')));
+// Rawjaw (Scree) is the exception: the owner designed it with Challenge alone (27 Dec 2026).
+ok('every Challenge character has the Protected skill', all.filter(c => (c.skills || []).includes('Challenge') && c.id !== 'rawjaw').every(c => c.skills.includes('Protected')));
 const pierceCards = all.filter(c => (c.skills || []).includes('Pierce'));
 ok('Pierce is rare: only Cyber and Mortal cards have it', pierceCards.length > 0 && pierceCards.length <= 6 && pierceCards.every(c => ['Cyber', 'Mortal'].includes(c.group)), pierceCards.map(c => c.name).join(', '));
 RULES.protectAt = 0;

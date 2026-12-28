@@ -55,7 +55,7 @@ Every card has three kinds of label, so cards can work together in more than one
   this column was once called Faction. (Renamed Nov 2026: Monkey became Wild, Zombie became
   Undead, Fighter became Mortal, Digital became Cyber.)
 - **Tribe** is what a character is: Villager, Human, Monkey, Zombie, Martial Artist, Program,
-  Rat, Plant or Goblin (Turtle for Master Rat's tokens). A character can have two (The Man Ape is
+  Rat, Plant, Goblin or Scree (Turtle for Master Rat's tokens). A character can have two (The Man Ape is
   Human and Monkey; The Simplistic is Program and Villager). Future tribes slot into a world: a
   Skeleton or Vampire tribe in Undead, a Cat or Dog tribe in Wild.
 - **Infection** (Infection, Plaguemancer) adds the Zombie tribe to the tribes a character already
@@ -90,6 +90,13 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Undead (Zombie deck) | Soul Shepard (Zombie) | A gentle, sad keeper of the fallen who never argues. Kind first, unsettling second | Patient collector: builds a swarm, takes fallen Zombies back into hand, strikes late |
 | Mortal (Fighter deck) | IP Man (Martial Artist) | A calm, polite master who bows before and after every fight. Treats a loss as a lesson. Grieving under the calm | Patient: waits for a clean exchange and keeps IP Man at home for his redirect |
 | Cyber (Digital deck) | Boss Level (Program) | A smug final boss that narrates its own phases ("LEVEL UP", "CRITICAL HIT") | Confident early (grows its team), dangerous late (goes for the player from round 5) |
+| Unbound (Scree deck) | Cairn (Scree) | The quiet keeper of the Scree, and the only one of them that can see or think. Short, calm sentences. More worried than cruel | Patient: happy to lose characters, as long as Milktooths pile up on your side |
+
+### The Scree (owner, 27 Dec 2026)
+
+- A hive from no world anyone will own up to: pale green skin, bone and too many teeth. One is weak, many are not.
+- They plant their young, the **Milktooths**, on the enemy's side. **Infest** is the skill every other Scree has.
+- Only Cairn looks intelligent. The rest are blind and only bite.
 
 - The champion is the "top dog" of its tribe, a card of Unknown rarity.
 - **Deck rule:** a deck holds only one kind of Unknown card (its champion), with up to
@@ -133,8 +140,13 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   simple "level one" world. That is why the Simplistic repeats itself word for word and
   says "Start small, then level up". It is a little robotic, but the player should not
   notice that early.
+- **The Scree** once chewed through the walls between worlds, running from something hungry. Boss Level
+  found them and farmed them for levels, over and over, until they burst through every wall at once.
+  That was the break. They are victims as much as a cause.
+- **What they ran from** is still out there. It is a bigger villain the owner is saving for later: keep it
+  a mystery, and never name or draw it.
 - The Zombies are victims, blamed because they were the first to be found among the wreckage.
-- Boss Level is fight four, so the late clues can be bolder than the early ones. The campaign
+- Boss Level is fight four of six, so the late clues can be bolder than the early ones. The campaign
   ends with the shards still falling, so the truth is not told yet.
 
 ### Clue log
@@ -172,6 +184,9 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | The Protected look, every match (24 Nov 2026, owner's pick) | The ring of light around a Protected card fills like a progress bar and always stops at 99%; in the shell on a Protected player's health gem, one shard never lights | The same unfinished "level up": Protection itself carries Boss Level's failed attempt |
 | Campaign, Soul Shepard's scene | "They say I started all this. I only tend what's left." | The Zombies are blamed, and are victims |
 | Soul Shepard's ability, Keeper of the Fallen (owner's design, 27 Nov 2026) | It grows with every character that dies, from any world, not only its own Undead; after 10, the gathered souls give it Attack instead of Health | It tends the fallen of every world: the Zombies are victims like everyone else |
+| Card stories of the seven Scree that aren't champions, read from the cheapest to the dearest (27 Dec 2026; draft, waiting for the owner) | It / is / still / hungry. / Stop / feeding / it. | Something hungry is still out there, and the falling shards feed it |
+| Campaign, after beating Cairn (27 Dec 2026; draft, waiting for the owner) | "We were safe once. Then someone learned to count us." | Boss Level farmed the Scree for levels |
+| Cairn's lines, when it wins the big shard and when it is low (27 Dec 2026; draft, waiting for the owner) | "This was a wall once."; "Quiet. It is listening." | Shards are pieces of the walls the Scree broke; they are hiding from something |
 
 ## Card stories
 
@@ -197,7 +212,8 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 ## The campaign
 
 - One match per champion, in this order: The Simplistic, The Man Ape, IP Man, Boss Level,
-  Soul Shepard. Zombie comes last because the other champions blame it.
+  Soul Shepard, Cairn. Zombie comes last of the five worlds because the other champions blame it;
+  Cairn comes after, from outside them all (27 Dec 2026).
 - Each match has a short story card before it (with the champion's one-line tag, a short scene
   and the champion's words to the Shardkeeper) and a line after a win, in each champion's
   `campaign` entry in `js/champions.js`. Gifts after a win were discussed and are on hold. The champions' in-match lines and play

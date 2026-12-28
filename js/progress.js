@@ -135,7 +135,7 @@ onGameEvent((type, d) => {
   if (type === "play" && d.player === 0 && d.card.type === "Spell" && ++TROPHY_MATCH.spells >= goalOf("spell_slinger")) earnTrophy("spell_slinger");
   if (type === "shardClaim" && d.player === 0) bumpCount("shards");
   if (type === "reanimate" && d.player === 0) bumpCount("revived");
-  if (me.field.chars.length >= goalOf("full_house")) earnTrophy("full_house");
+  if (crewOf(me).length >= goalOf("full_house")) earnTrophy("full_house");
   if (me.field.chars.some(c => (c.levelUpCount || 0) >= goalOf("maxed_out"))) earnTrophy("maxed_out");
   // a character leaving your graveyard (back to your hand or the table) was brought back
   const now = new Set(me.grave.filter(c => c.type === "Character").map(c => c.uid));
@@ -149,7 +149,7 @@ onGameEvent((type, d) => {
       if (!TROPHY_MATCH.hurt) earnTrophy("untouchable");
       if (TROPHY_MATCH.low <= goalOf("brink")) earnTrophy("brink");
       const rec = PREFS.get("record", {}) || {};
-      if (STARTERS().every(id => rec[id]?.w > 0)) earnTrophy("five_worlds");
+      if (STARTERS().filter(id => DATA.factions[DATA.decks[id].faction]).every(id => rec[id]?.w > 0)) earnTrophy("five_worlds");
     }
     if (campaignCleared() >= CAMPAIGN.length) earnTrophy("shardkeeper");
     for (const t of TROPHIES) if (t.deck && masteryOf(t.deck).level >= MASTERY_STEPS.length) earnTrophy(t.id);

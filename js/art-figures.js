@@ -229,6 +229,9 @@ s d1 M73 36Q84 22 92 29Q100 37 94 48Q87 55 81 48Q78 42 84 40Q88 41 86 45Q92 44 9
 ${artSoul(16, m === "win" ? 92 : 108, 0.6, `s.8 y2 M-18 -9Q0 -16 18 -9Q0 -3 -18 -9Z\ns.8 y2 M-8 -10Q-7 -19 0 -19Q7 -19 8 -10Z`, "t1", m === "win" ? "bo-9" : "bo-3")}
 ${artSoul(106, m === "win" ? 98 : 110, 0.56, `s.8 t2 o -12 -6 4 4\ns.8 t2 o 12 -6 4 4`, "t1", m === "win" ? "bo-11" : "bo-3")}`,
 
+  // Cairn hardly moves: its eyes brighten when it wins and close when it loses. The same drawing as its card.
+  cairn: (m, lift) => `{ ~18,0,0,0.71 @60,170 sw1\n${screeCairn(m, lift)}\n}`,
+
   // A deck with no champion is led by a Shardkeeper: the player.
   shardkeeper: (m, lift) => `s d4 o 49 122 9 4.5
 s d4 o 71 122 9 4.5

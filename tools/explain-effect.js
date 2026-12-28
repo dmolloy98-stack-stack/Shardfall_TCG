@@ -47,6 +47,7 @@ function number(text) {
     let s;
     if (body.includes('*')) s = body.split('*').map(number).join(' × ');
     else if (/^\d+$/.test(body)) s = body;
+    else if (/^nest(\/\d+)?$/.test(body)) { const by = body.split('/')[1]; s = `the number of Milktooths on the enemy's side${by ? `, divided by ${by} (rounded down)` : ''}`; }
     else if (body === 'boost') s = 'the Simple spell bonus (+3 while The Simplistic is out)';
     else if (body === 'ripen') s = '1 if Ripen has been cast';
     else if (body === 'amount') s = 'the damage being redirected';
@@ -81,7 +82,11 @@ const ACTION_WORDS = {
   transform: (w, id) => `turn ${who(w)} into ${cardName(id)}`,
   heal: (w, n) => `${plus(n)} health for ${who(w)}`,
   maxMana: (w, n) => `maximum mana changes by ${number(n)} for ${who(w)}`,
-  draw: (w, n) => `${who(w)}: draw ${number(n)} card(s)`,
+  draw: (w, n, most) => `${who(w)}: draw ${number(n)} card(s)${most ? `, ${number(most)} at most` : ''}`,
+  infest: n => `put ${number(n)} Milktooth(s) on the enemy's side`,
+  bite: n => `${number(n)} Milktooth(s) at most on the enemy's side deal their damage now`,
+  mend: w => `heal all damage on ${who(w)}`,
+  stitch: (w, n) => `if ${who(w)} dies this turn, its Infest puts ${number(n)} more`,
   discardHand: w => `${who(w)}: discard the whole hand`,
   fetch: id => `take ${cardName(id)} from your deck into your hand`,
   shuffle: () => 'shuffle your deck',

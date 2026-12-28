@@ -129,6 +129,8 @@ curtain_question_go,See the choice,Board
 curtain_back,Back to your turn.,Board
 curtain_back_go,Carry on,Board
 blade_button,⚔ Strike {damage},Board
+squash_button,Squash · {n},Board
+squash_tip,"Pay {n} mana to squash this {name} before it bites",Board
 ability_label,✦ {name} (ability),Floating word
 ability_banner,"{name}: an ability, not an attack",Board
 blade_tip,"{card}: deal {damage} damage to an enemy character, once per Battle",Board
@@ -214,6 +216,10 @@ float_bow,THE BOW +{n},Floating word
 float_gainSwift,» SWIFT,Floating word
 float_pierce,PIERCE,Floating word
 float_reanimate,REANIMATE,Floating word
+float_bite,BITE,Floating word
+float_squash,SQUASH!,Floating word
+float_devour,STILL HERE,Floating word
+float_mend,+{n} ♥,Floating word
 float_redirect,REDIRECT,Floating word
 float_noReply,» NO REPLY,Floating word
 suspense_blocks,BLOCKS,Fight suspense

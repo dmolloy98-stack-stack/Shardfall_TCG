@@ -353,7 +353,7 @@ function clickChar(uid) {
     return;
   }
   if (human && U.armed) {
-    if (found.p === active()) {
+    if (found.p === active() && !isPest(found.c)) {
       const { uid: eq, from } = U.armed;
       U.armed = null;
       act(() => from === "field" ? move("attach", eq, uid) : move("play", eq, { target: { uid } }));

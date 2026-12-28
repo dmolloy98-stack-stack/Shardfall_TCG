@@ -37,16 +37,20 @@ const SHARD_CLAIM = 6;
 const MANA_WORTH = 9;     // what 1 more maximum mana is worth to the computer at 0 (less the more it has, nothing at 10)
 const DANGER = 0.15;      // what each point of damage the other side could push past my blockers costs (a style can set "danger")    // what claiming it is worth beyond what shows on the board (the card drawn, a phase)
 
+// A Milktooth is worth this much to the player it belongs to, and costs the one it stands with as much.
+const PEST_WORTH = 3, NEST_WORTH = 5, STITCH_WORTH = 0.8;
+const infestsEachTurn = a => !!CARD_FX[a.id]?.endTurn?.steps.some(s => s.name === "infest");   // The Weeping Nest
 function charValue(c) {
   if (!c) return 0;
+  if (isPest(c)) return -PEST_WORTH;
   const st = stats(c);
-  return st.a * 1.4 + st.h + (isSwift(c) ? 1.5 : 0) + (c.manaCost || 0) * 0.8 + (c.skills || []).length;
+  return st.a * 1.4 + st.h + (isSwift(c) ? 1.5 : 0) + (c.manaCost || 0) * 0.8 + (c.skills || []).length + (c.stitched?.round === S.round && !c.hasAttacked ? c.stitched.extra * STITCH_WORTH : 0);
 }
 
 // What a player's maximum mana is worth: the first crystals matter most, and past 10 more hardly helps.
 // It grows by itself every turn, so within a turn this only changes when a card grows or steals it.
 const manaValue = p => { const m = Math.min(10, p.manaMax); return MANA_WORTH * m * (1 - (m - 1) / 20); };
-const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0);
+const fieldValue = p => p.field.chars.reduce((n, c) => n + charValue(c), 0) + p.field.areas.reduce((n, a) => n + (infestsEachTurn(a) ? NEST_WORTH : 0), 0);
 
 // Score a position from the point of view of player index me.
 const DRAW_SCORE = -1e5;   // a draw (both players fall at once): better than losing, worse than playing on
@@ -182,11 +186,13 @@ function aiSetupActions() {
     if (!canPlay(c, p)) continue;
     if (c.type === "Equipment") {
       for (const t of p.field.chars) tryAction(`equip ${c.name}`, () => move("play", c.uid, { target: t }));
-      if (!p.field.chars.length) tryAction(`place ${c.name}`, () => move("play", c.uid, { toField: true }));
+      if (!crewOf(p).length) tryAction(`place ${c.name}`, () => move("play", c.uid, { toField: true }));
     } else {
       tryAction(`play ${c.name}`, () => move("play", c.uid));
     }
   }
+  const pest = p.field.chars.find(canSquash);
+  if (pest) tryAction(`squash ${pest.name}`, () => move("squash", pest.uid));
   for (const a of p.field.areas) {
     if (canActivateArea(a, p)) tryAction(`activate ${a.name}`, () => move("area", a.uid));
   }

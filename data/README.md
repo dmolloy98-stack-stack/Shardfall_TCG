@@ -61,6 +61,7 @@ If a value has a comma in it (any effect with two actions), the whole Effect cel
 | `endTurn` | At the end of its owner's turn. On equipment: at the end of the holder's owner's turn |
 | `attack` | The character attacks |
 | `hurt` | The character takes damage and survives |
+| `unblocked` | The character attacks the player and nobody blocks it (Skitterlimb) |
 | `reanimate` | The character comes back through Reanimate |
 | `allyLevelUp` | Another of its owner's characters levels up |
 | `gearEnters` | Equipment enters its owner's field |
@@ -89,6 +90,9 @@ If a value has a comma in it (any effect with two actions), the whole Effect cel
 | `survive <fights> <CardID>` | Transforms into that card after living through that many fights | Black Belt Student |
 | `activate` | An area whose play effect you may use once in each of your Setup phases | Data Transfer |
 | `strike` | Equipment whose play effect its holder may use once per Battle phase | Kenshi's Blade |
+| `pest <n>` | Played on the enemy's side. Deals n to them at the start of their turn, can't attack or block, and they can pay to squash it | Milktooth |
+| `brood <n>` | Infest n instead of 1 when it dies | Marrowling |
+| `devour <n>` | When it would die, it eats n Milktooths on the enemy's side and comes back | Cairn |
 | `teach <Skill>` | Equipment that gives its holder the skill for good | API Key |
 
 **Picking a target.** In a `play` clause, start with `target <kind> <intent>`, then use `target` as the "who" in the actions:
@@ -107,6 +111,7 @@ If a value has a comma in it (any effect with two actions), the whole Effect cel
 | `boost` | +3 on Simple spells while The Simplistic is out |
 | `statline` | This card's Attack plus Health |
 | `2*#enemies` | Numbers can be multiplied with `*` (worked out before `+` and `-`): Simplicity heals `2*#enemies+boost*#enemies` |
+| `nest` | How many Milktooths are on the enemy's side. `nest/2` is one for every 2 (Skullbreacher) |
 | `ripen` | 1 after Ripen was cast |
 | `amount` | The damage being redirected (IP Man) |
 
@@ -133,7 +138,11 @@ Any action can end with `if <number>`: it only happens when the number is more t
 | `transform <who> <CardID>` | Becomes another card |
 | `heal <me/foe> <n>` | The player gains n health |
 | `maxMana <me/foe> <n>` | Changes maximum mana (negative to take it away) |
-| `draw <me/foe> <n>` | Draws n cards |
+| `draw <me/foe> <n> [max]` | Draws n cards, never more than max if one is given (Picking Bones) |
+| `infest <n>` | Puts n Milktooths on the enemy's side |
+| `bite <n>` | Up to n Milktooths on the enemy's side deal their damage now |
+| `mend <who>` | Heals it fully |
+| `stitch <who> <n>` | If it dies this turn, Infest n extra |
 | `discardHand <me/foe>` | Discards the whole hand |
 | `fetch <CardID>` | Takes that card from your deck into your hand |
 | `shuffle` | Shuffles your deck |

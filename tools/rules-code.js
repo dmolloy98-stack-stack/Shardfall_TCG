@@ -48,6 +48,7 @@ const cards = Object.values(DATA.cardsById);
 const plain = cards.filter(c => c.type === 'Character' && !c.effect && !(c.skills || []).length && c.rarity !== 'Unknown');
 // Some cards need a particular target: a character with Level Up, or an area.
 const leveler = cards.find(c => c.type === 'Character' && (c.skills || []).includes('Level Up') && c.rarity !== 'Unknown');
+const infester = cards.find(c => c.type === 'Character' && (c.skills || []).includes('Infest') && !c.effect && c.rarity !== 'Unknown');   // Skin Stitch heals a Scree
 const area = cards.find(c => c.type === 'Area' && /^aura:/.test(c.effect || ''));
 if (plain.length < 2 || !leveler || !area) throw new Error('cards-test needs two plain characters (no ability, no skills), a Level Up character and an area with an aura in data/cards.csv');
 
@@ -90,7 +91,7 @@ function table() {
     p.manaMax = 10;
     p.mana = 30;   // enough for every card, even before a discount kicks in
     p.hasDrawn = true;
-    for (const tpl of [...plain.slice(0, 2), leveler]) putOnField(newCard(tpl), p);
+    for (const tpl of [...plain.slice(0, 2), leveler, ...(infester ? [infester] : [])]) putOnField(newCard(tpl), p);
     const a = newCard(area); a.owner = p.idx; a.placed = 1; p.field.areas.push(a);
   }
   S.phase = PHASE.SETUP;

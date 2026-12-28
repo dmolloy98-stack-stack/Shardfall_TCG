@@ -20,7 +20,7 @@ function eventLine() {
   }
   if (!e) {   // the big shard is broken: whose table it is now
     const p = !U.worldHold && tableOwner();
-    return p ? { when: T("table_owner"), name: T("table_owner_name", { world: DATA.factions[p.faction]?.name || p.faction }), desc: T("table_owner_desc", { name: p.name, n: RULES.shardWorldAttack }), table: DATA.factions[p.faction]?.color } : null;
+    return p ? { when: T("table_owner"), name: T("table_owner_name", { world: groupLabel(p.faction) }), desc: T("table_owner_desc", { name: p.name, n: RULES.shardWorldAttack }), table: DATA.factions[p.faction]?.color } : null;
   }
   const info = DATA.events[e.id];
   const left = S.event ? 0 : e.round - S.round;
@@ -166,6 +166,10 @@ const FLOATS = {
   pierce: { color: "#ff9a6b" },
   reanimate: { color: "#8dff8d", skill: "Reanimate" },
   redirect: { color: "#ffd27a" },
+  bite: { color: "#ff7d8c", skill: "Drain" },
+  squash: { color: "#9df2c6" },
+  devour: { color: "#9df2c6" },
+  mend: { color: "#8dff8d" },
   noReply: { color: "#9fe7ff", skill: "Swift", afterBlow: true },
   equip: { color: "#7fd6ff" },
   absorb: { color: "#8dff8d" },

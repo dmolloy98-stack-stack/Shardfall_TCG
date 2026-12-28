@@ -33,9 +33,9 @@ function playBlocker(c, p) {
   if (!playWindowOpen(c)) return S.phase === PHASE.BATTLE ? "Only Flash cards can be played in Battle" : "Cards are played in the Setup phase";
   const cost = playCost(c, p);
   if (c.type === "Equipment") {
-    const cheapest = Math.min(cost, ...p.field.chars.map(t => equipCost(c, p, t, false)));
+    const cheapest = Math.min(cost, ...crewOf(p).map(t => equipCost(c, p, t, false)));
     if (p.mana < cheapest) return `Needs ${cost} mana`;
-    if (!p.field.chars.length && backlineCount(p) >= RULES.maxBackline) return `The ${BACKLINE()} is full`;
+    if (!crewOf(p).length && backlineCount(p) >= RULES.maxBackline) return `The ${BACKLINE()} is full`;
     return null;
   }
   if (p.mana < cost) return `Needs ${cost} mana`;
@@ -70,7 +70,7 @@ function playCard(uid, opts = {}) {
     }
     if (!opts.target) return false;
     const t = findChar(opts.target.uid ?? opts.target);
-    if (!t || t.p !== p) return false;
+    if (!t || t.p !== p || isPest(t.c)) return false;
     const cost = equipCost(c, p, t.c, false);
     if (p.mana < cost) return false;
     p.mana -= cost; p.hand.splice(index, 1);
@@ -132,7 +132,7 @@ function attachFieldEquipment(equipUid, targetUid) {
   const i = p.field.equips.findIndex(e => e.uid === equipUid);
   const e = p.field.equips[i];
   const t = findChar(targetUid);
-  if (!e || !t || t.p !== p || !p.hasDrawn || S.pending) return false;
+  if (!e || !t || t.p !== p || isPest(t.c) || !p.hasDrawn || S.pending) return false;
   if (!playWindowOpen(e)) return false;
   const cost = equipCost(e, p, t.c, true);
   if (p.mana < cost) return false;
@@ -145,9 +145,9 @@ function attachFieldEquipment(equipUid, targetUid) {
 
 function canAttachFromField(e, p) {
   p = p || active();
-  if (!p.hasDrawn || S.pending || S.over || !p.field.chars.length) return false;
+  if (!p.hasDrawn || S.pending || S.over || !crewOf(p).length) return false;
   if (!playWindowOpen(e)) return false;
-  return p.field.chars.some(t => p.mana >= equipCost(e, p, t, true));
+  return crewOf(p).some(t => p.mana >= equipCost(e, p, t, true));
 }
 
 // ---------------------------------------------------------------------------

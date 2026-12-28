@@ -134,7 +134,15 @@ add each new deck idea here as a `###` heading.
 
 ### A fire deck (burning your own cards)
 - **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
-- **The champion:** a fire giant that feels like Surtur mixed with Way Big, not a copy of either.
+- **The champion:** named **Flinder** (owner, 27 Dec 2026), a fire giant that feels like Surtur mixed with Way Big, not a copy of either.
+
+### The Scree deck (built 27 Dec, for the owner to look over)
+- To approve or change: Cairn's lines, its campaign text and the card stories; Cairn as the sixth campaign
+  match; Out of the Walls as its signature card; the mastery titles.
+- Cairn still throws the plain attack on the pop-up table. Every other champion has its own: needs an idea.
+- Older bug found on the way: on the smallest upright phones (375 wide) the Almanac's Champions tab is a
+  little wider than the screen, so you have to slide it sideways.
+- Its win rate at 20 health has not been measured (the owner said no need yet).
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 
