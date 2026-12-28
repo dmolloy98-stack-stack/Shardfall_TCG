@@ -61,6 +61,13 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 28 Dec 2026: **Two future champions have a look** (owner's picks, one of three sketches each; neither is in
+  the game yet). **Flinder**, for the fire deck, is a burnt matchstick gentleman: flame hair, a cracked
+  charcoal face, a smoldering coat. He is sly and villain-like, no longer a giant; a separate fire giant
+  champion comes later. **Inspector Tock**, for the mystery deck, is a gunslinger in dark blue and black whose
+  blank white mask has one glowing keyhole. Not picked: Flinder as living fire in an iron stove or as a giant
+  of charred timber; the detective as a horned blue devil or with a clock for a face. The sketches are on the
+  "Flinder and detective sketches" canvas in Claude.
 - 28 Dec 2026: **Cairn attacks with one long tentacle** on the pop-up table (owner's idea). Claude drafted how: he
   stays still while it creeps out from behind him, rears up and comes down, and later attacks are only the lash. The
   name that floats up, "The Long Reach", is Claude's too.
