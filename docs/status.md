@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 118: **Update 118** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Two new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. Milktooths on your side? Pay 1 mana to squash one. Cairn waits at the end of the campaign, by a crack in the air.
+Update 119: **Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Two new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. Milktooths on your side? Pay 1 mana to squash one. Cairn waits at the end of the campaign, by a crack in the air.
 
 **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7). The five starter decks are more even. Champions start with a little more or less health: The Simplistic 24 (was 26), The Man Ape 20 (was 22) and IP Man 27 (was 23). Funeral Procession costs 2 (was 3), and the Monkey starter deck swaps a Fat Monkey for a third Gorilla.
 

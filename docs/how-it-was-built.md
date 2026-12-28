@@ -707,4 +707,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-27 (the Scree deck, pull request #118): characters that sit on the enemy's side.
+Last checked: 2026-12-27 (the Scree deck, pull request #119): characters that sit on the enemy's side.
