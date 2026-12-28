@@ -43,7 +43,8 @@ Every card has three kinds of label, so cards can work together in more than one
 
 - **Fracture** is where a card is from: the shattered world it came out of. **A fracture is broad,
   a whole world where many tribes and classes live**; tribes and classes are what tell cards apart.
-  Today's five are **Simple** (the quiet village world), **Wild** (beasts and jungles), **Undead**
+  Today's five are **Simple** (the quiet village world), **Wild** (beasts, and a whole world of
+  jungle, desert, swamps, ocean and many other lands; owner, 28 Dec 2026), **Undead**
   (anything that should be dead but is living), **Mortal** (people who train past human limits)
   and **Cyber** (hackers, gamers and living software). Card art will be what sets Mortal apart from
   Simple. A card from none is **Unbound**. A card can be from two fractures (Master Rat is Mortal
@@ -86,7 +87,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | World (deck) | Champion (Unknown card), and the tribe it leads | Personality | How the computer plays it |
 |---|---|---|---|
 | Simple | The Simplistic (Villager) | A cheerful, stubborn homebody who insists everything was fine before the Shardfall. Short, calm sentences, and it repeats itself word for word | Steady: plans one play at a time and does not chase the player |
-| Wild (Monkey deck) | The Man Ape (Monkey) | A loud, boasting troop boss who hoards shards like bananas. Loyal to the troop, yet sacrifices cousins without guilt | Territorial: keeps a big board, sacrifices readily, and attacks harder once below half health |
+| Wild (Monkey deck) | The Man Ape (Monkey) | A loud, boasting troop boss who hoards shards like bananas. Loyal to the troop: he never sacrifices cousins for power, and his anger grows each time he sees his own kind die (owner, 28 Dec 2026) | Territorial: keeps a big board, readily lets Monkeys die protecting it, and attacks harder once below half health |
 | Undead (Zombie deck) | Soul Shepard (Zombie) | A gentle, sad keeper of the fallen who never argues. Kind first, unsettling second | Patient collector: builds a swarm, takes fallen Zombies back into hand, strikes late |
 | Mortal (Fighter deck) | IP Man (Martial Artist) | A calm, polite master who bows before and after every fight. Treats a loss as a lesson. Grieving under the calm | Patient: waits for a clean exchange and keeps IP Man at home for his redirect |
 | Cyber (Digital deck) | Boss Level (Program) | A smug final boss that narrates its own phases ("LEVEL UP", "CRITICAL HIT") | Confident early (grows its team), dangerous late (goes for the player from round 5) |
@@ -109,8 +110,8 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   decided (27 Nov 2026) that leveling is about these passive abilities, never the cards. The
   Simplistic, The Man Ape, IP Man and Soul Shepard level up once in a match; Boss Level moves
   through its phases instead.
-  The words are in `data/champion_abilities.csv`. Each fits its champion: the Man Ape's troop pays for
-  its strength (Troop Tribute: it levels up after 4 of its own Monkeys die), IP Man bows before a
+  The words are in `data/champion_abilities.csv`. Each fits its champion: the Man Ape gets
+  angrier as its own kind die (Troop Tribute: it levels up after 4 of its own Monkeys die), IP Man bows before a
   fight, Boss Level raises the level cap, Soul Shepard grows with every soul that is lost, from
   any world (after 10, its gathered souls give Attack instead of Health). The Simplistic's is Humble Beginnings, chosen by the owner; the hidden-clue phrase "Start small,
   then level up" was kept out of it.
@@ -163,7 +164,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | The Simplistic, every match | It says the same lines word for word, and repeats a line twice when hurt | It is a little robotic: made, not born |
 | The Simplistic, its reactions and end-screen lines (added Nov 2026) | Even its new lines for the shard, its champion falling, being near defeat and the end screen are its old lines, repeated word for word. Every other champion got new lines | Same clue: it has a fixed set of lines, like a program |
 | Campaign, after beating The Simplistic | "Start small, then level up." It says it exactly as it said it before | Boss Level's word "level up", in the mouth of its creation |
-| Campaign, The Man Ape's story card | The ground still hums where the jungle first appeared | The jungle was put there, not grown |
+| Campaign, The Man Ape's story card | The ground still hums where the jungle first appeared | The jungle landed there: it is a piece of the Wild, torn loose when the worlds collided (owner, 28 Dec 2026) |
 | Campaign, IP Man's story card | He swears the sky flickered, just once, a moment before the break | The break was a glitch: it came from something like a screen |
 | Campaign, Boss Level's story card | Its desktop wallpaper is a quiet turnip field | Boss Level made the Simplistic's world |
 | Campaign, after beating Boss Level | Somewhere in the code, a turnip field keeps loading | The same, a little louder |
@@ -172,7 +173,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Card story: Simple Baker (22 Dec 2026) | Every loaf comes out the same, and nobody in the village has ever seen a burnt one | The Simple world runs like a program: made, not grown |
 | Card story: Harvest Bot (22 Dec 2026) | "Plants the same row every morning. Knows exactly why." It answers Simple Farmer, who "has never wondered why" | Cyber is behind the Simple world: Boss Level made it |
 | Card story: The Simplistic | "Everything was fine before. Everything will be fine again. Everything is fine." | It repeats itself, like the rest of its lines |
-| Card stories: Jungle, Primeval Forest | The jungle "wasn't here last week"; the oldest trees in a jungle "only a week old" | The jungle was put there (matches The Man Ape's story card) |
+| Card stories: Jungle, Primeval Forest | The jungle "wasn't here last week"; the oldest trees in a jungle "only a week old" | The jungle landed there from the Wild a week ago (matches The Man Ape's story card) |
 | Card stories: Hungry Corpse, Soul Shepard | The first thing found in the wreckage, so everyone decided it was to blame; it gathers the fallen and never asks whose fault it was | The Zombies are victims, blamed for being found first |
 | Card story: Glitch | "Some say it was here before the break." | Cyber was involved before the Shardfall |
 | Card story: Data Collector | Collecting since long before the worlds collided, and never says for whom | Boss Level was preparing |
