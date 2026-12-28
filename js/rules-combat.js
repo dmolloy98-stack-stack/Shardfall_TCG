@@ -89,15 +89,21 @@ function checkDeath(c) {
   } else sendToGraveyard(p, c);
 }
 
-function dealDamageToCharacter(c, amount) {
-  if (!c || amount <= 0) return;
-  if (cardRule(c, "redirect") && c.redirectRound !== S.round && ownerOf(c).field.chars.includes(c)) { redirectDamage(c, amount); return; }
+// Damage in two halves, so a hit on many can land on all of them before anyone falls (damageEverything).
+// hurtCharacter returns false when the damage went somewhere else (IP Man).
+function hurtCharacter(c, amount) {
+  if (!c || amount <= 0) return false;
+  if (cardRule(c, "redirect") && c.redirectRound !== S.round && ownerOf(c).field.chars.includes(c)) { redirectDamage(c, amount); return false; }
   trimRunt(c);
   c.currentHealth -= amount;
   emit("charDamage", { uid: c.uid, amount });
+  return true;
+}
+function settleDamage(c) {
   if (rawStats(c).h <= 0) checkDeath(c);
   else runHook(c, "hurt", { owner: ownerOf(c) });
 }
+function dealDamageToCharacter(c, amount) { if (hurtCharacter(c, amount)) settleDamage(c); }
 
 // "rule: redirect" (IP Man): once per turn, the first damage that would hit this character or
 // its player goes to an enemy character or the enemy player instead. Its player picks which.
@@ -164,6 +170,8 @@ function canAttack(c) {
 // Has this turn's attack already been made? (One attack a turn.)
 const attackedThisRound = () => S.attackRound === S.round;
 // Can this character block right now (or on the coming enemy attack)? Tired attackers can't.
+// Can a Challenge attacker pull this enemy in? Not a Milktooth (it isn't theirs) or a Runt (it can't block).
+const canBePulled = c => !isPest(c) && !isRunt(c);
 const canBlock = c => !c.tired && !isPest(c) && !isRunt(c);
 // How many attackers one blocker may block: a Tower blocks two.
 const blockLimit = c => (skillNow(c, "Tower") ? 2 : 1);
@@ -186,7 +194,7 @@ function declareAttack(attackers) {
       if (!skillNow(a, "Challenge")) return false;
       const e = defender.field.chars.find(c => c.uid === x.pull);
       // An enemy can be pulled in only as many times as it can block (a Tower: twice).
-      if (!e || isPest(e) || isRunt(e) || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
+      if (!e || !canBePulled(e) || list.filter(y => y.pull === e.uid).length >= blockLimit(e)) return false;
       pull = x.pull;
     }
     list.push({ uid, at, pull });

@@ -564,7 +564,7 @@ all the capabilities; adding another rule means restating all of them again, nev
   its place all through Setup and only dims: on a phone, buttons that come and go move the others under a thumb.
 
 - The Scree (27 Dec 2026): every one of them except Milktooth has Infest, a Milktooth bites for 1 (2 was way too
-  powerful when the owner played it), Cairn starts at 28 health, and its
+  powerful when the owner played it), Cairn starts at 26 health, and its
   ability levels up on 5 Milktooths at once (counting 8 dead Scree, the first idea, almost never happened).
 - Runt (27 Dec 2026): can't attack or block, and never above its printed Attack and Health. It is read from the
   printed card as well as the live skills, because disabling a Runt would otherwise make it stronger.
@@ -573,6 +573,9 @@ all the capabilities; adding another rule means restating all of them again, nev
 
 ## Traps already fallen into
 
+- **Hitting a table one row at a time.** Damage to everything finished the first player's row before touching the
+  second's, so a Milktooth left by a dying Scree was hit or not depending on who went first. Damage everyone
+  first (`hurtCharacter`), then see who falls (`settleDamage`), and test from both seats (27 Dec 2026).
 - **A character on the wrong side.** A Milktooth sits in its host's row but works for the other player, so
   "everyone in `p.field.chars`" is no longer "p's characters". Use `crewOf(p)` for a player's own characters,
   `pestsOn(p)` for the Milktooths on them and `masterOf(c)` for who it works for (`js/rules-infest.js`).

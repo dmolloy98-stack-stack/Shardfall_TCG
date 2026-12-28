@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 119: **Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Two new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. Milktooths on your side? Pay 1 mana to squash one. Cairn waits at the end of the campaign, by a crack in the air.
+Update 119: **Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Three new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. A Runt can't attack, block or grow. Milktooths on your side? Pay 1 mana to squash one. With Cairn as your champion, healing can take you above your starting health. Cairn waits at the end of the campaign, by a crack in the air.
 
 **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7). The five starter decks are more even. Champions start with a little more or less health: The Simplistic 24 (was 26), The Man Ape 20 (was 22) and IP Man 27 (was 23). Funeral Procession costs 2 (was 3), and the Monkey starter deck swaps a Fat Monkey for a third Gorilla.
 
@@ -27,30 +27,32 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-27 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2026-12-28 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-simple_starter        51.9%  (83/160)
-zombie_starter        51.3%  (82/160)
-monkey_starter        50.0%  (80/160)
-digital_starter       49.4%  (79/160)
-fighter_starter       47.5%  (76/160)
-First player wins: 51.3%
-Average game: 12.9 turns (both players' turns counted)
-Comebacks: 24.8% of winners were once 8 or more health behind
-Ahead on health halfway through: wins 54.6%
+scree_starter         52.0%  (104/200)
+simple_starter        51.5%  (103/200)
+fighter_starter       51.5%  (103/200)
+digital_starter       50.5%  (101/200)
+zombie_starter        48.0%  (96/200)
+monkey_starter        46.5%  (93/200)
+First player wins: 48.7%
+Average game: 12.6 turns (both players' turns counted)
+Comebacks: 30.8% of winners were once 8 or more health behind
+Ahead on health halfway through: wins 54.5%
 Matches where the champion's card is played (goal 20-60%):
-The Simplistic        36.9%
-The Man Ape           37.5%
-Soul Shepard          56.9%
-IP Man                34.4%
-Boss Level            35.6%
+The Simplistic        32.5%
+The Man Ape           31.0%
+Soul Shepard          61.5%  above the goal
+IP Man                31.5%
+Boss Level            36.5%
+Cairn                 35.5%
 ```
 <!-- /winrates -->
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **657099712**, random games (rand 300) **31190071**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **233187540**, random games (rand 300) **-572446567**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code

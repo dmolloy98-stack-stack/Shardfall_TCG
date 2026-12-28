@@ -32,7 +32,7 @@ function beatScale() {
 function revealBlocks(d) {
   if (!S.stepFights || !S.combat?.attackers) return;
   const defender = S.players[d.player];
-  if (!defender.field.chars.length) return;   // nobody could have blocked: nothing to reveal
+  if (!defender.field.chars.some(canBlock)) return;   // nobody could have blocked: nothing to reveal
   const step = Math.round(SUSPENSE.revealStep * beatScale());
   let i = 0;
   for (const x of S.combat.attackers) {

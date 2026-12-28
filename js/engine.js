@@ -173,17 +173,17 @@ function replayMatch(rec) {
 // Helpers
 // ---------------------------------------------------------------------------
 const hasSkill = (c, n) => (c.skills || []).includes(n);   // printed on the card, or given for good
-// A skill a character has right now: its own, or one given while it lasts by equipment it holds or
-// an aura on its side (grantsSkill in js/effects.js). Every skill that is checked during play (Swift,
-// Parry, Protected, Pierce, Cloak, Challenge, Tower, Overwhelm, Flash) asks this, so a new card can
-// grant any of them. Skills that do something once (Level Up, Reanimate, Evolve, Signal, Rush, Rally)
-// stay printed skills.
 // Runt: can't attack or block, and its Attack and Health never go above what its card says. Read from the
 // card too, so disabling a Runt doesn't let it fight or grow.
 const isRunt = c => hasSkill(c, "Runt") || !!DATA.cardsById[c.id]?.skills?.includes("Runt");
 const runtMax = c => DATA.cardsById[c.id] || { attack: c.baseAttack, health: c.baseHealth };
 // Forget any health a Runt was given, before it takes damage, so extra health can't soak a hit.
 function trimRunt(c) { if (isRunt(c)) c.currentHealth = Math.min(c.currentHealth, runtMax(c).health); }
+// A skill a character has right now: its own, or one given while it lasts by equipment it holds or
+// an aura on its side (grantsSkill in js/effects.js). Every skill that is checked during play (Swift,
+// Parry, Protected, Pierce, Cloak, Challenge, Tower, Overwhelm, Flash) asks this, so a new card can
+// grant any of them. Skills that do something once (Level Up, Reanimate, Evolve, Signal, Rush, Rally)
+// stay printed skills.
 const skillNow = (c, n) => hasSkill(c, n) || (GRANTABLE.has(n) && c.owner != null && grantsSkill(c, n));
 // Where a card is from (its Fracture; a hybrid has two), what it is (tribes) and what it does
 // (classes). A card can have one or two of each. c.group is the first fracture: it sets the color.
@@ -497,15 +497,15 @@ function equipmentEntered(p) {
 //   now(ctx)                                  (run immediately, no target)
 // ctx = { card, owner, spell }
 // ---------------------------------------------------------------------------
-// Damage to everything on the table at once (Fire Storm, Flame Surge, Zombombadier). Both players are
-// hit before anyone is checked for 0 health, so when both fall it is a draw (the owner's rule, 29 Nov
-// 2026). Before, the first player's fall ended the match at once: the second player always won and
-// never took the damage.
+// Damage to everything on the table at once (Fire Storm, Flame Surge, Zombombadier). Everyone is hit before
+// anyone falls, so it doesn't matter who went first: a Milktooth a dying Scree leaves behind isn't hit, and
+// Cairn can't eat Milktooths the same spell is killing (27 Dec 2026). Both players are hit before anyone is
+// checked for 0 health, so when both fall it is a draw (the owner's rule, 29 Nov 2026).
 function damageEverything(n, spare = null) {   // spare: a character left out (Zombombadier itself)
-  for (const q of S.players) {
-    for (const x of q.field.chars.filter(x => x !== spare)) dealDamageToCharacter(x, n);
-    dealDamageToPlayer(q, n, null, true);
-  }
+  const hit = S.players.flatMap(q => q.field.chars).filter(c => c !== spare);
+  const hurt = hit.filter(c => hurtCharacter(c, n));
+  for (const c of hurt) if (ownerOf(c).field.chars.includes(c)) settleDamage(c);
+  for (const q of S.players) dealDamageToPlayer(q, n, null, true);
   checkHealthWin();
 }
 
@@ -544,7 +544,7 @@ function triggerPeek(c, owner) {
 function validTargets(fx, ctx) {
   const cursed = c => ctx.spell && !isBuff(fx) && shieldedFromCurses(c);
   if (fx.target === "area") return S.players.flatMap(p => p.field.areas).filter(a => !cursed(a));
-  const chars = allChars().filter(c => !(ctx.spell && skillNow(c, "Cloak")) && !cursed(c) && !(c === ctx.card && fx.intent !== "help") && (!fx.filter || fx.filter(c, ctx)));
+  const chars = allChars().filter(c => !(ctx.spell && skillNow(c, "Cloak")) && !cursed(c) && !(fx.intent === "steal" && isPest(c)) && !(c === ctx.card && fx.intent !== "help") && (!fx.filter || fx.filter(c, ctx)));
   if (fx.target === "charOrPlayer") return [...chars, ...S.players.filter(p => !fx.players || fx.players(p.idx, ctx)).map(p => ({ isPlayer: true, idx: p.idx }))];
   return chars;
 }

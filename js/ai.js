@@ -185,7 +185,7 @@ function aiSetupActions() {
   for (const c of p.hand) {
     if (!canPlay(c, p)) continue;
     if (c.type === "Equipment") {
-      for (const t of p.field.chars) tryAction(`equip ${c.name}`, () => move("play", c.uid, { target: t }));
+      for (const t of crewOf(p)) tryAction(`equip ${c.name}`, () => move("play", c.uid, { target: t }));
       if (!crewOf(p).length) tryAction(`place ${c.name}`, () => move("play", c.uid, { toField: true }));
     } else {
       tryAction(`play ${c.name}`, () => move("play", c.uid));
@@ -198,7 +198,7 @@ function aiSetupActions() {
   }
   for (const e of p.field.equips) {
     if (!canAttachFromField(e, p)) continue;
-    for (const t of p.field.chars) tryAction(`attach ${e.name}`, () => move("attach", e.uid, t.uid));
+    for (const t of crewOf(p)) tryAction(`attach ${e.name}`, () => move("attach", e.uid, t.uid));
   }
   // Developing the board is worth something even when the position score barely moves.
   for (const a of actions) a.gain = a.score - base;
@@ -310,7 +310,7 @@ function aiPlanAttack() {
   const ways = c => {
     const w = [{ uid: c.uid }];
     if (S.shard) w.push({ uid: c.uid, at: "shard" });
-    if (skillNow(c, "Challenge")) for (const e of foe.field.chars) w.push({ uid: c.uid, pull: e.uid });
+    if (skillNow(c, "Challenge")) for (const e of foe.field.chars.filter(canBePulled)) w.push({ uid: c.uid, pull: e.uid });
     return w;
   };
   let list = [], cur = base;

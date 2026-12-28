@@ -58,7 +58,7 @@ function drainFor(source, dealt) {
 // "rule: devour <n>" (Cairn): instead of dying it eats n Milktooths from the enemy's side and is back as
 // it was printed. An eaten Milktooth hasn't died. Returns whether it could.
 function devour(c, p) {
-  const n = Number(cardRule(c, "devour")?.[0] ?? 0), foe = foeOf(p), food = n ? pestsOn(foe).slice(0, n) : [];
+  const n = Number(cardRule(c, "devour")?.[0] ?? 0), foe = foeOf(p), food = n ? pestsOn(foe).filter(m => rawStats(m).h > 0).slice(0, n) : [];
   if (!n || food.length < n) return false;
   for (const m of food) {
     foe.field.chars.splice(foe.field.chars.indexOf(m), 1);

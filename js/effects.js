@@ -403,7 +403,7 @@ const SCRIPTS = {
     if (!alive.length) return;
     const top = alive.reduce((a, b) => (stats(b).a > stats(a).a ? b : a));
     const drain = top.levelUpCount || 0;
-    for (const c of foeOf(ctx.owner).field.chars) { c.attack -= drain; emit("text", { uid: c.uid, say: "drain", n: drain }); }
+    for (const c of crewOf(foeOf(ctx.owner))) { c.attack -= drain; emit("text", { uid: c.uid, say: "drain", n: drain }); }
   },
 };
 

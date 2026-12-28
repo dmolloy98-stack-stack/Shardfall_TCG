@@ -136,15 +136,22 @@ add each new deck idea here as a `###` heading.
 - **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026), a fire giant that feels like Surtur mixed with Way Big, not a copy of either.
 
-### The Scree deck (built 27 Dec, for the owner to look over)
+### The Scree deck (in the game since 27 Dec; what is left)
 - To approve or change: Cairn's lines, its campaign text and the card stories; Cairn as the sixth campaign
   match; Out of the Walls as its signature card; the mastery titles.
+- To confirm: Cairn can't eat Milktooths that the same Flame Surge is killing, and Infection and Plaguemancer
+  can't be used on a Milktooth (Claude's calls, 27 Dec 2026, so the deck could go in).
+- Before a second Drain card or a card that summons Milktooths another way: Drain should heal only for the damage
+  really dealt in a fight, and `summon`, `take` and `rise` should put a pest on the enemy's side.
 - Cairn still throws the plain attack on the pop-up table. Every other champion has its own: needs an idea.
 - Older bug found on the way: on the smallest upright phones (375 wide) the Almanac's Champions tab is a
   little wider than the screen, so you have to slide it sideways.
-- Milktooths bit for 2 until the owner played it: way too powerful. They now bite for 1, and Cairn starts at 28
-  instead of 20 (27 Dec 2026). With healing past 28 and
-  Shrillthroat's limit of 5, the computer wins 56.6% of 1,000 fresh matches; at 24 health it would be 49.2%.
+- Milktooths bit for 2 until the owner played it: way too powerful. They now bite for 1. The owner
+  settled on 26 health with unlimited healing after playing it at 28; the computer wins
+  56.6% of 3,000 fresh matches (1,000 at a time: 58.3%, 53.1%, 58.3%), worst for Zombie, which wins about 35%
+  against it. At 24 it would be a few points lower.
+- The owner expects Flame Surge to be a staple against Cairn once people build their own decks (1 damage to
+  everything clears every Milktooth). Watch for it in playtests: a good answer is fine, an automatic win isn't.
 
 ## New skills to write (owner picked all eight, 11 Dec), for a later week
 

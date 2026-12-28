@@ -44,7 +44,7 @@ const aimedPlan = () => (U.selected != null ? planOf(U.selected) : null);
 // Returns false when the tap means nothing here (it then shows the card).
 function planPull(enemy) {
   const x = aimedPlan(), a = x && findChar(x.uid)?.c;
-  if (!a || !skillNow(a, "Challenge")) return false;
+  if (!a || !skillNow(a, "Challenge") || !canBePulled(enemy)) return false;
   if (x.pull === enemy.uid) x.pull = null;
   else if (U.plan.filter(y => y.pull === enemy.uid).length >= blockLimit(enemy)) { banner(T("pull_full", { name: enemy.name })); return true; }
   else x.pull = enemy.uid;
@@ -67,7 +67,7 @@ function planDrop(uid, where, enemyUid) {
   if (!x) { x = { uid }; U.plan.push(x); }
   U.selected = uid;
   if (where === "shard" && S.shard) x.at = "shard";
-  else if (where === "char" && skillNow(f.c, "Challenge")) x.pull = enemyUid;
+  else if (where === "char" && skillNow(f.c, "Challenge") && canBePulled(findChar(enemyUid).c)) x.pull = enemyUid;
   else x.at = null;
   render();
 }
@@ -201,7 +201,7 @@ function battleTargetable(c) {
   if (humanBlocking()) return U.selected != null && !!S.combat?.attackers.some(x => x.uid === c.uid);
   if (humanPlanning() && c.owner !== S.active) {
     const x = aimedPlan(), a = x && findChar(x.uid)?.c;
-    return !!a && skillNow(a, "Challenge");
+    return !!a && skillNow(a, "Challenge") && canBePulled(c);
   }
   return false;
 }

@@ -73,7 +73,7 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
   ok("Death's Grasp: no coming back", !a.field.chars.includes(d)); }
 
 { const [a, b] = start(true);
-  ok('Cairn starts at 28 health', a.maxHealth === 28);
+  ok('Cairn starts at 26 health', a.maxHealth === 26);
   const x = put(a, 'rawjaw'), y = put(a, 'rawjaw'); destroyCharacter(x);
   ok('Dinner Bell: the first death each turn leaves 1 extra', pestsOn(b).length === 2);
   destroyCharacter(y); ok('... only the first', pestsOn(b).length === 3 && a.champ.level === 1);
@@ -93,9 +93,27 @@ function disableIt(c) { c.skills = []; c.disabled = true; }
   infest(b, 1); const d = pestsOn(b)[0]; disableIt(d); d.attack = 5;
   ok('a disabled Runt still cannot grow', stats(d).a === 0); }
 
-{ const [a, b] = start(true); healPlayer(a, 9); ok('Cairn can heal above 28', a.health === 37, a.health);
+{ const [a, b] = start(true); healPlayer(a, 9); ok('Cairn can heal above 26', a.health === 35, a.health);
   const h = b.maxHealth; b.health = h; healPlayer(b, 5); ok('the others still stop at their maximum', b.health === h);
-  infest(b, 2); turnTo(1); ok('Drain counts above 28 too', a.health === 39, a.health); }
+  infest(b, 2); turnTo(1); ok('Drain counts above 26 too', a.health === 37, a.health); }
+
+// Flame Surge and other damage to everything: the same from either seat.
+for (const seat of [0, 1]) {
+  const at = seat ? 'going second' : 'going first';
+  { const ps = start(), a = ps[seat], b = ps[1 - seat]; put(a, 'rawjaw'); damageEverything(1);
+    ok('Flame Surge, Scree ' + at + ': the Milktooth a Rawjaw leaves is not hit', !a.field.chars.length && pestsOn(b).length === 1); }
+  { const ps = start(), a = ps[seat], b = ps[1 - seat], c = put(a, 'cairn'); infest(b, 2); c.currentHealth = 1; damageEverything(1);
+    ok('Flame Surge, Scree ' + at + ': Cairn cannot eat Milktooths it is killing', !a.field.chars.includes(c)); }
+}
+
+{ const [a, b] = start(), r = put(a, 'rawjaw'); infest(a, 1); infest(b, 1); const w = put(b, 'simple_swordsman');
+  const t = validTargets(EFFECTS.infection, { card: give(a, 'infection'), owner: a, spell: true });
+  ok('Infection cannot take a Milktooth', t.includes(w) && !t.some(isPest));
+  ok('Challenge cannot pull in a Milktooth', !canBePulled(pestsOn(b)[0]) && canBePulled(w)); }
+
+{ const [a, b] = start(); infest(b, 3); b.health = 1; turnTo(0); const seen = []; onGameEvent(t => seen.push(t));
+  for (let k = 0; k < 3 && !S.over; k++) endTurn();
+  ok('nothing goes on after a bite ends the match', S.over && !seen.slice(seen.indexOf('gameOver') + 1).includes('turn'), seen.slice(-3).join(' ')); }
 
 { const [a, b] = start(); infest(b, 20); b.health = 7; turnTo(1);
   ok('Milktooths can finish a player', S.over && S.winner === 0); }

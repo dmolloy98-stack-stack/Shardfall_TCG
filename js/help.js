@@ -36,7 +36,7 @@ function hintText() {
   if (S.phase === PHASE.BATTLE) {
     if (attackedThisRound()) return T("hint_battle_done");
     if (p.field.chars.some(c => canAttack(c))) return T("hint_battle_attack");
-    if (p.field.chars.length) return T("hint_battle_cannot");
+    if (crewOf(p).length) return T("hint_battle_cannot");
     return T("hint_battle_empty");
   }
   return T("hint_end");

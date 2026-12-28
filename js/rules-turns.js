@@ -298,6 +298,7 @@ function finishTurn() {
   S.phase = PHASE.DRAW;
   S.round++;
   startTurn(active());
+  if (S.over) return;   // a Milktooth's bite can end the match
   updateEvent();
   shardFall();
   emit("turn", { player: S.active });
