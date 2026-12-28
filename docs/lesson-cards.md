@@ -26,8 +26,8 @@ The most repeated problem: 17 separate fixes for 4 kinds of bug.
 Four problems in four days, 23–26 Dec.
 
 - **Situation:** You add or change anything on screen.
-- **Action:** Fill the screen (full hand, crowded table, longest words) at the smallest phone size, sideways and
-  upright. Tap where the player sees each thing.
+- **Action:** Fill the screen (full hand, crowded table, longest words) at the smallest phone size, held
+  sideways (the game isn't played upright; owner, 28 Dec 2026). Tap where the player sees each thing.
 - **Lesson:** Screens passed with normal content and broke when full. The owner ran into the crowded table himself.
 - **Evidence:** the Fight button pushed off screen (`ee3400a`), cards that couldn't be tapped in a crowd
   (`a224e61`), "What's new" off screen (`28a5f34`), a 7th card hiding Done (`185a187`)

@@ -165,6 +165,55 @@ function popBeam(A, T, hit) {
   popPlay(e, hit, 440, [1, 0.55, 1, 0.6, 1, 0].map(v => ({ scale: `1 ${v}`, opacity: v ? 1 : 0, easing: "steps(1)" })), "linear");
   later(hit, () => { worldBits(A.x + T.x, A.y + T.y - 40, "Cyber", 9, 1.4); addTrauma(0.35); });
 }
+// Cairn's long tentacle (the owner's idea, 28 Dec 2026). It is one curve, base - two bends - tip, drawn again
+// every frame: poses says where the bends and the tip are at each moment, and grow how much of it is out.
+//   poses  [{ at, grow, p: [[x, y], [x, y], [x, y]], wave }], ms from now, seen from Cairn's feet
+const POP_ARM = { steps: 30, base: 46, tip: 13, start: [0, -30] };
+function popTentacle(A, poses) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", "svg"), begin = performance.now(), last = poses[poses.length - 1].at;
+  e.setAttribute("class", "pop-arm"); e.style.cssText = `left:${A.x}px;top:${A.y}px`;
+  e.innerHTML = `<path fill="${SCREE.mid}" stroke="var(--line)" stroke-width="5" stroke-linejoin="round"/><path fill="${SCREE.dark}"/><path fill="${SCREE.rawLight}" stroke="var(--line)" stroke-width="2"/>`;
+  fxLayer().appendChild(e);
+  const [skin, shade, suckers] = e.children, mix = (a, b, k) => a + (b - a) * k;
+  const draw = () => {
+    const now = performance.now() - begin;
+    if (now >= last || !e.isConnected) { e.remove(); return; }
+    let i = poses.findIndex(q => q.at > now); if (i < 1) i = 1;
+    const from = poses[i - 1], to = poses[i], raw = Math.max(0, (now - from.at) / (to.at - from.at));
+    const k = to.snap ? raw ** 3 : raw * raw * (3 - 2 * raw);   // a blow speeds up all the way; the rest eases
+    const P = [POP_ARM.start, ...from.p.map((q, j) => [mix(q[0], to.p[j][0], k), mix(q[1], to.p[j][1], k)])];
+    const grow = mix(from.grow, to.grow, k), wave = mix(from.wave || 0, to.wave || 0, k), N = POP_ARM.steps, c = [];
+    for (let n = 0; n <= N; n++) {
+      const t = grow * n / N, u = 1 - t, f = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      const sway = Math.sin(t * 11 - now / 75) * wave * Math.sin(Math.PI * Math.min(1, t * 1.1));
+      c.push([P.reduce((s, q, j) => s + q[0] * f[j], 0) + sway, P.reduce((s, q, j) => s + q[1] * f[j], 0) + sway * 0.5]);
+    }
+    const edge = (n, w) => { const a = c[Math.max(0, n - 1)], b = c[Math.min(N, n + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, half = mix(POP_ARM.base, POP_ARM.tip, n / N) / 2 * w;
+      return [c[n][0] - (b[1] - a[1]) / l * half, c[n][1] + (b[0] - a[0]) / l * half]; };
+    const line = w => c.map((_, n) => edge(n, w).map(v => v.toFixed(1)).join(" "));
+    const left = line(1), right = line(-1).reverse(), inner = line(-0.25).reverse(), tip = POP_ARM.tip / 2;
+    skin.setAttribute("d", `M${left.join("L")}A${tip} ${tip} 0 0 0 ${right.join("L")}Z`);
+    shade.setAttribute("d", `M${line(-0.95).join("L")}L${inner.join("L")}Z`);
+    suckers.setAttribute("d", c.map((_, n) => { if (n < 3 || n % 3 || n > N - 2) return ""; const [x, y] = edge(n, 0.4), r = mix(7.5, 2.6, n / N); return `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; }).join(""));
+    requestAnimationFrame(draw);
+  };
+  draw();
+}
+// It creeps over the table, rears up over them, and comes down. quick: only the lash.
+function popReach(A, T, hit, quick) {
+  const { x, y, side } = T, end = [x, y - 34], away = T.up < 0;
+  // striking up the table it rears high (but stays on the screen); striking down it swings out to the side
+  const over = away ? [x + side * 80, Math.max(y - 250, 40 - A.y)] : [x + side * 210, y - 120];
+  const low = [[x * 0.3 - side * 60, y * 0.3 + 6], [x * 0.7 + side * 60, y * 0.7 + 6], [x + side * 50, y + 8]];
+  const reared = away ? [[x * 0.4 - side * 40, y * 0.4 + 20], [x + side * 170, y - 40], over] : [[x * 0.3 + side * 40, y * 0.6], [x + side * 90, y + 40], over];
+  const down = [[x * 0.35 - side * 20, y * 0.35 - 90], [x + side * 60, away ? Math.max(y - 230, 20 - A.y) : y - 150], end];
+  popTentacle(A, quick
+    ? [{ at: 0, grow: 0, p: reared }, { at: hit - 120, grow: 1, p: reared }, { at: hit, grow: 1, p: down, snap: true }, { at: hit + 130, grow: 1, p: down }, { at: hit + 410, grow: 0, p: down }]
+    : [{ at: 0, grow: 0, p: low, wave: 26 }, { at: hit * 0.52, grow: 1, p: low, wave: 26 }, { at: hit * 0.78, grow: 1, p: reared, wave: 10 }, { at: hit - 130, grow: 1, p: [reared[0], reared[1], [over[0] + side * 20, over[1] - 26]], wave: 6 },
+       { at: hit, grow: 1, p: down, snap: true }, { at: hit + 170, grow: 1, p: down }, { at: hit + 430, grow: 0, p: low, wave: 12 }]);
+  popRing(A, x, y, SCREE.glow, quick ? 170 : 260, hit);
+  later(hit, () => addTrauma(quick ? 0.2 : 0.45));
+}
 const popHome = high => (A, T) => { popHops(A, 0, 460, [T.gx, T.gy], [0, 0], 1, high); return 460; };
 
 const CHAMPION_MOVES = {
@@ -188,6 +237,9 @@ const CHAMPION_MOVES = {
   // Charges up and fires.
   boss_level: { stays: true, hit: 840, go(A, T) { later(700, () => popMood(A, "win")); popBeam(A, T, 840); }, back: popStay,
     quick: { hit: 400, go(A, T) { popBeam(A, T, 400); } } },
+  // Never moves a step: one long tentacle creeps across the table, rears up and comes down.
+  cairn: { stays: true, hit: 1180, go(A, T) { popPlay(A.fig, 0, 1180, [{ rotate: "0deg" }, { rotate: `${T.side * 3}deg`, offset: 0.7 }, { rotate: `${T.side * -5}deg` }], "ease-in-out", "none"); popReach(A, T, 1180); }, back: popStay,
+    quick: { hit: 430, go(A, T) { popReach(A, T, 430, true); } } },
 };
 // ---------------------------------------------------------------------------
 // Playing an attack
@@ -224,7 +276,7 @@ function popAttack(d, wind) {
   if (own && !quick) { U.popShown.add(c.uid); later(wind, () => floatText(from.x, from.y - 190, T("attack_" + c.artKey), DATA.factions[c.group]?.color ? "#ffe7a8" : "#fff", true)); }
   const side = at.x - from.x > 4 ? -1 : at.x - from.x < -4 ? 1 : d.uid % 2 ? 1 : -1;   // which side of the target it stands on
   const goer = quick ? own.quick : move, stays = !!own?.stays;
-  const T0 = { x: at.x - from.x, y: at.y - from.y, side, quick, uid: foe ? d.target : null };
+  const T0 = { x: at.x - from.x, y: at.y - from.y, side, up, quick, uid: foe ? d.target : null };
   T0.gx = stays ? 0 : T0.x + side * (foe ? 62 : 30); T0.gy = stays ? 0 : T0.y + (foe ? 6 : 0);
   const A = { c, x: from.x, y: from.y, T: T0, dies: false };
   const el = A.el = document.createElement("div");

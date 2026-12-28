@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 119: **Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Three new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. A Runt can't attack, block or grow. Milktooths on your side? Pay 1 mana to squash one. With Cairn as your champion, healing can take you above your starting health. Cairn waits at the end of the campaign, by a crack in the air.
+Update 120: **Update 120** (2026-12-28): Cairn has an attack of its own on the pop-up table: one long tentacle creeps across, rears up and comes down.
+
+**Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Three new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. A Runt can't attack, block or grow. Milktooths on your side? Pay 1 mana to squash one. With Cairn as your champion, healing can take you above your starting health. Cairn waits at the end of the campaign, by a crack in the air.
 
 **Update 117** (2026-12-27): Three champions cost less, so you get to play them more often: The Simplistic costs 6 (was 8), The Man Ape 5 (was 7) and Boss Level 5 (was 7). The five starter decks are more even. Champions start with a little more or less health: The Simplistic 24 (was 26), The Man Ape 20 (was 22) and IP Man 27 (was 23). Funeral Procession costs 2 (was 3), and the Monkey starter deck swaps a Fat Monkey for a third Gorilla.
-
-**Update 114** (2026-12-26): Shard Sift comes alive: the whole sky opens into the void, drags up the cards you send away, and spits out big shards that crash into your hand with your new cards inside. Tap to skip it. Keep your hand and nothing plays.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

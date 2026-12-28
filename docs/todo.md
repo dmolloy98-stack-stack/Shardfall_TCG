@@ -143,9 +143,6 @@ add each new deck idea here as a `###` heading.
   can't be used on a Milktooth (Claude's calls, 27 Dec 2026, so the deck could go in).
 - Before a second Drain card or a card that summons Milktooths another way: Drain should heal only for the damage
   really dealt in a fight, and `summon`, `take` and `rise` should put a pest on the enemy's side.
-- Cairn still throws the plain attack on the pop-up table. Every other champion has its own: needs an idea.
-- Older bug found on the way: on the smallest upright phones (375 wide) the Almanac's Champions tab is a
-  little wider than the screen, so you have to slide it sideways.
 - Milktooths bit for 2 until the owner played it: way too powerful. They now bite for 1. The owner
   settled on 26 health with unlimited healing after playing it at 28; the computer wins
   56.6% of 3,000 fresh matches (1,000 at a time: 58.3%, 53.1%, 58.3%), worst for Zombie, which wins about 35%
@@ -383,7 +380,7 @@ means "not now"; the owner may pick it up later.
 - **Campaign gifts** (a reward after each campaign win): on hold (Nov 2026).
 - **Challenges** (special goals for a match): on hold (Nov 2026).
 - **Phone-only table layout:** discontinued (Nov 2026). The bigger sideways phone table of 23 Dec 2026 (`js/layout.js`) does its job with the same drawing. Kept as a reference in `docs/phone-table/`.
-- **Playing with the phone upright**, like Stormbound: on hold since 23 Dec 2026 (the owner picked the bigger sideways table first). A mock-up worked: cards 86 pixels wide, four to a row before they overlap.
+- **Playing with the phone upright**, like Stormbound: turned down 28 Dec 2026. The game is played sideways and people should turn their phones, so upright-only layout problems aren't worth fixing. A mock-up worked: cards 86 pixels wide, four to a row before they overlap.
 - **Card-sheet "card lab" and other early tools** (options 2 and 3 when the data moved to CSV files): on hold since the start; the My Decks builder exists now.
 - **Champion cards leveling up** (a Legends of Runeterra style change of the card itself): turned down 27 Nov; the passive abilities level up instead (see "Champion leveling" above).
 - **Play a Friend:** chosen (Firebase), waiting on the owner to create the Firebase project. The plan for hiding cards is `docs/online-play.md`; the owner decided (21 Nov) that the counter window always pauses briefly when the other player has spare mana.
