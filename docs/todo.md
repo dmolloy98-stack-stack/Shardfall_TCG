@@ -41,7 +41,8 @@ once they are settled.
   the **Mortal** fracture.
 - **The champion:** named **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective in dark
   blue and black. His face is covered by a blank white mask with one glowing keyhole, and the only key
-  hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
+  hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. His gun
+  stays in its holster on this picture: the owner will make a spell card that shows him with it out. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
   Invincible, Hellboy and Zilean (League of Legends), but the design must stay original, not a copy of
   any of them. The owner picked look A of three sketches (`docs/look.md`).
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
