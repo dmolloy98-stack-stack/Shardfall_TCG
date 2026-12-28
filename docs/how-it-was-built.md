@@ -718,4 +718,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-28 (Cairn's own attack, pull request #120): don't animate a tilted card; upright play is turned down.
+Last checked: 2026-12-28 (two champion looks written down, pull request #121): nothing to add.

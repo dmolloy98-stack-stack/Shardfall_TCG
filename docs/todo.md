@@ -39,9 +39,11 @@ once they are settled.
 ### A mystery deck with a new ability, "Plot"
 - **The deck:** a new deck and cards with a Sherlock Holmes style mystery theme, most likely in
   the **Mortal** fracture.
-- **The champion's look:** a masked gunslinger-detective in a dark blue-and-black suit, face
-  covered. The owner's inspiration is the feel of Cassidy's blue-and-black outfit in Overwatch,
-  but the design must be original, not a copy of that character.
+- **The champion:** named **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective in dark
+  blue and black. His face is covered by a blank white mask with one glowing keyhole, and he carries the
+  only key. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
+  Invincible, Hellboy and Zilean (League of Legends), but the design must stay original, not a copy of
+  any of them. The owner picked look A of three sketches (`docs/look.md`).
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
   (the backline). It goes off when its effect's condition comes true. Once it is going off, it
   cannot be stopped; it can only be dealt with before it goes off or after it has happened.
@@ -57,7 +59,7 @@ once they are settled.
   - A face-down Plot counts toward the backline limit of 10.
   - How it works in Play a Friend is for later.
 - **Nothing is left to decide about the rule itself.** Before building, the owner designs the Plot
-  cards, the deck and the champion.
+  cards, the deck and the champion's abilities (his name and look are picked).
 - **Notes for when this is built:** face-down cards must stay hidden in two-player mode on one
   device and in Play a Friend (`docs/online-play.md`). The computer opponent needs to learn to
   place and play around Plots. The champion's art is the owner's (art is outside Claude's scope).
@@ -134,7 +136,15 @@ add each new deck idea here as a `###` heading.
 
 ### A fire deck (burning your own cards)
 - **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
-- **The champion:** named **Flinder** (owner, 27 Dec 2026), a fire giant that feels like Surtur mixed with Way Big, not a copy of either.
+- **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
+  is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who burns
+  a card like a magic trick. The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
+  fire girl from Elemental; not a copy of any of them. He picked look A of three sketches (`docs/look.md`).
+
+### A new fire giant champion (later)
+- **The champion:** a fire giant that feels like Surtur mixed with Way Big, not a copy of either. This was
+  the first idea for Flinder; the owner made it a separate champion for later (28 Dec 2026).
+- **Not decided:** its name, its deck and its abilities.
 
 ### The Scree deck (in the game since 27 Dec; what is left)
 - To approve or change: Cairn's lines, its campaign text and the card stories; Cairn as the sixth campaign
