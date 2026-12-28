@@ -142,13 +142,18 @@ add each new deck idea here as a `###` heading.
 - **Flinder's ability, the owner's first thoughts (28 Dec 2026, not fully worked out):** he burns his own cards, so
   they cost more but are more powerful. He burns the enemy's cards to do the same thing, but their cost goes up
   a lot more.
-- **The rules so far (owner, 28 Dec 2026):** a card can only be burned once; burned again, it turns to ash and
-  goes to the graveyard. Passive: every 3rd card drawn is burned. After 10 burned cards the passive upgrades to
-  +4 Attack and +4 Health. A burned enemy card costs +2 mana. Burned spells only cost more, on purpose: a deck
-  with too many spells should be hard to use. The counter is a deck that draws a lot of cards.
-- **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, opening hand
-  included. Burning every 3rd card of his own, Flinder would never reach 10 burns; 4 burns happens in 76% of
-  matches and 5 in 26%. Counting both players' draws, 10 burns happens in 16%, 8 in 64% and 7 in 90%.
+- **The rules (owner, 28 Dec 2026):**
+  - A card can only be burned once; burned again, it turns to ash and goes to the graveyard.
+  - Passive: every 3rd card Flinder's player draws is burned. The opening hand doesn't count, and the enemy's
+    draws never set it off: their cards burn only through cards in the deck.
+  - Your burned character or equipment costs +1 mana and gets +2 Attack and +2 Health. A burned enemy one costs
+    +2 mana and gets the same +2/+2, and stays at +2/+2 after the upgrade.
+  - Burned spells and areas only cost more, on purpose: a deck with too many of them should be hard to use.
+  - After 10 burned cards the passive upgrades to +4/+4, and your cards that are already burned go up too.
+    10 is a starting point, to adjust once the deck is built: many of its cards will burn cards themselves.
+  - The counter is a deck that draws a lot of cards.
+- **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
+  after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
   up a burning shard like a magic trick (the owner chose a shard over a card). The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
