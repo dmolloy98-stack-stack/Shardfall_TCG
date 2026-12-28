@@ -178,7 +178,7 @@ const CHAMPIONS = {
     },
   },
   soul_shepard: {
-    tag: "A gentle keeper of the fallen. It never argues.",
+    tag: "A gentle keeper of the fallen. She never argues.",
     lines: {
       start: ["Come in. There's room."],
       champion: ["Rest here. All of you."],
@@ -202,7 +202,7 @@ const CHAMPIONS = {
       scene: "Grey stones, quiet. Soul Shepard walks among them, humming.",
       says: "They say I started all this. I only tend what's left.",
       intro: "The other champions all say the Zombies caused the Shardfall. Soul Shepard waits among the graves, gathering the fallen, and does not argue.",
-      win: "Soul Shepard lowers its crook. Among the souls it gathered are faces from every world, not only its own. The shards keep falling.",
+      win: "Soul Shepard lowers her crook. Among the souls she gathered are faces from every world, not only her own. The shards keep falling.",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
