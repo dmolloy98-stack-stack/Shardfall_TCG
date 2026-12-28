@@ -240,7 +240,7 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 - **Gravebell Ringer** deals 1 damage to the opposing player and heals you 1 each time another of your characters dies.
 - **Midnight Madness** gives every Undead-world character +2 to all stats.
 - Spells: **Fire Storm** clears the table of small characters. **Funeral Procession** (4 copies), Soul Shepard's signature card, trades one of your characters for two Reanimated Corpses, and every death makes Soul Shepard bigger.
-- **Soul Shepard** feeds on the fallen: each time another of your Undead characters goes to the graveyard, it absorbs its stats or returns it to your hand.
+- **Soul Shepard** feeds on the fallen: each time another of your Undead characters goes to the graveyard, she absorbs its stats or returns it to your hand.
 - Finishers: **Plaguemancer** steals an enemy and gives it Reanimate. **Zombombadier** deals damage to every character and player when it arrives, and Evolves (+3 to all stats) when it reanimates.
 
 **Strengths and weaknesses:** very hard to grind down late in the game, but slow to start. A fast deck can do a lot of damage before the big cards come online.

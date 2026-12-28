@@ -8,7 +8,7 @@ Edit this file whenever the story changes. Open questions are listed at the end.
 - Once there were many separate worlds, each one whole.
 - The worlds collided. The universe shattered, and its pieces, the **shards**, now fall
   everywhere. That is why the factions, which come from different worlds, meet at all.
-- **What caused it is a mystery.** The other champions believe the Zombies had
+- **What caused it is a mystery.** The other champions believe Soul Shepard and the Zombies had
   something to do with it. In truth the Zombies are just another victim (see "The hidden
   story").
 
@@ -88,7 +88,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 |---|---|---|---|
 | Simple | The Simplistic (Villager) | A cheerful, stubborn homebody who insists everything was fine before the Shardfall. Short, calm sentences, and it repeats itself word for word | Steady: plans one play at a time and does not chase the player |
 | Wild (Monkey deck) | The Man Ape (Monkey) | A loud, boasting troop boss who hoards shards like bananas. Loyal to the troop: he never sacrifices cousins for power, and his anger grows each time he sees his own kind die (owner, 28 Dec 2026) | Territorial: keeps a big board, readily lets Monkeys die protecting it, and attacks harder once below half health |
-| Undead (Zombie deck) | Soul Shepard (Zombie) | A gentle, sad keeper of the fallen who never argues. Kind first, unsettling second | Patient collector: builds a swarm, takes fallen Zombies back into hand, strikes late |
+| Undead (Zombie deck) | Soul Shepard (Zombie) | A gentle, sad keeper of the fallen who never argues. Kind first, unsettling second. She is called **she** (owner, 28 Dec 2026) | Patient collector: builds a swarm, takes fallen Zombies back into hand, strikes late |
 | Mortal (Fighter deck) | IP Man (Martial Artist) | A calm, polite master who bows before and after every fight. Treats a loss as a lesson. Grieving under the calm | Patient: waits for a clean exchange and keeps IP Man at home for his redirect |
 | Cyber (Digital deck) | Boss Level (Program) | A smug final boss that narrates its own phases ("LEVEL UP", "CRITICAL HIT") | Confident early (grows its team), dangerous late (goes for the player from round 5) |
 | Unbound (Scree deck) | Cairn (Scree) | The quiet keeper of the Scree, and the only one of them that can see or think. Short, calm sentences. More worried than cruel | Patient: happy to lose characters, as long as Milktooths pile up on your side |
@@ -113,7 +113,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   The words are in `data/champion_abilities.csv`. Each fits its champion: the Man Ape gets
   angrier as its own kind die (Troop Tribute: it levels up after 4 of its own Monkeys die), IP Man bows before a
   fight, Boss Level raises the level cap, Soul Shepard grows with every soul that is lost, from
-  any world (after 10, its gathered souls give Attack instead of Health). The Simplistic's is Humble Beginnings, chosen by the owner; the hidden-clue phrase "Start small,
+  any world (after 10, her gathered souls give Attack instead of Health). The Simplistic's is Humble Beginnings, chosen by the owner; the hidden-clue phrase "Start small,
   then level up" was kept out of it.
 - Their pictures are line art that fills the whole card (23 Dec 2026, `js/art-champions.js`).
 
@@ -147,6 +147,26 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 - **What they ran from** is still out there. It is a bigger villain the owner is saving for later: keep it
   a mystery, and never name or draw it.
 - The Zombies are victims, blamed because they were the first to be found among the wreckage.
+- **Why everyone blames Soul Shepard** (owner, 28 Dec 2026). She saw far too many souls arriving before
+  the break, so she knew something was happening, but not the whole story. At first she didn't think it
+  mattered. When the numbers were really piling in, she was afraid of being blamed and kept quiet. The
+  other champions think she knew more than she did and didn't share it. **Boss Level makes the most of
+  this** to hide its own part. She doesn't care about the Scree.
+- **IP Man comes to her defense** (owner, 28 Dec 2026). His secret reason: he hopes she can bring his wife
+  back from the dead. Nobody knows that except him. He never asks, and she never learns.
+- **Anlan, IP Man's wife** (owner, 28 Dec 2026). She ran a small tea house by a river: warm, quick to tease,
+  impossible to rattle. He was a hot-headed young fighter who broke her best teapot in a brawl. She made him
+  wash cups until it was paid for, and he kept coming back after it was. She taught him to bow before and
+  after every fight ("It is hard to hate someone you have just bowed to") and closed the shop each night
+  with "Again tomorrow." Years before the Shardfall the river flooded while he was away at a match. She got
+  her neighbors out, then went back for one more. He won the match. An invented character: IP Man is a
+  homage to the films, and Anlan is not based on anyone in them.
+- **The Man Ape blames Soul Shepard because he is scared** (owner, 28 Dec 2026). Something moves near his
+  hoard at night, and blaming her is easier than admitting it.
+- **Where the ending is heading** (owner, 28 Dec 2026; **the ending itself is on hold**): gathering shards has
+  been feeding the hungry thing and drawing it closer. Champions added later should feed into this.
+- The hints for all of this are drafts in the "Shardfall story outline" doc, waiting for the owner. None are
+  in the game yet; each goes in the clue log below once it is.
 - Boss Level is fight four of six, so the late clues can be bolder than the early ones. The campaign
   ends with the shards still falling, so the truth is not told yet.
 
@@ -157,10 +177,10 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Cards, The Simplistic's tribes | It is Program and Villager. Program is the tribe of Boss Level, Glitch, Spam Bot, Data Collector, Server Farm and Digital Girlfriend, and no other Simple card has it | Boss Level made the Simple world. Nothing in the game says so |
 | Intro, first picture ("each one was whole") | One of the five worlds, the green one with the graves, is already cracked, before the worlds collide | Something was broken before the collision. Green is the Zombie color, which points suspicion their way |
 | Pictures: Soul Shepard's card and its home on the board (23 Dec 2026; confirmed by the owner) | The lost souls wear something from every world: a straw hat, monkey ears, a headband, square pixels | Same clue as the campaign's: the Zombies gather everyone's fallen, and are victims too |
-| Picture: Soul Shepard when it wins, levels up or claims the big shard (owner's idea, 23 Dec 2026) | A wicked grin and glowing eyes, while the souls beside it look unhappy. At every other moment it is gentle and sad | A **false trail**: it helps people blame the Undead, who are victims |
+| Picture: Soul Shepard when she wins, levels up or claims the big shard (owner's idea, 23 Dec 2026) | A wicked grin and glowing eyes, while the souls beside her look unhappy. At every other moment she is gentle and sad | A **false trail**: it helps people blame the Undead, who are victims |
 | Pictures: the Simple cards (23 Dec 2026; confirmed by the owner) | Nearly every villager has exactly the same face, The Simplistic included | Same clue as its repeated lines: made, not born |
 | Pictures: The Simplistic's card and its home (23 Dec 2026; confirmed by the owner) | A hole in the sky it smiles in front of, and a tear in its field sewn up with a patch | It insists everything is fine. It looks away from the damage |
-| Campaign, after beating Soul Shepard | The souls Soul Shepard gathered come from every world, not only its own, and the shards keep falling | The Zombies are victims too, and beating every champion does not end the Shardfall |
+| Campaign, after beating Soul Shepard | The souls Soul Shepard gathered come from every world, not only her own, and the shards keep falling | The Zombies are victims too, and beating every champion does not end the Shardfall |
 | The Simplistic, every match | It says the same lines word for word, and repeats a line twice when hurt | It is a little robotic: made, not born |
 | The Simplistic, its reactions and end-screen lines (added Nov 2026) | Even its new lines for the shard, its champion falling, being near defeat and the end screen are its old lines, repeated word for word. Every other champion got new lines | Same clue: it has a fixed set of lines, like a program |
 | Campaign, after beating The Simplistic | "Start small, then level up." It says it exactly as it said it before | Boss Level's word "level up", in the mouth of its creation |
@@ -174,7 +194,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Card story: Harvest Bot (22 Dec 2026) | "Plants the same row every morning. Knows exactly why." It answers Simple Farmer, who "has never wondered why" | Cyber is behind the Simple world: Boss Level made it |
 | Card story: The Simplistic | "Everything was fine before. Everything will be fine again. Everything is fine." | It repeats itself, like the rest of its lines |
 | Card stories: Jungle, Primeval Forest | The jungle "wasn't here last week"; the oldest trees in a jungle "only a week old" | The jungle landed there from the Wild a week ago (matches The Man Ape's story card) |
-| Card stories: Hungry Corpse, Soul Shepard | The first thing found in the wreckage, so everyone decided it was to blame; it gathers the fallen and never asks whose fault it was | The Zombies are victims, blamed for being found first |
+| Card stories: Hungry Corpse, Soul Shepard | The first thing found in the wreckage, so everyone decided it was to blame; she gathers the fallen and never asks whose fault it was | The Zombies are victims, blamed for being found first |
 | Card story: Glitch | "Some say it was here before the break." | Cyber was involved before the Shardfall |
 | Card story: Data Collector | Collecting since long before the worlds collided, and never says for whom | Boss Level was preparing |
 | Card story: Server Farm | From above, its racks look a lot like turnip fields | Boss Level made the Simplistic's world |
@@ -184,7 +204,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Campaign, Boss Level's scene | For a blink, a progress bar hangs at 99% | The "level up" it was attempting |
 | The Protected look, every match (24 Nov 2026, owner's pick) | The ring of light around a Protected card fills like a progress bar and always stops at 99%; in the shell on a Protected player's health gem, one shard never lights | The same unfinished "level up": Protection itself carries Boss Level's failed attempt |
 | Campaign, Soul Shepard's scene | "They say I started all this. I only tend what's left." | The Zombies are blamed, and are victims |
-| Soul Shepard's ability, Keeper of the Fallen (owner's design, 27 Nov 2026) | It grows with every character that dies, from any world, not only its own Undead; after 10, the gathered souls give it Attack instead of Health | It tends the fallen of every world: the Zombies are victims like everyone else |
+| Soul Shepard's ability, Keeper of the Fallen (owner's design, 27 Nov 2026) | It grows with every character that dies, from any world, not only her own Undead; after 10, the gathered souls give her Attack instead of Health | She tends the fallen of every world: the Zombies are victims like everyone else |
 | Card stories of the seven Scree that aren't champions, read from the cheapest to the dearest (27 Dec 2026; draft, waiting for the owner) | It / is / still / hungry. / Stop / feeding / it. | Something hungry is still out there, and the falling shards feed it |
 | Campaign, after beating Cairn (27 Dec 2026; draft, waiting for the owner) | "We were safe once. Then someone learned to count us." | Boss Level farmed the Scree for levels |
 | Cairn's lines, when it wins the big shard and when it is low (27 Dec 2026; draft, waiting for the owner) | "This was a wall once."; "Quiet. It is listening." | Shards are pieces of the walls the Scree broke; they are hiding from something |
@@ -213,7 +233,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 ## The campaign
 
 - One match per champion, in this order: The Simplistic, The Man Ape, IP Man, Boss Level,
-  Soul Shepard, Cairn. Zombie comes last of the five worlds because the other champions blame it;
+  Soul Shepard, Cairn. Zombie comes last of the five worlds because the other champions blame Soul Shepard and her Zombies;
   Cairn comes after, from outside them all (27 Dec 2026).
 - Each match has a short story card before it (with the champion's one-line tag, a short scene
   and the champion's words to the Shardkeeper) and a line after a win, in each champion's
@@ -224,6 +244,8 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 
 ## Open questions
 
+- How does the story end? On hold (owner, 28 Dec 2026). Can Soul Shepard really bring Anlan back, and what
+  would it cost? Saved for the ending.
 - Which other factions helped Boss Level, and what do their champions say about it?
 - Do rarities mean something in the story? One idea: Unknown shards are fragments from
   the moment of the break, which would explain why there is only one per deck.

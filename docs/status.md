@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 123: **Update 123** (2026-12-28): The Man Ape no longer sacrifices his Monkeys: now a Monkey dies protecting him, and he comes back angrier. Only the words changed; the card plays the same.
+Update 124: **Update 124** (2026-12-28): Soul Shepard is now called she, on her card and in the campaign.
+
+**Update 123** (2026-12-28): The Man Ape no longer sacrifices his Monkeys: now a Monkey dies protecting him, and he comes back angrier. Only the words changed; the card plays the same.
 
 **Update 120** (2026-12-28): Cairn has an attack of its own on the pop-up table: one long tentacle creeps across, rears up and comes down. On the pop-up table, a character one hit from falling no longer misses some of your taps.
-
-**Update 119** (2026-12-27): The Scree are here: 12 new cards, a new champion and a new starter deck from no world at all. They want to die. Every Scree you lose leaves a Milktooth on your opponent's side, and it feeds on them every turn. Three new skills. Infest puts Milktooths on the enemy's side. Drain heals you for the damage a character deals. A Runt can't attack, block or grow. Milktooths on your side? Pay 1 mana to squash one. With Cairn as your champion, healing can take you above your starting health. Cairn waits at the end of the campaign, by a crack in the air.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
