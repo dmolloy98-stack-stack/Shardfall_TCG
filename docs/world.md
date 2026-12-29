@@ -165,7 +165,8 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   Both sides have heroes and villains.
 - **What made the Quintari** (owner, 28 and 29 Dec 2026): they were ordinary Prime who changed. The unknown
   hungry thing eating at all the worlds is the reason. **Nobody knows that yet.** The Prime's masks hide the
-  first signs of the change. Flinder will never change. They are here to stay: stopping it doesn't make them go away.
+  first signs of the change. The Quintari are here to stay:
+  stopping it doesn't make them go away. Flinder will never change.
 - **Anlan, IP Man's wife** (owner, 28 Dec 2026). She ran a small tea house by a river: warm, quick to tease,
   impossible to rattle. He was a hot-headed young fighter who broke her best teapot in a brawl. She made him
   wash cups until it was paid for, and he kept coming back after it was. She taught him to bow before and
