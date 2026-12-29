@@ -159,10 +159,18 @@ add each new deck idea here as a `###` heading.
   vane), where the elements are everything, in the spirit of the movie Elemental or Avatar: The Last Airbender
   (not a copy of either). Tetravane is the whole world; the crowded city where element folk barely get along is
   one place in it.
-- **The two sides (owner, 28 Dec 2026):** **the Prime** are the four main elements. **The Quintari**
-  (kwin-TAR-ee, from quint, five) are the uncommon ones, such as lightning and lava, who only recently started
-  popping up. The Prime won't accept that they are real, so the Quintari are rising up. Both sides have heroes
-  and villains. What caused them is a spoiler, in `docs/world.md`.
+- **The two sides (owner, 28 and 29 Dec 2026):** **the Prime** are everyone made of the four main elements:
+  water, earth, fire and air, and only those four. **The Quintari** (kwin-TAR-ee, from quint, five) are the
+  uncommon ones, such as lightning and lava, who only recently started popping up. The Prime won't accept that
+  they are real, so the Quintari are rising up. Both sides have heroes and villains. What caused them is a
+  spoiler, in `docs/world.md`.
+- **Their look (owner, 29 Dec 2026):** people first, elements second. Clothes show who has power, and the Prime
+  wear masks, for status and to hide the first signs of the change. References for the divide: the two sides of
+  the city in Arcane, and the Capitol and districts in the Hunger Games (not a copy of either). Rough sketches
+  are on the "Flinder and detective sketches" canvas in Claude.
+- **Flinder's place (owner, 29 Dec 2026):** he is the strongest fire Prime and widely known as that. There are
+  other fire Prime. The top of each of the other three elements will likely be the champion of their own deck;
+  on hold.
 - **His story (owner, 28 Dec 2026):** people blame him for the trouble in Tetravane because of his villainous
   personality and look, but he isn't the reason. He burns shards for fun and plays a key part in saving the
   worlds by accident.
