@@ -149,8 +149,8 @@ add each new deck idea here as a `###` heading.
 - **Not decided:** its name, its deck and its abilities.
 
 ### The Scree deck (in the game since 27 Dec; what is left)
-- To approve or change: Cairn's lines, its campaign text and the card stories; Cairn as the sixth campaign
-  match; Out of the Walls as its signature card; the mastery titles.
+- To approve or change: the rest of Cairn's lines and campaign text (the owner approved the clues in them and in
+  the Scree card stories on 28 Dec 2026); Cairn as the sixth campaign match; Out of the Walls as its signature card; the mastery titles.
 - To confirm: Cairn can't eat Milktooths that the same Flame Surge is killing, and Infection and Plaguemancer
   can't be used on a Milktooth (Claude's calls, 27 Dec 2026, so the deck could go in).
 - Before a second Drain card or a card that summons Milktooths another way: Drain should heal only for the damage

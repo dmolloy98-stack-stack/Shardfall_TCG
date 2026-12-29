@@ -58,7 +58,7 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 1,
-      scene: "The turnip rows are perfectly straight, every one exactly the same.",
+      scene: "The turnip rows are perfectly straight, every one exactly the same. Along the edge of the field, small round holes in the dirt, as if someone had walked by with a stick.",
       says: "Nice turnips. Nice day. Why fight?",
       intro: "A shard comes down in a quiet turnip field. The Simplistic is already standing over it, insisting everything was fine before all this.",
       win: "The Simplistic shrugs and steps aside. \"Keep it simple,\" it says. \"Start small, then level up.\" It says it exactly as it said it before.",
@@ -94,10 +94,10 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 2,
-      scene: "The Man Ape peels a banana on top of its shard pile.",
+      scene: "The Man Ape peels a banana on top of its shard pile. Something rustles behind it. \"Who goes there? ...Nobody. I knew that.\"",
       says: "My jungle. My shards. You want some? Earn them.",
       intro: "Deep in a jungle that wasn't there last week, The Man Ape sits on a pile of shards like a hoard of bananas. The troop watches from the trees. The ground still hums where the jungle first appeared.",
-      win: "The troop scatters. The Man Ape lets the shard go, but keeps one eye on it.",
+      win: "The troop scatters. The Man Ape lets the shard go, but keeps one eye on it. \"Go bother Soul Shepard,\" it grumbles. \"She was digging graves before the sky broke. BEFORE!\"",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
@@ -128,10 +128,10 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 3,
-      scene: "He is sweeping the courtyard. One stone is cracked in a perfect square.",
+      scene: "He is sweeping the courtyard. One stone is cracked in a perfect square. Two cups of tea sit on the wall, beside a teapot that was broken once and glued back together. He fills both.",
       says: "*bows* Every fight is a lesson. Shall we study?",
       intro: "Since his world broke, IP Man has trained on a cliff edge above the falling shards. He bows before every fight and expects a bow back. He swears the sky flickered, just once, a moment before the break.",
-      win: "IP Man bows once more. \"Again tomorrow,\" he says, and he means it.",
+      win: "\"I saw Soul Shepard the night before the break,\" IP Man says. \"She looked afraid. She told no one.\" He bows once more. \"Again tomorrow,\" he says, and he means it.",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
@@ -162,10 +162,10 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 4,
-      scene: "The air hums like a computer fan. For a blink, a progress bar hangs at 99%.",
+      scene: "The air hums like a computer fan. For a blink, a progress bar hangs at 99%. Another screen reads: Shards collected: 412. Shards found: 411. Searching...",
       says: "PLAYER 2 HAS ENTERED. Difficulty: adjusting…",
       intro: "A shard has landed in a server room humming in the middle of nowhere. Boss Level loads in with a health bar nobody has seen the end of. Its desktop wallpaper is a quiet turnip field.",
-      win: "Boss Level flickers. GAME OVER, the screens read, though nobody is sure for whom. Somewhere in the code, a turnip field keeps loading.",
+      win: "Boss Level flickers. GAME OVER, the screens read, though nobody is sure for whom. Then: NEW QUEST: Soul Shepard. She KNEW. Reward: justice. Somewhere in the code, a turnip field keeps loading.",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
@@ -200,9 +200,9 @@ const CHAMPIONS = {
     campaign: {
       stage: 5,
       scene: "Grey stones, quiet. Soul Shepard walks among them, humming.",
-      says: "They say I started all this. I only tend what's left.",
+      says: "They say I started all this. I only tend what's left. At first it was only more souls. Then there were too many, and I was afraid. I did not know why they came.",
       intro: "The other champions all say the Zombies caused the Shardfall. Soul Shepard waits among the graves, gathering the fallen, and does not argue.",
-      win: "Soul Shepard lowers her crook. Among the souls she gathered are faces from every world, not only her own. The shards keep falling.",
+      win: "Soul Shepard lowers her crook. Among the souls she gathered are faces from every world, not only her own. IP Man steps in front of her. \"She was afraid. Fear is not guilt.\" He starts to ask her something. Then he bows instead. The shards keep falling.",
     },
     // The Almanac's Champions tab: notes, sample status lines and before-and-after pictures.
     guide: {
@@ -237,7 +237,7 @@ const CHAMPIONS = {
     campaign: {
       stage: 6,
       scene: "A crack in the air, no wider than a door. Something behind it is scratching.",
-      says: "You can go home. We cannot.",
+      says: "You can go home. We cannot. Your shepherd has thousands of us. She calls us extra.",
       intro: "Nobody knows which world the Scree came from. Every champion swears it wasn't theirs. Cairn waits, a small one asleep in its hands.",
       win: "Cairn gathers the small ones and does not look back. \"We were safe once,\" it says. \"Then someone learned to count us.\" The scratching starts again, further off.",
     },

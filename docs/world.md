@@ -165,8 +165,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   hoard at night, and blaming her is easier than admitting it.
 - **Where the ending is heading** (owner, 28 Dec 2026; **the ending itself is on hold**): gathering shards has
   been feeding the hungry thing and drawing it closer. Champions added later should feed into this.
-- The hints for all of this are drafts in the "Shardfall story outline" doc, waiting for the owner. None are
-  in the game yet; each goes in the clue log below once it is.
+- The hints for all of this are in the campaign since 28 Dec 2026 (the owner approved each one); see the clue log.
 - Boss Level is fight four of six, so the late clues can be bolder than the early ones. The campaign
   ends with the shards still falling, so the truth is not told yet.
 
@@ -205,9 +204,20 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | The Protected look, every match (24 Nov 2026, owner's pick) | The ring of light around a Protected card fills like a progress bar and always stops at 99%; in the shell on a Protected player's health gem, one shard never lights | The same unfinished "level up": Protection itself carries Boss Level's failed attempt |
 | Campaign, Soul Shepard's scene | "They say I started all this. I only tend what's left." | The Zombies are blamed, and are victims |
 | Soul Shepard's ability, Keeper of the Fallen (owner's design, 27 Nov 2026) | It grows with every character that dies, from any world, not only her own Undead; after 10, the gathered souls give her Attack instead of Health | She tends the fallen of every world: the Zombies are victims like everyone else |
-| Card stories of the seven Scree that aren't champions, read from the cheapest to the dearest (27 Dec 2026; draft, waiting for the owner) | It / is / still / hungry. / Stop / feeding / it. | Something hungry is still out there, and the falling shards feed it |
-| Campaign, after beating Cairn (27 Dec 2026; draft, waiting for the owner) | "We were safe once. Then someone learned to count us." | Boss Level farmed the Scree for levels |
-| Cairn's lines, when it wins the big shard and when it is low (27 Dec 2026; draft, waiting for the owner) | "This was a wall once."; "Quiet. It is listening." | Shards are pieces of the walls the Scree broke; they are hiding from something |
+| Card stories of the seven Scree that aren't champions, read from the cheapest to the dearest (27 Dec 2026; approved by the owner, 28 Dec) | It / is / still / hungry. / Stop / feeding / it. | Something hungry is still out there, and the falling shards feed it |
+| Campaign, after beating Cairn (27 Dec 2026; approved by the owner, 28 Dec) | "We were safe once. Then someone learned to count us." | Boss Level farmed the Scree for levels |
+| Cairn's lines, when it wins the big shard and when it is low (27 Dec 2026; approved by the owner, 28 Dec) | "This was a wall once."; "Quiet. It is listening." | Shards are pieces of the walls the Scree broke; they are hiding from something |
+| Campaign, The Simplistic's scene (28 Dec 2026) | Small round holes along the edge of the field, as if someone walked by with a stick | Soul Shepard's crook: she was already burying the dead |
+| Campaign, The Man Ape's scene (28 Dec 2026) | "Who goes there? ...Nobody. I knew that." | The hungry thing is already near the shards, and he is scared |
+| Campaign, after beating The Man Ape (28 Dec 2026) | "She was digging graves before the sky broke. BEFORE!" | A **false trail**, half true: she was keeping up with the souls, not planning for them |
+| Campaign, IP Man's scene (28 Dec 2026) | Two cups of tea, and a teapot broken once and glued back together. He fills both | The second cup is for Anlan. The teapot is the one he broke when they met |
+| Campaign, after beating IP Man (28 Dec 2026) | He saw Soul Shepard the night before the break: "She looked afraid. She told no one." | It sounds like guilt. She was afraid of being blamed |
+| IP Man, "Again tomorrow" and his bows (in the game before Anlan was) | He says it after every fight, and bows before and after | Both came from Anlan |
+| Campaign, Boss Level's scene (28 Dec 2026) | "Shards collected: 412. Shards found: 411. Searching..." | Something is eating the shards |
+| Campaign, after beating Boss Level (28 Dec 2026) | "NEW QUEST: Soul Shepard. She KNEW. Reward: justice." | The culprit is pushing the blame onto her |
+| Campaign, Soul Shepard's words (28 Dec 2026) | "At first it was only more souls. Then there were too many, and I was afraid. I did not know why they came." | The truth: what she knew, and why she kept quiet |
+| Campaign, after beating Soul Shepard (28 Dec 2026) | IP Man defends her, starts to ask her something, then bows instead | He almost asked her to bring Anlan back |
+| Campaign, Cairn's words (28 Dec 2026) | "Your shepherd has thousands of us. She calls us extra." | The extra souls were Scree, farmed by Boss Level, and she doesn't care about them |
 
 ## Card stories
 
