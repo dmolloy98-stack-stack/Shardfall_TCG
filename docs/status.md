@@ -4,11 +4,11 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 124: **Update 124** (2026-12-28): Soul Shepard is now called she, on her card and in the campaign.
+Update 126: **Update 126** (2026-12-28): The campaign has more story: new words before and after the fights. Everyone has something to say about Soul Shepard.
+
+**Update 124** (2026-12-28): Soul Shepard is now called she, on her card and in the campaign.
 
 **Update 123** (2026-12-28): The Man Ape no longer sacrifices his Monkeys: now a Monkey dies protecting him, and he comes back angrier. Only the words changed; the card plays the same.
-
-**Update 120** (2026-12-28): Cairn has an attack of its own on the pop-up table: one long tentacle creeps across, rears up and comes down. On the pop-up table, a character one hit from falling no longer misses some of your taps.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.

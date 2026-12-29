@@ -718,4 +718,4 @@ iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
 ---
 
-Last checked: 2026-12-28 (Flinder, Inspector Tock and Tetravane notes): nothing to add.
+Last checked: 2026-12-28 (the campaign's new hints, pull request #126): nothing to add.
