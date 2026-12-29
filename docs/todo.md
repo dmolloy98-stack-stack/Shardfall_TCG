@@ -41,7 +41,8 @@ once they are settled.
   the **Mortal** fracture.
 - **The champion:** named **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective in dark
   blue and black. His face is covered by a blank white mask with one glowing keyhole, and the only key
-  hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
+  hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. His gun
+  stays in its holster on this picture: the owner will make a spell card that shows him with it out. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
   Invincible, Hellboy and Zilean (League of Legends), but the design must stay original, not a copy of
   any of them. The owner picked look A of three sketches (`docs/look.md`).
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
@@ -138,9 +139,35 @@ add each new deck idea here as a `###` heading.
 
 ### A fire deck (burning your own cards)
 - **The mechanic:** a burned card costs more to play, or burns up and leaves the game.
+- **Flinder's ability, the owner's first thoughts (28 Dec 2026, not fully worked out):** he burns his own cards, so
+  they cost more but are more powerful. He burns the enemy's cards to do the same thing, but their cost goes up
+  a lot more.
+- **The rules (owner, 28 Dec 2026):**
+  - A card can only be burned once; burned again, it turns to ash and goes to the graveyard.
+  - Passive: every 3rd card Flinder's player draws is burned. The opening hand doesn't count, and the enemy's
+    draws never set it off: their cards burn only through cards in the deck.
+  - Your burned character or equipment costs +1 mana and gets +2 Attack and +2 Health. A burned enemy one costs
+    +2 mana and gets the same +2/+2, and stays at +2/+2 after the upgrade.
+  - Burned spells and areas only cost more, on purpose: a deck with too many of them should be hard to use.
+  - After 10 burned cards the passive upgrades to +4/+4, and your cards that are already burned go up too.
+    Burned enemy cards count toward the 10. It is a starting point, to adjust once the deck is built: many of
+    its cards will burn cards themselves.
+  - The counter is a deck that draws a lot of cards.
+- **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
+  after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
+- **His world (owner, 28 Dec 2026):** a new one named **Tetravane** (TET-ruh-vane; tetra, four, and a weather
+  vane), where the elements are everything, in the spirit of the movie Elemental or Avatar: The Last Airbender
+  (not a copy of either). It is a crowded city where the element folk live on top of each other and barely get
+  along, and a balance of elements holds the world up, with one of them fading. The classic four elements
+  lead, but there are others.
+- **His story (owner, 28 Dec 2026):** he is not the reason the balance is failing, but people think he is,
+  because of his villainous personality and look. He burns shards for fun and plays a key part in saving the
+  worlds by accident.
+- **Not decided:** which element is fading, and what is really making the balance fail.
+- **The cards:** a later project (owner, 28 Dec 2026). Claude's first ideas were set aside, not picked.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
-  is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who burns
-  a card like a magic trick. The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
+  is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds
+  up a burning shard like a magic trick (the owner chose a shard over a card). The owner's references are Infernus (Deadlock), Thrax (Osmosis Jones) and the
   fire girl from Elemental; not a copy of any of them. He picked look A of three sketches (`docs/look.md`).
 
 ### A new fire giant champion (later)

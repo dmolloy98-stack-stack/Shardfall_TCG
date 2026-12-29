@@ -154,6 +154,11 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   this** to hide its own part. She doesn't care about the Scree.
 - **IP Man comes to her defense** (owner, 28 Dec 2026). His secret reason: he hopes she can bring his wife
   back from the dead. Nobody knows that except him. He never asks, and she never learns.
+- **Flinder is not the villain he looks like** (owner, 28 Dec 2026; a future champion, not in the game yet).
+  He comes from **Tetravane**, a new world of elements whose balance is failing. People think he is the
+  reason, because of his villainous personality and look. He isn't. He burns shards **for fun**, because he
+  loves watching them burn, and he ends up playing a key part in saving the worlds **by accident**: he doesn't
+  know he is helping. What is really making the balance fail is not decided.
 - **Anlan, IP Man's wife** (owner, 28 Dec 2026). She ran a small tea house by a river: warm, quick to tease,
   impossible to rattle. He was a hot-headed young fighter who broke her best teapot in a brawl. She made him
   wash cups until it was paid for, and he kept coming back after it was. She taught him to bow before and
