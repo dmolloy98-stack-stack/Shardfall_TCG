@@ -42,7 +42,7 @@ once they are settled.
 - **The champion:** named **Inspector Tock** (owner, 28 Dec 2026), a masked gunslinger-detective in dark
   blue and black. His face is covered by a blank white mask with one glowing keyhole, and the only key
   hangs on his watch chain beside a stopped pocket watch, which is where "Tock" comes from. His gun
-  stays in its holster on this picture: the owner will make a spell card that shows him with it out. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
+  stays in its holster on this picture: a spell card the owner makes later shows him with it out. The feel comes from Cassidy's blue-and-black outfit in Overwatch, the demon detective in
   Invincible, Hellboy and Zilean (League of Legends), but the design must stay original, not a copy of
   any of them. The owner picked look A of three sketches (`docs/look.md`).
 - **Plot, as the owner described it:** the card is placed face down where areas and equipment go
@@ -157,13 +157,15 @@ add each new deck idea here as a `###` heading.
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
 - **His world (owner, 28 Dec 2026):** a new one named **Tetravane** (TET-ruh-vane; tetra, four, and a weather
   vane), where the elements are everything, in the spirit of the movie Elemental or Avatar: The Last Airbender
-  (not a copy of either). It is a crowded city where the element folk live on top of each other and barely get
-  along, and a balance of elements holds the world up, with one of them fading. The classic four elements
-  lead, but there are others.
-- **His story (owner, 28 Dec 2026):** he is not the reason the balance is failing, but people think he is,
-  because of his villainous personality and look. He burns shards for fun and plays a key part in saving the
+  (not a copy of either). Tetravane is the whole world; the crowded city where element folk barely get along is
+  one place in it.
+- **The two sides (owner, 28 Dec 2026):** **the Prime** are the four main elements. **The Quintari**
+  (kwin-TAR-ee, from quint, five) are the uncommon ones, such as lightning and lava, who only recently started
+  popping up. The Prime won't accept that they are real, so the Quintari are rising up. Both sides have heroes
+  and villains. What caused them is a spoiler, in `docs/world.md`.
+- **His story (owner, 28 Dec 2026):** people blame him for the trouble in Tetravane because of his villainous
+  personality and look, but he isn't the reason. He burns shards for fun and plays a key part in saving the
   worlds by accident.
-- **Not decided:** which element is fading, and what is really making the balance fail.
 - **The cards:** a later project (owner, 28 Dec 2026). Claude's first ideas were set aside, not picked.
 - **The champion:** named **Flinder** (owner, 27 Dec 2026). **No longer a giant** (owner, 28 Dec 2026): he
   is sly and more of a villain, a burnt matchstick gentleman with flame hair and a smoldering coat who holds

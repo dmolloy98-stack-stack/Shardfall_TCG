@@ -155,10 +155,16 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 - **IP Man comes to her defense** (owner, 28 Dec 2026). His secret reason: he hopes she can bring his wife
   back from the dead. Nobody knows that except him. He never asks, and she never learns.
 - **Flinder is not the villain he looks like** (owner, 28 Dec 2026; a future champion, not in the game yet).
-  He comes from **Tetravane**, a new world of elements whose balance is failing. People think he is the
-  reason, because of his villainous personality and look. He isn't. He burns shards **for fun**, because he
+  He comes from **Tetravane**, a new world of elements where the peace is breaking down. People think he is
+  the reason, because of his villainous personality and look. He isn't. He burns shards **for fun**, because he
   loves watching them burn, and he ends up playing a key part in saving the worlds **by accident**: he doesn't
-  know he is helping. What is really making the balance fail is not decided.
+  know he is helping.
+- **The fight in Tetravane** (owner, 28 Dec 2026; not in the game yet). No element is fading. The four main
+  elements, **the Prime**, refuse to accept that any others are real. The uncommon elements, **the Quintari**
+  (lightning, lava and others), only recently started popping up, and they are rising up against the Prime.
+  Both sides have heroes and villains.
+- **What made the Quintari** (owner, 28 Dec 2026): the unknown thing eating away at the worlds. **Nobody knows
+  that yet.** They are here to stay: stopping it doesn't make them go away.
 - **Anlan, IP Man's wife** (owner, 28 Dec 2026). She ran a small tea house by a river: warm, quick to tease,
   impossible to rattle. He was a hot-headed young fighter who broke her best teapot in a brawl. She made him
   wash cups until it was paid for, and he kept coming back after it was. She taught him to bow before and
