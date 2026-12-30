@@ -645,12 +645,12 @@ const TESTS = [
     await pg.click('[data-m="restart"]');
     expect(await pg.evaluate(() => S !== window.__m), 'a later tap on Restart did not confirm');
     await skipIntro(pg); await keepHand(pg);
-    await pg.evaluate(() => { PREFS.set('campaign', 2); showCampaign(); });
+    await pg.evaluate(() => { const two = CAMPAIGN.slice(0, 2).map(c => c.champion); PREFS.set('campaign', two); PREFS.set('mendedWorlds', two); showCampaign(); });
     await pg.dblclick('[data-camp-reset]');
-    expect(await pg.evaluate(() => PREFS.get('campaign', 0)) === 2, 'a quick double tap on Start over wiped the campaign progress');
+    expect(await pg.evaluate(() => campaignCleared()) === 2, 'a quick double tap on Start over wiped the campaign progress');
     await pg.waitForTimeout(450);
     await pg.click('[data-camp-reset]');
-    expect(await pg.evaluate(() => PREFS.get('campaign', 0)) === 0, 'a later tap on Start over did not confirm');
+    expect(await pg.evaluate(() => campaignCleared()) === 0, 'a later tap on Start over did not confirm');
   }],
   ['match: the browser Back button opens the game menu instead of leaving the match', async ({ pg }) => {
     await quickMatch(pg);
@@ -785,6 +785,29 @@ const TESTS = [
     await pg.click('[data-camp-go="0"]');
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     expect(await pg.evaluate(() => S.players[1].hand.some(c => c.id === S.players[1].champion)), 'the champion is not in its hand');
+  }],
+  ['star map: worlds open in steps, a win mends its world, and the ending plays once', async ({ pg }) => {
+    const states = () => pg.evaluate(() => [...document.querySelectorAll('.sm-world')].map(b => b.className.split(' ')[1]).join());
+    const beat = ids => pg.evaluate(ids => { PREFS.set('campaign', ids); showCampaign(); }, ids);
+    const settled = async () => { for (let i = 0; i < 12 && await pg.evaluate(() => starMap.playing()); i++) { await pg.waitForTimeout(700); if (await pg.isVisible('.sm-end')) return; if (await pg.isVisible('.sm-skip')) await pg.click('.sm-skip'); } };
+    await pg.click('#btn-campaign');
+    expect(await states() === 'open,locked,locked,locked,locked,locked', 'a new player should see one open world: ' + await states());
+    await pg.click('[data-camp="0"]'); await pg.click('[data-camp-go="0"]');
+    await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
+    await skipIntro(pg); await keepHand(pg);
+    await pg.evaluate(() => { closeModal(); S.pending = null; S.over = true; S.winner = 0; emit('gameOver', { winner: 0 }); U.ended = true; render(); });
+    await pg.click('[data-act="camp-next"]');
+    expect(await states() === 'mending,locked,locked,locked,locked,locked', 'the beaten world did not start mending: ' + await states());
+    await pg.waitForFunction(() => !starMap.playing(), null, { timeout: 60000 });
+    expect(await states() === 'mended,open,open,locked,locked,locked', 'the next two worlds did not open: ' + await states());
+    await beat(['the_simplistic', 'ip_man']); await settled();
+    expect(await states() === 'mended,open,mended,locked,locked,locked', 'worlds could not be beaten in either order: ' + await states());
+    await beat(await pg.evaluate(() => CAMPAIGN.map(c => c.champion))); await settled();
+    await pg.waitForSelector('.sm-end:not([hidden])');
+    await pg.click('.sm-end button');
+    expect(await states() === Array(6).fill('mended').join() && !(await pg.evaluate(() => starMap.playing())), 'the ending played twice, or the map is not whole after it');
+    await pg.click('[data-camp-close]');
+    expect(await pg.evaluate(() => getComputedStyle(document.querySelector('#btn-campaign')).visibility === 'visible'), 'the menu did not come back');
   }],
   ['choose window: pick a card and confirm it (one click handler for the window)', async ({ pg }) => {
     await quickMatch(pg);
@@ -957,7 +980,9 @@ const PHONE_TESTS = [
     const shows = sel => pg.evaluate(sel => { const b = document.querySelector(sel).getBoundingClientRect(), m = document.querySelector('.modal-box').getBoundingClientRect(); return b.height > 0 && b.bottom <= m.bottom; }, sel);
     for (const [width, height] of [[844, 390], [956, 370], [667, 331]]) {
       await pg.setViewportSize({ width, height });
-      await pg.evaluate(() => { PREFS.set('campaign', 2); showCampaign(); });
+      await pg.evaluate(() => { const two = CAMPAIGN.slice(0, 2).map(c => c.champion); PREFS.set('campaign', two); PREFS.set('mendedWorlds', two); showCampaign(); });
+      const off = await pg.evaluate(() => [...document.querySelectorAll('.sm-plate, .sm-buttons .btn:not([hidden]), .sm-head')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5); }).map(e => e.textContent.trim()));
+      expect(!off.length, `off the star map at ${width} x ${height}: ` + off.join(', '));
       expect(await shows('[data-camp="2"]'), `Fight is out of sight at ${width} x ${height}`);
       await pg.evaluate(() => playCampaignMatch(2));
       expect(await shows('[data-camp-go]'), `Begin is out of sight at ${width} x ${height}`);

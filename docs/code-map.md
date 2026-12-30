@@ -143,7 +143,7 @@ flowchart LR
   menu -->|Quick Match, Two Players, My Decks| pick["Pick decks and opponent<br/>menu.js"]
   pick -->|Create your own / Edit| builder["Deck builder<br/>decks.js"]
   pick -->|starter or saved deck| match(["The match<br/>engine + ui + fx"])
-  menu -->|Campaign door| campaign["Campaign<br/>campaign.js · champions.js"] --> match
+  menu -->|Campaign door| campaign["Campaign star map<br/>campaign.js · star-map.js"] --> match
   campaign -->|Change deck| pick
   menu --> tutorial["Tutorial<br/>tutorial.js"] --> match
   menu --> guide["How to play<br/>help.js · guide.js"]
@@ -166,7 +166,7 @@ their own story or coaching, then hand over to the same engine.
 | The badges for tribes and classes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
 | A champion's figure (end screen, campaign map, menu, deck tiles, speech bubbles) | `FIGURES` in `js/art-figures.js`, one drawing in three moods; `figureHTML(id, mood)` shows one |
 | The win, lose and draw screens | `endScreenHTML()` in `js/end-screen.js`; its words come from `js/progress.js` and `js/campaign.js` |
-| Pictures of the menu doors, campaign map, trophies, home shards, windows that explain something, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
+| Pictures of the menu doors, campaign story windows, trophies, home shards, windows that explain something, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
 | What shows when the game's link is shared | the `og:` lines at the top of `index.html`; the picture is `assets/share.jpg`, drawn by `tools/make-icon.js` |
 | A small sign in the game's words (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) | type it in `data/ui_text.csv`; `inkText()` in `js/art-pieces.js` swaps it for its picture (`INK_SIGNS`) |
 | How windows, tiles, tabs and chips look | "ink panels" at the end of `css/style.css`: a kind of panel sets only `--face`, `--rim` and `--rim-w` |
@@ -225,7 +225,10 @@ their own story or coaching, then hand over to the same engine.
 | Intro wording | `js/intro.js` (`INTRO_PANELS`) |
 | Intro pictures | `INTRO_ART` in `js/art-intro.js`; how they enter and move: "intro" in `css/style.css` |
 | Tutorial steps | `js/tutorial-steps.js` (`TUT_STEPS`); the Trainer and coach box are `js/tutorial.js` |
-| Campaign order and story | the `stage` and words of each champion's `campaign` entry in `js/champions.js`; the campaign screens are `js/campaign.js` |
+| Campaign order and story | each champion's `campaign` entry in `js/champions.js`: `stage`, which champions it `needs` beaten first, and its words; the campaign screens are `js/campaign.js` |
+| The star map: where a world sits and its cracks | `place` and `map` in the same entry |
+| The star map: how the worlds look | `js/art-worlds.js` (`WORLD_COLORS`, `WORLD_HALVES`, one row for each fracture) |
+| The star map: the smoke, the mending, the ending and their timing | `js/star-map.js` (`STAR_TIMES`, `stepMend()`, `stepEnd()`); which worlds still have to be shown mending is `showCampaign()` in `js/campaign.js` |
 | Deck-building rules | `js/decks.js` and `data/game_rules.csv` |
 | Hint wording and settings | `js/help.js` |
 | The Protected skill (half damage to its player; the old 3+ characters rule is off, 0) or Pierce | `protected_min_characters` in `data/game_rules.csv`; `isProtected()` and `dealDamageToPlayer()` in `js/rules-combat.js`; the plate line `protLine()` in `js/board.js`; the shard shell on the health gem (`WARD`, `wardHTML()`, `wardHit()`, `wardBreak()`) and the rune ring on Protected cards (`RUNES`, `runeRingHTML()`, `.rune-ring`) in `js/board-marks.js`; their look in `css/style.css`; the Almanac box `protectedRuleHTML()` in `js/menu.js` |

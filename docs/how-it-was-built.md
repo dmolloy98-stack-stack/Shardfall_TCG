@@ -716,6 +716,22 @@ take the biggest size that fits the screen in one, two or three rows (`.sift-car
 only passes how many cards there are). It measures the screen in `dvh`, the height you really see: `vh` on an
 iPhone also counts the part behind Safari's bars. (26 Dec 2026)
 
+**The star map only draws; the campaign decides.** `js/star-map.js` is told which worlds are mended and
+moves them; it never reads or saves progress. `js/campaign.js` compares the champions beaten
+(`campaign`) with the worlds already seen mending (`mendedWorlds`) and plays what is missing, one after
+another, the next time the map opens. So a win followed by "Main menu", or a page closed halfway, never
+loses the moment. (29 Dec 2026)
+
+**A mending plays even with Heavy effects off or reduced motion.** At rest the map follows both and holds
+still. The owner's own computer asks for less motion, and a mock-up that obeyed it everywhere showed him
+nothing: worlds jumped to mended and the ending never played. The mending is the reward, happens once and
+can be skipped, so it always plays; reduced motion leaves out the shaking, the white flash and the worlds
+being thrown outward. (29 Dec 2026)
+
+**The campaign is saved as the champions beaten, not how many.** Worlds open in steps and can be beaten in
+different orders, so a number no longer says which. Save version 2 turns the old number into the list.
+A new champion can now go anywhere in the order without moving anyone's progress. (29 Dec 2026)
+
 ---
 
-Last checked: 2026-12-28 (the Prime and the Quintari written down): nothing to add.
+Last checked: 2026-12-29 (pull request 128, the campaign's star map): three entries added above.

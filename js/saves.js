@@ -7,7 +7,8 @@
 // be added here (tools/saves-test.js checks), so it is upgraded and carried by the save code.
 const SAVE_KEYS = {
   // Progress: what a player would hate to lose.
-  campaign: "campaign stages won",
+  campaign: "campaign champions beaten",
+  mendedWorlds: "worlds seen mending on the star map, and \"ending\"",
   decks: "custom decks from the deck builder",
   mastery: "deck mastery points",
   record: "each deck's wins and losses",
@@ -51,9 +52,17 @@ const PREFS = {
 // a key, changes a card id inside saved decks, changes a value's form), raise SAVE_VERSION and add
 // a step to SAVE_UPGRADES that turns the old form into the new one. Each step runs once, in order,
 // the first time a player opens the updated game.
-const SAVE_VERSION = 1;
+const SAVE_VERSION = 2;
 const SAVE_UPGRADES = {
   1: () => { /* the version label itself: nothing to change */ },
+  // The campaign was saved as how many champions were beaten, in a fixed order. Worlds now open in steps, so
+  // it is the list of the ones beaten. Worlds beaten before the star map start out mended.
+  2: () => {
+    const n = PREFS.get("campaign", 0);
+    if (!Number.isInteger(n)) return;
+    const beaten = ["the_simplistic", "the_man_ape", "ip_man", "boss_level", "soul_shepard", "cairn"].slice(0, Math.max(0, n));
+    PREFS.set("campaign", beaten); PREFS.set("mendedWorlds", beaten);
+  },
 };
 
 function saveVersion() {

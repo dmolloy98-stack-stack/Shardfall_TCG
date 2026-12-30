@@ -37,6 +37,24 @@ setup_ai_deck,Choose your deck,Menu
 setup_ai_opp,The computer's deck,Menu
 setup_hotseat_deck,Player 1's deck,Menu
 setup_hotseat_opp,Player 2's deck,Menu
+campaign_title,Campaign,Campaign
+campaign_count,{n} of {total} worlds mended,Campaign
+campaign_deck,Your deck: {deck},Campaign
+campaign_no_deck,none,Campaign
+campaign_change_deck,Change deck,Campaign
+campaign_open,Beat {champion},Campaign
+campaign_locked,Locked,Campaign
+campaign_mending,Mending,Campaign
+campaign_mended,Play again,Campaign
+campaign_watch,Watch the ending,Campaign
+campaign_reset,Start over,Campaign
+campaign_reset_sure,Tap again to break every world,Campaign
+campaign_close,Menu,Campaign
+campaign_skip,Tap to skip,Campaign
+campaign_healed,Every world is whole again,Campaign
+campaign_next_sky,Another sky begins to crack,Campaign
+campaign_to_map,Back to the star map,Campaign
+campaign_see_mend,Mend this world,Campaign
 setup_campaign_title,Your deck for the Campaign,Menu
 setup_campaign_start,Back to the Campaign,Menu
 setup_decks_deck,Your decks,Menu

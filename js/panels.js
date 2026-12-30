@@ -282,7 +282,7 @@ $("#modal").addEventListener("click", e => {
   if (dc) { if (dc.dataset.dc === "paste") showDeckCode(false); else deckCodeClick(dc); return; }
   const bld = t.closest("[data-bld]");   // deck builder: save, discard or delete (js/decks.js)
   if (bld) { builderChoice(bld.dataset.bld); return; }
-  const camp = t.closest("[data-camp],[data-camp-go],[data-camp-back],[data-camp-close],[data-camp-deck],[data-camp-reset]");
+  const camp = t.closest("[data-camp],[data-camp-go],[data-camp-back],[data-camp-close],[data-camp-deck],[data-camp-reset],[data-camp-skip],[data-camp-ending]");
   if (camp) { campaignClick(camp); return; }   // the campaign windows (js/campaign.js)
   const w = e.target.closest("[data-w]");   // the welcome window (showWelcome() in js/help.js)
   if (w) { closeModal(); if (w.dataset.w === "tutorial") startTutorial(); else showGuide(); return; }

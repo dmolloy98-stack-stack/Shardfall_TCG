@@ -98,6 +98,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-intro.js` | The opening story's pictures |
 | `js/art-figures.js` | The champions as little figures, ready, celebrating or taking a loss |
 | `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies, the home shards and the app icon |
+| `js/art-worlds.js` | The campaign's broken worlds and the great shard, in the pieces the star map moves |
 | `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
 | `js/art-popup.js` | The pop-up table's standing scenery, and the things champions throw |
 | `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
@@ -123,6 +124,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/help.js` | Beginner hints, the first-visit welcome, the in-game guide screen |
 | `js/decks.js` | The deck builder, saved custom decks and its walkthrough |
 | `js/intro.js` | The cold open before the main menu: its words, and playing it |
+| `js/star-map.js` | Draws and moves the campaign's star map: the cracks and their smoke, a world being mended, and the ending |
 | `js/campaign.js` | The campaign: one match against each faction's champion, with its story text, saved progress and the champions' speech bubbles (in normal matches too, as the champion of the computer's deck) |
 | `js/progress.js` | Progress earned in matches: deck mastery points and titles, each deck's record, card stories, trophies, and the end screen's numbers and badges |
 | `js/end-screen.js` | The win, lose and draw screens |

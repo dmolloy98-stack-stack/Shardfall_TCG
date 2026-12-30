@@ -177,8 +177,12 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 - **Where the ending is heading** (owner, 28 Dec 2026; **the ending itself is on hold**): gathering shards has
   been feeding the hungry thing and drawing it closer. Champions added later should feed into this.
 - The hints for all of this are in the campaign since 28 Dec 2026 (the owner approved each one); see the clue log.
+- **The smoke on the star map is the unknown thing** (owner, 29 Dec 2026). It comes out of the cracks between the worlds. Each time
+  the player mends a crack, the smoke is pulled into the great shard: they think they are fixing things, and they are feeding it.
+  When every world is whole the shards stop falling for a moment, then the shard bursts from the inside, every world breaks
+  again, and another sky begins to crack. A second universe comes after that, one day.
 - Boss Level is fight four of six, so the late clues can be bolder than the early ones. The campaign
-  ends with the shards still falling, so the truth is not told yet.
+  ends with everything breaking again, so the truth is not told yet.
 
 ### Clue log
 
@@ -229,6 +233,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Campaign, Soul Shepard's words (28 Dec 2026) | "At first it was only more souls. Then there were too many, and I was afraid. I did not know why they came." | The truth: what she knew, and why she kept quiet |
 | Campaign, after beating Soul Shepard (28 Dec 2026) | IP Man defends her, starts to ask her something, then bows instead | He almost asked her to bring Anlan back |
 | Campaign, Cairn's words (28 Dec 2026) | "Your shepherd has thousands of us. She calls us extra." | The extra souls were Scree, farmed by Boss Level, and she doesn't care about them |
+| Campaign, the star map (29 Dec 2026; the owner agreed) | The more worlds are mended, the murkier the great shard gets inside | Gathering shards feeds the hungry thing |
 
 ## Card stories
 

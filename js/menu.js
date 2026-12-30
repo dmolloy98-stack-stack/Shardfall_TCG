@@ -28,7 +28,7 @@ const leaderFace = (id, color) => `<span class="face-pic" style="--fc:${color}" 
 // deck, its title and the deck you last picked for the computer.
 function renderDoors() {
   const cleared = campaignCleared(), total = CAMPAIGN.length;
-  const next = CAMPAIGN[Math.min(cleared, total - 1)];
+  const next = CAMPAIGN[campaignNextUp()] || CAMPAIGN[total - 1];
   const campChip = cleared >= total ? T("door_campaign_done") : T("door_campaign_next", { champion: champName(next.champion), cleared, total });
   const deck = DATA.decks[U.deckId], m = masteryOf(U.deckId);
   const door = (art, chip, title, text, go) => `<span class="door-art" aria-hidden="true">${art}</span>${chip ? `<span class="door-chip">${chip}</span>` : ""}<span class="door-title">${esc(T(title))}</span><span class="door-text">${esc(T(text))}</span><span class="btn door-go">${esc(T(go))}</span>`;

@@ -60,7 +60,7 @@ let dozeTimer = 0;
 function wake() {
   if (document.documentElement.classList.contains("doze")) {
     document.documentElement.classList.remove("doze");
-    if (U.screen === "menu") storm.start();
+    if (U.screen === "menu") { storm.start(); starMap?.go(); }
   }
   clearTimeout(dozeTimer);
   dozeTimer = setTimeout(() => {

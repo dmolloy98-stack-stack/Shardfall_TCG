@@ -5,6 +5,19 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## The campaign's star map (29 Dec), built
+
+The owner's idea: a mix of how Destiny travels between worlds, Legends of Runeterra's campaign, and Mario and Sonic's maps.
+He picked floating worlds from three star maps, then asked for them "more cracked and broken, with falling shards like the
+main menu", and picked the version with the whole sky cracked.
+- **Worlds open in steps** (Update 128): The Simplistic; then The Man Ape and IP Man in either order; then Boss Level; then
+  Soul Shepard and Cairn in either order.
+- **Smoke comes out of the cracks**, gray, green and purple. It is the unknown thing.
+- **Beating a champion mends its world**, very obviously: it slams together, gold light seals its crack, the shard pulls
+  itself together, and the next worlds light up. The smoke is pulled into the shard (owner: "Sure").
+- **The ending:** all is healed for about three seconds ("long enough"), then the shard explodes and everything breaks again,
+  and another sky begins to crack.
+
 ## Champions played more often, and even starter decks (27 Dec), built
 
 The owner's goal: a champion's card is played in 20% to 60% of its deck's matches, depending on the deck. Three were below

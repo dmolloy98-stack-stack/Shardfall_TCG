@@ -18,6 +18,7 @@ const storm = (() => {
   // The facets by corner (6 is the heart) and how much white (+) or ink (-) each gets, lit from the left.
   const FACETS = [[[0, 5, 6], 0.68], [[0, 1, 6], 0.34], [[5, 4, 6], 0.16], [[1, 2, 6], -0.12], [[4, 3, 6], -0.16], [[2, 3, 6], -0.34]];
   const DIR = { x: -0.34, y: 0.94 };   // falling down and slightly to the left
+  let rate = 1, want = 1;   // how fast they fall: the star map's ending stops them (js/campaign.js)
   let raf = 0, last = 0, w = 0, h = 0, shards = [], stars = [], nextStar = 3;
   const motionOff = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let reduce = motionOff;   // still: reduced motion, or Heavy effects turned off in Settings
@@ -109,6 +110,7 @@ const storm = (() => {
 
   function frame(t) {
     const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    rate += (want - rate) * Math.min(1, dt * 3);
     sky(t / 1000);
     if (!reduce) {
       // now and then a big, bright shard streaks across
@@ -118,8 +120,9 @@ const storm = (() => {
     shards.sort((a, b) => a.z - b.z);
     for (const s of shards) {
       if (!reduce) {
-        s.x += DIR.x * s.speed * dt; s.y += DIR.y * s.speed * dt;
-        s.rot += s.spin * dt; s.flip += s.flipSpeed * dt;
+        const k = dt * rate;
+        s.x += DIR.x * s.speed * k; s.y += DIR.y * s.speed * k;
+        s.rot += s.spin * k; s.flip += s.flipSpeed * k;
       }
       drawShard(s);
     }
@@ -131,5 +134,6 @@ const storm = (() => {
   return {
     start() { reduce = motionOff || document.documentElement.classList.contains("light-fx"); if (!raf) { size(); last = performance.now(); if (reduce) frame(last); else raf = requestAnimationFrame(frame); } },
     stop() { cancelAnimationFrame(raf); raf = 0; },
+    speed(v) { want = v; },
   };
 })();

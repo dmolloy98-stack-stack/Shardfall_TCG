@@ -124,6 +124,9 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   two rows, whoever stands is half as big, so the attack and health of every card can be read, and grows to
   full size for its attack. The numbers are bigger there too. Champions stay big. Claude chose the label
   "Comes back" for a character Reanimate will bring back.
+- 29 Dec 2026: **The campaign is a star map of broken worlds** (owner's picks). Floating worlds torn in two under a cracked
+  sky, with the menu's falling shards behind and gray, green and purple smoke coming out of the cracks. Mended worlds and
+  cracks are joined with gold. Turned down: a broken planet, a shattered window, a clear night sky.
 - 24 Dec 2026: **A pop-up table, as a switch** (owner's idea, from the card game in *Adventure Time*; option
   1 of three: pop-up figures, 3D champions only, everything in 3D). The table tilts back and characters stand
   up off their cards like paper cut-outs. Owner's choices: characters always face the player; it starts as a

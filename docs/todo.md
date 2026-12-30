@@ -17,6 +17,19 @@ them; nothing is lost while they wait.
   privacy note to reword. Also needs the Firebase project (the same one as Play a Friend).
   Nothing is collected until then.
 
+## The new campaign (owner, 29 Dec): what is left
+
+The star map, the mending and the ending are built (`docs/done.md`). Next, in this order:
+1. **A trail inside each world**, side-on like Mario and Sonic, with **6 stops and 1 secret one**: smaller fights, story
+   scenes, rewards, and the champion last. The path can split. The player's champion walks it.
+2. **Champion shards**: what "experience" is called. Gathered for each champion by playing, campaign matches too. The plan
+   the owner saw: a win 5, a loss 2, breaking the big shard 1; rewards at 5 (title), 15 (card back), 30 (board look), 50
+   (new champion art) and 75 (art style for the deck), about 15 wins for the top one ("sounds right for now"). It would
+   take over from deck mastery, which has the same balance.
+3. **Campaign rewards**: looks found only on the trails (art styles, card backs, board looks), kept for good and separate
+   from champion shards. **No power-ups.** The looks themselves still have to be designed with the owner.
+- Later, not to be built yet: a second universe after the ending, with a new shard, new or the same worlds and new champions.
+
 ## Still to do from earlier rounds
 
 - **Player words into the word table** (round two, step 2): done for the start menu, Settings, the
@@ -253,9 +266,6 @@ up. Not this week (low usage left); pick up in a later week. Each one also gets 
 The owner picked 1, 2, 5, 6 and 7 of the review (built 27 Nov: seats, kinds of match, a world's
 look from its data row, one entry per champion, tokens as data, ability words described once, one
 menu click handler). Not now, by the owner's choice:
-- **Campaign progress saved as "stages won"** ("saving progress we'll do another time"): a new
-  world's champion placed anywhere but last would shift players' progress. Save the champions beaten
-  instead (with a save upgrade). Small.
 - **Random events as data** ("not priority for now"): an Effect column in `data/events.csv`, ready
   for the shake-up mode. Medium.
 - Smaller, for later: the balance check samples opponents once there are many worlds;
@@ -418,7 +428,7 @@ means "not now"; the owner may pick it up later.
 
 - **Sound and music:** on hold; the owner will handle sound later.
 - **Painted art:** the owner's (see "Painted art with ComfyUI" above). The cards' line art is Claude's.
-- **Campaign gifts** (a reward after each campaign win): on hold (Nov 2026).
+- **Campaign gifts** (a reward after each campaign win): on hold in Nov 2026; picked up again 29 Dec 2026 as looks found on the trails (see "The new campaign").
 - **Challenges** (special goals for a match): on hold (Nov 2026).
 - **Phone-only table layout:** discontinued (Nov 2026). The bigger sideways phone table of 23 Dec 2026 (`js/layout.js`) does its job with the same drawing. Kept as a reference in `docs/phone-table/`.
 - **Playing with the phone upright**, like Stormbound: turned down 28 Dec 2026. The game is played sideways and people should turn their phones, so upright-only layout problems aren't worth fixing. A mock-up worked: cards 86 pixels wide, four to a row before they overlap.

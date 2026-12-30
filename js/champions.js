@@ -17,7 +17,9 @@
 //                        {card} is your card that dealt the most damage, {n} how much
 //            Champions speak in the campaign, and in normal matches against the computer as
 //            the champion of the computer's deck.
-//   campaign its campaign stage: stage (the order, 1 first), intro (the story card), scene, says
+//   campaign its campaign stage: stage (the order, 1 first), place (the world's name on the star map), needs (the
+//            champions to beat before this one opens), map (where the world is on the 1280 x 720 star map, its size, and
+//            its cracks from the shard: [angle, length, width]; js/star-map.js), intro (the story card), scene, says
 //            (its words to the Shardkeeper) and win (the line after you beat it). It plays its
 //            card's fracture's starter deck. Leave campaign out for a champion not in the campaign.
 //   guide    the Almanac's Champions tab: notes, status (sample status lines) and pairs (before
@@ -58,6 +60,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 1,
+      place: "Simple", needs: [],
+      map: { x: 205, y: 500, size: 1.15, cracks: [[2.72, 760, 24], [2.05, 470, 14]] },
       scene: "The turnip rows are perfectly straight, every one exactly the same. Along the edge of the field, small round holes in the dirt, as if someone had walked by with a stick.",
       says: "Nice turnips. Nice day. Why fight?",
       intro: "A shard comes down in a quiet turnip field. The Simplistic is already standing over it, insisting everything was fine before all this.",
@@ -94,6 +98,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 2,
+      place: "The Wild", needs: ["the_simplistic"],
+      map: { x: 375, y: 205, size: 1.08, cracks: [[-2.75, 760, 22], [-1.95, 430, 15]] },
       scene: "The Man Ape peels a banana on top of its shard pile. Something rustles behind it. \"Who goes there? ...Nobody. I knew that.\"",
       says: "My jungle. My shards. You want some? Earn them.",
       intro: "Deep in a jungle that wasn't there last week, The Man Ape sits on a pile of shards like a hoard of bananas. The troop watches from the trees. The ground still hums where the jungle first appeared.",
@@ -128,6 +134,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 3,
+      place: "Mortal", needs: ["the_simplistic"],
+      map: { x: 640, y: 572, size: 1.02, cracks: [[1.45, 430, 18]] },
       scene: "He is sweeping the courtyard. One stone is cracked in a perfect square. Two cups of tea sit on the wall, beside a teapot that was broken once and glued back together. He fills both.",
       says: "*bows* Every fight is a lesson. Shall we study?",
       intro: "Since his world broke, IP Man has trained on a cliff edge above the falling shards. He bows before every fight and expects a bow back. He swears the sky flickered, just once, a moment before the break.",
@@ -162,6 +170,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 4,
+      place: "Cyber", needs: ["the_man_ape", "ip_man"],
+      map: { x: 905, y: 190, size: 0.86, cracks: [[-0.42, 790, 22], [-1.12, 440, 16]] },
       scene: "The air hums like a computer fan. For a blink, a progress bar hangs at 99%. Another screen reads: Shards collected: 412. Shards found: 411. Searching...",
       says: "PLAYER 2 HAS ENTERED. Difficulty: adjusting…",
       intro: "A shard has landed in a server room humming in the middle of nowhere. Boss Level loads in with a health bar nobody has seen the end of. Its desktop wallpaper is a quiet turnip field.",
@@ -199,6 +209,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 5,
+      place: "Undead", needs: ["boss_level"],
+      map: { x: 1105, y: 395, size: 0.86, cracks: [[0.12, 760, 20]] },
       scene: "Grey stones, quiet. Soul Shepard walks among them, humming.",
       says: "They say I started all this. I only tend what's left. At first it was only more souls. Then there were too many, and I was afraid. I did not know why they came.",
       intro: "The other champions all say the Zombies caused the Shardfall. Soul Shepard waits among the graves, gathering the fallen, and does not argue.",
@@ -236,6 +248,8 @@ const CHAMPIONS = {
     // The campaign: its place in the order, and the story card before and after the match.
     campaign: {
       stage: 6,
+      place: "The Scree", needs: ["boss_level"],
+      map: { x: 905, y: 580, size: 0.82, cracks: [[0.66, 720, 22]] },
       scene: "A crack in the air, no wider than a door. Something behind it is scratching.",
       says: "You can go home. We cannot. Your shepherd has thousands of us. She calls us extra.",
       intro: "Nobody knows which world the Scree came from. Every champion swears it wasn't theirs. Cairn waits, a small one asleep in its hands.",

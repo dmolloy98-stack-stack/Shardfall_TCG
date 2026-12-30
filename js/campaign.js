@@ -1,5 +1,6 @@
 // The campaign: one match against the computer for each champion (the strongest of a tribe).
 // Each champion plays its fracture's starter deck and starts with its champion card in hand.
+// They are met on the star map, whose worlds open in steps and mend as their champions are beaten.
 // Progress is saved in the browser (PREFS "campaign"). Who the champions are, what they say
 // in a match and how the computer plays them is in js/champions.js; the story is docs/world.md.
 // Adding a champion: an entry in CHAMPIONS (js/champions.js, with its campaign stage and Almanac
@@ -9,42 +10,85 @@
 
 // A champion's name as players read it: its card's name, so renaming the card renames it everywhere.
 const champName = id => DATA.cardsById[id]?.name || id;
-const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const campaignCleared = () => Math.max(0, Math.min(CAMPAIGN.length, PREFS.get("campaign", 0) || 0));
+// Which champions are beaten (a list of CardIDs), and which can be fought: the ones each "needs" are beaten.
+const campaignBeaten = () => { const l = PREFS.get("campaign", []); return CAMPAIGN.map(st => st.champion).filter(id => Array.isArray(l) && l.includes(id)); };
+const campaignCleared = () => campaignBeaten().length;
+const campaignOpen = (i, beaten = campaignBeaten()) => !!CAMPAIGN[i] && (beaten.includes(CAMPAIGN[i].champion) || CAMPAIGN[i].needs.every(id => beaten.includes(id)));
+const campaignNextUp = () => { const beaten = campaignBeaten(); return CAMPAIGN.findIndex((st, i) => !beaten.includes(st.champion) && campaignOpen(i, beaten)); };
 const campaignDeck = faction => DATA.deckOrder.find(id => DATA.decks[id].isPlayable && DATA.decks[id].faction === faction);
 
-// The campaign map: a road through the champions' worlds, one stop each (pictures: js/art-menu.js).
+// The star map: the champions' broken worlds around a shattered shard (drawn by js/star-map.js). A world
+// beaten since the map was last seen is mended in front of the player; "mendedWorlds" remembers which were.
+let starMap = null;
+const worldsSeen = () => { const l = PREFS.get("mendedWorlds", []); return Array.isArray(l) ? l : []; };
+const worldSeen = id => PREFS.set("mendedWorlds", [...new Set([...worldsSeen(), id])]);
 function showCampaign() {
-  const cleared = campaignCleared();
-  const deck = DATA.decks[U.deckId];
-  const problem = deckProblem(U.deckId);
-  const rows = CAMPAIGN.map((st, i) => {
-    const state = i < cleared ? "cleared" : i === cleared ? "next" : "locked";
-    const label = { cleared: "Beaten", next: "Next", locked: "Locked" }[state];
-    const play = state !== "locked" && !problem && campaignDeck(st.faction)
-      ? `<button type="button" class="btn btn-small${state === "next" ? " btn-primary" : ""}" data-camp="${i}">${state === "cleared" ? "Replay" : "Fight"}</button>` : "";
-    return `<li class="camp-stop ${state}" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
-      <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, state)}${state === "next" ? "" : inkText(state === "cleared" ? "✓" : "🔒")}</div>
-      <b>${i + 1}. ${esc(champName(st.champion))}</b><span>${esc(groupLabel(st.faction))}<i> champion</i> · ${label}</span>
-      ${play}</li>`;
-  }).join("");
-  const done = cleared >= CAMPAIGN.length
-    ? `<p class="camp-done">All ${NUMBER_WORDS[CAMPAIGN.length] || CAMPAIGN.length} champions beaten. The shards are still falling, though.</p>` : "";
-  openModal(`<h2 id="modal-title">Campaign</h2>
-    <p class="sub">Beat each champion in turn. Each one plays its own starter deck and starts with its champion in hand.</p>
-    <p class="camp-deck">Your deck: <b>${esc(deck?.name || "none")}</b> <button type="button" class="btn btn-small" data-camp-deck>Change deck</button></p>
-    ${problem ? `<p class="deck-problem">${esc(problem)}</p>` : ""}
-    <ol class="camp-map">${rows}</ol>${done}
-    <div class="detail-actions">
-      <button type="button" class="btn" data-camp-close>Close</button>
-      ${cleared ? `<button type="button" class="btn btn-small camp-reset" data-camp-reset>Start over</button>` : ""}
-    </div>`);
+  if (U.screen !== "menu") showScreen("menu");   // the menu's falling shards are its sky
+  storm.speed(1);
+  const deck = DATA.decks[U.deckId], problem = deckProblem(U.deckId), total = CAMPAIGN.length;
+  const btn = (attr, text, cls = "") => `<button type="button" class="btn btn-small ${cls}" ${attr}>${esc(text)}</button>`;
+  openModal(`<div class="star-map"><canvas id="star-map" aria-hidden="true"></canvas>
+    <div class="sm-ui">
+      <div class="sm-worlds">${CAMPAIGN.map((st, i) => `<button type="button" class="sm-world" data-camp="${i}" style="left:${artNum(st.map.x / STAR_MAP.w * 100)}%;top:${artNum(st.map.y / STAR_MAP.h * 100)}%"><span class="sm-plate"><b>${esc(st.place)}</b><span></span></span></button>`).join("")}</div>
+      <div class="sm-head"><h2 id="modal-title">${esc(T("campaign_title"))}</h2><p class="sm-count"></p>
+        <p class="camp-deck">${esc(T("campaign_deck", { deck: deck?.name || T("campaign_no_deck") }))} ${btn("data-camp-deck", T("campaign_change_deck"))}</p>
+        ${problem ? `<p class="deck-problem">${esc(problem)}</p>` : ""}</div>
+      <div class="sm-buttons">${btn("data-camp-ending", T("campaign_watch"), "sm-ending")}${btn("data-camp-reset", T("campaign_reset"), "camp-reset")}${btn("data-camp-close", T("campaign_close"))}</div>
+    </div>
+    <button type="button" class="sm-skip" data-camp-skip hidden><span>${esc(T("campaign_skip"))}</span></button>
+    <p class="sm-words" role="status"></p>
+    <div class="sm-end" hidden><button type="button" class="btn btn-primary" data-camp-back>${esc(T("campaign_to_map"))}</button></div></div>`);
+  const root = $(".star-map"), words = root.querySelector(".sm-words"), seen = worldsSeen();
+  const mended = CAMPAIGN.map(st => seen.includes(st.champion) && campaignBeaten().includes(st.champion));
+  const say = (id, cls) => { words.textContent = id ? T(id) : ""; words.className = `sm-words ${cls || ""}`; };
+  let shownAt = performance.now(), busy = -1;
+  const paint = () => {
+    const beaten = CAMPAIGN.filter((_, i) => mended[i]).map(st => st.champion), playing = starMap?.playing();
+    root.querySelectorAll(".sm-world").forEach((b, i) => {
+      const st = CAMPAIGN[i], state = mended[i] ? "mended" : busy === i ? "mending" : campaignOpen(i, beaten) ? "open" : "locked";
+      b.className = `sm-world ${state}`;
+      b.disabled = state === "locked" || state === "mending" || !!problem || !campaignDeck(st.faction);
+      b.querySelector(".sm-plate > span").textContent = T(`campaign_${state}`, { champion: champName(st.champion) });
+    });
+    root.querySelector(".sm-count").textContent = T("campaign_count", { n: beaten.length, total });
+    root.querySelector(".sm-ending").hidden = beaten.length < total;
+    root.querySelector(".camp-reset").hidden = !beaten.length;
+    root.querySelector(".sm-skip").hidden = !playing;
+  };
+  // What is still to be shown, one after another: each world beaten since last time, then the ending.
+  const playNext = () => {
+    if (!root.isConnected) return;
+    const beaten = campaignBeaten(), i = CAMPAIGN.findIndex((st, k) => !mended[k] && beaten.includes(st.champion));
+    if (i >= 0) starMap.mend(i);
+    else if (mended.every(Boolean) && !worldsSeen().includes("ending")) starMap.finale();
+    paint();
+  };
+  root.skip = () => { if (performance.now() - shownAt > 600) starMap.skip(); };   // not the second tap of a double tap
+  root.ending = () => { shownAt = performance.now(); starMap.finale(); paint(); };
+  starMap = startStarMap($("#star-map"), {
+    stops: CAMPAIGN.map(st => ({ ...st, world: st.faction })), mended, leader: figureId(deckLeader(deck)),
+    open: list => { const beaten = CAMPAIGN.filter((_, i) => list[i]).map(st => st.champion); return CAMPAIGN.map((_, i) => campaignOpen(i, beaten)); },
+    on: {
+      start: i => { busy = i; paint(); },
+      done: i => { busy = -1; worldSeen(CAMPAIGN[i].champion); playNext(); },
+      healed: () => { root.classList.add("sm-show"); say("campaign_healed", "sm-healed"); storm.speed(0); },
+      shaking: () => say(""),
+      boom: () => { say(""); storm.speed(1.8); },
+      left: () => { if (!$(".star-map")) storm.speed(1); },   // closed during the ending: the menu's shards fall again
+      ended: () => {
+        worldSeen("ending"); storm.speed(1); say("campaign_next_sky", "sm-dark");
+        root.querySelector(".sm-skip").hidden = true;
+        const box = root.querySelector(".sm-end"); box.hidden = false; box.querySelector("button").focus({ preventScroll: true });
+      },
+    },
+  });
+  playNext();
 }
 
 // The story card shown before a match.
 function playCampaignMatch(i) {
   const st = CAMPAIGN[i];
-  if (!st || i > campaignCleared()) return;
+  if (!campaignOpen(i)) return;
   openModal(`<div class="camp-intro" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
       <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, "next")}</div>
       <div><p class="camp-step">Match ${i + 1} of ${CAMPAIGN.length}</p>
@@ -67,29 +111,26 @@ function beginCampaignMatch(i) {
   });
 }
 
-function campaignNext() {
-  const next = U.campaign ? U.campaign.stage + 1 : campaignCleared();
-  if (next < CAMPAIGN.length && next <= campaignCleared()) playCampaignMatch(next);
-  else { showScreen("menu"); showCampaign(); }
-}
+// After a win: back to the star map, where the world just beaten is mended.
+const campaignNext = () => showCampaign();
 
 // What the end screen shows after a campaign match.
 function campaignEndHTML(won) {
-  const i = U.campaign.stage, st = CAMPAIGN[i];
-  const last = i === CAMPAIGN.length - 1;
+  const st = CAMPAIGN[U.campaign.stage];
   const story = won ? `<p class="camp-story end">${esc(st.win)}</p>` : `<p class="camp-story end">${esc(champName(st.champion))} holds on to the shard. Try again?</p>`;
+  const act = (name, text, cls = "") => `<button type="button" class="btn ${cls}" data-act="${name}">${esc(text)}</button>`;
+  const fresh = !worldsSeen().includes(st.champion);
   const actions = won
-    ? (last ? `<button type="button" class="btn btn-primary" data-act="camp-map">Campaign complete</button>`
-            : `<button type="button" class="btn btn-primary" data-act="camp-next">Next: ${esc(champName(CAMPAIGN[i + 1].champion))}</button>`)
-      + `<button type="button" class="btn" data-act="tomenu">Main menu</button>`
-    : `<button type="button" class="btn btn-primary" data-act="again">Try again</button><button type="button" class="btn" data-act="camp-map">Campaign</button><button type="button" class="btn" data-act="tomenu">Main menu</button>`;
+    ? act("camp-next", fresh ? T("campaign_see_mend") : T("campaign_to_map"), "btn-primary") + act("tomenu", T("end_menu"))
+    : act("again", "Try again", "btn-primary") + act("camp-map", T("campaign_title")) + act("tomenu", T("end_menu"));
   return { story, actions };
 }
 
-// A win unlocks the next match.
+// A win counts the champion as beaten, which can open the next worlds.
 onGameEvent((type, d) => {
   if (type !== "gameOver" || matchType() !== "campaign" || d.winner !== 0) return;
-  if (U.campaign.stage >= campaignCleared()) PREFS.set("campaign", U.campaign.stage + 1);
+  const beaten = campaignBeaten(), id = CAMPAIGN[U.campaign.stage].champion;
+  if (!beaten.includes(id)) PREFS.set("campaign", [...beaten, id]);
 });
 
 // The campaign windows' buttons (their clicks come through the #modal handler in js/panels.js).
@@ -100,10 +141,12 @@ function campaignClick(b) {
   else if (d.campBack != null) showCampaign();
   else if (d.campClose != null) closeModal();
   else if (d.campDeck != null) { closeModal(); showScreen("menu"); showSetup("campaign"); }
+  else if (d.campSkip != null) $(".star-map")?.skip();
+  else if (d.campEnding != null) $(".star-map")?.ending();
   else if (d.campReset != null) {
     // Ask once more on the button itself before wiping progress.
-    if (tapConfirmed(b)) { PREFS.set("campaign", 0); showCampaign(); }
-    else b.textContent = "Tap again to lock all champions";
+    if (tapConfirmed(b)) { PREFS.set("campaign", []); PREFS.set("mendedWorlds", []); showCampaign(); }
+    else b.textContent = T("campaign_reset_sure");
   }
 }
 

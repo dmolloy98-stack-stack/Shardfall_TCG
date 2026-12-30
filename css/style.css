@@ -1669,47 +1669,46 @@ html.intro-on .menu-inner { visibility: hidden; }
 @keyframes slash-line { 40% { transform: rotate(-20deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-20deg) scaleX(1); opacity: 0; } }
 
 /* Campaign */
-.camp-deck { margin: 10px 0 4px; color: var(--muted); }
-.camp-deck b { color: var(--brass); margin-right: 6px; }
-/* The campaign map: a road from stop to stop. */
-.camp-map { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 22px; }
-.camp-stop { position: relative; display: grid; align-content: start; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
-.camp-stop:nth-child(even) { margin-top: 26px; }
-.camp-stop + .camp-stop::before { content: ""; position: absolute; right: calc(100% - 4px); top: 62px; width: 34px; height: 5px; rotate: 24deg; background: radial-gradient(circle, #ffe08a 0 2.5px, transparent 3px) 0 50% / 11px 5px; }
-.camp-stop:nth-child(odd)::before { rotate: -24deg; }
-.camp-stop.locked::before { filter: grayscale(1) brightness(0.6); }
+/* The star map (js/campaign.js, drawn by js/star-map.js): the window fills the screen and is clear, so the
+   menu's falling shards are its sky. Its buttons sit on a 16:9 stage that matches the drawing, and their
+   sizes are shares of that stage (cqw), never too small to read on a phone. */
+.modal:has(.star-map) { padding: 0; }
+.modal:has(.star-map) .modal-backdrop { background: none; pointer-events: none; }
+html:has(#modal:not([hidden]) .star-map) #menu > :not(#storm) { visibility: hidden; }
+.modal-box:has(.star-map) { position: absolute; inset: 0; width: auto; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: hidden; }
+.modal-box:has(.star-map)::before, .modal-box:has(.star-map)::after { content: none; }
+.star-map { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.star-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm-ui { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.5s; }
+.sm-worlds { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: inline-size; }
+.sm-world { position: absolute; width: 17cqw; height: 18cqw; translate: -50% -48%; padding: 0; border: 0; background: none; color: #c3cbee; font-family: var(--font-body); cursor: pointer; display: grid; align-items: end; justify-items: center; }
+.sm-world:disabled { cursor: default; }
+.sm-plate { box-sizing: border-box; min-width: max(14.5cqw, 100px); max-width: max(17cqw, 118px); padding: 0.3cqw 0.7cqw 0.5cqw; background: var(--line); border: max(0.22cqw, 2px) solid #46508a; border-radius: 5px 14px; text-align: center; }
+.sm-plate b { display: block; font: 400 max(1.95cqw, 13px)/1.1 var(--font-display); }
+.sm-plate > span { display: block; font-size: max(1.35cqw, 10.5px); font-weight: 700; line-height: 1.2; }
+.sm-world.open { color: #fff; } .sm-world.open .sm-plate { border-color: #8fd6ff; } .sm-world.open .sm-plate > span { color: #8fd6ff; }
+.sm-world:is(.mended, .mending) { color: #fff; } .sm-world:is(.mended, .mending) .sm-plate { border-color: #f7c84c; } .sm-world:is(.mended, .mending) .sm-plate > span { color: #ffe88a; }
+.sm-world:focus-visible { outline: none; } .sm-world:focus-visible .sm-plate { outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .sm-world:not(:disabled):hover .sm-plate { background: #2b2150; } }
+.sm-head { position: absolute; left: max(18px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); max-width: 21rem; }
+.sm-head h2 { font-size: clamp(1.5rem, 3.6vw, 2.9rem); color: #ffcf5c; text-shadow: var(--ink-title); }
+.sm-head p { margin: 4px 0 0; color: #dfe6ff; font-weight: 700; text-shadow: var(--ink-text); }
+.sm-head .camp-deck { font-size: 0.9rem; } .sm-head .camp-deck .btn { margin-left: 4px; }
+.sm-buttons { position: absolute; right: max(16px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; gap: 8px; }
+.sm-skip { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: end; padding: 0 max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 0; }
+.sm-skip[hidden], .sm-end[hidden] { display: none; }
+.sm-skip span { color: #dfe6ff; font: 700 0.95rem var(--font-body); text-shadow: var(--ink-text); opacity: 0.85; }
+.sm-words { position: absolute; left: 0; right: 0; top: 7%; margin: 0; text-align: center; pointer-events: none; font: 400 clamp(1.3rem, 3.4vw, 2.7rem)/1.15 var(--font-display); color: #ffcf5c; text-shadow: var(--ink-title); }
+.sm-words.sm-dark { top: auto; bottom: max(21%, 5vh + 66px); }
+.sm-end { position: absolute; bottom: 5vh; }
+.sm-show .sm-ui { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }   /* the ending has the screen to itself */
+@media (max-height: 520px) and (orientation: landscape) {   /* a phone held sideways */
+  .sm-head { max-width: 13rem; } .sm-head p { margin: 1px 0 0; font-size: 0.8rem; }
+  .sm-head .camp-deck { font-size: 0.75rem; }
+}
 .stop-pic { position: relative; width: 100%; aspect-ratio: 160 / 150; box-sizing: border-box; overflow: hidden; border: 4px solid var(--line); border-radius: 8px 22px 8px 22px; box-shadow: 0 0 0 2.5px #b9c9ff; }
 .stop-pic .la { display: block; width: 100%; height: 100%; }
-.camp-stop.next .stop-pic { box-shadow: 0 0 0 3.5px #ffe08a, 0 0 18px rgba(255, 214, 120, 0.6); }
-.camp-stop.locked .la { filter: grayscale(0.85) brightness(0.34); }
 .stop-pic .ico { position: absolute; right: 5px; bottom: 5px; font-size: 26px; }
-.camp-stop.locked .ico { left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; font-size: 34px; }
-.camp-stop b { font: 400 1.15rem/1.1 var(--font-display); margin-top: 7px; }
-.camp-stop > span { font-size: 0.82em; color: var(--muted); line-height: 1.25; }
-.camp-stop > span i { font-style: normal; }
-.camp-stop.locked b { color: var(--muted); }
-.camp-stop .btn { margin-top: 5px; }
-@media (max-width: 640px) {
-  .camp-map { grid-template-columns: 1fr; gap: 14px; }
-  .camp-stop { grid-template-columns: 112px 1fr auto; justify-items: start; text-align: left; column-gap: 12px; align-items: center; margin: 0 !important; }
-  .camp-stop .stop-pic { grid-row: span 2; width: 112px; }
-  .camp-stop b { align-self: end; margin: 0; } .camp-stop > span { grid-column: 2; align-self: start; } .camp-stop .btn { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
-  .camp-stop + .camp-stop::before { right: auto; left: 40px; top: -12px; width: 30px; rotate: 90deg; }
-}
-/* A phone held sideways: the whole map and its Fight button fit without scrolling. */
-@media (max-height: 520px) and (orientation: landscape) {
-  .modal-box:has(.camp-map) { padding: 14px 20px; }
-  .modal-box:has(.camp-map) .sub { display: none; }
-  .camp-deck { position: absolute; top: 14px; right: 20px; margin: 0; }
-  .camp-map { --gap: clamp(8px, 6.8vw - 37px, 20px); margin: 12px 0 0; gap: 0 var(--gap); }
-  .camp-stop:nth-child(even) { margin-top: 0; }
-  .camp-stop .stop-pic { width: min(100%, 23vh); }
-  .camp-stop b { font-size: min(1rem, 2vw); white-space: nowrap; } .camp-stop > span { font-size: min(0.82em, 1.7vw); white-space: nowrap; } .camp-stop > span i { display: none; }
-  .camp-stop + .camp-stop::before { rotate: 0deg; top: 10vh; right: calc(50% + 12vh); width: calc(100% + var(--gap) - 24vh); }
-  .modal-box:has(.camp-map) .detail-actions { margin-top: 12px; }
-}
-.camp-done { color: var(--brass); font-style: italic; }
-.camp-reset { margin-left: auto; }
 .camp-intro { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; align-items: center; text-align: center; }
 @media (max-width: 640px) { .camp-intro { grid-template-columns: 1fr; justify-items: center; } .camp-intro .stop-pic { width: 200px; } }
 @media (max-height: 520px) and (orientation: landscape) {   /* ...and its Begin button too */
@@ -2445,7 +2444,6 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
   box-shadow: 0 0 0 var(--rim-w) var(--rim, #b9c9ff), 0 16px 34px rgba(0, 0, 0, 0.5);
 }
 .modal-backdrop { background: rgba(8, 10, 32, 0.76); }
-.modal-box:has(.camp-map) { width: min(1080px, 100%); max-width: min(1080px, 100%); }
 .modal-box:has(.trophy-grid) { width: min(900px, 100%); max-width: min(900px, 100%); }
 :is(.tab, .chip, .hint-chip) { --ink-w: 2.5px; --facet: 9px; --face-0: #2a3678; color: #e6ecff; border-radius: 4px 10px 4px 10px; }
 .chip { --face: #202a62; padding: 0.32em 0.9em; }
