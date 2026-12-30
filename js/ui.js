@@ -29,20 +29,22 @@ function viewIdx() {   // asked for every card on every redraw, so it builds no 
 // Kinds of match, in one place. matchType() names the match being played; its row says how the
 // screen treats it. A new kind of match (a shake-up mode, Play a Friend) is one new row here.
 //   curtain    the "pass the device" screen between turns (two players on one device)
-//   progress   counts toward mastery, each deck's record, trophies and first-win badges
+//   progress   counts toward mastery and first-win badges
+//   trophies   can win trophies, and counts in each deck's record (the small fights on a trail are too easy for them)
 //   speech     the computer's champion speaks during the match
 //   coached    the tutorial runs the match: no hints, no drawing by itself, no "pass early?"
 //              question, no end screen or final-blow effect, and the Trainer's moves are scripted
 // ---------------------------------------------------------------------------
 const MATCH_TYPES = {
-  ai:       { curtain: false, progress: true,  speech: true,  coached: false },   // Quick Match
-  campaign: { curtain: false, progress: true,  speech: true,  coached: false },
-  hotseat:  { curtain: true,  progress: false, speech: false, coached: false },   // Two Players
-  tutorial: { curtain: false, progress: false, speech: false, coached: true },
+  ai:       { curtain: false, progress: true,  trophies: true,  speech: true,  coached: false },   // Quick Match
+  campaign: { curtain: false, progress: true,  trophies: true,  speech: true,  coached: false },
+  trail:    { curtain: false, progress: true,  trophies: false, speech: true,  coached: false },   // a small fight on the way to a champion
+  hotseat:  { curtain: true,  progress: false, trophies: false, speech: false, coached: false },   // Two Players
+  tutorial: { curtain: false, progress: false, trophies: false, speech: false, coached: true },
 };
 // (The tutorial's own layout, its coach panel and its game menu, still ask U.tutorial directly:
 // those are about the tutorial's screen, not about how a kind of match behaves.)
-const matchType = () => (U.tutorial ? "tutorial" : U.campaign ? "campaign" : S?.mode || "ai");
+const matchType = () => (U.tutorial ? "tutorial" : U.campaign ? (U.campaign.stop ? "trail" : "campaign") : S?.mode || "ai");
 const matchRule = key => !!MATCH_TYPES[matchType()]?.[key];
 
 // A piece's place (and size, when it has one) from L, as a style.
@@ -207,7 +209,7 @@ const U = {
   setupMode: "ai",       // what the deck choice is for: "ai", "hotseat", "campaign" or "decks"
   oppDeckId: PREFS.get("opp", "random"),   // the other side's deck: "random" or a deck id
   lastOpp: undefined,    // the opponent of the last Quick Match, for "Play again" (undefined: random)
-  campaign: null,        // the campaign stage being played, { stage }, or null
+  campaign: null,        // the campaign match being played, { stage, stop } (stop: a small fight on a trail), or null
   almanacTribe: undefined, almanacClass: undefined,   // the Almanac's Tribe and Class filters (undefined: All)
   // The screen's size (fitStage in this file)
   small: false,          // a small screen: the hand is drawn bigger
@@ -280,7 +282,7 @@ function resetMatchScreen() {
 // Who is taking its turn, as a sentence starts: "The computer", or a champion's or the Trainer's name.
 const thinkerName = p => (p.name === COMPUTER_NAME ? "The computer" : p.name);
 
-// opts.opponentDeckId and opts.foeChampion are used by the campaign (js/campaign.js).
+// opts.opponentDeckId and opts.foeChampion are used by the campaign (js/campaign.js), opts.villager by its trails (js/trail-map.js).
 // Each side's home shard for a new match: the ones picked with the decks. The computer, and a deck
 // picked at random, bring the default.
 function matchHomeShards(opts) {
@@ -293,7 +295,7 @@ function startGame(opts = {}) {
   resetMatchScreen();
   U.matchAt = performance.now();   // taps on the table in the first moment are ignored (a double tap on Begin / Start / Play again, js/input.js)
   U.campaign = opts.campaign ?? null;
-  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, homeShards: matchHomeShards(opts), stepFights: true });
+  newGame({ deckId: U.deckId, opponentDeckId: opts.opponentDeckId, mode: U.campaign ? "ai" : U.mode, foeChampion: opts.foeChampion, villager: opts.villager, homeShards: matchHomeShards(opts), stepFights: true });
   if (matchRule("curtain")) U.curtain = true;
   const begin = () => {
     if (!U.curtain) banner("Your turn");

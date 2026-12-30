@@ -2,7 +2,8 @@
 name: story-writing
 description: >
   Writing Shardfall's story text: champion lines and reactions, campaign scenes, card stories
-  (flavor text), the intro, and hidden clues about the Shardfall. Use whenever new words for
+  (flavor text), the intro, and hidden clues about the Shardfall, with a critique and a first-time
+  reader's check of each draft. Use whenever new words for
   players are needed that carry personality or story, or when a clue is added or changed.
 ---
 
@@ -53,6 +54,18 @@ Rules for card stories: a few words up to a few sentences; no rules text; plain 
 Champions speak in the campaign and in normal matches against the computer. They stay quiet
 on the killing blow when the line would sound odd (see the `foe.health > 0` guard in
 `js/campaign.js`).
+
+## Check a draft before the owner sees it
+
+For anything longer than a line or two (a scene, a trail, a champion's set of lines):
+
+1. **Critique it** with `critique.md`: does someone want something, does something change, and do the
+   words get in the way? Fix what is Claude's to fix.
+2. **Give it to a first-time reader** with `first-reader.md`: a fresh agent that sees only the player's words.
+3. Fix what they agree on, then show the owner the draft, with one or two lines on what the reader stumbled
+   over and what changed. Say plainly if a check was skipped or wasn't blind.
+
+These checks never approve anything. The owner does.
 
 ## Every new clue
 

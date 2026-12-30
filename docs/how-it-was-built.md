@@ -737,6 +737,26 @@ a class on the element instead. (29 Dec 2026)
 different orders, so a number no longer says which. Save version 2 turns the old number into the list.
 A new champion can now go anywhere in the order without moving anyone's progress. (29 Dec 2026)
 
+**A trail is data; its screen knows no world.** `js/trails.js` says what stands on a trail, where, what opens it
+and what is said there; `js/trail-map.js` only draws and walks it. The next world is a new entry in `TRAILS` and a
+land in `js/art-trails.js`. A world with no entry still opens its champion's story card, so trails can be added
+one at a time. A stop opens when any **one** of the stops it `needs` is done, which is how a path splits and
+joins. (30 Dec 2026)
+
+**A trail's map stays put and its land overflows.** The stops stand on a 1280 x 720 stage that always fits the
+screen; the picture behind is drawn wider and taller than that. So nothing is cropped on a long phone and there
+are no empty bars on a square window. (30 Dec 2026)
+
+**A small fight gives no trophies.** With 10 to 15 health to beat, "win without being hurt" would be handed out on
+the first stop. `trail` is its own row in `MATCH_TYPES`. It isn't in the deck's record of wins either, which
+one trophy reads. It does count for deck mastery, because the owner wants
+campaign matches to earn progress. (30 Dec 2026)
+
+**Hard decks beat high health for short matches.** With plain villager decks the computer in the player's seat won
+98 to 100% even at 18 health. The approved 10, 12 and 15 health stayed, and stronger decks brought it to 94, 92 and
+95% (1,020 matches each; lowest deck 89%, highest 98%).
+(30 Dec 2026)
+
 ---
 
-Last checked: 2026-12-30 (the campaign story window's Escape, a small fix; nothing new to add): earlier, 2026-12-29 (pull request 128, the campaign's star map): four entries added above.
+Last checked: 2026-12-30 (pull request 130, the first trail): four entries added above.

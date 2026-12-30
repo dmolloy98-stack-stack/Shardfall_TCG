@@ -14,7 +14,7 @@ const MATCH_INTRO_LOOK = { pen: 0.62, dusk: 0.22 };       // the two lands, a li
 // What one side's ribbon says: who plays it, its champion (a deck without one: a Shardkeeper), deck and health.
 function matchIntroSide(p) {
   const id = leaderOf(p), name = DATA.cardsById[id]?.name || T("match_intro_keeper");
-  const tag = isHere(p) && S.mode === "ai" ? T("match_intro_you") : U.campaign ? T("match_intro_campaign", { n: U.campaign.stage + 1, all: CAMPAIGN.length }) : p.name;
+  const tag = isHere(p) && S.mode === "ai" ? T("match_intro_you") : U.campaign?.stop ? T("match_intro_trail", { place: CAMPAIGN[U.campaign.stage].place }) : U.campaign ? T("match_intro_campaign", { n: U.campaign.stage + 1, all: CAMPAIGN.length }) : p.name;
   return { p, id, name, tag, color: DATA.factions[p.faction]?.color || "#8a6cf0" };
 }
 // Where a side's name and health sit on the table: its champion shrinks into it.

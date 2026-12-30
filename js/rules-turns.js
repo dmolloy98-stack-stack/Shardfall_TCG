@@ -169,13 +169,15 @@ const replaySetup = setup => ({ ...setup, events: setup.events ?? true, sift: se
 // A new match. Everything needed to replay it is kept in S.setup: these same settings, the seed,
 // and both deck lists (so a replay works even where a custom deck isn't saved).
 //   foeChampion  campaign: the second player is this champion (its CardID), who starts with its card in hand
+//   villager     a small fight on a campaign trail: { card, health, deck }: the second player is that card's
+//                character, with that much health and that deck, and no champion (js/trails.js)
 //   lists        [deck list, deck list] to use instead of the saved decks (replays)
 //   randPick     a replay of a match whose opponent deck was picked at random
 //   events       true turns the random events on (off unless asked: kept for a later shake-up mode)
 //   homeShards   [home shard, home shard] by ShardID (data/home_shards.csv); left out: the default for both
 //   stepFights   true on a screen: an attack plays out one fight at a time ("fight" moves), so each blow can be seen
 //   sift         false: no Shard Sift (the tutorial; matches recorded before it came in)
-function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, lists, randPick, homeShards, stepFights, sift }) {
+function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard, foeChampion, villager, lists, randPick, homeShards, stepFights, sift }) {
   seed = (seed ?? newSeed()) >>> 0;
   S = { ...baseState(), mode, seed, rng: seed, noEvents: events !== true, noAbilities: abilities === false, noShard: shard === false, stepFights: !!stepFights, noSift: sift === false };
   let opp = opponentDeckId;
@@ -185,8 +187,8 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
     const pick = rand();
     if (!opp) opp = others.length ? others[Math.floor(pick * others.length)] : deckId;
   }
-  lists = lists || [deckId, opp].map(id => DATA.decks[id].cards.map(e => ({ cardId: e.cardId, quantity: e.quantity })));
-  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, randPick: !!randPick, lists, homeShards: [0, 1].map(i => (DATA.homeShards[homeShards?.[i]] ? homeShards[i] : DATA.homeShardOrder[0])), stepFights: !!stepFights, sift: !S.noSift };
+  lists = lists || [DATA.decks[deckId].cards, villager?.deck || DATA.decks[opp].cards].map(l => l.map(e => ({ cardId: e.cardId, quantity: e.quantity })));
+  S.setup = { deckId, opponentDeckId: opp, mode, seed, events: !S.noEvents, abilities, shard, foeChampion, ...(villager && { villager: { card: villager.card, health: villager.health } }), randPick: !!randPick, lists, homeShards: [0, 1].map(i => (DATA.homeShards[homeShards?.[i]] ? homeShards[i] : DATA.homeShardOrder[0])), stepFights: !!stepFights, sift: !S.noSift };
   S.players = [makePlayer(0, deckId, false), makePlayer(1, opp, mode === "ai")];
   for (const p of S.players) {
     p.deck = buildDeck(lists[p.idx]);
@@ -208,6 +210,7 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
   S.players[1].manaToken = true;
   log(`${S.players[0].name} (${worldWord(S.players[0].faction)}) vs ${S.players[1].name} (${worldWord(S.players[1].faction)}) · match seed ${seed}`);
   if (foeChampion) campaignChampion(S.players[1], foeChampion);
+  if (villager) campaignVillager(S.players[1], villager);
   askSift(S.players[0]);
   emit("newGame", {});
   return S;
@@ -220,9 +223,20 @@ function newGame({ deckId, opponentDeckId, mode, seed, events, abilities, shard,
 function campaignChampion(foe, champion) {
   const card = DATA.cardsById[champion] || DATA.cardsByName[champion];
   if (!card) return;
-  const id = card.id, name = card.name;
+  foe.champion = card.id;
+  leadWith(foe, card);
+}
+// A small fight on a trail: a villager with less health, who starts with its own card in hand.
+function campaignVillager(foe, { card: id, health }) {
+  const card = DATA.cardsById[id];
+  if (!card) return;
+  foe.face = id;   // whose picture stands for this player on the screen (leaderOf in js/end-screen.js)
+  foe.health = foe.maxHealth = health;
+  leadWith(foe, card);
+}
+// The computer plays as this card's character: its name, and its card in the opening hand.
+function leadWith(foe, { id, name }) {
   foe.name = name;
-  foe.champion = id;
   const k = foe.deck.findIndex(c => c.id === id);
   if (k >= 0 && !foe.hand.some(c => c.id === id)) {
     const champ = foe.deck.splice(k, 1)[0];

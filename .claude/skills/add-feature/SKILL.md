@@ -99,6 +99,7 @@ added, split or renamed, or the flow between them changes.
 | Champion abilities and champion cards | `node tools/champions-test.js .` |
 | A card's Effect or an ability word rewritten without meaning to change play | `node tools/card-equivalence.js <main copy>` (`ability-words` skill) |
 | Every card played at least once (any card or effect change) | `node tools/cards-test.js .` |
+| The campaign's trails (`js/trails.js`): real cards, pictures and prizes, no stop out of reach | `node tools/trails-test.js .` |
 | Saving: listed keys, upgrades, the save code | `node tools/saves-test.js .` |
 | Words players read (`data/ui_text.csv`) | `node tools/words-test.js .` |
 | Recorded matches; which move first plays differently | `node tools/replay-test.js .` (`--update` when play is meant to change) |

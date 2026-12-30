@@ -55,6 +55,27 @@ campaign_healed,Every world is whole again,Campaign
 campaign_next_sky,Another sky begins to crack,Campaign
 campaign_to_map,Back to the star map,Campaign
 campaign_see_mend,Mend this world,Campaign
+trail_count,{n} of {total} stops done,Trail
+trail_secrets,{n} of {total} secrets found,Trail
+trail_fight,Fight,Trail
+trail_story,Story,Trail
+trail_reward,Reward,Trail
+trail_champion,Champion,Trail
+trail_secret,Secret,Trail
+trail_cellar,A cellar door,Trail
+trail_health,Health: {n}. A short match with no champion.,Trail
+trail_begin,Fight,Trail
+trail_back,Back to the trail,Trail
+trail_on,Walk on,Trail
+trail_take,Take the shard,Trail
+trail_prize,You found a card back,Trail
+trail_prize_back,It is yours to keep. You can change it any time in Settings.,Trail
+trail_use,Use it,Trail
+trail_keep,Keep my old one,Trail
+trail_secret_prize,You found the secret! It will unlock a new art style when that is ready.,Trail
+reward_back_turnips,Turnip field,Trail
+reward_back_plain,Shard,Trail
+settings_back,Card back,Settings
 setup_campaign_title,Your deck for the Campaign,Menu
 setup_campaign_start,Back to the Campaign,Menu
 setup_decks_deck,Your decks,Menu
@@ -308,6 +329,7 @@ attack_boss_level,CRITICAL HIT,Pop-up table
 attack_cairn,The Long Reach,Pop-up table
 match_intro_vs,VS,Match intro
 match_intro_you,You,Match intro
+match_intro_trail,{place}: on the trail,Match intro
 match_intro_campaign,Match {n} of {all},Match intro
 match_intro_keeper,Shardkeeper,Match intro
 match_intro_health,♥ {n},Match intro

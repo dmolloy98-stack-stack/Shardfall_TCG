@@ -17,9 +17,12 @@ function openModal(html, { dismissable = true } = {}) {
   first?.focus({ preventScroll: true });
 }
 // Closing by Escape, a tap outside or the phone's Back: the same as the window's own Back button.
-// The campaign's story window (marked data-dismiss-to-map) goes back to the star map, not to the menu.
+// The campaign's windows (marked data-dismiss-to-map) go back to the star map, or, with a stage's number there,
+// to that world's trail, not to the menu.
 function dismissModal() {
-  if ($("#modal-content").querySelector("[data-dismiss-to-map]") && typeof showCampaign === "function") showCampaign();
+  const to = $("#modal-content").querySelector("[data-dismiss-to-map]")?.dataset.dismissToMap;
+  if (to) showTrail(Number(to));
+  else if (to === "") showCampaign();
   else closeModal();
 }
 function closeModal() {
@@ -164,7 +167,7 @@ function showSettings() {
       ${U.screen === "menu" ? `<button type="button" class="btn" data-set="intro">${esc(T("settings_intro"))}</button>` : ""}
       <button type="button" class="btn" data-set="savecode" title="${esc(T("settings_savecode_tip"))}">${esc(T("settings_savecode"))}</button>
     </div>
-    <div class="menu-skins"><h3>${esc(T("settings_board"))}</h3><div class="skin-list compact">${skinButtons("data-skin")}</div></div>
+    <div class="menu-skins"><h3>${esc(T("settings_board"))}</h3><div class="skin-list compact">${skinButtons("data-skin")}</div></div>${cardBackChoice()}
     <div class="detail-actions"><button type="button" class="btn btn-primary" data-set="done">${esc(T(U.screen === "game" ? "settings_back_to_menu" : "settings_done"))}</button></div>`);
 }
 
@@ -292,10 +295,14 @@ $("#modal").addEventListener("click", e => {
   if (bld) { builderChoice(bld.dataset.bld); return; }
   const camp = t.closest("[data-camp],[data-camp-go],[data-camp-back],[data-camp-close],[data-camp-deck],[data-camp-reset],[data-camp-skip],[data-camp-ending]");
   if (camp) { campaignClick(camp); return; }   // the campaign windows (js/campaign.js)
+  const trail = t.closest("[data-trail],[data-trail-fight],[data-trail-prize],[data-trail-use],[data-camp-trail]");
+  if (trail) { trailClick(trail); return; }   // the trails (js/trail-map.js)
   const w = e.target.closest("[data-w]");   // the welcome window (showWelcome() in js/help.js)
   if (w) { closeModal(); if (w.dataset.w === "tutorial") startTutorial(); else showGuide(); return; }
   const skin = e.target.closest("[data-skin]");
   if (skin) { setSkin(skin.dataset.skin); render(); showSettings(); return; }
+  const back = e.target.closest("[data-back]");
+  if (back) { setCardBack(back.dataset.back); showSettings(); return; }
   const set = e.target.closest("[data-set]");
   if (set) {
     const w = SWITCHES.find(x => x.set === set.dataset.set);
@@ -324,7 +331,7 @@ $("#modal").addEventListener("click", e => {
   if (m === "play") act(() => move("play", uid));
   else if (m === "arm") { U.armed = { uid, from: "hand" }; render(); }
   else if (m === "tofield") act(() => move("play", uid, { toField: true }));
-  else if (m === "restart") U.tutorial ? startTutorial() : U.campaign ? playCampaignMatch(U.campaign.stage) : startGame();
+  else if (m === "restart") U.tutorial ? startTutorial() : U.campaign ? campaignAgain() : startGame();
   else if (m === "settings") showSettings();
   else if (m === "log") showLog();
   else if (m === "passok") act(() => move("end"));

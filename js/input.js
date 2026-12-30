@@ -115,9 +115,8 @@ $("#board").addEventListener("click", e => {
     else if (kind !== "question") banner(`${active().name}'s turn`);
     return;
   }
-  if (a === "again") return U.campaign ? playCampaignMatch(U.campaign.stage) : startGame({ opponentDeckId: U.lastOpp });   // the same opponent as last time
-  if (a === "camp-next") return campaignNext();
-  if (a === "camp-map") return showCampaign();
+  if (a === "again") return U.campaign ? campaignAgain() : startGame({ opponentDeckId: U.lastOpp });   // the same opponent as last time
+  if (a === "camp-next" || a === "camp-map") return campaignNext();   // on after a win, or back after a loss
   if (a === "tomenu") { endTutorial(); U.menuView = "home"; return showScreen("menu"); }
   if (a === "phase") {   // a quick double tap must not skip a step (To battle, then straight on to End)
     if (performance.now() - (U.phaseAt || -1e9) < 350) return;

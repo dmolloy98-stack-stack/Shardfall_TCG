@@ -9,6 +9,8 @@ const SAVE_KEYS = {
   // Progress: what a player would hate to lose.
   campaign: "campaign champions beaten",
   mendedWorlds: "worlds seen mending on the star map, and \"ending\"",
+  trails: "for each world's trail, the stops done, the latest last",
+  rewards: "looks won on the trails",
   decks: "custom decks from the deck builder",
   mastery: "deck mastery points",
   record: "each deck's wins and losses",
@@ -30,6 +32,7 @@ const SAVE_KEYS = {
   passCheck: "Settings: ask before passing early",
   popup: "Settings: the pop-up table",
   board: "Settings: board look",
+  cardBack: "the card back picked, of those won",
   looks: "which board-look update the board choice belongs to",
 };
 

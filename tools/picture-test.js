@@ -36,6 +36,7 @@ const SCENES = [
   ['almanac', "U.almanacTab = 'cards'; showScreen('almanac'); renderAlmanac()"],
   ['card-detail', "showDetail(DATA.cardsById.simple_farmer)"],
   ['campaign', 'showCampaign()'],
+  ['trail', 'showTrail(0)'],
   ['match', match(4)],
   ['match-late', match(9)],
   ['end-screen', match(4) + " S.over = true; S.winner = 0; U.ended = true; render();"],

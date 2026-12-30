@@ -5,6 +5,15 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Simple's trail (30 Dec), built
+
+The first trail inside a world: 6 stops and 1 secret. The owner liked that the stops "look pretty simple, like the deck is supposed
+to be played", but found the storytelling overall lacking. It was nearly all clues, with nobody to care about. So **the Simple
+Wanderer** now runs through it, and gets out at the end (owner's pick; it turns up in later worlds). Every word was approved.
+- **Stops:** Simple Farmer (10 health), then the edge of the village (story) or Simple Swordsman (12), the scarecrow (a turnip
+  card back), Simple Defender (15), The Simplistic, and a cellar in the hill that opens after the Defender.
+- **Writing tools:** the `story-writing` skill gained a critique and a first-time reader, adapted from a free GitHub project.
+
 ## The campaign's star map (29 Dec), built
 
 The owner's idea: a mix of how Destiny travels between worlds, Legends of Runeterra's campaign, and Mario and Sonic's maps.

@@ -98,6 +98,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/art-intro.js` | The opening story's pictures |
 | `js/art-figures.js` | The champions as little figures, ready, celebrating or taking a loss |
 | `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies, the home shards and the app icon |
+| `js/art-trails.js` | The land of each trail, the signs on its stops, its scenes, and the card backs won there |
 | `js/art-worlds.js` | The campaign's broken worlds and the great shard, in the pieces the star map moves |
 | `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
 | `js/art-popup.js` | The pop-up table's standing scenery, and the things champions throw |
@@ -125,6 +126,8 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `js/decks.js` | The deck builder, saved custom decks and its walkthrough |
 | `js/intro.js` | The cold open before the main menu: its words, and playing it |
 | `js/star-map.js` | Draws and moves the campaign's star map: the cracks and their smoke, a world being mended, and the ending |
+| `js/trails.js` | The trails inside the worlds: every stop, its words, its small fight and its prize; and the looks won there |
+| `js/trail-map.js` | The trail's screen: the side-on map, the champion walking it, and the windows at its stops |
 | `js/campaign.js` | The campaign: one match against each faction's champion, with its story text, saved progress and the champions' speech bubbles (in normal matches too, as the champion of the computer's deck) |
 | `js/progress.js` | Progress earned in matches: deck mastery points and titles, each deck's record, card stories, trophies, and the end screen's numbers and badges |
 | `js/end-screen.js` | The win, lose and draw screens |
@@ -166,6 +169,7 @@ Card art is optional: add `assets/cards/<ArtKey>.png` and it replaces the fractu
 | `tools/kinds-test.js` | Checks the fracture, tribe and class rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
 | `tools/linked-test.js` | Checks the cards that set each other off (Simple Baker, Packet Sniffer...) and the bridge cards between two worlds, and that they can't loop forever: `node tools/linked-test.js .` |
 | `tools/events-test.js` | Checks the random events: `node tools/events-test.js .` |
+| `tools/trails-test.js` | Checks the campaign's trails: every card, picture and prize they name exists, and every stop can be opened and walked to: `node tools/trails-test.js .` |
 | `tools/start-test.js` | Checks how a match starts and how mana grows: each champion's own health, the second player's extra card, and the home shards (their chance, and that they replay the same): `node tools/start-test.js .` |
 | `tools/champions-test.js` | Checks the champion abilities: `node tools/champions-test.js .` |
 | `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |

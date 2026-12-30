@@ -3,6 +3,7 @@
 // They are met on the star map, whose worlds open in steps and mend as their champions are beaten.
 // Progress is saved in the browser (PREFS "campaign"). Who the champions are, what they say
 // in a match and how the computer plays them is in js/champions.js; the story is docs/world.md.
+// A world with a trail (js/trails.js) opens it (js/trail-map.js); the others open their champion's story card.
 // Adding a champion: an entry in CHAMPIONS (js/champions.js, with its campaign stage and Almanac
 // notes), and a starter deck for its fracture.
 
@@ -89,7 +90,7 @@ function showCampaign() {
 function playCampaignMatch(i) {
   const st = CAMPAIGN[i];
   if (!campaignOpen(i)) return;
-  openModal(`<div class="camp-intro" data-dismiss-to-map style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
+  openModal(`<div class="camp-intro" data-dismiss-to-map="${trailOf(i) ? i : ""}" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
       <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, "next")}</div>
       <div><p class="camp-step">Match ${i + 1} of ${CAMPAIGN.length}</p>
       <h2 id="modal-title">${esc(champName(st.champion))}</h2>
@@ -97,7 +98,7 @@ function playCampaignMatch(i) {
       <p class="camp-story">${esc(st.intro)}</p>
       ${st.scene ? `<p class="camp-scene">${esc(st.scene)}</p>` : ""}
       ${st.says ? `<p class="camp-says">“${esc(st.says)}”</p>` : ""}
-      <div class="detail-actions"><button type="button" class="btn btn-primary" data-camp-go="${i}">Begin</button><button type="button" class="btn" data-camp-back>Back</button></div></div>
+      <div class="detail-actions"><button type="button" class="btn btn-primary" data-camp-go="${i}">Begin</button><button type="button" class="btn" ${trailOf(i) ? `data-camp-trail="${i}"` : "data-camp-back"}>Back</button></div></div>
     </div>`, { dismissable: true });
 }
 
@@ -111,32 +112,36 @@ function beginCampaignMatch(i) {
   });
 }
 
-// After a win: back to the star map, where the world just beaten is mended.
-const campaignNext = () => showCampaign();
+// After a win, or on the way back from a match: to its world's trail, or to the star map, where a world just beaten is mended.
+const campaignNext = () => (trailOf(U.campaign?.stage) ? showTrail(U.campaign.stage) : showCampaign());
+// The same match again, from its story card.
+const campaignAgain = () => (U.campaign.stop ? (showScreen("menu"), openTrailStop(U.campaign.stage, U.campaign.stop)) : playCampaignMatch(U.campaign.stage));
 
 // What the end screen shows after a campaign match.
 function campaignEndHTML(won) {
-  const st = CAMPAIGN[U.campaign.stage];
-  const story = won ? `<p class="camp-story end">${esc(st.win)}</p>` : `<p class="camp-story end">${esc(champName(st.champion))} holds on to the shard. Try again?</p>`;
+  const st = CAMPAIGN[U.campaign.stage], trail = trailOf(U.campaign.stage), stop = U.campaign.stop && trailStop(U.campaign.stage, U.campaign.stop);
+  const story = won ? `<p class="camp-story end">${esc(stop ? stop.after : st.win)}</p>` : `<p class="camp-story end">${esc(stop ? S.players[1].name : champName(st.champion))} holds on to the shard. Try again?</p>`;
   const act = (name, text, cls = "") => `<button type="button" class="btn ${cls}" data-act="${name}">${esc(text)}</button>`;
   const fresh = !worldsSeen().includes(st.champion);
   const actions = won
-    ? act("camp-next", fresh ? T("campaign_see_mend") : T("campaign_to_map"), "btn-primary") + act("tomenu", T("end_menu"))
-    : act("again", "Try again", "btn-primary") + act("camp-map", T("campaign_title")) + act("tomenu", T("end_menu"));
+    ? act("camp-next", trail ? T("trail_on") : fresh ? T("campaign_see_mend") : T("campaign_to_map"), "btn-primary") + act("tomenu", T("end_menu"))
+    : act("again", "Try again", "btn-primary") + act("camp-map", T(trail ? "trail_back" : "campaign_title")) + act("tomenu", T("end_menu"));
   return { story, actions };
 }
 
 // A win counts the champion as beaten, which can open the next worlds.
 onGameEvent((type, d) => {
-  if (type !== "gameOver" || matchType() !== "campaign" || d.winner !== 0) return;
+  if (type !== "gameOver" || !["campaign", "trail"].includes(matchType()) || d.winner !== 0) return;
   const beaten = campaignBeaten(), id = CAMPAIGN[U.campaign.stage].champion;
+  if (trailOf(U.campaign.stage)) trailMark(id, U.campaign.stop || "champion");
+  if (U.campaign.stop) return;   // a small fight on the way: its champion still stands
   if (!beaten.includes(id)) PREFS.set("campaign", [...beaten, id]);
 });
 
 // The campaign windows' buttons (their clicks come through the #modal handler in js/panels.js).
 function campaignClick(b) {
   const d = b.dataset;
-  if (d.camp != null) playCampaignMatch(Number(d.camp));
+  if (d.camp != null) trailOf(Number(d.camp)) ? showTrail(Number(d.camp)) : playCampaignMatch(Number(d.camp));
   else if (d.campGo != null) beginCampaignMatch(Number(d.campGo));
   else if (d.campBack != null) showCampaign();
   else if (d.campClose != null) closeModal();
@@ -145,7 +150,7 @@ function campaignClick(b) {
   else if (d.campEnding != null) $(".star-map")?.ending();
   else if (d.campReset != null) {
     // Ask once more on the button itself before wiping progress.
-    if (tapConfirmed(b)) { PREFS.set("campaign", []); PREFS.set("mendedWorlds", []); showCampaign(); }
+    if (tapConfirmed(b)) { PREFS.set("campaign", []); PREFS.set("mendedWorlds", []); PREFS.set("trails", {}); showCampaign(); }   // what was won stays
     else b.textContent = T("campaign_reset_sure");
   }
 }
