@@ -5,8 +5,8 @@
 // The lines about points, trophies, stories and numbers come from js/progress.js and js/campaign.js.
 
 const END_LOOK = { win: { pen: 0.62, dusk: 0.05 }, lose: { pen: 0.62, dusk: 0.5 }, draw: { pen: 0.62, dusk: 0.4 } };
-// The champion a player's deck is led by (its CardID), or null.
-const leaderOf = p => p.champ?.id || p.champion || null;
+// The champion a player's deck is led by (its CardID), or null. On a trail's small fight, the villager (p.face).
+const leaderOf = p => p.champ?.id || p.champion || p.face || null;
 
 function endScreenHTML() {
   const alone = S.players.filter(isHere).length === 1, winner = S.winner == null ? null : S.players[S.winner];

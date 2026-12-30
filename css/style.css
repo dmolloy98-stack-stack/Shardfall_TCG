@@ -469,6 +469,7 @@ button, .btn { touch-action: manipulation; }
 .pile b { display: block; font-size: 23px; line-height: 1.05; }
 .pile.deck { background: var(--art-back) center / 100% 100% no-repeat; color: #fff; text-shadow: var(--ink-text);
   box-shadow: 0 0 0 2.5px var(--fc), 0 0 0 4.5px var(--line), 4px -4px 0 4px #6a4bb0, 4px -4px 0 6px var(--line), 0 9px 10px rgba(0, 0, 0, 0.4); }
+.pile.deck[data-player="0"] { background-image: var(--my-back, var(--art-back)); }
 .pile.grave { background: var(--art-grave) center / 100% 100% no-repeat; color: var(--line); box-shadow: 0 0 0 2.5px #7d6aa8, 0 0 0 4.5px var(--line), 0 9px 10px rgba(0, 0, 0, 0.4); }
 
 .field-card { position: absolute; cursor: pointer; }
@@ -769,6 +770,7 @@ button, .btn { touch-action: manipulation; }
 .si-piles i { width: 12px; height: 17px; flex: none; background: center / 100% 100% no-repeat; border-radius: 2px; }
 .si-hand i { background-color: #efe6d2; box-shadow: 0 0 0 1.5px var(--line), 3px -1px 0 0.5px #b9ad93, 3px -1px 0 2px var(--line); margin-right: 4px; }
 .si-deck i { background-image: var(--art-back); box-shadow: 0 0 0 1px var(--line); }
+.si-player[data-player="0"] .si-deck i { background-image: var(--my-back, var(--art-back)); }   /* a card back won on a trail (js/trails.js) */
 .si-grave i { background-image: var(--art-grave); box-shadow: 0 0 0 1px var(--line); }
 .si-grave { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; }
 .si-grave::after { content: ""; position: absolute; right: -6px; top: 50%; width: 48px; height: 44px; transform: translateY(-50%); }
@@ -1706,6 +1708,39 @@ html.intro-on .menu-inner { visibility: hidden; }
   .sm-head { max-width: 13rem; } .sm-head p { margin: 1px 0 0; font-size: 0.8rem; }
   .sm-head .camp-deck { font-size: 0.75rem; }
 }
+/* The trail inside a world (js/trail-map.js): the 1280 x 720 its stops stand on always fits the screen; the land
+   behind it is drawn wider and taller, so it fills any shape. */
+.trail-map { background: #bfe6ea; }
+.tr-stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: inline-size; }
+.tr-land { position: absolute; left: -31.25%; top: -27.78%; width: 162.5%; height: 155.56%; }
+.tr-land svg { display: block; width: 100%; height: 100%; }
+.tr-stop { position: absolute; width: max(7.6cqw, 45px); height: max(7.6cqw, 45px); translate: -50% -78%; padding: 0; border: 0; background: none; color: #fff; font-family: var(--font-body); cursor: pointer; }
+.tr-stop:disabled { cursor: default; }
+.tr-sign { position: absolute; left: 50%; bottom: 14%; width: max(4.7cqw, 29px); translate: -50% 0; }
+.tr-sign::before { content: ""; position: absolute; left: -8%; right: -8%; bottom: -14%; height: 40%; border-radius: 50%; background: #f3e4c3; border: max(0.2cqw, 1.5px) solid var(--line); }
+.tr-sign .la { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.tr-stop.locked .tr-sign { filter: saturate(0.25) brightness(0.82); }
+.tr-stop.open .tr-sign { width: max(5.6cqw, 34px); filter: drop-shadow(0 0 0.5cqw #fff) drop-shadow(0 0 0.9cqw #ffe88a); }
+.tr-plate { position: absolute; left: 50%; top: 92%; translate: -50% 0; white-space: nowrap; padding: 0.15cqw 0.9cqw 0.3cqw; background: var(--line); border: max(0.16cqw, 1.5px) solid #46508a; border-radius: 4px 11px; font: 700 max(1.45cqw, 11px)/1.3 var(--font-body); }
+.tr-stop.up .tr-plate { top: auto; bottom: 108%; }
+.tr-stop.locked .tr-plate { color: #c3cbee; }
+.tr-stop.open .tr-plate { border-color: #ffe88a; color: #ffe88a; }
+.tr-stop.secret.done.up .tr-plate { bottom: 128%; }
+.tr-stop.secret { width: max(9.4cqw, 48px); height: max(6.4cqw, 45px); translate: -50% -72%; }
+.tr-stop:focus-visible { outline: none; } .tr-stop:focus-visible :is(.tr-sign, .tr-plate) { outline: 3px solid #fff; outline-offset: 2px; border-radius: 8px; }
+.tr-stop.secret:not(.done):focus-visible { outline: 3px solid #fff; border-radius: 12px; }
+.tr-hero, .tr-walker { position: absolute; width: 8.8cqw; aspect-ratio: 120 / 142; translate: -50% -92%; pointer-events: none; }
+.tr-hero { z-index: 2; translate: calc(-50% - 4.4cqw) -88%; }
+.tr-walker { width: 6cqw; }
+.tr-hero .figure, .tr-walker .figure { display: block; width: 100%; height: 100%; }
+.tr-hero.walking .figure { animation: tr-step 0.3s ease-in-out infinite alternate; }
+.tr-hero.left { scale: -1 1; }
+@keyframes tr-step { from { transform: rotate(-4deg); } to { transform: translateY(-6%) rotate(4deg); } }
+.trail-map .sm-head { padding: 6px 14px 8px; background: rgba(23, 20, 43, 0.88); border-radius: 6px 18px; }
+.trail-map .sm-head p { font-size: 0.9rem; line-height: 1.3; }
+.prize-back { position: absolute; left: 50%; top: 5%; height: 90%; aspect-ratio: 95 / 135; translate: -50% 0; background: center / 100% 100% no-repeat; border-radius: 6%; box-shadow: 0 0 0 3px var(--line), 0 6px 14px rgba(0, 0, 0, 0.5); }
+.trail-window .stop-pic { background: #2b2150; }
+.skin-preview.back-preview { background-size: 60px 85px; background-position: 50% 50%; }
 .stop-pic { position: relative; width: 100%; aspect-ratio: 160 / 150; box-sizing: border-box; overflow: hidden; border: 4px solid var(--line); border-radius: 8px 22px 8px 22px; box-shadow: 0 0 0 2.5px #b9c9ff; }
 .stop-pic .la { display: block; width: 100%; height: 100%; }
 .stop-pic .ico { position: absolute; right: 5px; bottom: 5px; font-size: 26px; }

@@ -20,8 +20,13 @@ them; nothing is lost while they wait.
 ## The new campaign (owner, 29 Dec): what is left
 
 The star map, the mending and the ending are built (`docs/done.md`). Next, in this order:
-1. **A trail inside each world**, side-on like Mario and Sonic, with **6 stops and 1 secret one**: smaller fights, story
-   scenes, rewards, and the champion last. The path can split. The player's champion walks it.
+1. **A trail inside each world**, side-on like Mario and Sonic, with **6 stops and 1 secret one**. **Simple's is built** (30 Dec).
+   Still to draft (the owner approves), then build: the Wild, Mortal, Cyber, Undead and the Scree. The Simple Wanderer turns up
+   in each (owner, 30 Dec).
+   - Before the second trail: move the small fights' health and decks from `js/trails.js` to a data file, so the owner can tune them
+     (code review, 30 Dec).
+   - **The art style the first turnip gives** is still to be chosen by the owner. Players who already found the cellar must get it
+     then ("cellar" in their saved `trails`).
 2. **Champion shards**: what "experience" is called. Gathered for each champion by playing, campaign matches too. The plan
    the owner saw: a win 5, a loss 2, breaking the big shard 1; rewards at 5 (title), 15 (card back), 30 (board look), 50
    (new champion art) and 75 (art style for the deck), about 15 wins for the top one ("sounds right for now"). It would

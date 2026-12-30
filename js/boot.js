@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 // Boot. Keeps an in-progress game across live updates of the hosted page.
 // ---------------------------------------------------------------------------
-window.claude?.hot?.snapshot?.(() => ({ S: U.tutorial ? null : S, screen: U.screen, deckId: U.deckId, mode: U.mode }));
+window.claude?.hot?.snapshot?.(() => ({ S: U.tutorial ? null : S, screen: U.screen, deckId: U.deckId, mode: U.mode, campaign: U.campaign }));
 window.shardfallStarted = true;
 // The offline helper (sw.js): keeps a copy of the game so it starts with no internet. Only on the
 // real site (or a test server on this computer), never in the one-file or claude.ai copies.
@@ -14,7 +14,7 @@ function boot(saved) {
   fillWords();   // the menu's words from data/ui_text.csv
   if (saved?.deckId) U.deckId = saved.deckId;
   if (saved?.mode) U.mode = saved.mode;
-  if (saved?.S) { S = { ...baseState(), ...saved.S }; U.ended = S.over; showScreen(saved.screen === "almanac" ? "almanac" : "game"); return; }
+  if (saved?.S) { S = { ...baseState(), ...saved.S }; U.campaign = saved.campaign ?? null; U.ended = S.over; showScreen(saved.screen === "almanac" ? "almanac" : "game"); return; }
   showScreen("menu");
   if (location.hash === "#tutorial") startTutorial();
   else if (location.hash === "#how-to-play") showGuide();

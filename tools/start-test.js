@@ -127,5 +127,15 @@ const with100 = fn => { const r = DATA.homeShards.restless, was = r.chance; r.ch
   }
   ok('matches with the Restless Shard finish, and replay exactly from their moves', same);
 }
+{ // a small fight on a campaign trail: a villager with its own health and deck, no champion, and it replays
+  newGame({ deckId: 'monkey_starter', opponentDeckId: 'simple_starter', mode: 'ai', seed: 77, villager: { card: 'simple_defender', health: 15, deck: [{ cardId: 'simple_defender', quantity: 2 }, { cardId: 'simple_farmer', quantity: 20 }] } }); S.players[0].isAI = true;
+  const f = S.players[1], [me] = S.players;
+  ok('a small fight: the villager has its own name, health and deck, holds its own card, and no champion ability', f.name === 'Simple Defender' && f.health === 15 && f.maxHealth === 15 && f.hand.length + f.deck.length === 22 && f.hand.some(c => c.id === 'simple_defender') && !f.champ && !f.champion);
+  ok('a small fight: the side of the player is as in any match', me.champ?.id === 'the_man_ape' && me.health === startingHealthOf('the_man_ape'));
+  for (let k = 0; !S.over && k < 6000; k++) aiStep();
+  const end = JSON.stringify([S.round, S.winner, S.rng, S.players.map(p => p.health)]), rec = JSON.parse(JSON.stringify(matchRecord()));
+  replayMatch(rec);
+  ok('a small fight finishes, and replays exactly from its record', S.over && end === JSON.stringify([S.round, S.winner, S.rng, S.players.map(p => p.health)]));
+}
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 `);

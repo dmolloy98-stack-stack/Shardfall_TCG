@@ -18,7 +18,7 @@ const match = `newGame({ deckId: 'zombie_starter', opponentDeckId: 'fighter_star
 const SCENES = [
   ['menu', ''], ['settings', 'showSettings()'], ['save code', 'showSaveCode()'], ["what's new", 'showWhatsNew()'],
   ['almanac', "showScreen('almanac'); renderAlmanac()"], ['card details', 'showDetail(DATA.cardsById.simple_farmer)'],
-  ['campaign', 'showCampaign()'], ['deck builder', "openBuilder({ id: null, name: 'My deck', cards: {} })"],
+  ['campaign', 'showCampaign()'], ['trail', 'showTrail(0)'], ['trail story', "openTrailStop(0, 'farmer')"], ['deck builder', "openBuilder({ id: null, name: 'My deck', cards: {} })"],
   ['match', match], ['game menu', match + ' showGameMenu();'],
 ];
 

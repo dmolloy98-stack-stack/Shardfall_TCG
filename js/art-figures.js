@@ -251,8 +251,11 @@ ${figFace(60, 43, 6, m)}
 };
 
 const figuresMade = new Map();
-const figureId = id => (FIGURES[id] ? id : "shardkeeper");
-const figureRecipe = (id, mood) => FIGURES[figureId(id)](mood === "lift" ? "win" : mood, mood === "lift");
+// A character with no figure of its own (a villager on a trail) stands as it does on its card.
+const cardFigure = id => (LINE_ART[id] || "").split(FIGURE_MARK)[1];
+const figureId = id => (FIGURES[id] || cardFigure(id) ? id : "shardkeeper");
+const figureRecipe = (id, mood) => FIGURES[id] || !cardFigure(id) ? championFigure(id, mood) : artAt(0, 25, 1, cardFigure(id));
+const championFigure = (id, mood) => FIGURES[figureId(id)](mood === "lift" ? "win" : mood, mood === "lift");
 function figureHTML(id, mood = "idle") {
   const key = figureId(id) + " " + mood;
   if (!figuresMade.has(key)) figuresMade.set(key, drawArt(`{ ~0,14\n${figureRecipe(id, mood)}\n}`, 120, 142).replace('class="la"', 'class="la figure"').replace("xMidYMid slice", "xMidYMax meet"));

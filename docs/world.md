@@ -234,6 +234,12 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 | Campaign, after beating Soul Shepard (28 Dec 2026) | IP Man defends her, starts to ask her something, then bows instead | He almost asked her to bring Anlan back |
 | Campaign, Cairn's words (28 Dec 2026) | "Your shepherd has thousands of us. She calls us extra." | The extra souls were Scree, farmed by Boss Level, and she doesn't care about them |
 | Campaign, the star map (29 Dec 2026; the owner agreed) | The more worlds are mended, the murkier the great shard gets inside | Gathering shards feeds the hungry thing |
+| Simple's trail, the edge of the village (30 Dec 2026; the owner approved all of these) | The Wanderer walks home in every one of yesterday's footprints, and misses one | The villagers run the same day again, like a program. This one is starting to come loose |
+| Simple's trail, after the Swordsman | The first scratch its sword has ever had | Nothing had ever happened here: the world is newer than it seems |
+| Simple's trail, Simple Defender | It guards the gate facing the village, and can't say why | The villagers are kept in |
+| Simple's trail, after the Defender | "Nice turnips. Nice day. Why fight?", and every villager stops | The Simplistic's own line, word for word, works on them like a command |
+| Simple's trail, the secret cellar | One turnip on a shelf, labeled 1 | The first one, which every other was copied from |
+| Simple's trail, its map once the Wanderer has left | One turnip is missing from the perfect row | The Farmer changed too: the program slipped |
 
 ## Card stories
 
@@ -265,7 +271,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   and the champion's words to the Shardkeeper) and a line after a win, in each champion's
   `campaign` entry in `js/champions.js`. Gifts after a win were discussed and are on hold. The champions' in-match lines and play
   styles are in `js/champions.js`. Narration stays at a distance (no "you").
-- **The Simple Wanderer's story** (owner, 30 Dec 2026; not in the game yet). One villager carries a story through
+- **The Simple Wanderer's story** (owner, 30 Dec 2026; Simple's part is in the game). One villager carries a story through
   the trails: it asks what is past the hill, is kept in, and at the end of Simple's trail it **gets out**. It turns up
   again in later worlds, so all six trails share one story. The secret stop on Simple's trail is **the first turnip**
   (a shelf in a cellar, one turnip, labeled *1*), and its prize is an art style, still to be chosen.

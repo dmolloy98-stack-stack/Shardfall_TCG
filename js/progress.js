@@ -38,12 +38,13 @@ onGameEvent((type, d) => {
   const gain = (d.winner === 0 ? MASTERY_POINTS.win : MASTERY_POINTS.loss) + (S.shardBy === 0 ? MASTERY_POINTS.shard : 0);
   all[id] = before + gain;
   PREFS.set("mastery", all);
+  U.masteryGain = { id, before, after: before + gain, gain };
+  if (!matchRule("trophies")) return;   // a trail's small fight is too easy for the record, which one trophy reads
   // the deck's record against the computer (shown on the menu and in the deck builder)
   const rec = PREFS.get("record", {}) || {};
   const r = rec[id] || (rec[id] = { w: 0, l: 0 });
   if (d.winner === 0) r.w++; else if (d.winner === 1) r.l++;   // a draw is neither
   PREFS.set("record", rec);
-  U.masteryGain = { id, before, after: before + gain, gain };
 });
 // The end screen: points earned, the bar filling, and a new title if one was reached.
 function masteryHTML() {
@@ -124,7 +125,7 @@ function bumpCount(key, n = 1) {
   for (const t of TROPHIES) if (t.count === key && c[key] >= t.goal) earnTrophy(t.id);
 }
 // What one match tracks for the trophies (the player at the bottom against the computer).
-const trophyMatch = () => S && matchRule("progress") && isHere(S.players[0]);
+const trophyMatch = () => S && matchRule("trophies") && isHere(S.players[0]);
 let TROPHY_MATCH = null;
 onGameEvent((type, d) => {
   if (type === "newGame") { U.newTrophies = []; TROPHY_MATCH = { hurt: false, low: Infinity, spells: 0, grave: new Set() }; return; }

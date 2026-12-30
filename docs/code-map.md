@@ -143,7 +143,8 @@ flowchart LR
   menu -->|Quick Match, Two Players, My Decks| pick["Pick decks and opponent<br/>menu.js"]
   pick -->|Create your own / Edit| builder["Deck builder<br/>decks.js"]
   pick -->|starter or saved deck| match(["The match<br/>engine + ui + fx"])
-  menu -->|Campaign door| campaign["Campaign star map<br/>campaign.js · star-map.js"] --> match
+  menu -->|Campaign door| campaign["Campaign star map<br/>campaign.js · star-map.js"] --> trail["A world's trail<br/>trail-map.js · trails.js"] --> match
+  campaign -->|a world with no trail yet| match
   campaign -->|Change deck| pick
   menu --> tutorial["Tutorial<br/>tutorial.js"] --> match
   menu --> guide["How to play<br/>help.js · guide.js"]
@@ -227,6 +228,8 @@ their own story or coaching, then hand over to the same engine.
 | Tutorial steps | `js/tutorial-steps.js` (`TUT_STEPS`); the Trainer and coach box are `js/tutorial.js` |
 | Campaign order and story | each champion's `campaign` entry in `js/champions.js`: `stage`, which champions it `needs` beaten first, and its words; the campaign screens are `js/campaign.js` |
 | The star map: where a world sits and its cracks | `place` and `map` in the same entry |
+| A trail's stops, words, small fights and prizes | `TRAILS` and `REWARDS` in `js/trails.js`. A small fight is `newGame({ villager: { card, health, deck } })` (`campaignVillager()` in `js/rules-turns.js`) |
+| A trail's screen, and what opens when | `js/trail-map.js` (`showTrail()`, `trailOpen()`, `openTrailStop()`); how it looks is `TRAIL_LANDS`, `TRAIL_SCENES` and `CARD_BACKS` in `js/art-trails.js` |
 | The star map: how the worlds look | `js/art-worlds.js` (`WORLD_COLORS`, `WORLD_HALVES`, one row for each fracture) |
 | The star map: the smoke, the mending, the ending and their timing | `js/star-map.js` (`STAR_TIMES`, `stepMend()`, `stepEnd()`); which worlds still have to be shown mending is `showCampaign()` in `js/campaign.js` |
 | Deck-building rules | `js/decks.js` and `data/game_rules.csv` |

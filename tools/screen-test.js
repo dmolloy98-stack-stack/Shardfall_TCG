@@ -40,6 +40,10 @@ async function quickMatch(pg, deck = 'simple_starter', opp = 'monkey_starter') {
 // Taps in a match's first moment (0.35 s) are ignored, so a double tap on Begin can't pick a card. A test
 // can be faster than that: wait it out, as a person would.
 const pastFirstMoment = pg => pg.waitForFunction(() => performance.now() - U.matchAt > 400);
+// The story card of the first world's champion, without walking the whole trail to it.
+const firstChampion = async pg => { if (!(await pg.isVisible('.star-map'))) await pg.click('#btn-campaign'); await pg.evaluate(() => playCampaignMatch(0)); };
+// Ends the match being played as a win or a loss for the player.
+const endMatch = (pg, winner) => pg.evaluate(w => { closeModal(); S.pending = null; S.over = true; S.winner = w; emit('gameOver', { winner: w }); U.ended = true; render(); }, winner);
 // Presses Start and taps the match intro away (it has tests of its own).
 async function startMatch(pg) {
   await pg.click('#btn-start');
@@ -764,7 +768,7 @@ const TESTS = [
     await pg.waitForSelector('#modal:not([hidden]) [data-opt="sift"]', { timeout: 3000 });
   }],
   ['match intro: a tap or a key skips it, in the campaign too, and the same tap touches nothing on the table', async ({ pg }) => {
-    await pg.click('#btn-campaign'); await pg.click('[data-camp="0"]'); await pg.click('[data-camp-go="0"]');
+    await firstChampion(pg); await pg.click('[data-camp-go="0"]');
     await pg.waitForSelector('#match-intro.crashed');
     expect(/Match 1 of/.test(await pg.textContent('.mi-name.far')), 'the campaign match is not named');
     const spot = await pg.evaluate(() => { const r = document.querySelector('.hand-card').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 3 }; });
@@ -780,8 +784,7 @@ const TESTS = [
     expect(await pg.evaluate(() => !U.intro && !document.getElementById('match-intro')), 'the intro stayed over the tutorial');
   }],
   ['campaign: the first champion\'s match starts', async ({ pg }) => {
-    await pg.click('#btn-campaign');
-    await pg.click('[data-camp="0"]');
+    await firstChampion(pg);
     await pg.click('[data-camp-go="0"]');
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     expect(await pg.evaluate(() => S.players[1].hand.some(c => c.id === S.players[1].champion)), 'the champion is not in its hand');
@@ -792,11 +795,12 @@ const TESTS = [
     const settled = async () => { for (let i = 0; i < 12 && await pg.evaluate(() => starMap.playing()); i++) { await pg.waitForTimeout(700); if (await pg.isVisible('.sm-end')) return; if (await pg.isVisible('.sm-skip')) await pg.click('.sm-skip'); } };
     await pg.click('#btn-campaign');
     expect(await states() === 'open,locked,locked,locked,locked,locked', 'a new player should see one open world: ' + await states());
-    await pg.click('[data-camp="0"]'); await pg.click('[data-camp-go="0"]');
+    await firstChampion(pg); await pg.click('[data-camp-go="0"]');
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     await skipIntro(pg); await keepHand(pg);
     await pg.evaluate(() => { closeModal(); S.pending = null; S.over = true; S.winner = 0; emit('gameOver', { winner: 0 }); U.ended = true; render(); });
     await pg.click('[data-act="camp-next"]');
+    await pg.click('.trail-window [data-camp-back]');   // the trail's last scene, then the star map
     expect(await states() === 'mending,locked,locked,locked,locked,locked', 'the beaten world did not start mending: ' + await states());
     await pg.waitForFunction(() => !starMap.playing(), null, { timeout: 60000 });
     expect(await states() === 'mended,open,open,locked,locked,locked', 'the next two worlds did not open: ' + await states());
@@ -808,6 +812,56 @@ const TESTS = [
     expect(await states() === Array(6).fill('mended').join() && !(await pg.evaluate(() => starMap.playing())), 'the ending played twice, or the map is not whole after it');
     await pg.click('[data-camp-close]');
     expect(await pg.evaluate(() => getComputedStyle(document.querySelector('#btn-campaign')).visibility === 'visible'), 'the menu did not come back');
+  }],
+  ['trail: walk it from end to end, the split, the prize, the secret and the last scene', async ({ pg }) => {
+    const stops = () => pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('.tr-stop')].map(b => [b.dataset.trail, b.className.split(' ')[2]])));
+    const goTo = async id => { await pg.click(`[data-trail="${id}"]`); await pg.waitForSelector('.camp-intro'); };
+    const fight = async (id, winner = 0) => {
+      await goTo(id); await pg.click('[data-trail-fight]');
+      await pg.waitForFunction(() => U.screen === 'game' && !!S.players[1].face);
+      await skipIntro(pg); await keepHand(pg); await endMatch(pg, winner);
+    };
+    await pg.click('#btn-campaign'); await pg.click('[data-camp="0"]');
+    let s = await stops();
+    expect(s.farmer === 'open' && s.edge === 'locked' && s.champion === 'locked' && !s.cellar, 'a new trail should open at its first stop only, with no sign of the secret: ' + JSON.stringify(s));
+    await fight('farmer', 1);
+    expect(/holds on/.test(await pg.textContent('.end-panel')), 'a lost small fight has no words');
+    await pg.click('.end-panel [data-act="camp-map"]');
+    expect((await stops()).farmer === 'open', 'losing a fight counted as winning it');
+    await fight('farmer');
+    expect(await pg.evaluate(() => S.players[1].name === 'Simple Farmer' && S.players[1].maxHealth === 10 && !S.players[1].champ && !U.newTrophies.length && !campaignBeaten().length), 'the small fight has the wrong foe, a trophy, or beat the champion');
+    await pg.click('.end-panel [data-act="camp-next"]');
+    s = await stops();
+    expect(s.farmer === 'done' && s.edge === 'open' && s.swordsman === 'open' && s.scarecrow === 'locked', 'the path did not split: ' + JSON.stringify(s));
+    await goTo('edge'); await pg.click('[data-camp-trail]');
+    await goTo('scarecrow'); await pg.click('[data-trail-prize]'); await pg.click('[data-trail-use]');
+    expect(await pg.evaluate(() => cardBack() === 'back_turnips' && !!document.documentElement.style.getPropertyValue('--my-back')), 'the card back was not put on');
+    await fight('defender'); await pg.click('.end-panel [data-act="camp-next"]');
+    s = await stops();
+    expect(s.cellar === 'open' && s.champion === 'open', 'the secret and the champion did not open: ' + JSON.stringify(s));
+    await goTo('cellar'); await pg.click('[data-camp-trail]');
+    await goTo('champion'); await pg.click('[data-camp-go]');
+    await pg.waitForFunction(() => U.screen === 'game' && !!S.players[1].champion);
+    await skipIntro(pg); await keepHand(pg); await endMatch(pg, 0);
+    await pg.click('.end-panel [data-act="camp-next"]');
+    expect(/Past the hill/.test(await pg.textContent('.trail-window')), 'the last scene did not come after the champion');
+    await pg.click('.trail-window [data-camp-back]');
+    expect(await pg.evaluate(() => document.querySelector('.sm-world').classList.contains('mending')), 'the world does not mend after its trail');
+    await pg.evaluate(() => { PREFS.set('campaign', []); PREFS.set('trails', {}); applyCardBack(); });
+    expect(await pg.evaluate(() => cardBack() === 'back_turnips'), 'starting over took the prize away');
+  }],
+  ['trail: a second tap while the champion walks brings it there, and a tap on a shut stop does nothing', async ({ pg }) => {
+    await pg.click('#btn-campaign'); await pg.click('[data-camp="0"]');
+    await pg.evaluate(() => document.querySelector('[data-trail="champion"]').click());
+    expect(!(await pg.isVisible('.camp-intro')), 'a locked stop opened');
+    await pg.evaluate(() => { PREFS.set('trails', { the_simplistic: ['farmer', 'edge', 'scarecrow', 'defender'] }); showTrail(0); });
+    const b = await centre(pg, '[data-trail="champion"]');
+    await pg.mouse.dblclick(b.x, b.y);
+    await pg.waitForSelector('[data-camp-go="0"]');
+    await pg.click('[data-camp-trail]');
+    expect(await pg.isVisible('.trail-map'), 'Back from the champion did not return to the trail');
+    await pg.evaluate(() => { walkTrail(0, 'champion'); showCampaign(); showTrail(0); walkTrail(0, 'farmer'); });   // left in the middle of a walk, and back
+    await pg.waitForSelector('[data-trail-fight="farmer"]');
   }],
   ['choose window: pick a card and confirm it (one click handler for the window)', async ({ pg }) => {
     await quickMatch(pg);
@@ -989,9 +1043,29 @@ const PHONE_TESTS = [
       await pg.evaluate(() => closeModal());
     }
   }],
+  ['phone: every stop on a trail can be read and tapped, and its story windows show their buttons', async ({ pg }) => {
+    for (const [width, height] of [[844, 390], [956, 370], [667, 331]]) {
+      await pg.setViewportSize({ width, height });
+      for (const done of [[], ['farmer', 'edge', 'swordsman', 'scarecrow', 'defender'], ['farmer', 'edge', 'swordsman', 'scarecrow', 'defender', 'cellar', 'champion', 'end']]) {
+        await pg.evaluate(done => { PREFS.set('trails', { the_simplistic: done }); showTrail(0); }, done);
+        const bad = await pg.evaluate(() => {
+          const boxes = [...document.querySelectorAll('.tr-plate, .trail-map .sm-head, .trail-map .sm-buttons .btn')].map(e => ({ t: e.textContent.trim(), r: e.getBoundingClientRect() }));
+          const out = boxes.filter(({ r }) => r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5).map(b => b.t + ' is off the screen');
+          boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => { if (a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom) out.push(a.t + ' covers ' + b.t); }));
+          for (const b of document.querySelectorAll('.tr-stop:not(:disabled)')) { const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (Math.min(r.width, r.height) < 44 || hit?.closest('.tr-stop') !== b) out.push(b.dataset.trail + ' is hard to tap'); }
+          return out;
+        });
+        expect(!bad.length, `${width} x ${height}: ` + bad.join(', '));
+      }
+      for (const id of ['farmer', 'edge', 'swordsman', 'scarecrow', 'defender', 'cellar']) {
+        await pg.evaluate(id => openTrailStop(0, id), id);
+        const ok = await pg.evaluate(() => { const b = document.querySelector('.trail-window .btn').getBoundingClientRect(); return b.height > 0 && b.bottom <= innerHeight; });
+        expect(ok, `the button at ${id} is out of sight at ${width} x ${height}`);
+      }
+    }
+  }],
   ['phone: a quick double tap on Begin starts the match and the second tap opens no card window', async ({ pg }) => {
-    await pg.click('#btn-campaign');
-    await pg.click('[data-camp="0"]');
+    await firstChampion(pg);
     const b = await centre(pg, '[data-camp-go="0"]');
     await pg.mouse.dblclick(b.x, b.y);
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
