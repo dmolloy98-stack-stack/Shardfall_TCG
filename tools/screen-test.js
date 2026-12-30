@@ -786,6 +786,17 @@ const TESTS = [
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     expect(await pg.evaluate(() => S.players[1].hand.some(c => c.id === S.players[1].champion)), 'the champion is not in its hand');
   }],
+  ['campaign: Escape, a tap outside and the phone Back close the story window back to the map, like its Back button', async ({ pg }) => {
+    await pg.click('#btn-campaign');
+    for (const how of ['Escape', 'backdrop']) {
+      await pg.click('[data-camp="0"]'); await pg.waitForSelector('.camp-intro');
+      if (how === 'Escape') await pg.keyboard.press('Escape'); else { await pg.waitForTimeout(450); await pg.mouse.click(3, 3); }
+      await pg.waitForSelector('.star-map', { timeout: 3000 }).catch(() => {});
+      expect(await pg.evaluate(() => !!document.querySelector('.star-map') && !document.querySelector('.camp-intro')), how + ' from the story window did not go back to the star map');
+    }
+    await pg.click('[data-camp-close]');
+    expect(await pg.evaluate(() => document.getElementById('modal').hidden), 'closing the map itself should still close it');
+  }],
   ['star map: worlds open in steps, a win mends its world, and the ending plays once', async ({ pg }) => {
     const states = () => pg.evaluate(() => [...document.querySelectorAll('.sm-world')].map(b => b.className.split(' ')[1]).join());
     const beat = ids => pg.evaluate(ids => { PREFS.set('campaign', ids); showCampaign(); }, ids);

@@ -739,4 +739,4 @@ A new champion can now go anywhere in the order without moving anyone's progress
 
 ---
 
-Last checked: 2026-12-29 (pull request 128, the campaign's star map): four entries added above.
+Last checked: 2026-12-30 (the campaign story window's Escape, a small fix; nothing new to add): earlier, 2026-12-29 (pull request 128, the campaign's star map): four entries added above.

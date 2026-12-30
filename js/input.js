@@ -226,7 +226,7 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (drag) { cancelHandDrag(); return; }   // Escape while dragging a card puts it back; letting go then does nothing
   if (cancelAttackDrag()) return;   // the same for an attacker being dragged toward a target
-  if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); return; }
+  if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) dismissModal(); return; }
   if (U.screen === "game") { cancelSomething(); return; }
   // Outside a match Escape is the screen's own Back button (the deck builder still asks about unsaved changes)
   if (e.target.closest?.("input, textarea, select")) { e.target.blur(); return; }

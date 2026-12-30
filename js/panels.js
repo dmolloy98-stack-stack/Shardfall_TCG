@@ -16,6 +16,12 @@ function openModal(html, { dismissable = true } = {}) {
   const first = $("#modal-content").querySelector("button");
   first?.focus({ preventScroll: true });
 }
+// Closing by Escape, a tap outside or the phone's Back: the same as the window's own Back button.
+// The campaign's story window (marked data-dismiss-to-map) goes back to the star map, not to the menu.
+function dismissModal() {
+  if ($("#modal-content").querySelector("[data-dismiss-to-map]") && typeof showCampaign === "function") showCampaign();
+  else closeModal();
+}
 function closeModal() {
   $("#modal").hidden = true;
   $("#modal-content").innerHTML = "";
@@ -274,7 +280,7 @@ function showGameMenu() {
 $("#modal").addEventListener("click", e => {
   const t = e.target;
   if (t.classList.contains("modal-backdrop") && performance.now() - modalOpenedAt < 400) return;   // the second tap of a quick double tap
-  if (t.closest("[data-close]") && $("#modal").dataset.dismissable) { closeModal(); return; }
+  if (t.closest("[data-close]") && $("#modal").dataset.dismissable) { dismissModal(); return; }
   if (openModal.choose && t.closest("[data-pick],[data-opt]")) { chooseClick(t); return; }
   const bug = t.closest("[data-bug]");
   if (bug) { bugClick(bug); return; }
