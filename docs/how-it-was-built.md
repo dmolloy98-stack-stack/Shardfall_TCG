@@ -759,4 +759,4 @@ campaign matches to earn progress. (30 Dec 2026)
 
 ---
 
-Last checked: 2026-12-30 (the first trail): four entries added above.
+Last checked: 2026-12-30 (pull request 130, the first trail): four entries added above.

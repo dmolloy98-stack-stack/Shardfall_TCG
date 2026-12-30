@@ -789,6 +789,22 @@ const TESTS = [
     await pg.waitForFunction(() => U.screen === 'game' && S && S.players[1].champion);
     expect(await pg.evaluate(() => S.players[1].hand.some(c => c.id === S.players[1].champion)), 'the champion is not in its hand');
   }],
+  ['campaign: Escape, a tap outside and the phone Back close the story window back to the map, like its Back button', async ({ pg }) => {
+    await pg.click('#btn-campaign');
+    await pg.evaluate(() => { PREFS.set('campaign', ['the_simplistic']); PREFS.set('mendedWorlds', ['the_simplistic']); showCampaign(); });
+    for (const how of ['Escape', 'backdrop']) {   // a world with no trail yet
+      await pg.evaluate(() => playCampaignMatch(CAMPAIGN.findIndex((c, i) => campaignOpen(i) && !trailOf(i)))); await pg.waitForSelector('.camp-intro');
+      if (how === 'Escape') await pg.keyboard.press('Escape'); else { await pg.waitForTimeout(450); await pg.mouse.click(3, 3); }
+      await pg.waitForSelector('.star-map', { timeout: 3000 }).catch(() => {});
+      expect(await pg.evaluate(() => !!document.querySelector('.star-map') && !document.querySelector('.camp-intro')), how + ' from the story window did not go back to the star map');
+    }
+    await pg.evaluate(() => openTrailStop(0, 'farmer')); await pg.keyboard.press('Escape');   // a stop, then its trail, then the star map
+    expect(await pg.isVisible('.trail-map'), 'Escape from a stop did not go back to its trail');
+    await pg.keyboard.press('Escape');
+    expect(await pg.evaluate(() => !!document.querySelector('#star-map')), 'Escape from a trail did not go back to the star map');
+    await pg.click('[data-camp-close]');
+    expect(await pg.evaluate(() => document.getElementById('modal').hidden), 'closing the map itself should still close it');
+  }],
   ['star map: worlds open in steps, a win mends its world, and the ending plays once', async ({ pg }) => {
     const states = () => pg.evaluate(() => [...document.querySelectorAll('.sm-world')].map(b => b.className.split(' ')[1]).join());
     const beat = ids => pg.evaluate(ids => { PREFS.set('campaign', ids); showCampaign(); }, ids);

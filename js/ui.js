@@ -407,7 +407,7 @@ window.addEventListener("popstate", () => {
     try { history.pushState({ shardfall: 1 }, ""); } catch {}   // stay in the match
     if (U.intro) { endMatchIntro(); return; }
     if (U.sift) { endSiftShow(); return; }
-    if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) closeModal(); }
+    if (!$("#modal").hidden) { if ($("#modal").dataset.dismissable) dismissModal(); }
     else showGameMenu();
     return;
   }

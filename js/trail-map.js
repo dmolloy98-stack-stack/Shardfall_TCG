@@ -37,7 +37,7 @@ function showTrail(stage) {
       ${s.kind === "secret" && !isDone ? "" : `<span class="tr-sign" aria-hidden="true">${trailSign(isDone ? "done" : s.kind)}</span><span class="tr-plate">${esc(name)}</span>`}</button>`;
   };
   const walker = trail.walker?.at(done);
-  openModal(`<div class="star-map trail-map" data-stage="${stage}">
+  openModal(`<div class="star-map trail-map" data-stage="${stage}" data-dismiss-to-map>
     <div class="tr-stage"><div class="tr-land" aria-hidden="true">${trailLand(trail.land, { cellar, gone })}</div>
       ${walker ? `<span class="tr-walker" aria-hidden="true" style="${spot(walker)}">${figureHTML(trail.walker.card)}</span>` : ""}
       ${trail.stops.map(stop).join("")}
@@ -79,8 +79,9 @@ function walkTrail(stage, id) {
 }
 
 // The window at a stop: its picture, its words, and what can be done there.
-function trailWindow(stage, { pic, step, name, text, note = "", buttons }) {
-  openModal(`<div class="camp-intro trail-window" style="--fc:${DATA.factions[CAMPAIGN[stage].faction]?.color || "#888"}">
+// Escape, or a tap outside, goes back to the trail (or, from the last scene, on to the star map).
+function trailWindow(stage, { pic, step, name, text, note = "", buttons, toMap = false }) {
+  openModal(`<div class="camp-intro trail-window" data-dismiss-to-map="${toMap ? "" : stage}" style="--fc:${DATA.factions[CAMPAIGN[stage].faction]?.color || "#888"}">
       <div class="stop-pic" aria-hidden="true">${pic}</div>
       <div><p class="camp-step">${esc(step)}</p><h2 id="modal-title">${esc(name)}</h2>
       <p class="camp-story">${esc(text)}</p>${note ? `<p class="camp-tag">${esc(note)}</p>` : ""}
@@ -108,7 +109,7 @@ function showTrailEnd(stage) {
   if (U.screen !== "menu") showScreen("menu");
   const { champion } = CAMPAIGN[stage], end = trailOf(stage).end, fresh = !worldsSeen().includes(champion);
   trailMark(champion, "end");
-  trailWindow(stage, { pic: trailScene(end.pic), step: CAMPAIGN[stage].place, name: end.name, text: end.text,
+  trailWindow(stage, { pic: trailScene(end.pic), step: CAMPAIGN[stage].place, name: end.name, text: end.text, toMap: fresh,
     buttons: fresh ? trailButton("data-camp-back", "campaign_see_mend", true) : trailButton(`data-camp-trail="${stage}"`, "trail_on", true) });
 }
 function beginTrailFight(stage, id) {
