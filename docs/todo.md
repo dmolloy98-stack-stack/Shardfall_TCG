@@ -25,7 +25,8 @@ The star map, the mending and the ending are built (`docs/done.md`). Next, in th
    in each (owner, 30 Dec).
    - Before the second trail: move the small fights' health and decks from `js/trails.js` to a data file, so the owner can tune them
      (code review, 30 Dec).
-   - **The art style the first turnip gives** is still to be chosen by the owner. Players who already found the cellar must get it
+   - **Reward art styles are the owner's** (30 Dec 2026): made with Higgsfield or other artists, not drawn by Claude. The first turnip's
+     prize waits for one; Claude only adds it to the game once the pictures are here. Players who already found the cellar must get it
      then ("cellar" in their saved `trails`).
 2. **Champion shards**: what "experience" is called. Gathered for each champion by playing, campaign matches too. The plan
    the owner saw: a win 5, a loss 2, breaking the big shard 1; rewards at 5 (title), 15 (card back), 30 (board look), 50
