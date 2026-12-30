@@ -34,7 +34,7 @@ ok('the game saves something', used.size > 5);
 const old = fakeStorage({ 'shardfall.campaign': '3', 'shardfall.decks': JSON.stringify([{ id: 'd1', name: 'Mine', cards: { simple_farmer: 2 } }]) });
 const g1 = load(old);
 ok('an old save is labelled with the current version', g1.saveVersion() === SAVE_VERSION);
-ok('an old save keeps its progress', g1.PREFS.get('campaign') === 3 && g1.PREFS.get('decks')[0].name === 'Mine');
+ok('an old save keeps its progress', g1.PREFS.get('campaign').join() === 'the_simplistic,the_man_ape,ip_man' && g1.PREFS.get('decks')[0].name === 'Mine');
 
 // A save from a newer game is left alone.
 const newer = fakeStorage({ 'shardfall.saveVersion': String(SAVE_VERSION + 5), 'shardfall.campaign': '2' });
@@ -53,7 +53,8 @@ ok('a save code is one line of plain text', /^SHARDFALL1:[A-Za-z0-9+/=]+$/.test(
 const away = fakeStorage({ 'shardfall.campaign': '1', 'shardfall.trophies': '{"x":1}' });
 const g4 = load(away);
 ok('a good code loads', g4.importSave('  ' + code.slice(0, 20) + '\n' + code.slice(20) + '  ') === null);
-ok('progress arrives exactly', g4.PREFS.get('campaign') === 4 && g4.PREFS.get('hints') === false && g4.PREFS.get('lore').join() === 'simple_farmer,slap');
+ok('worlds beaten before the star map start out mended', g1.PREFS.get('mendedWorlds').join() === g1.PREFS.get('campaign').join());
+ok('progress arrives exactly', g4.PREFS.get('campaign').length === 4 && g4.PREFS.get('campaign')[3] === 'boss_level' && g4.PREFS.get('hints') === false && g4.PREFS.get('lore').join() === 'simple_farmer,slap');
 ok('names with accents and symbols survive', g4.PREFS.get('decks')[0].name === 'Crème brûlée ✦ 火');
 ok("this device's old progress is replaced, not mixed in", g4.PREFS.get('trophies') === undefined);
 ok('keys that are not the game\'s are not carried', !('shardfall.somethingElse' in away.dump()));

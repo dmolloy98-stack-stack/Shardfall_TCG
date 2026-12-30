@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || '.';
 const files = JSON.parse(fs.readFileSync(path.join(dir, 'js/data.js'), 'utf8').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
-const { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt };')();
+const { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt, WORLD_COLORS, WORLD_HALVES, WORLD_PICTURES, worldPicture, heartPicture, travelerPicture } = new Function(files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\nreturn { FIGURE_MARK, figureImage, POP_SCENERY, popProp, POP_THINGS, LINE_ART, LINE_ART_FULL, lineArt, CHAMPION_LANDS, WORLD_LANDS, boardLand, PIECES, pieceArt, SKILL_ART, skillArt, INTRO_ART, drawArt, FIGURES, figureHTML, DOOR_ART, doorArt, STOP_ART, stopArt, TROPHY_ART, APP_ICON, TAG_ART, EMBLEM_ART, badgeArt, INK_SIGNS, skinLand, HOME_ART, homeShardArt, WINDOW_ART, windowArt, WORLD_COLORS, WORLD_HALVES, WORLD_PICTURES, worldPicture, heartPicture, travelerPicture };')();
 let fails = 0;
 const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); if (!cond) fails++; };
 
@@ -75,6 +75,9 @@ const champs = col('champion_abilities.csv', 'ChampionID'), worlds = col('factio
 drawn('every figure can be drawn in every mood', Object.keys(FIGURES).flatMap(f => ['idle', 'win', 'lose', 'lift'].map(m => f + ' ' + m)), k => figureHTML(...k.split(' ')));
 drawn('every menu door can be drawn', Object.keys(DOOR_ART), k => doorArt(k, k === 'campaign' ? champs : champs[0], k === 'campaign' ? champs[1] : null));
 drawn('every stop on the campaign map can be drawn', Object.keys(STOP_ART), w => stopArt(w, champs[0], 'next'));
+drawn('every world on the star map can be drawn, torn, dark and mended', worlds.concat('N/A').flatMap(w => Object.keys(WORLD_PICTURES).map(k => w + ' ' + k)), k => { const [w, part] = k.split(' '); return worldPicture(w, champs[0], part); });
+drawn('the great shard can be drawn, broken and whole', [0, 1, 2, 'whole'], heartPicture);
+drawn('every champion can walk the star map', champs, travelerPicture);
 drawn('every trophy, badge and emblem can be drawn', [...Object.keys(TROPHY_ART).map(k => 'trophy ' + k), ...Object.keys(TAG_ART).map(k => 'tag ' + k), ...Object.keys(EMBLEM_ART).map(k => 'emblem ' + k), 'icon'],
   k => { const [kind, ...id] = k.split(' '), n = id.join(' '); return kind === 'icon' ? drawArt(APP_ICON, 120, 120) : kind === 'trophy' ? drawArt(TROPHY_ART[n], 64, 64) : badgeArt(kind === 'tag' ? TAG_ART : EMBLEM_ART, n); });
 const strayTrophies = Object.keys(TROPHY_ART).filter(k => !col('trophies.csv', 'TrophyID').includes(k));
@@ -84,7 +87,7 @@ ok('every typed sign has its picture', !noSign.length, noSign.join(' '));
 drawn('every home shard can be drawn', Object.keys(HOME_ART), homeShardArt);
 drawn('every window picture can be drawn', Object.keys(WINDOW_ART), windowArt);
 const kinds = n => [...new Set(col('cards.csv', n).flatMap(v => v.split(/[;+,]/)).map(v => v.replace(/"/g, '').trim()).filter(v => v && v !== '---'))];
-const todo = [...champs.filter(c => !FIGURES[c]).map(c => c + ' (figure)'), ...worlds.filter(w => !STOP_ART[w]).map(w => w + ' (campaign stop)'), ...col('home_shards.csv', 'ShardID').filter(h => !HOME_ART[h]).map(h => h + ' (home shard)'), ...col('trophies.csv', 'TrophyID').filter(t => !TROPHY_ART[t]).map(t => t + ' (trophy)'), ...[...kinds('Tribes'), ...kinds('Classes')].filter(t => !TAG_ART[t]).map(t => t + ' (badge)')];
+const todo = [...champs.filter(c => !FIGURES[c]).map(c => c + ' (figure)'), ...worlds.filter(w => !STOP_ART[w]).map(w => w + ' (campaign stop)'), ...worlds.filter(w => !WORLD_COLORS[w] || !WORLD_HALVES[w]).map(w => w + ' (star map world)'), ...col('home_shards.csv', 'ShardID').filter(h => !HOME_ART[h]).map(h => h + ' (home shard)'), ...col('trophies.csv', 'TrophyID').filter(t => !TROPHY_ART[t]).map(t => t + ' (trophy)'), ...[...kinds('Tribes'), ...kinds('Classes')].filter(t => !TAG_ART[t]).map(t => t + ' (badge)')];
 console.log(todo.length ? `Still to draw: ${todo.join(', ')}` : 'Every champion, world, trophy, tribe and class has its picture');
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

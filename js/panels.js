@@ -9,6 +9,7 @@ let modalOpener = null;   // what had keyboard focus before the pop-up opened, s
 function openModal(html, { dismissable = true } = {}) {
   if ($("#modal").hidden) modalOpener = document.activeElement;   // a pop-up replacing a pop-up keeps the first opener
   $("#modal-content").innerHTML = html;
+  $("#menu").classList.toggle("behind-map", !!$("#modal-content .star-map"));   // the star map has the menu's sky to itself
   if ($("#modal").hidden) modalOpenedAt = performance.now();
   $("#modal").hidden = false;
   $("#modal").dataset.dismissable = dismissable ? "1" : "";
@@ -18,6 +19,7 @@ function openModal(html, { dismissable = true } = {}) {
 function closeModal() {
   $("#modal").hidden = true;
   $("#modal-content").innerHTML = "";
+  $("#menu").classList.remove("behind-map");
   openModal.choose = false;
   const back = modalOpener; modalOpener = null;
   if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
@@ -282,7 +284,7 @@ $("#modal").addEventListener("click", e => {
   if (dc) { if (dc.dataset.dc === "paste") showDeckCode(false); else deckCodeClick(dc); return; }
   const bld = t.closest("[data-bld]");   // deck builder: save, discard or delete (js/decks.js)
   if (bld) { builderChoice(bld.dataset.bld); return; }
-  const camp = t.closest("[data-camp],[data-camp-go],[data-camp-back],[data-camp-close],[data-camp-deck],[data-camp-reset]");
+  const camp = t.closest("[data-camp],[data-camp-go],[data-camp-back],[data-camp-close],[data-camp-deck],[data-camp-reset],[data-camp-skip],[data-camp-ending]");
   if (camp) { campaignClick(camp); return; }   // the campaign windows (js/campaign.js)
   const w = e.target.closest("[data-w]");   // the welcome window (showWelcome() in js/help.js)
   if (w) { closeModal(); if (w.dataset.w === "tutorial") startTutorial(); else showGuide(); return; }
