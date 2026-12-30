@@ -4,7 +4,7 @@ Written by `node tools/make-status.js` from the project's own files: don't edit 
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
 
 ## Version
-Update 129: **Update 129** (2026-12-30): The Simple world has a trail to walk: six stops, a path that splits, and a secret to find. Short fights against villagers on the way to The Simplistic. Meet the Simple Wanderer, who wants to know what is past the hill. Win a card back on the trail, and pick your card back in Settings.
+Update 130: **Update 130** (2026-12-30): The Simple world has a trail to walk: six stops, a path that splits, and a secret to find. Short fights against villagers on the way to The Simplistic. Meet the Simple Wanderer, who wants to know what is past the hill. Win a card back on the trail, and pick your card back in Settings.
 
 **Update 128** (2026-12-29): The Campaign is now a star map: six broken worlds under a cracked sky, with your champion standing on it. Beat a champion and watch its world mend. Worlds open in steps, so you choose which to fight next. Mend all six to see the ending. Your campaign progress is kept.
 
