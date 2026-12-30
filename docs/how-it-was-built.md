@@ -728,10 +728,15 @@ nothing: worlds jumped to mended and the ending never played. The mending is the
 can be skipped, so it always plays; reduced motion leaves out the shaking, the white flash and the worlds
 being thrown outward. (29 Dec 2026)
 
+**No `html:has(...)` or `body:has(...)` in the style sheet.** A rule that starts at the top of the page makes the
+browser check it again after every change anywhere, so one line that hid the menu behind the star map made
+each redraw of the table 23% slower, in matches that never show the map. GitHub's speed budget caught it. Put
+a class on the element instead. (29 Dec 2026)
+
 **The campaign is saved as the champions beaten, not how many.** Worlds open in steps and can be beaten in
 different orders, so a number no longer says which. Save version 2 turns the old number into the list.
 A new champion can now go anywhere in the order without moving anyone's progress. (29 Dec 2026)
 
 ---
 
-Last checked: 2026-12-29 (pull request 128, the campaign's star map): three entries added above.
+Last checked: 2026-12-29 (pull request 128, the campaign's star map): four entries added above.
