@@ -265,6 +265,10 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   and the champion's words to the Shardkeeper) and a line after a win, in each champion's
   `campaign` entry in `js/champions.js`. Gifts after a win were discussed and are on hold. The champions' in-match lines and play
   styles are in `js/champions.js`. Narration stays at a distance (no "you").
+- **The Simple Wanderer's story** (owner, 30 Dec 2026; not in the game yet). One villager carries a story through
+  the trails: it asks what is past the hill, is kept in, and at the end of Simple's trail it **gets out**. It turns up
+  again in later worlds, so all six trails share one story. The secret stop on Simple's trail is **the first turnip**
+  (a shelf in a cellar, one turnip, labeled *1*), and its prize is an art style, still to be chosen.
 - Nothing in the code assumes five champions. To add one, add an entry to `CHAMPIONS`
   (with its campaign stage) and a starter deck for its world.
 
