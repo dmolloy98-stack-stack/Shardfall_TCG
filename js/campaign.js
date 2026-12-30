@@ -89,7 +89,7 @@ function showCampaign() {
 function playCampaignMatch(i) {
   const st = CAMPAIGN[i];
   if (!campaignOpen(i)) return;
-  openModal(`<div class="camp-intro" style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
+  openModal(`<div class="camp-intro" data-dismiss-to-map style="--fc:${DATA.factions[st.faction]?.color || "#888"}">
       <div class="stop-pic" aria-hidden="true">${stopArt(st.faction, st.champion, "next")}</div>
       <div><p class="camp-step">Match ${i + 1} of ${CAMPAIGN.length}</p>
       <h2 id="modal-title">${esc(champName(st.champion))}</h2>
