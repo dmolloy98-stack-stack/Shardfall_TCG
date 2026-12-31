@@ -1292,6 +1292,20 @@ const PHONE_TESTS = [
     await pg.tap('#modal-content .btn-small[data-close]');
     expect(!(await modalOpen(pg)), 'Close did not close the window');
   }],
+  ['phone: Trophies, What\'s new and Settings keep Close / Done in sight on the smallest phone, sideways', async ({ pg }) => {
+    await pg.setViewportSize({ width: 568, height: 320 });   // iPhone SE held sideways
+    for (const [open, word] of [['#btn-trophies', 'Close'], ['#btn-version', 'Close'], ['#btn-settings', 'Done']]) {
+      await pg.click(open); await pg.waitForSelector('#modal:not([hidden]) .detail-actions');
+      const r = await pg.evaluate(() => {
+        const b = document.querySelector('#modal-content > .detail-actions:last-child .btn').getBoundingClientRect(), box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+        const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { top: b.top, bottom: b.bottom, boxTop: box.top, boxBottom: box.bottom, hit: !!hit?.closest('.detail-actions'), h: b.height };
+      });
+      expect(r.top >= r.boxTop && r.bottom <= r.boxBottom && r.hit && r.h >= 44, `${open}: ${word} is not in sight and tappable without scrolling: ` + JSON.stringify(r));
+      await pg.tap('#modal-content > .detail-actions:last-child .btn');
+      expect(!(await modalOpen(pg)), `${word} did not close the window opened by ${open}`);
+    }
+  }],
 ];
 
 (async () => {
