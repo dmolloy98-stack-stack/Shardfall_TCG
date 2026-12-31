@@ -757,6 +757,11 @@ campaign matches to earn progress. (30 Dec 2026)
 95% (1,020 matches each; lowest deck 89%, highest 98%).
 (30 Dec 2026)
 
+**Long windows on a short screen pin their button.** On a phone held sideways (under 520 px tall) Trophies, What's new and
+Settings scroll as one window and `css/style.css` pins their last button row to the bottom; before, Close sat below the fold with
+no Escape key to fall back on. A new long window should join that rule (a test at 568x320 checks the three).
+(31 Dec 2026)
+
 ---
 
-Last checked: 2026-12-30 (pull request 130, the first trail): four entries added above.
+Last checked: 2026-12-31 (pull request 131, pinned Close on short windows): one entry added above.
