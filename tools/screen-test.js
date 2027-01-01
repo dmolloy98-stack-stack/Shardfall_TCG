@@ -1306,6 +1306,19 @@ const PHONE_TESTS = [
       expect(!(await modalOpen(pg)), `${word} did not close the window opened by ${open}`);
     }
   }],
+  ['phone: the save code and deck code windows keep their last button in sight on the smallest phone, sideways', async ({ pg }) => {
+    await pg.setViewportSize({ width: 568, height: 320 });   // iPhone SE held sideways
+    for (const [open, label] of [['showSaveCode()', 'Back to Settings'], ['showDeckCode(false)', 'Cancel']]) {
+      await pg.evaluate(o => { closeModal(); (0, eval)(o); }, open);
+      await pg.waitForSelector('#modal:not([hidden]) .detail-actions');
+      const r = await pg.evaluate(() => {
+        const b = document.querySelector('#modal-content > .detail-actions:last-child .btn:last-child').getBoundingClientRect(), box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+        const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { top: b.top, bottom: b.bottom, boxTop: box.top, boxBottom: box.bottom, hit: !!hit?.closest('.detail-actions'), h: b.height };
+      });
+      expect(r.top >= r.boxTop && r.bottom <= r.boxBottom && r.hit && r.h >= 44, `${open}: ${label} is not in sight and tappable without scrolling: ` + JSON.stringify(r));
+    }
+  }],
 ];
 
 (async () => {

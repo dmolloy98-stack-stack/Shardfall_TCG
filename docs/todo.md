@@ -37,6 +37,7 @@ The star map, the mending and the ending are built (`docs/done.md`). Next, in th
 
 ## Still to do from earlier rounds
 
+- **Welcome window on the smallest phone, sideways** (found 1 Jan 2027): at 568x320 the window is taller than the screen (44 to 349 px), so "Skip, I know how to play" can sit below the fold. Same fix as the pinned Close button; needs a look at how the picture window scrolls.
 - **Player words into the word table** (round two, step 2): done for the start menu, Settings, the
   save code window, the game menu, What's new, the "Something went wrong" window, the "pass the
   device" screen, the end of a match, the beginner hints and the battle log. Still in the code, one screen at a time: the deck

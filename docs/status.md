@@ -5,11 +5,11 @@ Read this first in a new session; then CLAUDE.md, and the files it points to as 
 New to the project? `docs/start-here.md` says where everything lives.
 
 ## Version
-Update 131: **Update 131** (2026-12-31): On a small phone held sideways, the Trophies, What's new and Settings windows now keep their Close or Done button in view at the bottom, so you no longer scroll through the whole list to find it.
+Update 133: **Update 133** (2027-01-01): On a small phone held sideways, the Save code and Deck code windows now keep their last button (Back to Settings, Cancel) in view at the bottom, so you no longer scroll down to leave them.
+
+**Update 131** (2026-12-31): On a small phone held sideways, the Trophies, What's new and Settings windows now keep their Close or Done button in view at the bottom, so you no longer scroll through the whole list to find it.
 
 **Update 130** (2026-12-30): The Simple world has a trail to walk: six stops, a path that splits, and a secret to find. Short fights against villagers on the way to The Simplistic. Meet the Simple Wanderer, who wants to know what is past the hill. Win a card back on the trail, and pick your card back in Settings.
-
-**Update 128** (2026-12-29): The Campaign is now a star map: six broken worlds under a cracked sky, with your champion standing on it. Beat a champion and watch its world mend. Worlds open in steps, so you choose which to fight next. Mend all six to see the ending. Your campaign progress is kept.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
