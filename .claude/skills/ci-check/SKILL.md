@@ -3,7 +3,7 @@ name: ci-check
 description: >
   Reading GitHub's results for a Shardfall pull request properly: not just the green or red mark,
   but the logs of every check (rules tests, balance, screen tests, accessibility, picture
-  comparison, speed budget, status page), what each warning means, and when it is safe to merge.
+  comparison, speed budget, status page, documents), what each warning means, and when it is safe to merge.
   Use before merging any pull request, and whenever a check is red.
 ---
 
@@ -20,7 +20,7 @@ hidden). Read the logs before every merge.
 
 | Job | Must say | Warnings it can give (never red) |
 |---|---|---|
-| `test` | `EVERYTHING PASSED` | "Status page" (run `node tools/make-status.js`, commit) |
+| `test` | `EVERYTHING PASSED` | "Status page" (run `node tools/make-status.js`, commit); "Documents" (run `node tools/docs-check.js`, fix what it lists) |
 | `balance` | the win-rate table | a deck outside 40–60% |
 | `screen` | `ALL SCREEN TESTS PASSED (16)` (or the current count), `NO ACCESSIBILITY PROBLEMS FOUND`, a `same`/`CHANGED` line for every picture scene, and the speed table ending `WITHIN THE SPEED BUDGET` | accessibility problems, scenes that look different, over the speed budget |
 
