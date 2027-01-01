@@ -768,9 +768,9 @@ campaign matches to earn progress. (30 Dec 2026)
 
 **Long windows on a short screen pin their button.** On a phone held sideways (under 520 px tall) Trophies, What's new and
 Settings scroll as one window and `css/style.css` pins their last button row to the bottom; before, Close sat below the fold with
-no Escape key to fall back on. A new long window should join that rule (a test at 568x320 checks the three).
+no Escape key to fall back on. A new long window should join that rule (a test at 568x320 checks the three). The save code and deck code windows joined it on 1 Jan 2027 (they hold text boxes, so the rule finds them by `.save-code`).
 (31 Dec 2026)
 
 ---
 
-Last checked: 2026-12-31 (the documents reorganized): two entries added to "Working together".
+Last checked: 2027-01-01 (save code and deck code windows pinned): one line added to the pinned-button entry.

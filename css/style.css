@@ -2480,10 +2480,10 @@ html.light-fx :is(.detail, .champ-card) > .card .la { --n: 3; --fast: 11; }
 }
 .modal-backdrop { background: rgba(8, 10, 32, 0.76); }
 .modal-box:has(.trophy-grid) { width: min(900px, 100%); max-width: min(900px, 100%); }
-/* A phone held sideways is short: Trophies, What's new and Settings scroll as one window, and their Close / Done button stays in sight at the bottom. */
+/* A phone held sideways is short: Trophies, What's new, Settings and the two code windows (save code, deck code) scroll as one window, and their Close / Done button stays in sight at the bottom. */
 @media (max-height: 520px) and (orientation: landscape) {
   .modal-box:has(.trophy-grid, .whats-new, .menu-list) :is(.trophy-grid, .whats-new) { max-height: none; overflow: visible; }
-  .modal-box:has(.trophy-grid, .whats-new, .menu-list) #modal-content > .detail-actions:last-child { position: sticky; bottom: -24px; margin: 0 -4px -24px; padding: 8px 4px 10px; background: linear-gradient(transparent, #161a42 8px); z-index: 1; }
+  .modal-box:has(.trophy-grid, .whats-new, .menu-list, .save-code) #modal-content > .detail-actions:last-child { position: sticky; bottom: -24px; margin: 0 -4px -24px; padding: 8px 4px 10px; background: linear-gradient(transparent, #161a42 8px); z-index: 1; }
 }
 :is(.tab, .chip, .hint-chip) { --ink-w: 2.5px; --facet: 9px; --face-0: #2a3678; color: #e6ecff; border-radius: 4px 10px 4px 10px; }
 .chip { --face: #202a62; padding: 0.32em 0.9em; }
