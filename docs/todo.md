@@ -172,6 +172,12 @@ add each new deck idea here as a `###` heading.
     Burned enemy cards count toward the 10. It is a starting point, to adjust once the deck is built: many of
     its cards will burn cards themselves.
   - The counter is a deck that draws a lot of cards.
+- **More rules (owner, 1 Jan 2027):**
+  - Flinder's own card can be burned.
+  - Burning never reveals a card, but both players can see which cards are burned (a mark on the card back).
+  - Turning a card to ash adds 2 to the burn count, on top of the 1 from its first burn. So one card can give 3 of the 10.
+- **His mask (owner, 1 Jan 2027):** he wears a perfect mask with a straight face (no smile, no frown). When his player falls below
+  half health, it is gone and his real face shows.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
 - **Tried in a scratch copy (1 Jan 2027, 600 computer matches each, give or take 4 points, today's decks; the first player won 48.7% with
