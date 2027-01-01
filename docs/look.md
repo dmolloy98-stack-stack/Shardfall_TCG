@@ -61,6 +61,10 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
 
 ## Decisions (newest first)
 
+- 29 Dec 2026: **How Tetravane's people look** (owner; a future world). A mix of masks and clothes: the Prime's masks are
+  perfect and the Quintari's are broken, and clothes show who has power. Nobody is made purely of their element, because that leaves too
+  little character. References for the two sides: the two halves of the city in *Arcane*, and the Capitol and districts in the
+  Hunger Games, never copies. Rough sketches are on the "Flinder and detective sketches" canvas in Claude.
 - 28 Dec 2026: **Two future champions have a look** (owner's picks, one of three sketches each; neither is in
   the game yet). **Flinder**, for the fire deck, is a burnt matchstick gentleman: flame hair, a cracked
   charcoal face, a smoldering coat, and a burning shard in his hand. He is sly and villain-like, no longer a giant; a separate fire giant

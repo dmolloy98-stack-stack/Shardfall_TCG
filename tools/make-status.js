@@ -54,7 +54,8 @@ function build() {
   const champs = cards.filter(c => c.rarity === 'Unknown');
   const news = DATA.whatsNew.slice(0, 3);
   const fp = read('tools/test-all.js').match(/const EXPECTED = \{ ai: (-?\d+), rand: (-?\d+) \};/);
-  const tests = (read('tools/test-all.js').match(/for \(const t of \[([^\]]*)\]\)/) || [, ''])[1].replace(/'/g, '').split(',').map(s => s.trim()).filter(Boolean);
+  // Every tools/*-test.js runs, except the two browser tests, which run on GitHub (the same list test-all.js makes).
+  const tests = fs.readdirSync(path.join(root, 'tools')).filter(f => f.endsWith('-test.js') && !/^(screen|picture)-/.test(f)).map(f => f.slice(0, -8)).sort();
   // Skills installed from outside (skills-lock.json) are general game-making skills, not Shardfall's own.
   const outside = new Set(Object.keys(JSON.parse(read('skills-lock.json')).skills || {}));
   const skillDirs = fs.readdirSync(path.join(root, '.claude/skills')).filter(d => fs.existsSync(path.join(root, '.claude/skills', d, 'SKILL.md'))).sort();
@@ -75,6 +76,7 @@ function build() {
 
 Written by \`node tools/make-status.js\` from the project's own files: don't edit it by hand.
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
+New to the project? \`docs/start-here.md\` says where everything lives.
 
 ## Version
 ${DATA.version}: ${news.map(u => `**Update ${u.update}** (${u.date}): ${u.changes.join(' ')}`).join('\n\n')}
@@ -105,7 +107,7 @@ ${winRateBlock()}
 
 ## Code
 - ${rulesFiles.length} game scripts, loaded in this order: ${rulesFiles.map(f => f.replace('js/', '')).join(', ')}.
-- ${tools} tools in \`tools/\` (the README's file table lists them).
+- ${tools} tools in \`tools/\` ("Every file" in \`docs/code-map.md\` lists them).
 - Map: \`docs/code-map.md\` (where things are); why: \`docs/how-it-was-built.md\`.
 
 ## Skills (\`.claude/skills/\`)

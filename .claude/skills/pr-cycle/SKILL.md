@@ -38,6 +38,9 @@ Repo `dmolloy98-stack-stack/Shardfall_TCG`; work branch is the one the session n
   `architect-review` agent (`.claude/agents/architect-review.md`) on it. Fix "must fix" findings
   first; put "should fix soon" ones in `docs/todo.md` if they aren't done now. Small card, word
   or style fixes don't need it.
+- **Documents:** `node tools/docs-check.js` ends `THE DOCUMENTS MATCH THE GAME`. Fix what it lists in this same pull request. If a
+  document, page or Drive file was added, moved or retired, `docs/start-here.md` says so ("Keep the documents organized" in CLAUDE.md).
+- **Story secrets:** nothing from the private story doc is in the code, the documents, the commit messages or the pull request.
 - **Status page:** `node tools/make-status.js` (add `--winrates` when cards, decks or rules changed),
   and commit `docs/status.md`.
 - `node tools/test-all.js` ends with `EVERYTHING PASSED`.
@@ -67,6 +70,18 @@ https://claude.ai/code/session_<this session's id>
 4. Run the `backup` skill (once per pull request).
 5. Reply with the link `[dmolloy98-stack-stack/Shardfall_TCG#N](https://github.com/dmolloy98-stack-stack/Shardfall_TCG/pull/N)`,
    what changed, and the wrap-up note. GitHub Pages updates in a few minutes.
+
+## What the scheduled tasks use
+
+Don't rename or move these without changing the task's instructions too:
+- **Shardfall daily improvement** (1:00 am Arizona): `docs/start-here.md`, `README.md`, `docs/todo.md`, `docs/code-map.md`, the skills,
+  the change history, the Versions folder, the dashboard.
+- **Shardfall weekly inspiration** (Saturday 2:00 am): the builder sheet's tabs by name; the Inspiration log's Ideas, Games and Steering
+  tabs and their columns; `README.md`, `docs/decks.md`, `docs/todo.md`, `guide.html`; the change history; the dashboard.
+- **Shardfall weekly summary** (Saturday morning): the change history.
+- **Shardfall merge from dashboard:** `CLAUDE.md`, the `pr-cycle`, `ci-check` and `backup` skills, the change history, the dashboard.
+- **The dashboard and status tools** read headings: "Waiting on the owner", "Still to do", "Deck ideas", "Open points", "Offered" and the
+  parked lists in `docs/todo.md`, the `##` sections of `docs/done.md`, and "Open questions" in `docs/world.md`.
 
 ## Stop-hook messages
 

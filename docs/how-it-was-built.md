@@ -502,6 +502,15 @@ way: the "Shardfall weekly inspiration" scheduled task writes a summary of each 
 database, and the page only shows it. Its database rule was added in the one publish that restated
 all the capabilities; adding another rule means restating all of them again, never `{}` (19 Dec 2026).
 
+**Each thing is written down in one place, and a tool checks it.** `docs/start-here.md` says where that place is. The README once said
+"five starter decks" and "five matches" after the sixth deck and the star map were in, because the same facts were typed in several
+places and nobody was told when one changed. So facts live in one home, other pages link to it, and `tools/docs-check.js`
+compares what the documents say with the card tables and the folders before every pull request. If a fact has to be repeated,
+add it to that tool. (31 Dec 2026)
+
+**New story secrets stay off GitHub.** The repo is public, and removing a line later doesn't remove it from the history. They go in a
+private Google Doc (`story-writing` skill). What was already public stays where it is. (31 Dec 2026)
+
 ## The owner's decisions that shape the code
 
 - Fight suspense (the block reveal, standoff, on the brink, match point) is looks and pacing only;
@@ -764,4 +773,4 @@ no Escape key to fall back on. A new long window should join that rule (a test a
 
 ---
 
-Last checked: 2026-12-31 (pull request 131, pinned Close on short windows): one entry added above.
+Last checked: 2026-12-31 (the documents reorganized): two entries added to "Working together".

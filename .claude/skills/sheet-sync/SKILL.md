@@ -34,7 +34,7 @@ The game files are the master copy: if cards change in code, update the sheet to
   in the same order. Whenever one of those files changes, rewrite its whole tab with one
   `update_values` call (header row included). The owner asks for changes to them in words; they
   have no Status column.
-- The three "DRAFT …" tabs are the owner's review notes, not game data.
+- The two "OLD – …" tabs at the end are the owner's finished review notes (Nov 2026), not game data.
 
 - **Lists** holds the dropdown choices and deck rules (cells H2–H5, read by the Decks check),
   plus reference lists of the tribes and classes in use. Keep those two lists current when a
@@ -66,7 +66,7 @@ Rewrite whole columns from the game files instead of row by row: build the colum
 `data/cards.csv` in sheet form (`+` → ", ", `---` → empty, row = cards.csv line number) and
 write it with one `update_values` call per column (for example `Cards!G2:G114` for Tribes,
 `Cards!I2:I114` for Fracture). Then read back `Cards!Q2:Q114` and `Decks!H2:H6`: every row must
-say OK. Fix single changed cells (an Ability, an Effect) separately. Leave the DRAFT tabs alone.
+say OK. Fix single changed cells (an Ability, an Effect) separately. Leave the OLD tabs alone.
 
 ## Card vocabulary
 
@@ -87,5 +87,6 @@ See `docs/world.md`.
    balance simulations with `tools/selftest.js`, `node tools/test-all.js`, and the browser
    check, as for any other change. New cards change play, so expect new fingerprints: update
    `EXPECTED` in tools/test-all.js and the number in CLAUDE.md, and say so.
+   A changed deck list also changes its row in `docs/decks.md` (`node tools/docs-check.js` says so).
 4. After committing, set those rows' Status to `In game` (`mcp__Google_Sheets__update_values`).
 5. Story or card decisions stay the owner's: if a Ready row is unclear, ask with 2–3 options.

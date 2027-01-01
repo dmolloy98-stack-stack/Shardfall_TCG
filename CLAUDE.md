@@ -1,5 +1,8 @@
 # Notes for Claude
 
+**Where everything lives:** `docs/start-here.md`. Each kind of information has one home; keep it there and point to it from
+anywhere else.
+
 **Start here:** `docs/status.md` ("Shardfall at a glance", written by `tools/make-status.js`) has the
 current version, what is being built, what waits on the owner, the numbers and every skill. A short
 summary also prints at the start of each session (`.claude/hooks/session-start.sh`).
@@ -49,8 +52,10 @@ builds it, tests it, and explains it.
 - **Card art: Claude draws it, as line art in code** (owner, 23 Dec 2026; this replaces "art is out
   of scope"). The look and the rules are in `docs/line-art.md`. Painted art (Higgsfield, ComfyUI)
   stays the owner's. **Sound is out of scope**: Claude doesn't make or change it.
-- Keep the story bible, `docs/world.md`, current. It holds the hidden-story spoilers and the
-  clue log. Add every new clue there, and keep clues subtle.
+- Keep the story bible, `docs/world.md`, current: it is the master copy of the story and holds the clue log.
+  Add every new clue there, and keep clues subtle. **New story secrets never go on GitHub** (owner, 31 Dec 2026;
+  the repo is public): the ending, hidden causes and what a new champion hides go in the private Google Doc
+  "Shardfall – story secrets (PRIVATE)". That includes commit messages and pull requests. Steps: `story-writing` skill.
 - A discontinued idea stays as a reference, clearly marked, rather than being erased. The
   phone-only table (`docs/phone-table/`) is one: the bigger phone table in `js/layout.js` took
   its place.
@@ -67,7 +72,7 @@ builds it, tests it, and explains it.
 - For anything on screen: `node tools/browser-check.js` at desktop and phone size, and look at a
   screenshot (`browser-check` skill).
 - New script files go in `GAME_SCRIPTS` in `js/data.js` (order matters, `js/boot.js` last) and
-  the README file table.
+  "Every file" in `docs/code-map.md`.
 
 ## Lesson cards (from Shardfall's own history)
 
@@ -89,6 +94,22 @@ when" fits.
 
 `docs/code-map.md` shows how the files fit together. Update it when files are added, split or
 renamed, or when the flow between them changes.
+
+## Keep the documents organized (owner, 31 Dec 2026)
+
+A new team member should find anything from `docs/start-here.md` without asking. So, in the same change:
+- **A document is added, moved, renamed or retired:** update `docs/start-here.md` ("Where is it?" and the Drive and claude.ai lists).
+- **A new word players or the team will meet:** add it to the glossary there.
+- **A file is added:** its line in "Every file" in `docs/code-map.md`.
+- **A deck, champion, world or tribe changes:** `docs/decks.md`, the README's list and the `worlds-and-tribes` skill.
+- **Don't say the same thing in two places.** Put it in its home and link to it. Numbers that change (win rates, counts) stay in
+  `docs/status.md`.
+- **A new page or Drive file for the owner:** give it a plain name starting with "Shardfall". When it is decided or replaced, move it to
+  "Old" in the list.
+- **An idea from the Inspiration log is built:** add "In the game since Update N" to its Notes.
+- **Don't rename what the scheduled tasks use** without changing the task too: the list is in the `pr-cycle` skill.
+
+`node tools/docs-check.js` must end `THE DOCUMENTS MATCH THE GAME` before every pull request.
 
 ## How it was built (the "why" guide)
 
@@ -131,6 +152,8 @@ the steps out again:
 - `story-writing` (champion voices, card stories, clues), `ideas-menu` ("what's next?"),
   `code-map` (the written map and the claude.ai map pages), `worlds-and-tribes`
   (renaming or adding a world, tribe or champion), `tool-check` ("is this useful?")
+- `card-budget` (what stats a card should get for its cost), `new-mechanic` (a brand-new kind of card or rule,
+  and how big a job it would be)
 
 Project agents in `.claude/agents/`: `architect-review` (read-only code health check before a
 pull request that changes the shape of the code; when to use it is in `pr-cycle`) and
@@ -144,6 +167,6 @@ owner picks). The owner's look decisions live in the look book, `docs/look.md`.
 - Playable claude.ai copy: https://claude.ai/artifact/5hWErf72EZxcunSyP4CXX1
 - The owner's dashboard (claude.ai): https://claude.ai/artifact/VC8opzKwdKLh5srrGCBwcr, rebuilt by
   `tools/make-dashboard.js` with every backup
-- Map pages (made with archify): Shardfall File Map https://claude.ai/artifact/DZGvMWEJF37CU9NkFJxXZ9
-  and Shardfall Turn Flow https://claude.ai/artifact/RGLT4sVnTcqMgN4xTojwrL
+- Map page (made with archify): Shardfall Turn Flow https://claude.ai/artifact/RGLT4sVnTcqMgN4xTojwrL. The Shardfall File
+  Map page is old; `docs/code-map.md` replaced it
 - Card sheet: https://docs.google.com/spreadsheets/d/1RzePfEgUN4QJsLTDGnhU7xaTa0_snq2lVswEUy5JNX0

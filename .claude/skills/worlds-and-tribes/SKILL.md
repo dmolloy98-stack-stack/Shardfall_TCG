@@ -16,13 +16,13 @@ description: >
   tell cards apart. Today: Simple, Wild, Undead, Mortal, Cyber (and Unbound = none).
 - **Tribe** = what a character is (Villager, Monkey, Zombie, Martial Artist, Program, Human, Rat,
   Plant, Goblin; Turtle tokens). **Class** = what it does (Warrior, Mage, Scout, Guardian, Worker,
-  Student, Master, Fighter).
+  Student, Master, Fighter). Scree is a tribe too: a hive from no world (Unbound).
 - Card text: "Undead" means the Undead **world**; "Zombie" and "Monkey" mean those **tribes**
   only; "Fighter" means the **class**; "Simple" means the world.
 - **A champion is the strongest of its tribe**, known across all worlds. A tribe may have several
   champions (a second Villager champion is planned), but **a deck holds only one champion card**
   (`max_unknown_kinds` 1, at most 2 copies). Today: The Simplistic (Villager), The Man Ape (Monkey),
-  IP Man (Martial Artist), Boss Level (Program), Soul Shepard (Zombie).
+  IP Man (Martial Artist), Boss Level (Program), Soul Shepard (Zombie), Cairn (Scree).
 - Infection adds the Zombie tribe but keeps the character's own world.
 - Names are the owner's: offer 2–3 options with a recommendation and wait (see `ideas-menu`).
 - Names in the fracture, tribe and class lists must not clash (a plain word in an Effect is
@@ -44,7 +44,7 @@ Find them first: `grep -rnI "\bOldName\b" --exclude-dir=.git --exclude-dir=phone
 | `js/art-pieces.js`, `js/fx.js` | `PIECE_BANG` and `WORLD_BITS`: its burst and what flies off when it hits |
 | `js/rules-champions.js` (and any rules file) | any rule naming it (`inGroup(c, "…")`; today the one use is The Simplistic's bonus) |
 | `tools/*-test.js` | tests that pick cards by `c.group` |
-| `guide.html`, `README.md`, `data/README.md`, `docs/code-map.md` | player and builder docs |
+| `guide.html`, `README.md`, `data/README.md`, `docs/decks.md`, `docs/start-here.md` (glossary), `docs/code-map.md` | player and builder docs |
 | `docs/world.md` | "Fractures, tribes and classes", the champions table, the clue log |
 | Card sheet | Cards column I, Decks column D, Fractures tab, Lists tab, Start here |
 
@@ -62,7 +62,7 @@ tribes in `data/tokens.csv` (Master Rat's turtles); `tools/kinds-test.js`; the g
 2. The tribe needs no code unless a card says "your Skeletons" (then `hasTribe`). Draw its
    badge in `TAG_ART` (`js/art-badges.js`); `tools/art-test.js` lists the ones still missing.
 3. Cards that say Undead reach it automatically (it is in the Undead world).
-4. Update the lists above (guide, data README, world.md, Lists tab).
+4. Update the lists above (guide, data README, world.md, this skill's tribe list, Lists tab).
 
 ## Adding a new world
 
@@ -87,7 +87,8 @@ Needs: the card (Unknown rarity, its tribe), an ability (`data/champion_abilitie
 an entry in `CHAMPION_RULES` in `js/rules-champions.js`, which also holds its shard bonus), and one
 entry in `CHAMPIONS` in `js/champions.js` holding everything else about it: voice lines, play
 style, its campaign stage (if the owner wants one) and its Almanac notes (`story-writing` for the
-words); and tests in `tools/champions-test.js`. Two champions of one tribe can't
+words); and tests in `tools/champions-test.js`. Then its deck's section in `docs/decks.md`, its name in the README, and its
+row in `docs/world.md`. What it secretly hides goes in the private story doc, not on GitHub (`story-writing`). Two champions of one tribe can't
 share a deck (the one-champion rule already enforces it).
 Everything names a champion by its card's CardID (`CHAMPIONS`, which also builds `CAMPAIGN`), so **renaming a champion is only a change to its Name in
 `data/cards.csv`** (plus the story text that mentions it).
@@ -99,5 +100,6 @@ Everything names a champion by its card's CardID (`CHAMPIONS`, which also builds
 2. `balance` skill: win rates before and after.
 3. `browser-check`: the Almanac's Fracture and Tribe filters, the board, deaths and entrances.
 4. Search again for the old name; only deck and card names should remain.
-5. Update the card sheet, check its Check columns say OK.
+5. Update the card sheet, check its Check columns say OK. Run `node tools/docs-check.js`: it lists every document that
+   doesn't name the new world, tribe or champion yet.
 6. `pr-cycle` (push, pull request, merge), then `backup`.

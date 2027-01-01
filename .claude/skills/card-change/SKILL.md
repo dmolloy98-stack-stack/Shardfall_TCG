@@ -39,4 +39,6 @@ ask or offer options first.
 5. **Update the card sheet to match** (`sheet-sync`): the game files are the master copy, and
    the sheet row number is the cards.csv line number.
 6. If the card's story or a clue is touched, `story-writing` (clue log in `docs/world.md`).
-7. Commit and push (`pr-cycle`); `backup` runs once the pull request merges.
+7. If a deck list changed, update its row in `docs/decks.md`; `node tools/docs-check.js` says what is off.
+8. A new card: add its row to the Art log in Drive (the "Cards" tab; CardID, name, world, deck, and the line art column).
+9. Commit and push (`pr-cycle`); `backup` runs once the pull request merges.

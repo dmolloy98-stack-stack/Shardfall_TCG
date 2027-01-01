@@ -99,6 +99,14 @@ games: [..], play: [..], email_sent, log_updated, problem}` (`problem` only when
 The page sets every value as text. Its link to the inspiration log sheet is in
 `tools/make-dashboard.js`.
 
+## 5. Keep Drive and the page list tidy
+
+- New files go in their folder, never loose at the top: game studies in Research (`1-rY1wa56WP5Z0Usplgkrtg1SdwPK-RKD`), painted art in
+  Art, backups in GitHub mirror.
+- If this pull request built an idea from the Inspiration log, add "In the game since Update N (date)." to the end of its Notes.
+  Never change the owner's own words there.
+- If a claude.ai page was made, decided or replaced, update its line in `docs/start-here.md`.
+
 ## Restoring from the backups
 
 When the owner wants the game back from Drive (GitHub gone, or a check that the backups work):

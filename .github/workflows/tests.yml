@@ -21,6 +21,10 @@ jobs:
       - name: Status page up to date?
         run: node tools/make-status.js --check || echo "::warning title=Status page::docs/status.md is out of date. Run node tools/make-status.js and commit it."
 
+      # The documents should match the game (decks, champions, file lists); a warning for the same reason.
+      - name: Documents match the game?
+        run: node tools/docs-check.js || echo "::warning title=Documents::Some documents no longer match the game. Run node tools/docs-check.js to see which."
+
   # Balance check on pull requests: the computer plays every starter deck against every other and
   # a warning appears on the pull request if a deck wins less than 40% or more than 60%. A warning
   # never turns the pull request red; the win rates are on the run's summary page.
