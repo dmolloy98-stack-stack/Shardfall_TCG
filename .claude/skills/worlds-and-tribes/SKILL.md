@@ -28,6 +28,22 @@ description: >
 - Names in the fracture, tribe and class lists must not clash (a plain word in an Effect is
   read as fracture first, then tribe, then class; `js/effects.js` `selectorFilter`).
 
+- **A champion starts in an act**, and the act decides who they care about: Act I, Soul Shepard; Act II, Flinder; Act III isn't decided. A
+  champion from a later act sees her as just another champion (`docs/world.md`, "The three acts").
+
+## A new champion starts as a form
+
+The Google Sheet "Shardfall – Champion intake form" (id `1G1zXKi4fOSWlS93iAlvhnEhpA5L1J7uOp21O-AZCY7s`) holds one tab for each champion idea.
+The owner's answers are in column C of Parts 1 and 2. Find a question by its words in column B, not by its row number.
+- **When a tab's Status is Submitted**, fill in Part 3 only, then set it to Reviewed. Never fill a blank answer in Parts 1 and 2: list it
+  under "Open questions". Approved, Later and No are the owner's.
+- The review uses `docs/decks.md` and the `card-budget` skill (match-ups, balance), `docs/world.md` and the private story secrets doc
+  (conflicts), the Inspiration log and `docs/todo.md` (overlap), and the `new-mechanic` skill (size). Say which match-ups are
+  predictions and which were measured. Sketches are line art (`docs/line-art.md`) on a claude.ai canvas.
+- **When it is Approved**, Part 5 holds the row for `data/champion_abilities.csv`. Build it with the steps below, and set In game when it merges.
+- The sheet can hold story secrets, so copy nothing from "What do they hide?" to GitHub.
+- "All champions" finds answers by cell address. If a row is added to the form, fix its formulas.
+
 ## Every place a fracture name lives (rename all, in one change)
 
 Find them first: `grep -rnI "\bOldName\b" --exclude-dir=.git --exclude-dir=phone-table --exclude-dir=original-lua .`

@@ -124,6 +124,19 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   then level up" was kept out of it.
 - Their pictures are line art that fills the whole card (23 Dec 2026, `js/art-champions.js`).
 
+## The three acts (owner, 1 Jan 2027)
+
+| Act | Its main story focus |
+|---|---|
+| I | Soul Shepard. This is the story in the game today |
+| II | Flinder (not in the game yet) |
+| III | Not decided |
+
+- Every champion starts in one act, and that decides who they have strong feelings about. In Act I that is Soul Shepard; in Act II
+  it is Flinder.
+- **A champion who starts in Act II, like Flinder, doesn't really care about Soul Shepard.** To them she is just another champion.
+- The act is a question on the Champion intake form.
+
 ## Tone
 
 - **Playful on the surface, with a deep, dark story hidden underneath.**
@@ -293,6 +306,7 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 
 ## Open questions
 
+- Who is Act III about?
 - How does the story end? On hold (owner, 28 Dec 2026). Can Soul Shepard really bring Anlan back, and what
   would it cost? Saved for the ending.
 - Which other factions helped Boss Level, and what do their champions say about it?

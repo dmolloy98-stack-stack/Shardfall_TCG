@@ -5,6 +5,12 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## The Champion intake form (1 Jan), built
+
+The owner asked for a form for new champion ideas, in Google Sheets. It has ten questions anyone can answer, optional detail, a review
+Claude fills in, and the owner's call (Approved, Later or No). He approved the layout and added the act question, because the act
+decides who a champion cares about. Flinder is the first one on it. Steps: the `worlds-and-tribes` skill.
+
 ## The documents reorganized (31 Dec), built
 
 The owner asked for a set of documents a new team member can use without asking.
