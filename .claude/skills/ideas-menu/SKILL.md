@@ -15,6 +15,7 @@ description: >
    near the end; `docs/done.md` lists what's already built. Don't offer a
    turned-down idea again; an on-hold idea can be mentioned only as "on hold since …, want to
    pick it up?".
+   Full plans that were turned down are in `docs/dropped-ideas.md`. The Inspiration log sheet has the owner's Yes, No or Later.
 2. Skim the top of the Drive change history or `git log --oneline -30` so ideas don't repeat
    what was just built.
 3. Respect the scope the owner gives ("excluding art and sound", "focus on feel"). **Painted

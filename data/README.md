@@ -30,7 +30,7 @@ If a file has a mistake the game can't read (for example, a deck lists a CardID 
 | Name | Name shown on the card |
 | Rarity | `Basic`, `Rare`, `Exotic`, `Divine` or `Unknown` (see rarities.csv) |
 | Type | `Character`, `Spell`, `Equipment` or `Area` |
-| Tribes | A character's species, joined with `+` (`Human+Monkey`): `Villager`, `Human`, `Monkey`, `Zombie`, `Martial Artist`, `Program`, `Rat`, `Plant`, `Goblin`. `---` for anything that isn't a character. A new tribe only needs its name here. A tribe can also belong to a family (see `tribe_family_` in game_rules.csv): Zombie counts as Undead |
+| Tribes | A character's species, joined with `+` (`Human+Monkey`): `Villager`, `Human`, `Monkey`, `Zombie`, `Martial Artist`, `Program`, `Rat`, `Plant`, `Goblin`, `Scree`. `---` for anything that isn't a character. A new tribe only needs its name here. A tribe can also belong to a family (see `tribe_family_` in game_rules.csv): Zombie counts as Undead |
 | Fracture | Where a card is from: a FactionID from factions.csv, or `N/A` for an Unbound card. A hybrid lists two, joined with `+` (`Mortal+Wild`); the first sets its color. (The column was called Faction; the file `factions.csv` keeps its name) |
 | Stats | `Attack+Health`, or `---` |
 | Skills | Skill names joined with `+`, or `---` |
@@ -302,3 +302,8 @@ playing would notice (tests, tools, tidying) are left out.
 Phase names and the one-line instructions shown on the board (phases.csv), and the words players read (ui_text.csv). Change the wording freely; the order of phases is fixed by the game.
 
 **ui_text.csv** holds the words of the start menu, Settings, the save code window, the game menu, What's new, the "Something went wrong" window, the "pass the device" screen, the end of a match and the beginner hints (Category "Hints"), the battle log (Category "Battle log"), plus the names of the table's two rows (`zone_frontline`, `zone_backline`). The **Category** column says where each appears. Words in curly brackets, like `{name}` or `{round}`, are filled in by the game: keep them, but you may move them around the sentence. Other screens (the tutorial, the campaign, champions' lines, help) still have their words in the code and are being moved here a screen at a time.
+
+### trophies.csv and mastery.csv: rewards
+
+`trophies.csv` has each trophy's name, wording and goal number. `mastery.csv` has each deck's five mastery titles; the points they need
+are the `mastery_` rows in `game_rules.csv`.

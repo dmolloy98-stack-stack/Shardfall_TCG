@@ -76,7 +76,7 @@ on doze; changing values kept out of the board's HTML so regions don't redraw fo
   nothing a player shouldn't see may be needed to show the screen.
 
 **D. Still true on paper**
-- New script file: in `GAME_SCRIPTS`, in the README file table, and in `docs/code-map.md`.
+- New script file: in `GAME_SCRIPTS`, and in `docs/code-map.md` (the map and its "Every file" list).
 - `docs/code-map.md` still describes the files and the flow between them.
 - `docs/how-it-was-built.md`: does this change pick a new pattern, make a trade-off, fix a bug that
   could recur, or replace an entry? Then it needs a line there.

@@ -193,7 +193,9 @@ add each new deck idea here as a `###` heading.
 ### A new fire giant champion (later)
 - **The champion:** a fire giant that feels like Surtur mixed with Way Big, not a copy of either. This was
   the first idea for Flinder; the owner made it a separate champion for later (28 Dec 2026).
-- **Not decided:** its name, its deck and its abilities.
+- **His story (owner, 31 Dec 2026):** he is a Prime, jealous of Flinder's claim to be the strongest fire character on Tetravane, and
+  will do anything to take his power and authority.
+- **Not decided:** his name, his deck and his abilities. His ability should be about fire without overlapping Flinder's.
 
 ### The Scree deck (in the game since 27 Dec; what is left)
 - To approve or change: the rest of Cairn's lines and campaign text (the owner approved the clues in them and in
@@ -209,37 +211,29 @@ add each new deck idea here as a `###` heading.
 - The owner expects Flame Surge to be a staple against Cairn once people build their own decks (1 damage to
   everything clears every Milktooth). Watch for it in playtests: a good answer is fine, an automatic win isn't.
 
-## New skills to write (owner picked all eight, 11 Dec), for a later week
+## New skills to write (owner picked all eight, 11 Dec): six left
 
-Project skills (`.claude/skills/`) the owner wants added, to save time on jobs that keep coming
-up. Not this week (low usage left); pick up in a later week. Each one also gets a line in the
-"Skills for routine jobs" list in `CLAUDE.md` when it is written.
+`card-budget` and `new-mechanic` were written on 31 Dec 2026 (`docs/done.md`). The rest wait until the job that needs them comes up.
+Each one also gets a line in the "Skills for routine jobs" list in `CLAUDE.md` when it is written.
 
-1. **new-mechanic**: adding a brand-new kind of card or rule (Plot is the first): hidden cards
-   staying secret in two-player and Play a Friend, teaching the computer to use and play around
-   it, the tutorial, the guide, the word table and tests. Today's skills only cover new cards made
-   from existing ability words.
-2. **card-art**: the owner's Higgsfield art workflow: each deck's own art style (Digital = a mix of
+1. **card-art**: the owner's Higgsfield art workflow: each deck's own art style (Digital = a mix of
    Cyberpunk 2077 and Spyro the Dragon), files named by CardID in the Art folder in Drive (one
    subfolder per fracture; a hybrid's first fracture is its main one), and each card's inspiration
    in the "Shardfall – Art log" sheet. Since 23 Dec 2026 the cards use line art Claude draws in code
    (`docs/line-art.md`), so this would now be about painted pictures as an unlockable style. Ask the
    owner whether it is still wanted.
-3. **computer-opponent**: teaching the computer to play new cards, decks and mechanics well
+2. **computer-opponent**: teaching the computer to play new cards, decks and mechanics well
    (`js/ai.js`, `data/ai_styles.csv`), checked with win rates. The imported `game-ai` skill is
    general enemy-AI advice that doesn't fit a card game.
-4. **tutorial-update**: keeping the tutorial (`js/tutorial-steps.js`) and the guide
+3. **tutorial-update**: keeping the tutorial (`js/tutorial-steps.js`) and the guide
    (`guide.html`, its screenshots via `tools/guide-shots.js`) current when a rule or mechanic
    changes. Nothing covers them today.
-5. **interaction-sweep**: the written steps for the daily improvement task: taps, clicks and flows
+4. **interaction-sweep**: the written steps for the daily improvement task: taps, clicks and flows
    only (not screen-reader or colour-blindness fixes), one small fix of about 20 minutes, merge
    only if small and low-risk, and the change-history log. So every daily run works the same way.
-6. **card-budget**: plain guidance on what stats and abilities a card should get for its cost,
-   from the current cards. Helps the owner design cards, and the card creator space will need the
-   same guidance.
-7. **save-upgrade**: changing how progress is saved without players losing theirs (`js/saves.js`,
+5. **save-upgrade**: changing how progress is saved without players losing theirs (`js/saves.js`,
    `tools/saves-test.js`). Needed before "save champions beaten" or new campaign stages.
-8. **weekly-summary**: a fixed format for the Saturday summary (email and push), so it reads the
+6. **weekly-summary**: a fixed format for the Saturday summary (email and push), so it reads the
    same each week.
 
 ## Open points on built features
@@ -281,58 +275,6 @@ wins and Play a Friend wins count toward trophies and mastery (a `progress` swit
 where new worlds' champions go in the campaign and whether a finished campaign opens new stages;
 whether tokens appear in the Almanac (today they don't); the words "Unbound" (now the
 `fracture_none` row of the word table) and "Mixed"; the balance target once there are many pairings.
-
-## Lanes: DISCONTINUED (owner, 19 Dec), kept as a reference
-
-The owner picked lanes, saw this plan, then dropped the idea. Not to be built or offered again
-unless the owner raises it.
-
-
-**The rule, in one sentence:** "A character can only block attackers in its own lane." The
-Frontline becomes three lanes (left, middle, right), up to 2 characters in each, facing straight
-across. Blocking, Towers and everything else stay. The owner wants it easy for a brand-new player.
-
-**Owner's decisions needed before building** (Claude's suggestion in brackets; nothing assumed):
-1. What happens when a card puts a character on a full lane or a full side: Herd, Simple Farmer,
-   Rise from the Dead, Reanimate, stolen characters (Orangutan, The Man Ape, Plaguemancer...)?
-   (Suggest: you pick a lane with room; if all are full it fails, as it does today when full.)
-2. Challenge (6 cards): pull an enemy from any lane, or only its own? (Suggest: only its own
-   lane, so the one-sentence rule has no exceptions.)
-3. The big shard: which lane does it land in, and who can attack it? (Suggest: the middle lane,
-   attacked only by characters there. The middle becomes the lane worth fighting for.)
-4. Can a character change lanes? (Suggest: not at first, so the choice matters. A later skill
-   could allow it.)
-5. Tower: it can block two attackers, and a lane holds only two enemies, so one Tower can lock a
-   lane. Keep, or change? (Suggest: keep and watch the win rates.)
-6. Is 2 a lane the right number, and is there a lanes-off option (early campaign, a setting)?
-   (Suggest: 2; lanes on everywhere, with the tutorial teaching them.)
-
-**Problems Claude can see coming:**
-- **Going first gets stronger.** Empty lanes mean more unblocked hits, so games get faster; the
-  first player already wins 59%. Measure win rates in every step, before switching lanes on.
-- **The computer has to learn where to put things.** If it places badly, lanes feel pointless.
-  This is the biggest job, and it also triples the choices the computer thinks through, which
-  can slow its turns on phones (speed budget).
-- **Every character play needs a lane.** One more decision on every turn: dragging can show the
-  three lanes; tapping to play needs a lane pick. The phone table must fit 3 lanes of 2.
-- **The block screen** (changed in Updates 69 and 70, the touchiest part on phones) must show only
-  the legal blockers for each attacker, and say why the others can't block.
-- **Recorded matches and bug-report replays** from before lanes won't replay; the play
-  fingerprint changes; a match saved in the middle needs a safe default lane.
-- **Everything that explains the rules changes:** tutorial, Rules guide, Almanac, words table,
-  hints, campaign champions' lines, screen tests and picture comparison.
-- **Two players on one device:** each player must see "their left" the same way when the
-  device is passed. Play a Friend isn't built yet, so it can be designed with lanes from the start.
-- New design space later, not needed now: lane words for cards ("allies in this lane").
-
-**Building order (Claude's plan):**
-1. Rules only, behind a switch that is off: lanes, 2 a lane, blocking in lane, the decisions
-   above; tests for each; play unchanged while the switch is off.
-2. The computer: where to place, attack and block with lanes. Win rates and first-player rate
-   with lanes on vs off.
-3. The screen: desktop and phone table, playing into a lane, the block screen; screenshots.
-   Look options from the look-advisor first if the owner wants a say on how lanes look.
-4. Tutorial, guide, words; switch lanes on; a balance pass; the owner plays it.
 
 ## Offered, not picked yet (23 Nov)
 
@@ -448,4 +390,4 @@ means "not now"; the owner may pick it up later.
   (800 matches). The +1 mana is what makes going second fair; the number of cards hardly matters.
 - **More modes, such as Shardstorm** (both players pick boosts during a match; from the Bazaar study): not needed now, may come later (21 Dec).
 - **A chain counter and reaction limit in every deck** (from the Bazaar study): turned down 21 Dec. It may become its own deck instead (see "Deck ideas"). Until there is a limit, a new card must never be able to set itself off again: in a test copy, "when another of your characters levels up, level up your characters" plus Boss Level locked the game in an endless loop.
-- **Lanes** (three lanes, block only in your own lane; from the Stormbound ideas): picked, planned, then turned down 19 Dec. The plan stays above as a reference ("Lanes: DISCONTINUED").
+- **Lanes** (three lanes, block only in your own lane; from the Stormbound ideas): picked, planned, then turned down 19 Dec. The full plan is kept in `docs/dropped-ideas.md`.

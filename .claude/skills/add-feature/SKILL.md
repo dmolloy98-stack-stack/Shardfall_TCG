@@ -28,7 +28,7 @@ added, split or renamed, or the flow between them changes.
   must be in a file that loads earlier (`GAME_SCRIPTS` order).
 - **Data** goes in `data/*.csv`, not in code, when the owner might want to edit it.
 - **New script file:** add it to `GAME_SCRIPTS` in `js/data.js` (order matters; `js/boot.js` is
-  last), to the README file table, and to the code map.
+  last), and to the code map ("Every file" at its end).
 - **Words players see** are plain English and use the owner's vocabulary (Fracture, Tribes,
   Classes; see CLAUDE.md). New words go in `data/ui_text.csv` and the code asks for them with
   `T("id")` (or `T("id", { name })` for `{name}` in the text; `data-t="id"` in index.html), so the
@@ -116,7 +116,8 @@ and say so.
 - `node tools/test-all.js` → `EVERYTHING PASSED` (fingerprints change only if play changed).
 - `browser-check` skill: desktop and phone, look at the screenshots; for anything heavy, run
   `node tools/speed-check.js` before and after.
-- Update `docs/code-map.md`, and the README if players or the file table are affected.
+- Update `docs/code-map.md` (with its "Every file" list), and run `node tools/docs-check.js`. The README changes only when
+  what the game offers changes.
 - If the change set a pattern, made a trade-off or fixed a trap, write it in
   `docs/how-it-was-built.md` (its checklist says what belongs there).
 - Commit and push (`pr-cycle`); the `backup` skill runs once the pull request merges.

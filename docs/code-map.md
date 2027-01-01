@@ -3,7 +3,7 @@
 How Shardfall's files fit together. For *why* they are built this way, see
 [how-it-was-built.md](how-it-was-built.md). Update this page when files are added, split or renamed.
 It doesn't need updating for ordinary changes inside a file. For a one-line summary of
-every file, see the file table in the [README](../README.md).
+every file, see [Every file](#every-file) at the end.
 
 ## The big picture
 
@@ -269,7 +269,8 @@ their own story or coaching, then hand over to the same engine.
 
 ## Size and shape
 
-About 7,900 lines of JavaScript in 34 files (November 2026). Small page helpers (`$`, `byId`, `esc`, `tapConfirmed`) are `js/dom.js`, loaded before every screen file. The largest are `js/engine.js` at about
+In November 2026, when this section was written, the game was about 7,900 lines of JavaScript in 34 files; `docs/status.md` has
+today's number of files. Small page helpers (`$`, `byId`, `esc`, `tapConfirmed`) are `js/dom.js`, loaded before every screen file. The largest are `js/engine.js` at about
 515, `js/effects.js` at about 490 and `js/board.js` at about 460 (the big
 shard, the Protected shell and the rune ring are in `js/board-marks.js`; the fight and spell previews moved from `js/fx.js` to `js/previews.js`, and the tutorial's lessons to `js/tutorial-steps.js`, in Nov 2026) (the rules were split into seven files in Nov 2026; `js/ui.js`, also split, is about 350). The menu, the Almanac, the menu background and the
 start-up code used to live in `ui.js`; they are now `menu.js`, `storm.js` and `boot.js`. In
@@ -281,3 +282,125 @@ An automatic tool, [Graphify](https://github.com/Graphify-Labs/graphify), found 
 structure (400 functions and 921 connections on 13 November). Its busiest functions were
 `emit()`, `render()`, `log()`, `hasSkill()`, `playCard()` and `attack()`. A tool like that
 becomes worth running regularly once the code is around 20,000 lines.
+
+## Every file
+
+One line each. Add a row here when a file is added. The documents in `docs/` are listed in
+[start-here.md](start-here.md), and the data tables in [`data/README.md`](../data/README.md).
+
+| File | What it does |
+|---|---|
+| `index.html` | Page structure |
+| `guide.html` | The illustrated How to play guide (also shown inside the game) |
+| `guide/` | Pictures for the guide, made by `tools/guide-shots.js` |
+| `css/style.css` | All styling and animations, except the board skins |
+| `css/skins.css` | The board skins (Two Worlds, Shattered Crystal, Stained Glass, Crystal Altar, Shattered Battlefield, War Map); loaded right after `css/style.css` |
+| `data/*.csv` | Cards, decks, skills and rules (see above) |
+| `js/data.js` | Loads and checks the CSV files, then starts the game |
+| `sw.js` | The offline helper: after one visit the browser keeps a copy of the game, so it starts with no internet and doesn't wait long on a slow connection. Its file list comes from `js/data.js` by itself |
+| `manifest.webmanifest` | Lets a phone add Shardfall to its home screen as a full-screen app with the icon in `assets/icons/` |
+| `js/saves.js` | Everything saved in the browser: the list of saved items, the save version and its upgrade steps, and the save code (Settings → Save code) that copies progress to another device. Loaded first |
+| `js/rules-combat.js` | Damage, death and combat: picking attackers, blocking, fights, Protected, Swift, who wins |
+| `js/rules-turns.js` | Players and decks, starting a match (`newGame`, the campaign champion), turns and phases |
+| `js/rules-play.js` | Costs, playing a card, and the choices a card asks for (targets, pick-a-card windows) |
+| `js/rules-champions.js` | Champion abilities: one entry per champion saying what it does at each moment (turn start, battle, fights, damage, the big shard). A new champion is a new entry |
+| `js/rules-events.js` | The random events (mini shard falls): when they come and what each does |
+| `js/rules-infest.js` | Infest, Drain and the Milktooths that sit on the enemy's side: biting, being eaten, being squashed |
+| `js/rules-shard.js` | The big shard fall in round 8: attacking it, claiming it, and the breaker's world taking over the table |
+| `js/engine.js` | The rules core: the game state, stats and skills (turns, combat and playing cards are the `rules-*.js` files). Every move comes in through one front door and is written down as a short note; with the match seed (shown in the game log) the notes replay a match exactly |
+| `js/effects.js` | Reads each card's Effect from cards.csv, checks it, and runs it; also holds the few one-off card scripts |
+| `js/ai.js` | Computer opponent: plans its Setup plays a few steps ahead, picks which characters attack and which block (trying each idea on a copy of the game), and plays each faction in its own style. `aiDecide()` says what it will do before doing it, so the screen can show it aiming |
+| `js/art-kit.js` | Turns a card's picture recipe into line art (see `docs/line-art.md`) |
+| `js/art-simple.js`, `js/art-wild.js`, `js/art-undead.js`, `js/art-mortal.js`, `js/art-cyber.js`, `js/art-unbound.js`, `js/art-scree.js`, `js/art-champions.js` | The card picture recipes: one file per world, plus Unbound, the Scree and the champions |
+| `js/art-boards.js` | The champions' homes: the scenery of the Two Worlds board |
+| `js/art-skins.js` | The scenery of the other boards in Settings |
+| `js/art-intro.js` | The opening story's pictures |
+| `js/art-figures.js` | The champions as little figures, ready, celebrating or taking a loss |
+| `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies, the home shards and the app icon |
+| `js/art-trails.js` | The land of each trail, the signs on its stops, its scenes, and the card backs won there |
+| `js/art-worlds.js` | The campaign's broken worlds and the great shard, in the pieces the star map moves |
+| `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
+| `js/art-popup.js` | The pop-up table's standing scenery, and the things champions throw |
+| `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
+| `js/cards.js` | How a card is drawn: frames, badges, names |
+| `js/dom.js` | Small page helpers every screen file uses (`$`, `byId`, `esc`, `tapConfirmed`), loaded before them |
+| `js/layout.js` | Where every piece of the table sits (`L`): the full table and the bigger phone table, and fitting it to the screen |
+| `js/ui.js` | The screen's core: its state, fast redraws, actions (Undo) and screens |
+| `js/board.js` | Everything drawn on the table: players' plates, health, mana, the battle log, turn history and the hand |
+| `js/board-marks.js` | Special pieces drawn on the table: the big shard and its cracks, the Protected shell on the health gem, the rune ring on Protected cards |
+| `js/battle.js` | Attacking and blocking on screen: the attackers and blockers you have picked, until they are sent as one move, and their previews |
+| `js/input.js` | Dragging cards from the hand, taps on the table, and keyboard shortcuts |
+| `js/table-effects.js` | Deaths, hits and other reactions on the table |
+| `js/suspense.js` | Fight suspense: blockers stepping in, the standoff before a fight, health counting down, cracks on characters one blow from dying, match point |
+| `js/popup.js` | The pop-up table (Settings): characters standing up off their cards, who stands and who lies down in a crowd, the scenery's places |
+| `js/popup-attacks.js` | How each world and each champion attacks on the pop-up table |
+| `js/panels.js` | Pop-up windows and Settings |
+| `js/menu.js` | The start menu: three doors (Campaign, Quick Match, Two Players) and the smaller buttons, then a step for picking your deck and the opponent's (or just looking after your decks); and the Almanac |
+| `js/storm.js` | The falling-shards animation behind the main menu |
+| `js/boot.js` | Starts the game once every script has loaded |
+| `js/champions.js` | The champions: their one-line tags, their spoken lines (including reactions to the shard, near defeat, and the end-screen line that remembers the match) and how the computer plays each (plain data) |
+| `js/tutorial.js` | The tutorial's machinery: the Trainer, coach box, spotlight and arrows |
+| `js/tutorial-steps.js` | The tutorial's lessons, one entry per step |
+| `js/help.js` | Beginner hints, the first-visit welcome, the in-game guide screen |
+| `js/decks.js` | The deck builder, saved custom decks and its walkthrough |
+| `js/intro.js` | The cold open before the main menu: its words, and playing it |
+| `js/star-map.js` | Draws and moves the campaign's star map: the cracks and their smoke, a world being mended, and the ending |
+| `js/trails.js` | The trails inside the worlds: every stop, its words, its small fight and its prize; and the looks won there |
+| `js/trail-map.js` | The trail's screen: the side-on map, the champion walking it, and the windows at its stops |
+| `js/campaign.js` | The campaign: one match against each faction's champion, with its story text, saved progress and the champions' speech bubbles (in normal matches too, as the champion of the computer's deck) |
+| `js/progress.js` | Progress earned in matches: deck mastery points and titles, each deck's record, card stories, trophies, and the end screen's numbers and badges |
+| `js/end-screen.js` | The win, lose and draw screens |
+| `js/fx.js` | Game feel: aiming line, impacts sized small, medium or large (shake, hit-stop, rings), Swift blows landing before the reply, big entrances, skill spotlights, wind-ups and the final blow |
+| `js/moments.js` | The big moments: a champion jumps into a band across the table when it levels up or its player claims the big shard |
+| `js/shows.js` | What the shows over the whole screen share: skipping with a tap or a key, and the loose shards that fly about |
+| `js/match-intro.js` | The match intro, "Worlds collide": both worlds crash together and both champions land, with their names, before every match. A tap skips it |
+| `js/sift-show.js` | Shard Sift's show, "The hungry sky": the void drags up the cards you send away and spits out shards with your new cards inside. A tap skips it |
+| `js/previews.js` | What an attack or spell would do, shown on its target before you commit, and the end-of-turn hint |
+| `js/motion.js` | Cards that travel: drawn cards slide out of the deck, played cards fly from the hand to the table (the computer's from its hidden hand), cards drift into the graveyard, the hand closes up smoothly, a cast spell is shown in the middle of the table, and health counts down instead of jumping |
+| `js/guide.js` | Fills the guide's rule numbers, skills, rarities and decks from the CSV files |
+| `tools/test-all.js` | Runs every test below in one go and says whether all passed: `node tools/test-all.js`. GitHub runs it on every push and pull request (`.github/workflows/tests.yml`) |
+| `tools/selftest.js` | Plays many automatic games and reports anything broken: `node tools/selftest.js . ai 4` and `node tools/selftest.js . rand 1000` (needs Node.js). Run it after changing rules or cards |
+| `tools/cards-test.js` | Plays every card at least once on a prepared table, then lets the computer play a few turns, and reports any card that crashes, can't be played or breaks the table: `node tools/cards-test.js .` |
+| `tools/restore.js` | Rebuilds the whole game from the Drive backups (a monthly snapshot plus the patches after it) and runs every test to prove it worked: `node tools/restore.js <empty folder> <snapshot> <patches…>` |
+| `tools/a11y-check.js` | Accessibility check: runs axe on the main screens at desktop and phone size and tries the menu by keyboard; lists problems for players with poor eyesight, colour blindness, a screen reader or no mouse: `node tools/a11y-check.js` (needs `npm install --no-save --no-package-lock axe-core@4.10.2` once). GitHub runs it on every pull request |
+| `tools/words-test.js` | Checks that every word the game asks for is in `data/ui_text.csv`: `node tools/words-test.js .` |
+| `tools/sheet-check.js` | Compares the owner's card sheet (downloaded as .xlsx) with the game's card, deck, fracture and skill files and lists every difference in plain words: `node tools/sheet-check.js sheet.xlsx` (uses `tools/sheet-export.py`) |
+| `tools/explain-effect.js` | Explains a card's Effect in plain English and checks the game can read it: `node tools/explain-effect.js primate`, or an Effect in quotes, or `--all` for every card |
+| `tools/make-dashboard.js` | Builds the owner's dashboard page (pull requests not merged yet, with a Merge button; waiting on the owner; the inspiration panel with the deck ideas from `docs/todo.md`, the latest weekly inspiration run and a link to its log; open questions; still to do; recently finished; ideas; balance; skills; links) from the same facts as `docs/status.md`; published to claude.ai with every backup |
+| `tools/make-status.js` | Writes `docs/status.md` from the project's files (`--winrates` measures balance again, `--check` says if it is stale, `--brief` is the start-of-session summary) |
+| `tools/rules-code.js` | Used by the tests and tools: loads the game's data and rules files (the list comes from `GAME_SCRIPTS` in `js/data.js`); also the shared test kit and the prepared card table that `cards-test.js` and `card-equivalence.js` play every card on |
+| `tools/card-equivalence.js` | "Same play" check: plays each card whose Effect changed (or named cards, or `--all`) on the same table in an older version and this one, and says whether it plays the same: `node tools/card-equivalence.js <older game folder>` |
+| `tools/update-expected.js` | For a change meant to alter play: updates the play fingerprints, the number in CLAUDE.md and the recorded matches together (`--write`; without it, it only shows what would change) |
+| `tools/replay-report.js` | Replays the match inside a player's bug report (the text from the game's "Something went wrong" window, saved to a file) and shows where it breaks: `node tools/replay-report.js report.txt` |
+| `tools/saves-test.js` | Checks saving: every saved item is listed, old saves are upgraded, and a save code carries progress exactly: `node tools/saves-test.js .` |
+| `tools/replay-test.js` | Replays a few recorded matches (`tools/recorded-matches.json`) and says which move first plays differently: `node tools/replay-test.js .`. When a change is meant to alter play, record them again with `--update` |
+| `tools/data-test.js` | Reads the card data the way the game does and says in plain words what is wrong (an unknown skill, an Effect the game can't read, a deck breaking the deck rules): `node tools/data-test.js .` |
+| `tools/kinds-test.js` | Checks the fracture, tribe and class rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
+| `tools/linked-test.js` | Checks the cards that set each other off (Simple Baker, Packet Sniffer...) and the bridge cards between two worlds, and that they can't loop forever: `node tools/linked-test.js .` |
+| `tools/events-test.js` | Checks the random events: `node tools/events-test.js .` |
+| `tools/trails-test.js` | Checks the campaign's trails: every card, picture and prize they name exists, and every stop can be opened and walked to: `node tools/trails-test.js .` |
+| `tools/start-test.js` | Checks how a match starts and how mana grows: each champion's own health, the second player's extra card, and the home shards (their chance, and that they replay the same): `node tools/start-test.js .` |
+| `tools/champions-test.js` | Checks the champion abilities: `node tools/champions-test.js .` |
+| `tools/combat-test.js` | Checks attacking and blocking: tiring, Challenge pulls, Tower blocking two, gang blocks, Swift, Parry, Overwhelm, the shard and the computer's blocks: `node tools/combat-test.js .` |
+| `tools/protected-test.js` | Checks the Protected rule and the Pierce and Protected skills: `node tools/protected-test.js .` |
+| `tools/infest-test.js` | Checks the Scree: Infest, Drain, biting, squashing, Cairn eating Milktooths and Dinner Bell: `node tools/infest-test.js .` |
+| `tools/shard-test.js` | Checks the big shard fall: when it lands, attacking it, who claims it and each champion's shard bonus: `node tools/shard-test.js .` |
+| `tools/make-icon.js` | Turns the app icon's drawing (`APP_ICON` in `js/art-menu.js`) into the files in `assets/icons/`, and draws `assets/share.jpg`, the picture that shows with the game's link in a message: `node tools/make-icon.js` |
+| `tools/screen-test.js` | Automatic screen tests: a test browser clicks and drags through the menu, Settings, the Almanac, a match, the campaign, the tutorial and the deck builder, at desktop and phone size: `node tools/screen-test.js`. GitHub runs it on every pull request |
+| `tools/picture-test.js` | Picture comparison: photographs the same scenes from an older version and this one and flags any that look different, with before / after / difference pictures in a `report.html`: `node tools/picture-test.js <older game folder>`. GitHub runs it on every pull request against `main` |
+| `tools/browser-check.js` | Opens the game in a test browser at desktop and phone size, plays a few rounds, saves screenshots and checks the text is readable: `node tools/browser-check.js <folder>` (needs Node.js and Playwright) |
+| `tools/winrates.js` | Plays every starter deck against every other (the decks side by side, using every processor) and prints win rates, game length, comebacks, how often each champion's card is played, and cards mostly left in the hand: `node tools/winrates.js 50`. With `--skill` it also shows how much playing well matters. With `--check` it warns about a deck outside 40–60%; GitHub runs that on every pull request |
+| `tools/balance-lab.js` | Tries versions of the cards, decks and champion health side by side on fresh matches, with two kinds of computer player, without changing the game: `node tools/balance-lab.js versions.json` |
+| `tools/speed-budget.js` | Speed budget: measures an older version and this one side by side on a slowed processor (loading, starting a match, redrawing, the computer's turn, download size) and warns if this one is more than 15% slower: `node tools/speed-budget.js <older game folder>`. GitHub runs it on every pull request against `main` |
+| `tools/speed-check.js` | Measures how smoothly the game runs on a slowed-down computer (like a phone), with Heavy effects on and off: `node tools/speed-check.js` |
+| `tools/readability.js` | Used by the browser check: finds text that is too small, overlapping or cut off |
+| `tools/look-mockup.js` | Look options for the owner: shows two or three versions of a look on the real game screen (injected into a test browser, never into the game) and takes close-up pictures; used by the look advisor |
+| `tools/build-single.js` | Packs the whole game into one HTML file that plays without a server (open it from a download folder or a USB stick): `node tools/build-single.js [out.html]`. With `--page out.html` it makes the page body only, for the claude.ai playable copy (the `backup` skill uses it) |
+| `tools/drive-bundle.js` | Makes the one-file Google Drive backups: the changes of a pull request, or a full snapshot |
+| `tools/serve.js` | Lets a test browser load the game straight from this folder, without a web server |
+| `.claude/skills/` | Step-by-step recipes Claude follows for routine jobs (Drive backup, pull requests, browser checks, balance tests, card changes, story writing and more) |
+| `tools/guide-shots.js` | Retakes the annotated guide pictures: `node tools/guide-shots.js` (needs Node.js and Playwright) |
+| `tools/art-test.js` | Checks every card's picture recipe and lists what still has to be drawn: `node tools/art-test.js .` |
+| `tools/card-budget.js` | Shows what cards get for their cost today, to compare a new card with: `node tools/card-budget.js character 4` |
+| `tools/docs-check.js` | Checks the documents against the game: decks, champions, worlds and tribes named right, every file listed here, every file a document names really there: `node tools/docs-check.js` |
+| `original-lua/main.lua` | The LÖVE2D source this was ported from |

@@ -23,6 +23,20 @@ Tone: playful on the surface, with a dark story underneath (touchstone: *Adventu
 Darker decks (the Undead world first) show more of the dark side. Clues are **very hard to notice**
 (like One Piece). Early campaign fights get subtler clues than late ones.
 
+## Secrets stay off GitHub (owner, 31 Dec 2026)
+
+The repo is public. New secrets (the ending, hidden causes, what a new champion hides) go in the private Google Doc
+"Shardfall – story secrets (PRIVATE)", id `1pHiztOZKXBrqyPGEsW9rD4u9p9VD-gOWa8v0kCSSFXs`. Older ones are still in `docs/world.md`.
+- **Read it** (`mcp__Google_Drive__read_file_content`) before writing any story, along with `docs/world.md`.
+- **A new secret:** add it there, with the date and that the owner decided it.
+- **A clue that goes in the game:** log it in `docs/world.md` in words that don't give the secret away ("meaning
+  in the private doc" is enough), and write what it means in the private doc.
+- **Never** put a secret in code comments, test names, commit messages, pull requests or the change history.
+- **No access to the doc?** Say so, and don't guess at what it says.
+
+The "Shardfall story outline" page on claude.ai is an easy read of `docs/world.md`. When the story changes, update both, or say the
+outline is behind.
+
 ## The champions' voices
 
 A champion is the strongest of its tribe, known across every world. A tribe may have more than
@@ -38,6 +52,7 @@ top) and `docs/world.md`. Short version:
 - **IP Man** (Mortal world; leads the Martial Artists): polite and calm, a teacher; bows (`*bows*`); every fight is a lesson.
 - **Boss Level** (Cyber world; leads the Programs): video-game talk (levels, continues, final boss); its motive is
   "level up". Being fight four, it can carry bolder clues.
+- **Cairn** (no world; leads the Scree): quiet, short, calm sentences; more worried than cruel; the only Scree that can see or think.
 - **Soul Shepard** (Undead world; leads the Zombies): gentle and sad; called **she** (owner, 28 Dec 2026); tends the fallen; blamed for the Shardfall but a
   victim.
 

@@ -105,13 +105,14 @@ both, and report them side by side.
 5. A change meant to alter play changes the fingerprints. Run `node tools/test-all.js`, put the
    new numbers in `EXPECTED` at the top of `tools/test-all.js` **and** the `ai 2` number in
    CLAUDE.md, and say so in the commit and to the owner.
-6. Update the win-rate sentence in README.md ("The starter decks" section) when the numbers move.
+6. Update the win rates in `docs/status.md` (`node tools/make-status.js --winrates`). They live only there. If a deck list
+   changed, update its row in `docs/decks.md`.
 
 ## Deck optimizing
 
 When asked to tune a starter deck: keep it 35 cards and within the deck rules (max 4 copies, one
 champion kind with max 2 copies; `data/game_rules.csv`); keep the deck's play style from
-`docs/world.md` / the README; change a few cards at a time and re-measure. Owner history:
+`docs/decks.md`; change a few cards at a time and re-measure. Owner history:
 decks should have plenty of 0–2 cost cards; Monkey needs enough Rally characters.
 
 ## Odd states

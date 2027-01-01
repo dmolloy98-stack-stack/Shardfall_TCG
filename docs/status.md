@@ -2,6 +2,7 @@
 
 Written by `node tools/make-status.js` from the project's own files: don't edit it by hand.
 Read this first in a new session; then CLAUDE.md, and the files it points to as the task needs.
+New to the project? `docs/start-here.md` says where everything lives.
 
 ## Version
 Update 131: **Update 131** (2026-12-31): On a small phone held sideways, the Trophies, What's new and Settings windows now keep their Close or Done button in view at the bottom, so you no longer scroll through the whole list to find it.
@@ -51,13 +52,13 @@ Cairn                 35.5%
 <!-- /winrates -->
 
 ## Safety nets
-- `node tools/test-all.js` must end EVERYTHING PASSED. It runs: , every Effect explained, and the automatic games.
+- `node tools/test-all.js` must end EVERYTHING PASSED. It runs: art, cards, champions, combat, data, events, infest, kinds, linked, protected, replay, saves, shard, start, trails, words, every Effect explained, and the automatic games.
 - Play fingerprints: computer games (ai 2) **233187540**, random games (rand 300) **-572446567**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
 - 66 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, rules-infest.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-scree.js, art-champions.js, art-boards.js, art-skins.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-worlds.js, art-trails.js, art-badges.js, art-popup.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, popup.js, popup-attacks.js, input.js, moments.js, shows.js, match-intro.js, sift-show.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, star-map.js, trails.js, trail-map.js, campaign.js, progress.js, end-screen.js, boot.js.
-- 43 tools in `tools/` (the README's file table lists them).
+- 45 tools in `tools/` ("Every file" in `docs/code-map.md` lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)
@@ -67,11 +68,13 @@ Cairn                 35.5%
 - **balance**: Measuring how fair Shardfall is: deck win rates, first-player advantage and game length from many computer-vs-computer games, before and after a rule, card or deck change.
 - **browser-check**: Opening Shardfall in a real (Playwright) browser at desktop and phone size to check a change on screen: page errors, screenshots, driving a match, measuring animations or speed.
 - **bug-report**: What to do with a Shardfall bug report (the text from the game's "Something went wrong" window, or a description from the owner): replay the match, find the cause, fix it, and add a test so it can't come back.
+- **card-budget**: What stats and abilities a Shardfall card should get for its cost, judged from the cards already in the game.
 - **card-change**: Changing or adding a Shardfall card, skill, deck or game rule that the owner has decided on (cost, stats, ability text, effect, tribe/class/fracture, deck list, numbers in game_rules.csv).
 - **ci-check**: Reading GitHub's results for a Shardfall pull request properly: not just the green or red mark, but the logs of every check (rules tests, balance, screen tests, accessibility, picture comparison, speed budget, status page), what each warning means, and when it is safe to merge.
-- **code-map**: Keeping Shardfall's code maps current: docs/code-map.md (the written map) and the "Shardfall File Map" and "Shardfall Turn Flow" pages on claude.ai.
+- **code-map**: Keeping Shardfall's code maps current: docs/code-map.md (the written map, with a line for every file) and the "Shardfall Turn Flow" page on claude.ai.
 - **ideas-menu**: Answering Shardfall "what's next / what can be improved / look at other games for ideas" questions: the format the owner likes, the games to draw from, and the list of ideas already turned down or on hold so they aren't offered again.
 - **move-words**: Moving one Shardfall screen's words (buttons, titles, messages, hints) out of the code into the editable word table data/ui_text.csv, with T("id"), so the owner can reword them; proven by the picture comparison showing no change.
+- **new-mechanic**: Adding a brand-new kind of card, skill or rule to Shardfall (Plot and Flinder's burning are the first in line), or judging how big a job one would be: what the words can already do, every part of the game it touches, hidden cards, teaching the computer, the tutorial, the guide and tests.
 - **playtest-log**: Writing down what happened when a person played Shardfall (the owner, a friend or family member) in docs/playtests.md, with what happened kept apart from what they thought, and turning it into a short list of things to try.
 - **pr-cycle**: Shardfall's GitHub routine: push every commit to the work branch, decide when a group of changes is ready for a pull request, open it, merge it once GitHub's tests pass, then restart the branch and back up.
 - **sheet-sync**: Bringing cards, decks, fractures and skills from the owner's Google Sheet "Shardfall – card and deck builder" into the game's data files, and writing game changes back to the sheet.
@@ -83,7 +86,9 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 
 ## Documents (`docs/`)
 - `docs/code-map.md`
+- `docs/decks.md`
 - `docs/done.md`
+- `docs/dropped-ideas.md`
 - `docs/how-it-was-built.md`
 - `docs/lesson-cards.md`
 - `docs/line-art.md`
@@ -92,6 +97,7 @@ General game-making skills, not Shardfall's own: audio-design, card-game, create
 - `docs/play-numbers.md`
 - `docs/playtests.md`
 - `docs/real-phones.md`
+- `docs/start-here.md`
 - `docs/status.md`
 - `docs/todo.md`
 - `docs/world.md`

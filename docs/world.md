@@ -1,7 +1,14 @@
 # The world of Shardfall
 
-Notes on the story, tone and characters, to keep the game consistent as it grows.
+> **Spoilers.** This page tells the hidden story. Play the campaign first if you'd rather find it yourself.
+
+Notes on the story, tone and characters, to keep the game consistent as it grows. **This is the master copy of the story.**
+The "Shardfall story outline" page on claude.ai is an easier read of the same story; if they disagree, this page is right.
 Edit this file whenever the story changes. Open questions are listed at the end.
+
+**New secrets don't go here** (owner, 31 Dec 2026), because this page is public. The ending, hidden causes and what a new champion
+hides go in the private Google Doc "Shardfall – story secrets (PRIVATE)" (steps: `story-writing` skill). Secrets already on this
+page stay.
 
 ## The Shardfall
 
@@ -73,7 +80,7 @@ Every card has three kinds of label, so cards can work together in more than one
 - Big bonuses stay tied to a fracture (Jungle, Simpledom, Primeval Forest, Arboreal
   Intelligence); small ones can reach a tribe or class.
 - The labels are in `data/cards.csv` (Tribes, Fracture, Classes) and shown on the card with
-  placeholder symbols, until the art is made. The owner reviews them in the card sheet.
+  drawn badges. The owner reviews them in the card sheet.
 
 ## The champions and their worlds
 
@@ -163,6 +170,12 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
   elements, **the Prime**, refuse to accept that any others are real. The uncommon elements, **the Quintari**
   (lightning, lava and others), only recently started popping up, and they are rising up against the Prime.
   Both sides have heroes and villains.
+- **The Prime's world** (owner, 29 Dec 2026). The Prime are water, earth, fire and air, and nothing else. They wear perfect masks as a
+  sign of status; a Quintari's mask is broken. Clothes show who has power. Flinder is the strongest fire Prime and widely known as it,
+  though there are others. Each of the other three main elements will probably get a champion and a deck of its own; they are on hold.
+- **The fire giant** (owner, 31 Dec 2026; a future champion). He is a Prime, not named yet. He is jealous of Flinder's claim to be the
+  strongest fire character on Tetravane, and will do anything to take his power and authority. His ability isn't decided: about
+  fire, but not overlapping Flinder's.
 - **What made the Quintari** (owner, 28 Dec 2026): the unknown thing eating away at the worlds. **Nobody knows
   that yet.** They are here to stay: stopping it doesn't make them go away.
 - **Anlan, IP Man's wife** (owner, 28 Dec 2026). She ran a small tea house by a river: warm, quick to tease,
@@ -286,4 +299,3 @@ later), but **a deck holds only one champion card** (one kind, at most 2 copies)
 - Do rarities mean something in the story? One idea: Unknown shards are fragments from
   the moment of the break, which would explain why there is only one per deck.
 - Is there a place at the center of it all, for example the altar on the board?
-- Who makes the art.
