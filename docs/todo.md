@@ -174,6 +174,11 @@ add each new deck idea here as a `###` heading.
   - The counter is a deck that draws a lot of cards.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
+- **Tried in a scratch copy (1 Jan 2027, 600 computer matches each, give or take 4 points, today's decks; the first player won 48.7% with
+  no burning):** the passive alone barely matters (50.3%); burning every 3rd card the enemy draws is much stronger (56.0%); burning
+  every card of your own, upgrade included, helps a cheap deck a lot (Digital 78%) and ruins a slow one (Scree 30%). So his deck
+  should be mostly cheap characters.
+- **Still to decide** is listed on his tab of the Champion intake form, with the review.
 - **His world (owner, 28 Dec 2026):** a new one named **Tetravane** (TET-ruh-vane; tetra, four, and a weather
   vane), where the elements are everything, in the spirit of the movie Elemental or Avatar: The Last Airbender
   (not a copy of either). Tetravane is the whole world; the crowded city where element folk barely get along is
