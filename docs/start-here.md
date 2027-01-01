@@ -33,6 +33,8 @@ Each kind of information has one home. If two places disagree, the home is right
 | The rules, for players | [`guide.html`](../guide.html) |
 | Cards, decks, champion abilities and rule numbers | The tables in [`data/`](../data/README.md). The card and deck builder sheet is where new ones are designed, and it is kept matching |
 | How each deck plays | [decks.md](decks.md) |
+| What stats a card should get for its cost | Run `node tools/card-budget.js`, or ask Claude. How to read it: the `card-budget` skill |
+| Each world's colour and symbol | `data/factions.csv`. The colours drawings use are `ART_COLORS`, explained in [line-art.md](line-art.md) |
 | Win rates | [status.md](status.md), "Balance" |
 | The story, champions' personalities and clues | [world.md](world.md). New secrets are in a private Google Doc, "Shardfall – story secrets"; ask the owner |
 | How the game looks, and why | [look.md](look.md) |
@@ -57,6 +59,7 @@ The folder is "Shardfall _ CardGame". It is private, so ask the owner to share w
 | What | For |
 |---|---|
 | Shardfall – card and deck builder | Designing cards and decks |
+| Shardfall – Champion intake form | New champion ideas, from a first thought to Daniel's Approved, Later or No |
 | Shardfall – Inspiration log | The idea inbox. A built idea gets a note, and its real version is then in the game files |
 | Art, with the Art log | Painted art, one folder for each world |
 | Research | Studies of other card games |
