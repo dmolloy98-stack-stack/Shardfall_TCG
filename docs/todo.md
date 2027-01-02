@@ -181,7 +181,7 @@ add each new deck idea here as a `###` heading.
   - Turning a card to ash adds 2 to the burn count, on top of the 1 from its first burn. So one card can give 3 of the 10.
 - **His mask (owner, 1 Jan 2027):** he wears a perfect mask with a straight face (no smile, no frown). When his player falls below
   half health, it is gone for the rest of the match, even if they heal, and his real face has angry eyes and a cunning,
-  sly, evil grin. Two drafts are on the "Flinder and detective sketches" canvas: C, fangs, and D, clenched teeth (not picked yet). The mouth
+  sly, evil grin. He picked C, fangs, on the "Flinder and detective sketches" canvas. The mouth
   is cut into his face and lit from inside, because a plain smirk wasn't evil enough and a toothy grin looked pasted on (owner).
 - **His tribe (owner, 1 Jan 2027):** Prime, a new tribe. Each Prime also has its element as a second tribe, so Flinder is Prime and Fire.
   The others are Water, Earth and Air.
