@@ -183,6 +183,7 @@ add each new deck idea here as a `###` heading.
   sly, evil grin. He picked C, fangs, on the "Flinder and detective sketches" canvas. The mouth
   is cut into his face and lit from inside, because a plain smirk wasn't evil enough and a toothy grin looked pasted on (owner).
 - **His ability's name (owner, 2 Jan 2027):** Sleight of Flame.
+- **Starting health (owner, 2 Jan 2027):** 25, to adjust once he can be played.
 - **His tribe (owner, 1 Jan 2027):** Prime, a new tribe. Each Prime also has its element as a second tribe, so Flinder is Prime and Fire.
   The others are Water, Earth and Air.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them

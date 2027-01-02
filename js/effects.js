@@ -183,7 +183,7 @@ function parseNumber(text, where) {
 // "convert": infection, the Undead world's ability (the core rules don't name a tribe).
 // An infected character gains the Zombie tribe on top of the tribes it had, so cards that care
 // about Zombies reach it. It keeps its own fracture (the owner's choice: it doesn't join the
-// Undead world) and its class.
+// Undead world).
 function makeZombie(t) {
   if (!(t.tribes || []).includes("Zombie")) t.tribes = [...(t.tribes || []), "Zombie"];
 }

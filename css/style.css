@@ -1869,7 +1869,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .champ-say { animation-name: champSayStill; } @keyframes champSayStill { 0%, 85% { opacity: 1; } 100% { opacity: 0; } } }
 
-/* Tribes (round badges) and classes (square badges) at the foot of the art (js/art-badges.js). */
+/* Tribes (round badges) at the foot of the art (js/art-badges.js). */
 .card .tags { position: absolute; left: 0.75em; right: 0.95em; top: 7.75em; display: flex; pointer-events: none; }
 .card .tags span { display: flex; gap: 0.15em; }
 .inked { stroke-linecap: round; stroke-linejoin: round; }

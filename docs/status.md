@@ -5,11 +5,11 @@ Read this first in a new session; then CLAUDE.md, and the files it points to as 
 New to the project? `docs/start-here.md` says where everything lives.
 
 ## Version
-Update 137: **Update 137** (2027-01-02): Cards no longer have a Class (Warrior, Mage, Student and so on), so there is one less label to learn. Sensei gives all your Martial Artists +1 to all stats, himself included. 5th Degree Master gives all your Martial Artists Parry. Dojo and Fight Choreographer now help Martial Artists, so Master Rat and his Turtles no longer get their bonuses.
+Update 138: **Update 138** (2027-01-02): The pictures in How to play are new: the last of the old Class badges are gone, and starting health matches the game.
+
+**Update 137** (2027-01-02): Cards no longer have a Class (Warrior, Mage, Student and so on), so there is one less label to learn. Sensei gives all your Martial Artists +1 to all stats, himself included. 5th Degree Master gives all your Martial Artists Parry. Dojo and Fight Choreographer now help Martial Artists, so Master Rat and his Turtles no longer get their bonuses.
 
 **Update 136** (2027-01-02): On a small phone held sideways, the Welcome window now keeps Start the tutorial, Read How to play and Skip in view at the bottom, so Skip is no longer off the screen.
-
-**Update 133** (2027-01-01): On a small phone held sideways, the Save code and Deck code windows now keep their last button (Back to Settings, Cancel) in view at the bottom, so you no longer scroll down to leave them.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -58,12 +58,13 @@ Cairn                 36.5%
 
 ## Code
 - 66 game scripts, loaded in this order: saves.js, engine.js, rules-combat.js, rules-turns.js, rules-play.js, rules-champions.js, rules-events.js, rules-shard.js, rules-infest.js, effects.js, ai.js, dom.js, tutorial.js, tutorial-steps.js, help.js, guide.js, decks.js, fx.js, previews.js, motion.js, intro.js, art-kit.js, art-unbound.js, art-simple.js, art-wild.js, art-undead.js, art-mortal.js, art-cyber.js, art-scree.js, art-champions.js, art-boards.js, art-skins.js, art-pieces.js, art-intro.js, art-figures.js, art-menu.js, art-worlds.js, art-trails.js, art-badges.js, art-popup.js, cards.js, layout.js, ui.js, board.js, board-marks.js, battle.js, popup.js, popup-attacks.js, input.js, moments.js, shows.js, match-intro.js, sift-show.js, table-effects.js, suspense.js, panels.js, menu.js, storm.js, champions.js, star-map.js, trails.js, trail-map.js, campaign.js, progress.js, end-screen.js, boot.js.
-- 45 tools in `tools/` ("Every file" in `docs/code-map.md` lists them).
+- 46 tools in `tools/` ("Every file" in `docs/code-map.md` lists them).
 - Map: `docs/code-map.md` (where things are); why: `docs/how-it-was-built.md`.
 
 ## Skills (`.claude/skills/`)
 - **ability-words**: Turning a one-off card ability (a "script" in js/effects.js) into general words of the card ability language, or adding a new ability word, without changing how any card plays: the design rules, the side-by-side "same play" check, and updating data/README.md and the card sheet.
 - **add-feature**: The building rules for adding or changing anything in Shardfall's code: a new screen, panel, setting, effect, animation or rule.
+- **add-or-remove**: Making sure something is added, renamed or removed everywhere in Shardfall, not just where it was noticed: a label on the cards, a skill, a rule, a word players read, a screen or a card.
 - **backup**: Shardfall's Google Drive backup, done once per merged pull request: one change-history doc entry, one patch file in a new Versions folder, a full snapshot once a month, and the rebuilt claude.ai playable page.
 - **balance**: Measuring how fair Shardfall is: deck win rates, first-player advantage and game length from many computer-vs-computer games, before and after a rule, card or deck change.
 - **browser-check**: Opening Shardfall in a real (Playwright) browser at desktop and phone size to check a change on screen: page errors, screenshots, driving a match, measuring animations or speed.

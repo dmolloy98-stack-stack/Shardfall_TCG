@@ -153,7 +153,7 @@ the steps out again:
   `code-map` (the written map and the claude.ai map pages), `worlds-and-tribes`
   (renaming or adding a world, tribe or champion), `tool-check` ("is this useful?")
 - `card-budget` (what stats a card should get for its cost), `new-mechanic` (a brand-new kind of card or rule,
-  and how big a job it would be)
+  and how big a job it would be), `add-or-remove` (is something added, renamed or removed everywhere?)
 
 Project agents in `.claude/agents/`: `architect-review` (read-only code health check before a
 pull request that changes the shape of the code; when to use it is in `pr-cycle`) and
