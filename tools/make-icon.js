@@ -17,14 +17,14 @@ const svg = vm.runInNewContext(code.replace(/^const (DOOR_ART|STOP_ART|TROPHY_AR
     await page.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
     await page.screenshot({ path: path.join(out, `icon-${size}.png`) });
   }
-  // the shared-link picture: every champion in its winning pose, in front of the game's own title
+  // the shared-link picture: the first six champions (owner, 2 Jan 2027) in their winning poses, in front of the game's own title
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 } });
   await require('./serve')(ctx);
   const game = await ctx.newPage();
   await game.goto('http://game.local/index.html#menu');
   await game.waitForFunction(() => typeof figureHTML === 'function' && DATA?.cardsById);
   await game.evaluate(async () => {
-    const who = [['soul_shepard', 40, 300, 62], ['the_man_ape', 236, 350, 26], ['the_simplistic', 452, 372, 8], ['ip_man', 690, 340, 26], ['boss_level', 872, 330, 40]];
+    const who = [['soul_shepard', 14, 272, 60], ['the_man_ape', 190, 318, 26], ['the_simplistic', 398, 350, 8], ['ip_man', 614, 308, 26], ['boss_level', 776, 300, 40], ['cairn', 944, 304, 22]];
     const sky = drawArt(`# #2b2f86\n${artBurst(600, 330, 15, '#3a3fa3', 900)}\nf #6f5bd0 o 600 330 250\nf #9a80ee o 600 330 205\nf #1b2454 M0 452Q300 400 600 436T1200 440V630H0Z\nf #141a45 M0 530Q300 490 620 520T1200 510V630H0Z`, 1200, 630);
     const line = document.querySelector('.menu-title p').textContent.trim();   // the menu's own tagline
     document.body.innerHTML = `<div class="share"><div class="sky">${sky}</div>${who.map(([id, x, w, up]) => `<div style="position:absolute;left:${x}px;bottom:${up}px;width:${w * 0.86}px;height:${w * 1.02}px">${figureHTML(id, 'win')}</div>`).join('')}<h1>Shardfall</h1><p>${line}</p></div>`;

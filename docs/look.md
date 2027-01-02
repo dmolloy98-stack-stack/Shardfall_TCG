@@ -91,7 +91,7 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   skip"; in the campaign the enemy's ribbon says which match it is.
 - 23 Dec 2026: **The champion takes part in the big moments** (owner's go-ahead from a list Claude made). It
   jumps in when it levels up, and holds up a piece of the shard when its player claims it. The computer's
-  aiming arrow is inked, the home shards have pictures, and a shared link shows all five champions. The windows
+  aiming arrow is inked, the home shards have pictures, and a shared link shows the first six champions (Cairn joined on 2 Jan 2027, owner). The windows
   that explain something have pictures too, and the owner's dashboard page has the game's look.
 - 23 Dec 2026: **Everything gets the line-art style, to keep the game consistent** (owner). The win and lose
   screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
