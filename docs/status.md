@@ -28,26 +28,26 @@ Nothing: no round is open in docs/todo.md.
 
 ## Balance
 <!-- winrates -->
-Measured 2026-12-28 with `node tools/winrates.js 20` (20 games per pairing):
+Measured 2027-01-02 with `node tools/winrates.js 20` (20 games per pairing):
 
 ```
-scree_starter         52.0%  (104/200)
-simple_starter        51.5%  (103/200)
-fighter_starter       51.5%  (103/200)
-digital_starter       50.5%  (101/200)
-zombie_starter        48.0%  (96/200)
-monkey_starter        46.5%  (93/200)
-First player wins: 48.7%
-Average game: 12.6 turns (both players' turns counted)
-Comebacks: 30.8% of winners were once 8 or more health behind
-Ahead on health halfway through: wins 54.5%
+fighter_starter       53.0%  (106/200)
+digital_starter       52.0%  (104/200)
+scree_starter         51.5%  (103/200)
+simple_starter        51.0%  (102/200)
+zombie_starter        46.5%  (93/200)
+monkey_starter        46.0%  (92/200)
+First player wins: 47.8%
+Average game: 12.5 turns (both players' turns counted)
+Comebacks: 30.5% of winners were once 8 or more health behind
+Ahead on health halfway through: wins 55.4%
 Matches where the champion's card is played (goal 20-60%):
-The Simplistic        32.5%
+The Simplistic        32.0%
 The Man Ape           31.0%
-Soul Shepard          61.5%  above the goal
-IP Man                31.5%
-Boss Level            36.5%
-Cairn                 35.5%
+Soul Shepard          61.0%  above the goal
+IP Man                28.5%
+Boss Level            35.5%
+Cairn                 36.5%
 ```
 <!-- /winrates -->
 

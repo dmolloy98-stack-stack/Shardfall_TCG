@@ -10,6 +10,9 @@ they are. (What changed for players is `data/whats_new.csv`; why the code is bui
 The owner asked what else defines a card besides tribes and classes, then decided to drop Class: one less thing to learn, and only four cards
 used it. **Sensei and 5th Degree Master help all Martial Artists** now, and Dojo and Fight Choreographer say "Martial Artist" instead of
 "Fighter". Master Rat and his Turtles lose those bonuses. The old list is in `docs/dropped-ideas.md`.
+In 3,000 fresh computer matches each way (1,000 for each deck, give or take 3 points), Fighter went from 46.9% to 49.9% and every deck
+stayed within 42% to 56%. IP Man's card is played a little less, 24% of matches (29% before).
+Claude's own choice, for the owner to overrule: Sensei's +1 counts for himself too, because he is a Martial Artist.
 
 ## The Champion intake form (1 Jan), built
 
