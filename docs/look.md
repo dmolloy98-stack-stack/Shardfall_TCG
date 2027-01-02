@@ -66,7 +66,7 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   little character. References for the two sides: the two halves of the city in *Arcane*, and the Capitol and districts in the
   Hunger Games, never copies. Rough sketches are on the "Flinder and detective sketches" canvas in Claude.
 - 28 Dec 2026: **Two future champions have a look** (owner's picks, one of three sketches each; neither is in
-  the game yet). **Flinder**, for the fire deck, is a burnt matchstick gentleman: flame hair, a cracked
+  the game yet). **Flinder**, for the fire deck, is a burnt matchstick gentleman (since 1 Jan 2027 he also wears a mask until his player is below half health; `docs/todo.md`, "A fire deck"): flame hair, a cracked
   charcoal face, a smoldering coat, and a burning shard in his hand. He is sly and villain-like, no longer a giant; a separate fire giant
   champion comes later. **Inspector Tock**, for the mystery deck, is a gunslinger in dark blue and black whose
   blank white mask has one glowing keyhole; the only key hangs on his watch chain beside a stopped pocket
