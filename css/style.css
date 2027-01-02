@@ -930,6 +930,7 @@ button, .btn { touch-action: manipulation; }
 .welcome { display: grid; gap: 12px; max-width: 46ch; }
 .welcome p { margin: 0; }
 .welcome .link-btn { justify-self: start; }
+.welcome-end { display: grid; gap: 12px; }
 
 /* ------------------------------------------------------------------- guide
    Shared by guide.html and the How to play screen in the game. */
@@ -1767,6 +1768,7 @@ html.intro-on .menu-inner { visibility: hidden; }
 @media (max-width: 640px) { .pic-window { grid-template-columns: 1fr; gap: 14px; } .pic-window .stop-pic { width: 170px; } }
 @media (max-height: 520px) and (orientation: landscape) { .pic-window { grid-template-columns: minmax(0, 46vh) minmax(0, 1fr); gap: 18px; } .modal-box:has(.pic-window) { padding: 16px 20px; }
   .pic-window :is(p, ul) { margin: 7px 0; line-height: 1.35; } .pic-window .welcome p { margin: 0; }
+  .pic-window .welcome-end { position: sticky; bottom: -17px; padding: 10px 0 16px; background: linear-gradient(transparent, #161a42 8px); gap: 4px; } .pic-window .welcome-end .detail-actions { position: static; padding: 0; margin: 0 !important; }
   .pic-window .detail-actions:last-child { margin-top: 4px !important; position: sticky; bottom: -17px; padding: 6px 0 16px; background: #161a42; } }   /* Close is always in sight */
 @media (prefers-reduced-motion: reduce) { .card.lv3 { animation: none; } }
 

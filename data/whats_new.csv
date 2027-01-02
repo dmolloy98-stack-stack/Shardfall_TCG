@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+136,2027-01-02,"On a small phone held sideways, the Welcome window now keeps Start the tutorial, Read How to play and Skip in view at the bottom, so Skip is no longer off the screen."
 133,2027-01-01,"On a small phone held sideways, the Save code and Deck code windows now keep their last button (Back to Settings, Cancel) in view at the bottom, so you no longer scroll down to leave them."
 131,2026-12-31,"On a small phone held sideways, the Trophies, What's new and Settings windows now keep their Close or Done button in view at the bottom, so you no longer scroll through the whole list to find it."
 130,2026-12-30,"The Simple world has a trail to walk: six stops, a path that splits, and a secret to find.|Short fights against villagers on the way to The Simplistic.|Meet the Simple Wanderer, who wants to know what is past the hill.|Win a card back on the trail, and pick your card back in Settings."
