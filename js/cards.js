@@ -125,14 +125,13 @@ function cardFrame(rarity) {
 const groupLabel = group => (group === "N/A" ? T("fracture_none") : DATA.factions[group]?.name || group);
 const fractureLabel = c => groupsOf(c).map(groupLabel).join(" + ");
 
-// Tribes (what a character is) sit in round badges and classes (what it does) in square ones, each with
-// its picture from js/art-badges.js. A name with no picture shows its first letter.
-function tagBadge(kind, name) {
+// Tribes (what a character is) sit in round badges, each with its picture from js/art-badges.js. A name with no picture shows its first letter.
+function tagBadge(name) {
   const g = badgeArt(TAG_ART, name) || `<text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#17142b">${esc(name[0] || "?")}</text>`;
-  return `<svg class="tag ${kind} inked" viewBox="0 0 24 24" role="img" aria-label="${kind}: ${esc(name)}"><title>${esc(name)}</title>${g}</svg>`;
+  return `<svg class="tag tribe inked" viewBox="0 0 24 24" role="img" aria-label="tribe: ${esc(name)}"><title>${esc(name)}</title>${g}</svg>`;
 }
-const tagsHTML = c => (c.type === "Character" && (c.tribes?.length || c.classes?.length))
-  ? `<div class="tags"><span>${(c.tribes || []).map(t => tagBadge("tribe", t)).join("")}</span><span>${(c.classes || []).map(k => tagBadge("class", k)).join("")}</span></div>` : "";
+const tagsHTML = c => (c.type === "Character" && c.tribes?.length)
+  ? `<div class="tags"><span>${c.tribes.map(tagBadge).join("")}</span></div>` : "";
 
 // One line for every name. The name's width (in ems of the name's own font) goes on the card as
 // --nw, and the style sheet shrinks a name wider than its box (never below half size); the box

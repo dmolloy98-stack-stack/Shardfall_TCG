@@ -307,8 +307,7 @@ function anatomyHTML(c) {
     { side: "L", y: 12.4, px: 0.7, py: 12.15, t: "⚔ Attack", d: "Damage it deals" },
     { side: "R", y: 0.6, px: 9.3, py: 0.85, t: "Mana cost", d: "What it costs to play" },
     { side: "R", y: 3.6, px: 9.3, py: 5, t: "Rarity", d: "The edge color and the gem" },
-    { side: "R", y: 6.6, px: 7.9, py: 9.4, t: "Class", d: "What it does (square symbol)" },
-    { side: "R", y: 9.6, px: 8.75, py: 11.75, t: "♥ Health", d: "Damage it can take" },
+    { side: "R", y: 8.4, px: 8.75, py: 11.75, t: "♥ Health", d: "Damage it can take" },
   ];
   const lines = parts.map(p => {
     const x = X0 + p.px * K, y = Y0 + p.py * K;

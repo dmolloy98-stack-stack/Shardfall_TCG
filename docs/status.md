@@ -5,11 +5,11 @@ Read this first in a new session; then CLAUDE.md, and the files it points to as 
 New to the project? `docs/start-here.md` says where everything lives.
 
 ## Version
-Update 136: **Update 136** (2027-01-02): On a small phone held sideways, the Welcome window now keeps Start the tutorial, Read How to play and Skip in view at the bottom, so Skip is no longer off the screen.
+Update 137: **Update 137** (2027-01-02): Cards no longer have a Class (Warrior, Mage, Student and so on), so there is one less label to learn. Sensei gives all your Martial Artists +1 to all stats, himself included. 5th Degree Master gives all your Martial Artists Parry. Dojo and Fight Choreographer now help Martial Artists, so Master Rat and his Turtles no longer get their bonuses.
+
+**Update 136** (2027-01-02): On a small phone held sideways, the Welcome window now keeps Start the tutorial, Read How to play and Skip in view at the bottom, so Skip is no longer off the screen.
 
 **Update 133** (2027-01-01): On a small phone held sideways, the Save code and Deck code windows now keep their last button (Back to Settings, Cancel) in view at the bottom, so you no longer scroll down to leave them.
-
-**Update 131** (2026-12-31): On a small phone held sideways, the Trophies, What's new and Settings windows now keep their Close or Done button in view at the bottom, so you no longer scroll through the whole list to find it.
 
 ## Waiting on the owner
 - **Real phone testing** (round two, step 9). The owner applies for BrowserStack's free open-source account (steps in `docs/real-phones.md`), then does the 15-minute phone checklist there before big releases. Once the account exists, Claude can add automatic runs.
@@ -53,7 +53,7 @@ Cairn                 35.5%
 
 ## Safety nets
 - `node tools/test-all.js` must end EVERYTHING PASSED. It runs: art, cards, champions, combat, data, events, infest, kinds, linked, protected, replay, saves, shard, start, trails, words, every Effect explained, and the automatic games.
-- Play fingerprints: computer games (ai 2) **233187540**, random games (rand 300) **-572446567**. They change only when play is meant to change (`node tools/update-expected.js --write`).
+- Play fingerprints: computer games (ai 2) **1924214707**, random games (rand 300) **-137504149**. They change only when play is meant to change (`node tools/update-expected.js --write`).
 - On every pull request GitHub also runs the balance check, screen tests, picture comparison, speed budget and accessibility check (`ci-check` skill to read them).
 
 ## Code
@@ -69,7 +69,7 @@ Cairn                 35.5%
 - **browser-check**: Opening Shardfall in a real (Playwright) browser at desktop and phone size to check a change on screen: page errors, screenshots, driving a match, measuring animations or speed.
 - **bug-report**: What to do with a Shardfall bug report (the text from the game's "Something went wrong" window, or a description from the owner): replay the match, find the cause, fix it, and add a test so it can't come back.
 - **card-budget**: What stats and abilities a Shardfall card should get for its cost, judged from the cards already in the game.
-- **card-change**: Changing or adding a Shardfall card, skill, deck or game rule that the owner has decided on (cost, stats, ability text, effect, tribe/class/fracture, deck list, numbers in game_rules.csv).
+- **card-change**: Changing or adding a Shardfall card, skill, deck or game rule that the owner has decided on (cost, stats, ability text, effect, tribe/fracture, deck list, numbers in game_rules.csv).
 - **ci-check**: Reading GitHub's results for a Shardfall pull request properly: not just the green or red mark, but the logs of every check (rules tests, balance, screen tests, accessibility, picture comparison, speed budget, status page, documents), what each warning means, and when it is safe to merge.
 - **code-map**: Keeping Shardfall's code maps current: docs/code-map.md (the written map, with a line for every file) and the "Shardfall Turn Flow" page on claude.ai.
 - **ideas-menu**: Answering Shardfall "what's next / what can be improved / look at other games for ideas" questions: the format the owner likes, the games to draw from, and the list of ideas already turned down or on hold so they aren't offered again.
@@ -80,7 +80,7 @@ Cairn                 35.5%
 - **sheet-sync**: Bringing cards, decks, fractures and skills from the owner's Google Sheet "Shardfall – card and deck builder" into the game's data files, and writing game changes back to the sheet.
 - **story-writing**: Writing Shardfall's story text: champion lines and reactions, campaign scenes, card stories (flavor text), the intro, and hidden clues about the Shardfall, with a critique and a first-time reader's check of each draft.
 - **tool-check**: Judging whether an outside website, library, GitHub project, AI agent or skill the owner found would help Shardfall (for example animation libraries, code-mapping tools, art generators).
-- **worlds-and-tribes**: Renaming or adding a Shardfall fracture (world), tribe, class or champion: every place a name lives (data, rules, computer play style, card entrances and deaths, board colours, symbols, menus, campaign, tests, guide, docs, story bible, card sheet) and the owner's design rules for them.
+- **worlds-and-tribes**: Renaming or adding a Shardfall fracture (world), tribe or champion: every place a name lives (data, rules, computer play style, card entrances and deaths, board colours, symbols, menus, campaign, tests, guide, docs, story bible, card sheet) and the owner's design rules for them.
 
 General game-making skills, not Shardfall's own: audio-design, card-game, create-game-assets, game-ai, game-feel, game-ui-ux, performance-optimization.
 

@@ -1,5 +1,5 @@
-// The small badges on a card, in the same line art: what a character is (tribes, round), what it does
-// (classes, square) and the emblem of the world it is from. 24 x 24 each, drawn with few, big shapes:
+// The small badges on a card, in the same line art: what a character is (tribes, round)
+// and the emblem of the world it is from. 24 x 24 each, drawn with few, big shapes:
 // on a table card they are about 14 pixels wide. The recipe language is in js/art-kit.js; the badges are
 // put together in js/cards.js (tagBadge, medal). A name with no picture shows its first letter.
 const TAG_ART = {
@@ -65,37 +65,6 @@ f s1 M17 22V12L20.5 9V22Z
 l1 M8.5 2.5L13.5 14M15.5 2.5L10.5 14
 s k M2 14H22V18H2Z
 s.6 k M10 14H14V22L12 19.5L10 22Z`,
-  // classes
-  Warrior: `s s1 M12 1L15 5V14.5H9V5Z
-f s2 M12 2.5L14 5.5V14H12Z
-s y2 M4.5 14H19.5V17.5H4.5Z
-s d2 M10.3 17.5H13.7V21H10.3Z
-s y2 o 12 21.3 1.8 1.5`,
-  Mage: `s v2 M12 1.5Q15 8 19 16.5H5Q9 8 12 1.5Z
-s v1 M1.5 18.5Q5 15 12 15Q19 15 22.5 18.5Q18 22 12 22Q6 22 1.5 18.5Z
-s.7 y2 M12 7L13.2 9.8L16 11L13.2 12.2L12 15L10.8 12.2L8 11L10.8 9.8Z`,
-  Scout: `{ ~12,12,-38
-s y2 M-11 -3.5H-5V3.5H-11Z
-s d2 M-5 -4.5H3V4.5H-5Z
-s y2 M3 -6H9.5V6H3Z
-s.8 b1 o 9.5 0 2 6
-}`,
-  Guardian: `s r2 M12 1.8L21 4.5V11.5Q20.5 19 12 22.5Q3.5 19 3 11.5V4.5Z
-f r1 M12 4.2L5 6.3V11.5Q5 13 5.5 14L12 12Z
-s.8 y2 M10.2 5.5H13.8V10H18V13.5H13.8V19H10.2V13.5H6V10H10.2Z`,
-  Worker: `s s2 M15.5 2Q10.5 3 10.8 8.5L2.5 16.8Q1.5 20.5 4 21.5Q6.5 22.5 7.5 21.2L15.5 13.2Q21.5 13.5 22 8L18 11L13.5 10L13 6Z
-f s1 M11.5 9.5L4 17L5 18L12.5 10.5Z`,
-  Student: `s b3 M1.5 5H22.5V20.5H1.5Z
-s w M12 6.5Q8 3 3 4.5V18Q8 16.5 12 19.5Q16 16.5 21 18V4.5Q16 3 12 6.5Z
-l.9 M12 6.5V19.5
-l.6 M5.5 8.5L9.5 9M5.5 12L9.5 12.5M14.5 9L18.5 8.5M14.5 12.5L18.5 12`,
-  Master: `s y2 M3 19.5L1.5 5.5L7.5 11L12 2.5L16.5 11L22.5 5.5L21 19.5Z
-f y1 M4.5 17L3.5 9.5L8 13.5Z
-s.8 r2 o 12 15 1.9 2.2`,
-  Fighter: `s r2 M4 10Q4 2.5 11 2.5Q20 2.5 20.5 9.5Q20.8 14 18 16.5V18H7V15.5Q4 14 4 10Z
-f r1 M6.5 9.5Q6.5 5 11 5Q8.5 7.5 9 11Z
-l.9 M10 13.5Q13.5 14.5 14.5 10.5
-s w M6.5 17.5H18.5V22H6.5Z`,
 };
 // The worlds' emblems, by the SymbolKey a world has in data/factions.csv ("none": cards from no world).
 // They sit on a round medallion of the world's colour.

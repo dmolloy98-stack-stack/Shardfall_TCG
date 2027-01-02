@@ -44,12 +44,12 @@ page stay.
   whole again, so the shards stop falling.
 - The story is told from a distance (no "you" in narration), for now.
 
-## Fractures, tribes and classes
+## Fractures and tribes
 
-Every card has three kinds of label, so cards can work together in more than one way.
+Every card has a fracture, and every character has a tribe too, so cards can work together in more than one way.
 
 - **Fracture** is where a card is from: the shattered world it came out of. **A fracture is broad,
-  a whole world where many tribes and classes live**; tribes and classes are what tell cards apart.
+  a whole world where many tribes live**; tribes are what tell cards apart.
   Today's five are **Simple** (the quiet village world), **Wild** (beasts, and a whole world of
   jungle, desert, swamps, ocean and many other lands; owner, 28 Dec 2026), **Undead**
   (anything that should be dead but is living), **Mortal** (people who train past human limits)
@@ -72,14 +72,15 @@ Every card has three kinds of label, so cards can work together in more than one
   world, so a future Skeleton deck and the Zombie deck help each other. Cards that say **Zombie**
   (Sneaky Skinbag, They Just Keep Coming) mean the Zombie tribe only, and cards that say
   **Monkey** mean the Monkey tribe only.
-- **Class** is what a character does: Warrior, Mage, Scout, Guardian, Worker, Student, Master
-  or Fighter. A character can have two. The Mortal world's martial artists are also the Fighter
-  class, so "Fighter" cards (Dojo, Fight Choreographer) reach them by class.
-- Only characters have tribes and classes. Spells, equipment and areas may care about them
-  ("your Students", "Humans") but don't have their own.
+- Cards that say **Martial Artist** (Sensei, 5th Degree Master, Fight Choreographer, Dojo) mean that tribe. Sensei and the
+  5th Degree Master help all of them (owner, 2 Jan 2027).
+- **There are no classes any more** (owner, 2 Jan 2027). Warrior, Mage, Student and the rest said what a character does; the list
+  is in `docs/dropped-ideas.md`.
+- Only characters have tribes. Spells, equipment and areas may care about them
+  ("your Martial Artists", "Humans") but don't have their own.
 - Big bonuses stay tied to a fracture (Jungle, Simpledom, Primeval Forest, Arboreal
-  Intelligence); small ones can reach a tribe or class.
-- The labels are in `data/cards.csv` (Tribes, Fracture, Classes) and shown on the card with
+  Intelligence); small ones can reach a tribe.
+- The labels are in `data/cards.csv` (Tribes, Fracture) and shown on the card with
   drawn badges. The owner reviews them in the card sheet.
 
 ## The champions and their worlds

@@ -65,7 +65,7 @@ builds it, tests it, and explains it.
 ## Before saying something works
 
 - `node tools/test-all.js` must end with `EVERYTHING PASSED` (GitHub runs it too). The play
-  fingerprint (currently 233187540 for `ai 2`, in `EXPECTED` in `tools/test-all.js`) changes only
+  fingerprint (currently 1924214707 for `ai 2`, in `EXPECTED` in `tools/test-all.js`) changes only
   when play is meant to change; then run `node tools/update-expected.js --write` (it updates both
   fingerprints, this line and the recorded matches together) and say so. Which focused test covers
   what: `add-feature` skill.
@@ -133,7 +133,7 @@ to bring Ready rows into the game, is in the `sheet-sync` skill. The game files 
 copy: if cards change in code, update the sheet to match.
 
 Card vocabulary: a card has a **Fracture** (where it is from; a hybrid has two), and a
-character also has **Tribes** (what it is) and **Classes** (what it does), one or two of each.
+character also has one or two **Tribes** (what it is). Classes were removed on 2 Jan 2027.
 The owner chose these names, so use them in anything players see. In code the fracture is
 still `group`/`groups` and the data file is `factions.csv`. See `docs/world.md`.
 

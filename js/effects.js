@@ -93,8 +93,8 @@ function parseSelector(text, where) {
   if (!SELECTOR_BASES.includes(base)) throw new Error(`${where}: "${text}" is not someone an action can affect. Use one of: ${SELECTOR_BASES.join(", ")}.`);
   return { base, filters, fns: filters.map(f => selectorFilter(f, where)).filter(Boolean), strongest: filters.includes("strongest") };
 }
-const ALL_TRIBES = new Set(), ALL_CLASSES = new Set();
-for (const card of DATA.cardList) { card.tribes.forEach(t => ALL_TRIBES.add(t)); card.classes.forEach(k => ALL_CLASSES.add(k)); }
+const ALL_TRIBES = new Set();
+for (const card of DATA.cardList) card.tribes.forEach(t => ALL_TRIBES.add(t));
 for (const f of Object.keys(TRIBE_FAMILIES)) ALL_TRIBES.add(f);   // tribe families, if game_rules.csv defines any
 function selectorFilter(f, where) {
   if (f === "other") return (c, ctx) => c !== ctx.card;
@@ -112,16 +112,15 @@ function selectorFilter(f, where) {
   if (cost) { const n = Number(cost[2]); return { "<=": c => c.manaCost <= n, ">=": c => c.manaCost >= n, "=": c => c.manaCost === n }[cost[1]]; }
   const not = f.match(/^not:(.+)$/);                                                               // not:primate: anything but that
   if (not) { const fn = selectorFilter(not[1], where); return fn ? (c, ctx) => !fn(c, ctx) : null; }
-  // Fracture, tribe or class, written plainly (allies.Undead, allies.Monkey, allies.Student) or with
-  // its kind in front (allies.class:Fighter). Use the kind if a name is ever two things; the plain
-  // word means the fracture first, then the tribe, then the class.
-  const kind = f.match(/^(fracture|tribe|class):(.+)$/);
-  if (kind) return { fracture: c => inGroup(c, kind[2]), tribe: c => hasTribe(c, kind[2]), class: c => hasClass(c, kind[2]) }[kind[1]];
+  // Fracture or tribe, written plainly (allies.Undead, allies.Monkey) or with its kind in front
+  // (allies.tribe:Monkey). Words are split at spaces, so a two-word name has a _ (allies.Martial_Artist). Use the kind if a name is ever two things; the plain word means the
+  // fracture first, then the tribe.
+  const plain = f.replace(/_/g, " "), kind = plain.match(/^(fracture|tribe):(.+)$/);
+  if (kind) return { fracture: c => inGroup(c, kind[2]), tribe: c => hasTribe(c, kind[2]) }[kind[1]];
   if (DATA.factions[f]) return c => inGroup(c, f);
-  if (ALL_TRIBES.has(f)) return c => hasTribe(c, f);
-  if (ALL_CLASSES.has(f)) return c => hasClass(c, f);
+  if (ALL_TRIBES.has(plain)) return c => hasTribe(c, plain);
   // a CardID (or a token's id); anything else is a typing mistake, which used to match nothing
-  if (where && !DATA.cardsById[f] && !TOKENS[f]) throw new Error(`${where}: "${f}" is not a fracture, tribe, class, CardID or narrowing word (data/README.md lists them).`);
+  if (where && !DATA.cardsById[f] && !TOKENS[f]) throw new Error(`${where}: "${f}" is not a fracture, tribe, CardID or narrowing word (data/README.md lists them).`);
   return c => c.id === f;
 }
 function select(sel, ctx) {
@@ -490,7 +489,7 @@ function auraBonus(c, p) {
 const GRANTABLE = new Set(Object.values(CARD_FX).flatMap(fx => [...(fx.grants || []), ...(fx.aura?.grants || []).map(g => g.skill)]));
 
 // A skill a character has without it being printed on the card: from equipment it holds
-// ("grants: Swift") or from an aura on its side ("aura: grant allies.Fighter Parry", Fighter being a class).
+// ("grants: Swift") or from an aura on its side ("aura: grant allies.Martial_Artist Parry").
 // The rules ask through skillNow() in js/engine.js.
 function grantsSkill(c, skill) {
   if ((c.equipped || []).some(e => !e.disabled && CARD_FX[e.id]?.grants?.includes(skill))) return true;

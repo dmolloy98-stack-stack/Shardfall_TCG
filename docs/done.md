@@ -5,6 +5,12 @@ stays short. Each entry keeps the owner's decisions, because they explain why th
 they are. (What changed for players is `data/whats_new.csv`; why the code is built as it is,
 `docs/how-it-was-built.md`.)
 
+## Class removed from the game (2 Jan), built
+
+The owner asked what else defines a card besides tribes and classes, then decided to drop Class: one less thing to learn, and only four cards
+used it. **Sensei and 5th Degree Master help all Martial Artists** now, and Dojo and Fight Choreographer say "Martial Artist" instead of
+"Fighter". Master Rat and his Turtles lose those bonuses. The old list is in `docs/dropped-ideas.md`.
+
 ## The Champion intake form (1 Jan), built
 
 The owner asked for a form for new champion ideas, in Google Sheets. It has ten questions anyone can answer, optional detail, a review

@@ -19,7 +19,7 @@ The game files are the master copy: if cards change in code, update the sheet to
   - Attack and Health become `Attack+Health` in Stats; ArtKey is the CardID. **Characters and
     Equipment both have Attack and Health** (equipment adds them to its holder; 0 means none);
     Spells and Areas leave them empty and get `---`.
-  - Tribes, Classes and Fracture hold names separated by ", " and become `+`-joined lists,
+  - Tribes and Fracture hold names separated by ", " and become `+`-joined lists,
     `---` when empty for a non-character. A card from no fracture is `N/A` (shown as Unbound).
   - Column O, Flavor text = the Description column (the card's story; see docs/world.md).
 - **Decks plus Deck cards → `data/decks.csv`.** One row per card becomes the
@@ -37,8 +37,8 @@ The game files are the master copy: if cards change in code, update the sheet to
 - The two "OLD – …" tabs at the end are the owner's finished review notes (Nov 2026), not game data.
 
 - **Lists** holds the dropdown choices and deck rules (cells H2–H5, read by the Decks check),
-  plus reference lists of the tribes and classes in use. Keep those two lists current when a
-  card adds a new tribe or class.
+  plus a reference list of the tribes in use. Keep it current when a card adds a new tribe. The hidden
+  "OLD – Classes" columns (Cards, Lists) are not used any more (owner, 2 Jan 2027).
 - **Start here** and **Effects guide** explain the sheet; update them when the rules for writing
   cards or the effect words change (`js/effects.js`: `WHEN`, `ACTIONS`, the narrowing words).
 
@@ -70,8 +70,8 @@ say OK. Fix single changed cells (an Ability, an Effect) separately. Leave the O
 
 ## Card vocabulary
 
-A card has a **Fracture** (where it is from; a hybrid has two). A character also has **Tribes**
-(what it is) and **Classes** (what it does), one or two of each. Use these names in anything
+A card has a **Fracture** (where it is from; a hybrid has two). A character also has one or two **Tribes**
+(what it is). Use these names in anything
 players see. In code the fracture is still `group`/`groups` and the file is `factions.csv`.
 See `docs/world.md`.
 

@@ -87,7 +87,7 @@ once they are settled.
 - **The idea:** a separate area where players make their own cards, invent abilities and test the
   limits, kept apart from normal play.
 - **Guidance it needs:** what stats a card should have for its cost, how fractures (worlds),
-  tribes and classes work, how champions and their abilities work, and what each skill does.
+  and tribes work, how champions and their abilities work, and what each skill does.
 - **Open questions for the owner:**
   - Can made-up cards only be played in this space (against the computer or a friend), or ever
     in other modes?
@@ -182,6 +182,7 @@ add each new deck idea here as a `###` heading.
   half health, it is gone for the rest of the match, even if they heal, and his real face has angry eyes and a cunning,
   sly, evil grin. He picked C, fangs, on the "Flinder and detective sketches" canvas. The mouth
   is cut into his face and lit from inside, because a plain smirk wasn't evil enough and a toothy grin looked pasted on (owner).
+- **His ability's name (owner, 2 Jan 2027):** Sleight of Flame.
 - **His tribe (owner, 1 Jan 2027):** Prime, a new tribe. Each Prime also has its element as a second tribe, so Flinder is Prime and Fire.
   The others are Water, Earth and Air.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them

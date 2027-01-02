@@ -169,7 +169,7 @@ function readAiStyles(text) {
 }
 
 const CARD_TYPES = ["Character", "Spell", "Equipment", "Area"];
-const CARD_COLUMNS = ["CardID", "Cost", "Name", "Rarity", "Type", "Tribes", "Fracture", "Stats", "Skills", "Ability", "Description", "ArtKey", "Effect", "Classes"];
+const CARD_COLUMNS = ["CardID", "Cost", "Name", "Rarity", "Type", "Tribes", "Fracture", "Stats", "Skills", "Ability", "Description", "ArtKey", "Effect"];
 
 // The cards (data/cards.csv), checked one by one. A typing mistake stops the game with a message
 // naming the card, the same way a mistake in a deck list or an Effect does. Without this, a
@@ -180,7 +180,7 @@ function readCards(text, { rarities, rarityOrder, factions, skills, skillOrder }
     const m = (s || "").match(/(-?\d+)\+(-?\d+)/);
     return m ? [Number(m[1]), Number(m[2])] : [0, 0];
   };
-  const namesOf = s => (s || "").split("+").map(x => x.trim()).filter(x => x && x !== "---");   // skills, tribes and classes: Human+Monkey
+  const namesOf = s => (s || "").split("+").map(x => x.trim()).filter(x => x && x !== "---");   // skills and tribes: Human+Monkey
   const fracturesOf = s => { const l = namesOf(s); return l.length ? l : ["N/A"]; };
   const cardsById = {}, cardsByName = {}, cardList = [];
   const checkCard = card => {
@@ -191,8 +191,8 @@ function readCards(text, { rarities, rarityOrder, factions, skills, skillOrder }
     if (!rarities[card.rarity]) bad("the Rarity", card.rarity, rarityOrder);
     for (const g of card.groups) if (g !== "N/A" && !factions[g]) bad("the Fracture", g, [...Object.keys(factions), "N/A"]);
     if (card.groups.length > 1 && card.groups.includes("N/A")) bad("the Fracture", card.groups.join("+"), Object.keys(factions));
-    for (const k of [...card.tribes, ...card.classes]) if (/[a-z]:/.test(k)) bad("the tribe or class", k, ["a plain name"]);
-    if (card.type !== "Character" && (card.tribes.length || card.classes.length)) throw new Error(`data/${file}.csv, card ${card.id}: only characters have tribes and classes. Use --- for a ${card.type}.`);
+    for (const k of card.tribes) if (/[a-z]:/.test(k)) bad("the tribe", k, ["a plain name"]);
+    if (card.type !== "Character" && card.tribes.length) throw new Error(`data/${file}.csv, card ${card.id}: only characters have tribes. Use --- for a ${card.type}.`);
     for (const s of card.skills) if (!skills[s]) bad("the skill", s, skillOrder);
   };
   for (const r of csvTable(text, file, CARD_COLUMNS)) {
@@ -201,9 +201,9 @@ function readCards(text, { rarities, rarityOrder, factions, skills, skillOrder }
     const card = {
       id: r.CardID, manaCost: Number(r.Cost) || 0, name: r.Name, rarity: r.Rarity || "Basic", type: r.Type,
       // Fracture (where it is from; a hybrid lists two, "Mortal+Wild"; the first sets its color),
-      // tribes (species) and classes (job). The names in these three lists must not clash with a
+      // tribes (what it is). The names in these two lists must not clash with a
       // CardID, so "allies.Human" can't mean a card.
-      group: fracturesOf(r.Fracture)[0], groups: fracturesOf(r.Fracture), tribes: namesOf(r.Tribes), classes: namesOf(r.Classes),
+      group: fracturesOf(r.Fracture)[0], groups: fracturesOf(r.Fracture), tribes: namesOf(r.Tribes),
       attack, health, skills: namesOf(r.Skills),
       ability: r.Ability && r.Ability !== "---" ? r.Ability : "", description: r.Description || "", artKey: r.ArtKey || r.CardID,
       effect: (r.Effect || "").trim(),   // what the card does, read by js/effects.js

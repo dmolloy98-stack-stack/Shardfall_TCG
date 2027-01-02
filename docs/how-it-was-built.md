@@ -522,8 +522,9 @@ private Google Doc (`story-writing` skill). What was already public stays where 
   Shepard stays at 28, and 20 is the lowest (27 Dec 2026).
 - Shard Sift, a mulligan of up to 2 cards to the bottom of the deck (26 Dec 2026, idea 2 of the weekly
   inspiration study on openings). The opponent's deck and champion are named in the question.
-- Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is), **Classes** (what
-  it does). In code the fracture is still `group` and the file is `factions.csv` (Nov 2026).
+- Card vocabulary: **Fracture** (where a card is from), **Tribes** (what it is).
+  Classes (what it does: Warrior, Mage and so on) were removed on 2 Jan 2027: only four cards used them, and a new player had
+  one more label to learn. A tribe does that job now; the old list is in `docs/dropped-ideas.md`. In code the fracture is still `group` and the file is `factions.csv` (Nov 2026).
 - Card pictures are line art that Claude draws in code (23 Dec 2026, replacing "art is out of
   scope"). They are recipes, not image files, so a new art style can recolour every card; they rest
   until a card acts, because a table of always-moving pictures dropped to 22 frames a second; and a
@@ -773,4 +774,4 @@ no Escape key to fall back on. A new long window should join that rule (a test a
 
 ---
 
-Last checked: 2027-01-02 (Welcome window pinned): one line added to the pinned-button entry.
+Last checked: 2027-01-02 (classes removed): the card vocabulary entry updated.

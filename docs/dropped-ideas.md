@@ -55,3 +55,11 @@ across. Blocking, Towers and everything else stay. The owner wants it easy for a
 3. The screen: desktop and phone table, playing into a lane, the block screen; screenshots.
    Look options from the look-advisor first if the owner wants a say on how lanes look.
 4. Tutorial, guide, words; switch lanes on; a balance pass; the owner plays it.
+
+## Classes: REMOVED (owner, 2 Jan), kept as a reference
+
+Until Update 136 a character also had one or two **classes**, a label for what it does, in a square badge: Warrior, Mage, Scout, Guardian,
+Worker, Student, Master and Fighter. Only four cards used them (Sensei, 5th Degree Master, Fight Choreographer and Dojo), and the Scree had
+none. They were one more thing to learn, so they went, and those four cards now help the Martial Artist tribe. The labels each card
+had, and the eight badge drawings, are in the game's history at commit `8fc8482` (`data/cards.csv`, `js/art-badges.js`), and in
+the hidden "OLD – Classes" column of the card sheet.

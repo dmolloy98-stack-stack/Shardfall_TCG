@@ -40,8 +40,8 @@ outline is behind.
 ## The champions' voices
 
 A champion is the strongest of its tribe, known across every world. A tribe may have more than
-one champion; a deck holds only one. Worlds (fractures) are broad; tribes and classes tell cards
-apart (see "Fractures, tribes and classes" in `docs/world.md`).
+one champion; a deck holds only one. Worlds (fractures) are broad; tribes tell cards
+apart (see "Fractures and tribes" in `docs/world.md`).
 
 The full personalities are in `js/champions.js` (`CHAMPIONS`, with the line keys explained at the
 top) and `docs/world.md`. Short version:

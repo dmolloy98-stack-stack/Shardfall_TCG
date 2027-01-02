@@ -1,7 +1,7 @@
 ---
 name: worlds-and-tribes
 description: >
-  Renaming or adding a Shardfall fracture (world), tribe, class or champion: every place a name
+  Renaming or adding a Shardfall fracture (world), tribe or champion: every place a name
   lives (data, rules, computer play style, card entrances and deaths, board colours, symbols,
   menus, campaign, tests, guide, docs, story bible, card sheet) and the owner's design rules for
   them. Use for "rename X to Y", a new tribe (Skeleton, Vampire, Cat, Dog), a new world, or a new
@@ -12,21 +12,20 @@ description: >
 
 ## The owner's design rules (Nov 2026)
 
-- **A fracture is a broad world** where many tribes and classes live. Tribes and classes are what
+- **A fracture is a broad world** where many tribes live. Tribes are what
   tell cards apart. Today: Simple, Wild, Undead, Mortal, Cyber (and Unbound = none).
 - **Tribe** = what a character is (Villager, Monkey, Zombie, Martial Artist, Program, Human, Rat,
-  Plant, Goblin; Turtle tokens). **Class** = what it does (Warrior, Mage, Scout, Guardian, Worker,
-  Student, Master, Fighter). Scree is a tribe too: a hive from no world (Unbound).
+  Plant, Goblin; Turtle tokens). Classes were removed (owner, 2 Jan 2027). Scree is a tribe too: a hive from no world (Unbound).
 - Card text: "Undead" means the Undead **world**; "Zombie" and "Monkey" mean those **tribes**
-  only; "Fighter" means the **class**; "Simple" means the world.
+  only; "Martial Artist" means that tribe; "Simple" means the world.
 - **A champion is the strongest of its tribe**, known across all worlds. A tribe may have several
   champions (a second Villager champion is planned), but **a deck holds only one champion card**
   (`max_unknown_kinds` 1, at most 2 copies). Today: The Simplistic (Villager), The Man Ape (Monkey),
   IP Man (Martial Artist), Boss Level (Program), Soul Shepard (Zombie), Cairn (Scree).
 - Infection adds the Zombie tribe but keeps the character's own world.
 - Names are the owner's: offer 2–3 options with a recommendation and wait (see `ideas-menu`).
-- Names in the fracture, tribe and class lists must not clash (a plain word in an Effect is
-  read as fracture first, then tribe, then class; `js/effects.js` `selectorFilter`).
+- Names in the fracture and tribe lists must not clash (a plain word in an Effect is
+  read as fracture first, then tribe; a two-word tribe is written `Martial_Artist`; `js/effects.js` `selectorFilter`).
 
 - **A champion starts in an act**, and the act decides who they care about: Act I, Soul Shepard; Act II, Flinder; Act III isn't decided. A
   champion from a later act sees her as just another champion (`docs/world.md`, "The three acts").
@@ -61,7 +60,7 @@ Find them first: `grep -rnI "\bOldName\b" --exclude-dir=.git --exclude-dir=phone
 | `js/rules-champions.js` (and any rules file) | any rule naming it (`inGroup(c, "…")`; today the one use is The Simplistic's bonus) |
 | `tools/*-test.js` | tests that pick cards by `c.group` |
 | `guide.html`, `README.md`, `data/README.md`, `docs/decks.md`, `docs/start-here.md` (glossary), `docs/code-map.md` | player and builder docs |
-| `docs/world.md` | "Fractures, tribes and classes", the champions table, the clue log |
+| `docs/world.md` | "Fractures and tribes", the champions table, the clue log |
 | Card sheet | Cards column I, Decks column D, Fractures tab, Lists tab, Start here |
 
 ## Every place a tribe name lives

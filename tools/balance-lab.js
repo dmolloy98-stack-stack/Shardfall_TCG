@@ -21,13 +21,13 @@ const CHAMPION_GOAL = [20, 60];   // the owner's goal, also in tools/winrates.js
 // ---- A worker: plays its share of one version's matches and prints one line of JSON per match.
 const LAB = `
 // Cards still in a deck are shared by the copies and copied when they leave it; everything else is copied
-// at once. groups, tribes and classes are only ever replaced whole, so they are shared too.
+// at once. groups and tribes are only ever replaced whole, so they are shared too.
 const copied = new Map();
 function copyCard(o) {
   const done = copied.get(o); if (done) return done;
   const r = { ...o };
   copied.set(o, r);
-  for (const k in r) { const v = r[k]; if (typeof v === 'object' && v !== null && k !== 'groups' && k !== 'tribes' && k !== 'classes') r[k] = copyOf(v); }
+  for (const k in r) { const v = r[k]; if (typeof v === 'object' && v !== null && k !== 'groups' && k !== 'tribes') r[k] = copyOf(v); }
   return r;
 }
 function copyOf(o) {
