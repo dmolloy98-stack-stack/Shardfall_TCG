@@ -130,10 +130,10 @@ const nTodo = (stillTodo ? blocks(stillTodo.lines).filter(b => b.li !== undefine
 const nQs = storyQs.length + tbd.length + pointQs.length;
 const nDone = done.reduce((n, s) => n + (s.items.length || 1), 0);
 
-// The five champions for the top of the page, drawn by the game's own art files (js/art-*.js).
+// The first six champions (owner, 2 Jan 2027) for the top of the page, drawn by the game's own art files (js/art-*.js).
 const artFiles = JSON.parse(read('js/data.js').match(/const GAME_SCRIPTS = (\[[^\]]*\])/)[1]).filter(f => /js\/art-/.test(f));
 const { figureHTML } = new Function(artFiles.map(read).join('\n') + '\nreturn { figureHTML };')();
-const cast = ['soul_shepard', 'the_man_ape', 'the_simplistic', 'ip_man', 'boss_level'].map(id => figureHTML(id, 'idle')).join('');
+const cast = ['soul_shepard', 'the_man_ape', 'the_simplistic', 'ip_man', 'boss_level', 'cairn'].map(id => figureHTML(id, 'idle')).join('');
 
 const html = `<title>Shardfall Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -157,7 +157,7 @@ h1 { margin: 0; font: 400 clamp(2.6rem, 9vw, 4.2rem)/1 var(--display); color: va
 .hero { position: relative; overflow: hidden; border: 4px solid var(--line); border-radius: 8px 30px 8px 30px; box-shadow: 0 0 0 2.5px #cfdcff; background: repeating-conic-gradient(from 4deg at 50% 96%, #34398f 0 9deg, #2b2f7c 9deg 18deg); }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: #1b2454; border-top: 4px solid var(--line); }
 .cast { position: relative; z-index: 1; display: flex; justify-content: space-evenly; align-items: end; padding: 22px 8px 10px; }
-.cast .la { display: block; width: 17%; max-width: 132px; height: auto; aspect-ratio: 120 / 142; overflow: visible; filter: drop-shadow(0 0 1.5px #dfe7ff) drop-shadow(0 0 1.5px #dfe7ff); }
+.cast .la { display: block; width: 15.5%; max-width: 132px; height: auto; aspect-ratio: 120 / 142; overflow: visible; filter: drop-shadow(0 0 1.5px #dfe7ff) drop-shadow(0 0 1.5px #dfe7ff); }
 .version { color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .links a { color: var(--parchment); text-decoration: none; border: 2.5px solid var(--line); border-radius: 4px 12px 4px 12px; padding: 9px 16px 11px; font-weight: 700; background: linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 13%, transparent 13%), #3f58b8; box-shadow: inset 0 -4px 0 rgba(23, 20, 43, 0.28), 0 0 0 2px #a9b9ea; }
