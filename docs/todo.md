@@ -181,9 +181,10 @@ add each new deck idea here as a `###` heading.
   - Turning a card to ash adds 2 to the burn count, on top of the 1 from its first burn. So one card can give 3 of the 10.
 - **His mask (owner, 1 Jan 2027):** he wears a perfect mask with a straight face (no smile, no frown). When his player falls below
   half health, it is gone for the rest of the match, even if they heal, and his real face has angry eyes and a cunning,
-  sly, evil grin. Two drafts are on the "Flinder and detective sketches" canvas: A, a closed smirk, and B, a grin with teeth (not picked yet).
-- **His tribe (owner, 1 Jan 2027):** Prime, a new tribe. Not decided: how fire, water, earth and air Prime are told apart. The owner's first
-  thought was "Prime (F)". Claude suggests two tribes on each card, Prime and Fire, which the cards can already do.
+  sly, evil grin. Two drafts are on the "Flinder and detective sketches" canvas: C, fangs, and D, clenched teeth (not picked yet). The mouth
+  is cut into his face and lit from inside, because a plain smirk wasn't evil enough and a toothy grin looked pasted on (owner).
+- **His tribe (owner, 1 Jan 2027):** Prime, a new tribe. Each Prime also has its element as a second tribe, so Flinder is Prime and Fire.
+  The others are Water, Earth and Air.
 - **Measured (480 computer matches, today's six decks):** a player draws about 13 cards a match, 6 or 7 of them
   after the opening hand, so the passive alone burns about 2. The deck's cards need to burn the other 8.
 - **Tried in a scratch copy (1 Jan 2027, 600 computer matches each, give or take 4 points, today's decks; the first player won 48.7% with
