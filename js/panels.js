@@ -41,11 +41,10 @@ function skillRows(c) {
   }).join("");
 }
 
-// "Tribe: Human, Monkey · Class: Master": what a character is and what it does.
+// "Tribes: Human, Monkey": what a character is.
 function kindsLine(c) {
-  if (c.type !== "Character" || !(c.tribes?.length || c.classes?.length)) return "";
-  const part = (label, list, kind) => list?.length ? `<span class="kinds-part"><b>${label}</b> ${list.map(n => `${tagBadge(kind, n)}${esc(n)}`).join(", ")}</span>` : "";
-  return `<p class="kinds">${part(c.tribes?.length > 1 ? "Tribes" : "Tribe", c.tribes, "tribe")}${part(c.classes?.length > 1 ? "Classes" : "Class", c.classes, "class")}</p>`;
+  if (c.type !== "Character" || !c.tribes?.length) return "";
+  return `<p class="kinds"><span class="kinds-part"><b>${c.tribes.length > 1 ? "Tribes" : "Tribe"}</b> ${c.tribes.map(n => `${tagBadge(n)}${esc(n)}`).join(", ")}</span></p>`;
 }
 function showDetail(c, ctx = {}) {
   let actions = "", extra = "";

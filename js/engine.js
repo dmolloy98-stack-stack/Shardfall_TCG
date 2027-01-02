@@ -185,8 +185,8 @@ function trimRunt(c) { if (isRunt(c)) c.currentHealth = Math.min(c.currentHealth
 // grant any of them. Skills that do something once (Level Up, Reanimate, Evolve, Signal, Rush, Rally)
 // stay printed skills.
 const skillNow = (c, n) => hasSkill(c, n) || (GRANTABLE.has(n) && c.owner != null && grantsSkill(c, n));
-// Where a card is from (its Fracture; a hybrid has two), what it is (tribes) and what it does
-// (classes). A card can have one or two of each. c.group is the first fracture: it sets the color.
+// Where a card is from (its Fracture; a hybrid has two) and what it is (tribes). A card can have one or
+// two of each. c.group is the first fracture: it sets the color.
 const groupsOf = c => c.groups || [c.group];
 const inGroup = (c, g) => groupsOf(c).includes(g);
 // A tribe family is a wider name for several tribes ("tribe_family_<Name>" rows in data/game_rules.csv).
@@ -197,10 +197,9 @@ const TRIBE_FAMILIES = Object.fromEntries(Object.entries(DATA.rules).filter(([k]
 const hasTribe = (c, t) => (c.tribes || []).includes(t) || (TRIBE_FAMILIES[t] || []).some(x => (c.tribes || []).includes(x));
 // Every tribe a character counts as: its own, plus each family one of them belongs to.
 const tribesOf = c => [...new Set([...(c.tribes || []), ...Object.keys(TRIBE_FAMILIES).filter(f => hasTribe(c, f))])];
-const hasClass = (c, k) => (c.classes || []).includes(k);
-// A card "is" a name when it is that fracture, tribe or class, checked in that order. Rules that
+// A card "is" a name when it is that fracture or tribe, checked in that order. Rules that
 // name a kind of card ("rule: shepherd Undead", "rule: sacrifice Monkey") use this.
-const isKind = (c, name) => (DATA.factions[name] ? inGroup(c, name) : hasTribe(c, name) || hasClass(c, name));
+const isKind = (c, name) => (DATA.factions[name] ? inGroup(c, name) : hasTribe(c, name));
 const removeSkill = (c, n) => { const i = (c.skills || []).indexOf(n); if (i >= 0) c.skills.splice(i, 1); };
 const active = () => S.players[S.active];
 const opponent = () => S.players[1 - S.active];

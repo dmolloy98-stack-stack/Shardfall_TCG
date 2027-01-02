@@ -210,7 +210,7 @@ const U = {
   oppDeckId: PREFS.get("opp", "random"),   // the other side's deck: "random" or a deck id
   lastOpp: undefined,    // the opponent of the last Quick Match, for "Play again" (undefined: random)
   campaign: null,        // the campaign match being played, { stage, stop } (stop: a small fight on a trail), or null
-  almanacTribe: undefined, almanacClass: undefined,   // the Almanac's Tribe and Class filters (undefined: All)
+  almanacTribe: undefined,   // the Almanac's Tribe filter (undefined: All)
   // The screen's size (fitStage in this file)
   small: false,          // a small screen: the hand is drawn bigger
   phone: false,          // a phone held sideways: the table is cropped to fit

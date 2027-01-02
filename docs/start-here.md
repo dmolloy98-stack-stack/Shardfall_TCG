@@ -87,7 +87,6 @@ These are private to the owner.
 | **Fracture** | The world a card comes from: Simple, Wild, Undead, Mortal or Cyber. Some cards come from two |
 | **Unbound** | A card from no fracture. It is written `N/A` in the tables |
 | **Tribe** | What a character is, such as Monkey, Zombie or Scree |
-| **Class** | What a character does, such as Warrior or Mage |
 | **Champion** | The strongest of a tribe, and the heart of a deck. A deck holds one, and its ability works all match |
 | **Level up (champion)** | When a champion's ability gets stronger during a match. The card itself doesn't change |
 | **Signature card** | A card only its champion's deck can use |

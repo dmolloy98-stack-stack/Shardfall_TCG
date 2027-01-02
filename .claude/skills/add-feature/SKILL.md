@@ -29,8 +29,8 @@ added, split or renamed, or the flow between them changes.
 - **Data** goes in `data/*.csv`, not in code, when the owner might want to edit it.
 - **New script file:** add it to `GAME_SCRIPTS` in `js/data.js` (order matters; `js/boot.js` is
   last), and to the code map ("Every file" at its end).
-- **Words players see** are plain English and use the owner's vocabulary (Fracture, Tribes,
-  Classes; see CLAUDE.md). New words go in `data/ui_text.csv` and the code asks for them with
+- **Words players see** are plain English and use the owner's vocabulary (Fracture, Tribes;
+  see CLAUDE.md). New words go in `data/ui_text.csv` and the code asks for them with
   `T("id")` (or `T("id", { name })` for `{name}` in the text; `data-t="id"` in index.html), so the
   owner can reword them. `tools/words-test.js` checks every id has its row.
 
@@ -89,7 +89,7 @@ added, split or renamed, or the flow between them changes.
 | Area | Test |
 |---|---|
 | Any data file read the way the game reads it; deck rules | `node tools/data-test.js .` |
-| Tribes, classes, fractures and the cards that use them | `node tools/kinds-test.js .` |
+| Tribes, fractures and the cards that use them | `node tools/kinds-test.js .` |
 | Cards that react to another card (`allyEnters`, `allyDies`, `gearEnters`, `allyLevelUp`), bridge cards, endless loops | `node tools/linked-test.js .` |
 | Random events (`data/events.csv`, `js/rules-events.js`) | `node tools/events-test.js .` |
 | Attacking and blocking: tiring, Challenge pulls, Tower, gang blocks, the computer's blocks | `node tools/combat-test.js .` |

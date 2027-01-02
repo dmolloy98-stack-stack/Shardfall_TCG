@@ -74,8 +74,8 @@ The beginner's deck. Its cards do one clear thing each, so it's the best place t
 - **Weapons Enthusiast** equips anything for 1 mana, and **Sensei** makes all your equipment free while it's on the table.
 - **Bo Staff** (3 copies, 2 mana) has Flash, so you can equip it in the middle of Battle. **Cursed Katana** (4 copies, +3/+1) gives its holder Reanimate, so it comes back once after dying.
 - **Armory Keeper** draws a card each time equipment enters your field.
-- **Seasoned Monk** and **Black Belt Student** have **Parry** and hit back twice as hard when blocking. **Dojo** gives every Fighter Parry and +2 to all stats.
-- **Fight Choreographer** gives every other Fighter +2 to all stats.
+- **Seasoned Monk** and **Black Belt Student** have **Parry** and hit back twice as hard when blocking. **Dojo** gives every Martial Artist Parry and +2 to all stats.
+- **Fight Choreographer** gives every other Martial Artist +2 to all stats.
 - **Come and Spar** (4 copies), IP Man's signature card, gives a character Challenge and Swift for a turn: pick a fight and strike first. It is the deck's way to remove an enemy.
 - **IP Man** turns the first hit each turn (on you or on him) back onto an enemy character or player. **Kenshi's Blade** lets the character holding it strike an enemy for 3 once per Battle Phase.
 

@@ -95,7 +95,7 @@ Time*. Not Legends of Runeterra or Gwent (not played). Ideas are for inspiration
   that explain something have pictures too, and the owner's dashboard page has the game's look.
 - 23 Dec 2026: **Everything gets the line-art style, to keep the game consistent** (owner). The win and lose
   screens (the champion celebrates or takes the loss at its own home), a campaign map, the menu's doors, the
-  deck choice, the trophies, an app icon, the tribe and class badges, every window, tab and bubble, hits and
+  deck choice, the trophies, an app icon, the tribe badges, every window, tab and bubble, hits and
   deaths (each world throws its own things), the five older boards and the guide's pictures.
   Claude chose the pictures and the poses. The owner has seen the winning poses and likes them, with two
   changes: Soul Shepard grins as if it were evil, and The Simplistic gives a thumbs up.

@@ -21,8 +21,8 @@ every card, with the champions made special.
 
 ## Rules for a new picture
 
-- Keep the subject big, and between 22 and 98 across. The tribe and class badges cover the bottom
-  corners, the Level Up stars cover the top middle (above 20), and a second fracture's emblem covers
+- Keep the subject big, and between 22 and 98 across. The tribe badges cover the bottom
+  left corner, the Level Up stars cover the top middle (above 20), and a second fracture's emblem covers
   the top left corner.
 - Look at it at phone size (about 35 pixels wide) before keeping it.
 - Families look like families: use the shared parts (`artFace`, `artBust`, `artFigure` in the kit;
@@ -130,7 +130,7 @@ on the cards. `artReach` and `artPoint` draw anyone's hand, open or pointing, in
   its own speed, and the big shard for each new card.
 - **The match intro** (`js/match-intro.js`): both players' lands (`boardLand()`, a little brighter than on the table) and
   both champions' figures.
-- **The badges** for tribes and classes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big
+- **The badges** for tribes and the worlds' emblems are in `js/art-badges.js`, 24 x 24. Few, big
   shapes: a badge is about 14 pixels wide on a table card.
 - **Signs typed in words** (⚔ ♥ 🏆 🔒 💡 📜 ☠ 🛡 ★ ✓) are swapped for small pictures by `inkText()` in
   `js/art-pieces.js`, so no phone shows its own emoji.

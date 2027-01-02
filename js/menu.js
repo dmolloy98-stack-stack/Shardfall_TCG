@@ -208,11 +208,10 @@ function renderAlmanac() {
   document.querySelectorAll(".tab").forEach(t => { const on = t.dataset.tab === U.almanacTab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });   // only the chosen tab is a Tab stop; arrow keys move between them
   const filters = ["All", ...Object.keys(DATA.factions), "N/A"];   // a world's id; the chip shows its name (groupLabel)
   $("#alm-filters").hidden = U.almanacTab !== "cards";
-  // Three rows of filters: Fracture (where a card is from), Tribe (species) and Class (job).
+  // Two rows of filters: Fracture (where a card is from) and Tribe (what it is).
   const tribes = ["All", ...new Set(DATA.cardList.flatMap(c => c.tribes))].sort((x, y) => (x === "All" ? -1 : y === "All" ? 1 : x.localeCompare(y)));
-  const classes = ["All", ...new Set(DATA.cardList.flatMap(c => c.classes))].sort((x, y) => (x === "All" ? -1 : y === "All" ? 1 : x.localeCompare(y)));
   const row = (label, attr, list, cur, name = f => f) => `<div class="chip-line"><span class="chip-label">${label}</span>${list.map(f => `<button type="button" class="chip" data-${attr}="${esc(f)}" aria-pressed="${f === cur}">${esc(name(f))}</button>`).join("")}</div>`;
-  $("#alm-filters").innerHTML = row("Fracture", "filter", filters, U.almanacFilter, f => (f === "All" ? f : groupLabel(f))) + row("Tribe", "tribe", tribes, U.almanacTribe || "All") + row("Class", "class", classes, U.almanacClass || "All");
+  $("#alm-filters").innerHTML = row("Fracture", "filter", filters, U.almanacFilter, f => (f === "All" ? f : groupLabel(f))) + row("Tribe", "tribe", tribes, U.almanacTribe || "All");
   if (U.almanacTab === "skills") {
     $("#alm-content").innerHTML = protectedRuleHTML() + `<div class="skill-list">${DATA.skillOrder.map(name => {
       const sk = DATA.skills[name];
@@ -222,7 +221,7 @@ function renderAlmanac() {
     return;
   }
   if (U.almanacTab === "champions") { $("#alm-content").innerHTML = championsHTML(); return; }
-  const fitsKinds = c => (!U.almanacTribe || U.almanacTribe === "All" || hasTribe(c, U.almanacTribe)) && (!U.almanacClass || U.almanacClass === "All" || hasClass(c, U.almanacClass));
+  const fitsKinds = c => !U.almanacTribe || U.almanacTribe === "All" || hasTribe(c, U.almanacTribe);
   const groups = [...Object.keys(DATA.factions), "N/A"];
   const want = U.almanacFilter;
   let h = `<p class="lore-count">${inkText("📜")} Card stories found: <b>${loreCount()}</b> of ${DATA.cardList.filter(c => c.description).length}. Play a card to unlock its story; tap any card to read it.</p><div class="card-grid">`;
@@ -242,13 +241,12 @@ document.querySelector(".tabs").addEventListener("keydown", e => {
   if (at < 0 || to === undefined) return;
   e.preventDefault(); U.almanacTab = tabs[to].dataset.tab; renderAlmanac(); tabs[to].focus();
 });
-// One handler for the three filter rows (Fracture, Tribe, Class); each button carries one of the markers.
+// One handler for both filter rows (Fracture, Tribe); each button carries one of the markers.
 $("#alm-filters").addEventListener("click", e => {
-  const t = e.target.closest("[data-filter],[data-tribe],[data-class]");
+  const t = e.target.closest("[data-filter],[data-tribe]");
   if (!t) return;
   if (t.dataset.filter) U.almanacFilter = t.dataset.filter;
-  else if (t.dataset.tribe) U.almanacTribe = t.dataset.tribe;
-  else U.almanacClass = t.dataset.class;
+  else U.almanacTribe = t.dataset.tribe;
   renderAlmanac();
 });
 $("#alm-content").addEventListener("click", e => { const t = e.target.closest("[data-card]"); if (t) showDetail(DATA.cardsById[t.dataset.card]); });

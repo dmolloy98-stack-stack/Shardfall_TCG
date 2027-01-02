@@ -2,7 +2,7 @@
 name: card-change
 description: >
   Changing or adding a Shardfall card, skill, deck or game rule that the owner has decided on
-  (cost, stats, ability text, effect, tribe/class/fracture, deck list, numbers in game_rules.csv).
+  (cost, stats, ability text, effect, tribe/fracture, deck list, numbers in game_rules.csv).
   Use when the owner asks for a specific card or rule change. For bringing Ready rows from the
   card sheet, use sheet-sync; for measuring fairness, balance.
 ---
@@ -16,7 +16,7 @@ ask or offer options first.
 ## Where a card lives
 
 - `data/cards.csv`: one row per card (see `data/README.md` for every column). Stats are
-  `Attack+Health`; Tribes/Classes/Fracture are `+`-joined lists, `---` when empty for a
+  `Attack+Health`; Tribes/Fracture are `+`-joined lists, `---` when empty for a
   non-character, `N/A` for no fracture.
 - **Ability** is the text players read; **Effect** names the code that makes it work: an entry
   in `EFFECTS` in `js/effects.js` (target, intent, filter, apply). Champion abilities are in

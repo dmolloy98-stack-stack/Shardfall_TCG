@@ -162,9 +162,9 @@ their own story or coaching, then hand over to the same engine.
 | Card stats, costs, abilities, deck lists, rule numbers | `data/*.csv` (or the card and deck builder sheet) |
 | A new column in a table | `js/data.js` (one reader per table; columns are found by their header name) |
 | A new kind of card ability | `js/effects.js` |
-| A card's fracture, tribes or classes | the Fracture, Tribes and Classes columns of `data/cards.csv`; a bonus for a whole tribe or class is written like `allies.Student` in the Effect column |
-| A tribe family (none in use; Undead is now a fracture) | a `tribe_family_<Name>` row in `data/game_rules.csv`; `TRIBE_FAMILIES`, `hasTribe` and `tribesOf` in `js/engine.js`. Rules that name a kind of card (`rule: shepherd Undead`, `rule: sacrifice Monkey`) check it with `isKind` (fracture, then tribe, then class) |
-| The badges for tribes and classes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
+| A card's fracture or tribes | the Fracture and Tribes columns of `data/cards.csv`; a bonus for a whole tribe is written like `allies.Monkey` in the Effect column (`allies.Martial_Artist` for a two-word name) |
+| A tribe family (none in use; Undead is now a fracture) | a `tribe_family_<Name>` row in `data/game_rules.csv`; `TRIBE_FAMILIES`, `hasTribe` and `tribesOf` in `js/engine.js`. Rules that name a kind of card (`rule: shepherd Undead`, `rule: sacrifice Monkey`) check it with `isKind` (fracture, then tribe) |
+| The badges for tribes, and the worlds' emblems | `TAG_ART` and `EMBLEM_ART` in `js/art-badges.js`; put together by `tagBadge()` and `medal()` in `js/cards.js` |
 | A champion's figure (end screen, campaign map, menu, deck tiles, speech bubbles) | `FIGURES` in `js/art-figures.js`, one drawing in three moods; `figureHTML(id, mood)` shows one |
 | The win, lose and draw screens | `endScreenHTML()` in `js/end-screen.js`; its words come from `js/progress.js` and `js/campaign.js` |
 | Pictures of the menu doors, campaign story windows, trophies, home shards, windows that explain something, app icon | `js/art-menu.js` (the icon: then run `tools/make-icon.js`) |
@@ -319,7 +319,7 @@ One line each. Add a row here when a file is added. The documents in `docs/` are
 | `js/art-menu.js` | The menu's three doors, the campaign map's stops, the trophies, the home shards and the app icon |
 | `js/art-trails.js` | The land of each trail, the signs on its stops, its scenes, and the card backs won there |
 | `js/art-worlds.js` | The campaign's broken worlds and the great shard, in the pieces the star map moves |
-| `js/art-badges.js` | The tribe and class badges and the worlds' emblems |
+| `js/art-badges.js` | The tribe badges and the worlds' emblems |
 | `js/art-popup.js` | The pop-up table's standing scenery, and the things champions throw |
 | `js/art-pieces.js` | The pieces on the table: crystals, the big shard, card backs, the piles, the coin, the skill symbols and other small pictures |
 | `js/cards.js` | How a card is drawn: frames, badges, names |
@@ -375,7 +375,7 @@ One line each. Add a row here when a file is added. The documents in `docs/` are
 | `tools/saves-test.js` | Checks saving: every saved item is listed, old saves are upgraded, and a save code carries progress exactly: `node tools/saves-test.js .` |
 | `tools/replay-test.js` | Replays a few recorded matches (`tools/recorded-matches.json`) and says which move first plays differently: `node tools/replay-test.js .`. When a change is meant to alter play, record them again with `--update` |
 | `tools/data-test.js` | Reads the card data the way the game does and says in plain words what is wrong (an unknown skill, an Effect the game can't read, a deck breaking the deck rules): `node tools/data-test.js .` |
-| `tools/kinds-test.js` | Checks the fracture, tribe and class rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
+| `tools/kinds-test.js` | Checks the fracture and tribe rules and the cards built on them (Sensei, Speedrunner, hybrids, infection): `node tools/kinds-test.js .` |
 | `tools/linked-test.js` | Checks the cards that set each other off (Simple Baker, Packet Sniffer...) and the bridge cards between two worlds, and that they can't loop forever: `node tools/linked-test.js .` |
 | `tools/events-test.js` | Checks the random events: `node tools/events-test.js .` |
 | `tools/trails-test.js` | Checks the campaign's trails: every card, picture and prize they name exists, and every stop can be opened and walked to: `node tools/trails-test.js .` |

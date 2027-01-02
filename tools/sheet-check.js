@@ -57,7 +57,6 @@ else {
     field(`${who}, Rarity`, c.Rarity, r.Rarity);
     field(`${who}, Type`, c.Type, r.Type);
     field(`${who}, Tribes`, list(c.Tribes), list(r.Tribes));
-    field(`${who}, Classes`, list(c.Classes), list(r.Classes));
     field(`${who}, Fracture`, list(c.Fracture), list(r.Fracture));
     const [a, h] = none(c.Stats) ? c.Stats.split('+') : ['', ''];
     field(`${who}, Attack`, a, r.Attack);
