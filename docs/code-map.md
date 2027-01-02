@@ -402,5 +402,6 @@ One line each. Add a row here when a file is added. The documents in `docs/` are
 | `tools/guide-shots.js` | Retakes the annotated guide pictures: `node tools/guide-shots.js` (needs Node.js and Playwright) |
 | `tools/art-test.js` | Checks every card's picture recipe and lists what still has to be drawn: `node tools/art-test.js .` |
 | `tools/card-budget.js` | Shows what cards get for their cost today, to compare a new card with: `node tools/card-budget.js character 4` |
+| `tools/find-everywhere.js` | Lists every place a word is still used (files, every screen and card window, documents) and which pictures to look at, for when something is added, renamed or removed: `node tools/find-everywhere.js Class Classes` |
 | `tools/docs-check.js` | Checks the documents against the game: decks, champions, worlds and tribes named right, every file listed here, every file a document names really there: `node tools/docs-check.js` |
 | `original-lua/main.lua` | The LÖVE2D source this was ported from |

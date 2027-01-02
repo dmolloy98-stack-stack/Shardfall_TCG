@@ -42,7 +42,7 @@ function healPlayer(p, amount) {
 
 function sendToGraveyard(p, c) {
   // "rule: shepherd <Kind>" (Soul Shepard): asked each time another card of that kind dies
-  // (a fracture, tribe or class; Soul Shepard's is the Undead fracture).
+  // (a fracture or tribe; Soul Shepard's is the Undead fracture).
   const shepard = p.field.chars.find(x => x !== c && cardRule(x, "shepherd") && isKind(c, cardRule(x, "shepherd")[0]));
   const gain = shepard && p.field.chars.includes(c) ? statsAsRead(c) : null;
   const i = p.field.chars.indexOf(c);

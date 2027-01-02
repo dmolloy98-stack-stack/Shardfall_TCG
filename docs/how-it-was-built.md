@@ -774,4 +774,4 @@ no Escape key to fall back on. A new long window should join that rule (a test a
 
 ---
 
-Last checked: 2027-01-02 (classes removed, pull request #137): the card vocabulary entry updated.
+Last checked: 2027-01-02 (guide pictures and the find-everywhere tool, pull request #138): nothing new to add.

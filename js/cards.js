@@ -1,5 +1,5 @@
 // Drawing cards: fracture medallions, optional painted art, rarity frames, the card markup
-// (cardHTML), tribe and class badges, and fitting long names on one line.
+// (cardHTML), tribe badges, and fitting long names on one line.
 // Split out of js/ui.js; loaded just before it (GAME_SCRIPTS in js/data.js).
 
 // ---------------------------------------------------------------------------

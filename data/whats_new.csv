@@ -1,6 +1,7 @@
 # What's new: one row per update, newest first. Update is the pull request number; the top row is
 # the version the menu shows. Changes are what a player would notice, in plain words, separated by |.
 Update,Date,Changes
+138,2027-01-02,"The pictures in How to play are new: the last of the old Class badges are gone, and starting health matches the game."
 137,2027-01-02,"Cards no longer have a Class (Warrior, Mage, Student and so on), so there is one less label to learn.|Sensei gives all your Martial Artists +1 to all stats, himself included.|5th Degree Master gives all your Martial Artists Parry.|Dojo and Fight Choreographer now help Martial Artists, so Master Rat and his Turtles no longer get their bonuses."
 136,2027-01-02,"On a small phone held sideways, the Welcome window now keeps Start the tutorial, Read How to play and Skip in view at the bottom, so Skip is no longer off the screen."
 133,2027-01-01,"On a small phone held sideways, the Save code and Deck code windows now keep their last button (Back to Settings, Cancel) in view at the bottom, so you no longer scroll down to leave them."

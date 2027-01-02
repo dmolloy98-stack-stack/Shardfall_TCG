@@ -31,10 +31,10 @@ function filterWords(f) {
   if ((m = f.match(/^has:(.+)$/))) return `with ${m[1]}`;
   if ((m = f.match(/^cost(<=|>=|=)(\d+)$/))) return `costing ${m[2]}${{ '<=': ' or less', '>=': ' or more', '=': '' }[m[1]]}`;
   if ((m = f.match(/^not:(.+)$/))) return `except ${filterWords(m[1])}`;
-  if ((m = f.match(/^(fracture|tribe|class):(.+)$/))) return `${m[2]} (${m[1]})`;
+  if ((m = f.match(/^(fracture|tribe):(.+)$/))) return `${m[2].replace(/_/g, ' ')} (${m[1]})`;
   if (['character', 'spell', 'equipment', 'area'].includes(f)) return `${f}s only`;
   if (DATA.cardsById[f]) return cardName(f);
-  return f;   // a fracture, tribe or class name, as written
+  return f.replace(/_/g, ' ');   // a fracture or tribe name, as written
 }
 function who(text) {
   const [base, ...filters] = text.split('.');
