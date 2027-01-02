@@ -1207,6 +1207,21 @@ const PHONE_TESTS = [
       expect(await shows(() => { S.shard = { health: 7, max: 10 }; showShard(); S.shard = null; }, '[data-close]'), `the big shard at ${width} x ${height}`);
     }
   }],
+  ['phone: the Welcome window keeps its buttons and "Skip" in sight on the smallest phone, sideways', async ({ pg }) => {
+    await pg.setViewportSize({ width: 568, height: 320 });   // iPhone SE held sideways
+    await pg.evaluate(() => showWelcome());
+    const r = await pg.evaluate(() => {
+      const box = document.querySelector('#modal .modal-box').getBoundingClientRect(), out = {};
+      for (const [k, sel] of [['start', '[data-w="tutorial"]'], ['guide', '[data-w="guide"]'], ['skip', '.welcome .link-btn']]) {
+        const b = document.querySelector(sel).getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        out[k] = b.top >= box.top && b.bottom <= box.bottom && b.bottom <= innerHeight && !!hit?.closest(sel);
+      }
+      return out;
+    });
+    expect(r.start && r.guide && r.skip, 'a Welcome button is not in sight and tappable without scrolling: ' + JSON.stringify(r));
+    await pg.click('.welcome .link-btn');
+    expect(!(await modalOpen(pg)), 'Skip did not close the Welcome window');
+  }],
   ['phone: a character, an area and equipment can be dragged onto the table', async ({ pg }) => {
     await quickMatch(pg);
     const ids = await pg.evaluate(() => {
