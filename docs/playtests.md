@@ -42,6 +42,17 @@ The entries up to 26 Dec 2026 were put together from notes already in the projec
 `docs/how-it-was-built.md`, `docs/look.md` and the change history). The notes didn't always say which device
 or how many matches, so the entries don't either.
 
+## 2027-01-02 · the owner · after Class was removed (Updates 137 to 139)
+
+**What we wanted to find out:** whether Sensei, 5th Degree Master, Dojo and Fight Choreographer are too strong together now that they
+help every Martial Artist, and whether the cards look right without the class badge.
+
+**What they said**
+- Getting all three out together "is supposed to be strong so I'm okay with it".
+- The cards without the class badge look good.
+
+**What came of it:** nothing to change. Don't weaken those cards for being strong together.
+
 ## 2026-12-27 · the owner · the Scree deck again, Cairn at 28 with unlimited healing (preview copy)
 
 **What they said**
